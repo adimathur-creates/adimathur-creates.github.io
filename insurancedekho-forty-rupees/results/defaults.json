@@ -1,0 +1,68 @@
+{
+  "units": {
+    "new2w": {
+      "id": "new2w",
+      "name": "New two-wheeler, own damage",
+      "premium": 800,
+      "commission": 40,
+      "toPartner": 23.52,
+      "keep": 15.680000000000003,
+      "afterFixed": -9.319999999999997,
+      "minutes": -1.5533333333333328
+    },
+    "old2w": {
+      "id": "old2w",
+      "name": "Old two-wheeler, comprehensive",
+      "premium": 1514,
+      "commission": 97.85,
+      "toPartner": 57.535799999999995,
+      "keep": 38.35719999999999,
+      "afterFixed": 13.357199999999992,
+      "minutes": 2.2261999999999986
+    },
+    "oldcar": {
+      "id": "oldcar",
+      "name": "Old car, comprehensive",
+      "premium": 9416,
+      "commission": 685.4,
+      "toPartner": 403.01519999999994,
+      "keep": 268.67680000000007,
+      "afterFixed": 243.67680000000007,
+      "minutes": 40.612800000000014
+    },
+    "healthNew": {
+      "id": "healthNew",
+      "name": "Health, first purchase",
+      "premium": 15000,
+      "commission": 2250,
+      "toPartner": 1323,
+      "keep": 882,
+      "afterFixed": 857,
+      "minutes": 142.83333333333334
+    },
+    "healthRenew": {
+      "id": "healthRenew",
+      "name": "Health, renewal",
+      "premium": 15000,
+      "commission": 750,
+      "toPartner": 441,
+      "keep": 294,
+      "afterFixed": 269,
+      "minutes": 44.833333333333336
+    },
+    "term": {
+      "id": "term",
+      "name": "Term life, first year",
+      "premium": 12000,
+      "commission": 3000,
+      "toPartner": 1764,
+      "keep": 1176,
+      "afterFixed": 1151,
+      "minutes": 191.83333333333334
+    }
+  },
+  "maxPartnerShare": {
+    "old2w_2min": 0.614153275004432,
+    "healthNew_30min": 0.9070294784580499
+  }
+}

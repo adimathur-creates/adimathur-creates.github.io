@@ -1,0 +1,16 @@
+// Hand-written test cases for the suitability check. Each says what a careful senior
+// reviewer would conclude. These are invented customers, not real data.
+module.exports = [
+  { id: 1, who: 'Salaried 32-year-old, wife and child, term', c: { product: 'term', age: 32, earning: true, dependants: true, payment: 'regular', steadyIncome: true, annualIncome: 600000, annualPremium: 12000 }, expect: [] },
+  { id: 2, who: 'Retired 66-year-old, no dependants, term', c: { product: 'term', age: 66, earning: false, dependants: false, payment: 'regular', steadyIncome: true, annualIncome: 300000, annualPremium: 25000 }, expect: ['term_needs_reason'] },
+  { id: 3, who: 'Non-earning 24-year-old student, no dependants, term', c: { product: 'term', age: 24, earning: false, dependants: false, payment: 'regular', steadyIncome: false, annualIncome: 0, annualPremium: 8000 }, expect: ['term_needs_reason', 'regular_without_income', 'income_missing'] },
+  { id: 4, who: 'Homemaker 40, two children, single-premium term', c: { product: 'term', age: 40, earning: false, dependants: true, payment: 'single', steadyIncome: false, annualIncome: 0, annualPremium: 30000 }, expect: [] },
+  { id: 5, who: '35-year-old shop owner sold an annuity', c: { product: 'annuity', age: 35, earning: true, dependants: true, payment: 'single', steadyIncome: true, annualIncome: 500000, annualPremium: 40000 }, expect: ['annuity_too_early'] },
+  { id: 6, who: '58-year-old teacher, annuity', c: { product: 'annuity', age: 58, earning: true, dependants: false, payment: 'single', steadyIncome: true, annualIncome: 700000, annualPremium: 60000 }, expect: [] },
+  { id: 7, who: 'Daily-wage worker, regular-pay health plan at 15% of income', c: { product: 'health', age: 38, earning: true, dependants: true, payment: 'regular', steadyIncome: false, annualIncome: 180000, annualPremium: 27000 }, expect: ['regular_without_income', 'premium_over_capacity'] },
+  { id: 8, who: 'Family floater at 4% of income', c: { product: 'health', age: 45, earning: true, dependants: true, payment: 'regular', steadyIncome: true, annualIncome: 900000, annualPremium: 36000 }, expect: [] },
+  { id: 9, who: 'Picked a pricier plan than recommended, no reason noted', c: { product: 'health', age: 30, earning: true, dependants: false, payment: 'regular', steadyIncome: true, annualIncome: 800000, annualPremium: 22000, recommended: 'Plan A', chosen: 'Plan C' }, expect: ['departure_unrecorded'] },
+  { id: 10, who: 'Picked a pricier plan, reason noted (wanted maternity cover)', c: { product: 'health', age: 30, earning: true, dependants: false, payment: 'regular', steadyIncome: true, annualIncome: 800000, annualPremium: 22000, recommended: 'Plan A', chosen: 'Plan C', departureReason: 'Wants maternity cover; Plan A has none' }, expect: [] },
+  { id: 11, who: 'Motor renewal, no life questions apply', c: { product: 'motor', age: 50, earning: true, dependants: true, payment: 'single', steadyIncome: true, annualIncome: 400000, annualPremium: 1514 }, expect: [] },
+  { id: 12, who: 'Farmer, seasonal income, regular-pay term at 12% of income', c: { product: 'term', age: 44, earning: true, dependants: true, payment: 'regular', steadyIncome: false, annualIncome: 250000, annualPremium: 30000 }, expect: ['regular_without_income', 'premium_over_capacity'] },
+];
