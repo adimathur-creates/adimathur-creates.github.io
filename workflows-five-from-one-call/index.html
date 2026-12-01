@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five from one call: a founder interview kit for Workflows.io</title>
+<meta name="description" content="Every bi-weekly founder call has to feed two weeks of LinkedIn posts. A prep, live and debrief kit for content interviews, with a worked plan for Daniel Saks of Landbase.">
+<style>
+  :root { --ink:#171716; --soft:#5d5d58; --line:#e3e1da; --bg:#fbfaf7; --card:#fff; --accent:#4d7c0f; --accent-soft:#f3f8e8; --hl:#e6ff00;
+          --post:#2f6b3a; --close:#8a6411; --thin:#a2461f; --told:#5b4bb7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.62 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width:900px; margin:0 auto; padding:34px 20px 90px; }
+  h1 { font-size:36px; line-height:1.18; margin:10px 0 10px; letter-spacing:-.01em; }
+  h2 { font-size:25px; margin:54px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:26px 0 6px; }
+  p, li { max-width:720px; }
+  a { color:#1d4ed8; }
+  mark { background:var(--hl); padding:0 3px; }
+  .byline, .read, button, input, label, table, .pill, .note, textarea, .tabs, .out, .ui { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .byline { color:var(--soft); font-size:14px; }
+  .note { font-size:14px; color:var(--soft); background:#f2f0ea; border-left:3px solid #c9c5b8; padding:10px 14px; margin:16px 0; max-width:720px; }
+  .short { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 24px 12px; }
+  .short li { margin:7px 0; }
+  .math { font:15px/1.6 system-ui, sans-serif; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 16px; max-width:720px; }
+  .math b { font-size:17px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.86em; background:#f1efe8; padding:1px 4px; border-radius:3px; }
+  pre { font-family: ui-monospace, Menlo, Consolas, monospace; background:#f6f5f0; border:1px solid var(--line); border-radius:6px; padding:12px; overflow:auto; font-size:12.8px; line-height:1.5; white-space:pre-wrap; }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin:10px 0; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--soft); font-weight:600; }
+  td.n { text-align:center; font-variant-numeric:tabular-nums; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#d4d2ca; }
+  .dot.on { background:#171716; }
+  .block { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 18px 12px; margin:12px 0; max-width:760px; }
+  .block h3 { margin-top:12px; }
+  .block .t { font:600 12.5px system-ui, sans-serif; color:var(--soft); letter-spacing:.03em; text-transform:uppercase; }
+  .block ol { margin:6px 0; }
+  .q { font-weight:600; }
+
+  .tool { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-top:14px; }
+  .grid2 { display:grid; grid-template-columns:2fr 1fr; gap:12px; }
+  @media (max-width:720px) { .grid2 { grid-template-columns:1fr; } }
+  textarea { width:100%; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12.8px; line-height:1.5; padding:10px; border:1px solid var(--line); border-radius:6px; background:#fdfdfb; resize:vertical; }
+  #transcript { min-height:300px; } #ledger { min-height:300px; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:10px; font-size:14px; }
+  .row input { border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:14px; width:70px; }
+  button.go { background:#171716; color:#fff; border:0; border-radius:6px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; }
+  label.small { font-size:13px; color:var(--soft); display:block; margin-bottom:4px; }
+  .summary { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:16px 0 6px; }
+  @media (max-width:720px) { .summary { grid-template-columns:repeat(2,1fr); } }
+  .kpi { background:#fafaf7; border:1px solid var(--line); border-radius:8px; padding:10px; font-family:system-ui, sans-serif; }
+  .kpi .big { font-size:26px; font-weight:700; line-height:1.1; }
+  .kpi .lbl { font-size:12.5px; color:var(--soft); }
+  .verdict { font:600 15px system-ui, sans-serif; margin:8px 0 2px; }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-top:12px; flex-wrap:wrap; }
+  .tabs button { background:none; border:0; border-bottom:2px solid transparent; padding:8px 12px; font-size:14px; cursor:pointer; color:var(--soft); }
+  .tabs button.on { color:var(--ink); border-bottom-color:#171716; font-weight:600; }
+  .out { font-size:14.5px; line-height:1.55; padding-top:12px; }
+  .ans { border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:8px 0; }
+  .ans .qq { color:var(--soft); font-size:13px; margin:0 0 4px; }
+  .ans .aa { margin:4px 0; }
+  .ans .meta { font-size:13px; color:var(--soft); margin:4px 0; }
+  .ans .fu { background:var(--accent-soft); border-radius:6px; padding:6px 10px; margin-top:6px; }
+  .pill { display:inline-block; font-size:11.5px; font-weight:600; border-radius:999px; padding:2px 8px; margin-right:6px; color:#fff; vertical-align:1px; }
+  .g-postable { background:var(--post); } .g-close { background:var(--close); } .g-thin { background:var(--thin); } .g-told { background:var(--told); }
+  .card { border:1px solid var(--line); border-left:4px solid var(--post); border-radius:6px; padding:10px 14px; margin:8px 0; }
+  .card.close { border-left-color:var(--close); }
+  footer { margin-top:60px; font:13px/1.6 system-ui, sans-serif; color:var(--soft); }
+</style>
+</head>
+<body>
+<main>
+<p class="byline">Aditya Mathur · for the Founding Office Associate role at Workflows.io · 1 December 2026</p>
+<h1>Five from one call: a founder interview kit</h1>
+<p>The Workflows content plan promises <strong>2–3 posts a week</strong> per founder, from <strong>an interview every two weeks</strong>. So each call has to give the writers about five stories. If it gives them two, the other three posts get written from the founder's pitch, and the content starts to read like a press release under the founder's name. That's one of the mistakes on Workflows' own list in the founder-led marketing playbook.</p>
+<p>The interviewer is the person who decides whether a call gives the writers five stories or two. That's the core of this role, so this page is about doing that part well.</p>
+
+<div class="math">
+<b>2.5 posts a week × 2 weeks between calls = 5 stories a call.</b><br>
+At $4k+ a month on quarterly terms, a client who sees recycled posts in month two has the renewal call in month three.
+</div>
+
+<div class="short">
+<ul>
+  <li><strong>A worked example on a real founder:</strong> Daniel Saks of Landbase, from your client list. I went through the show notes of 9 podcasts he's done. The family furniture business closing in 2009 comes up in 4 of them, and AppDirect in 5. Below is what's worn out, what's never been told, and a 30-minute call plan built around the gap.</li>
+  <li><strong>An answer check you can paste a transcript into.</strong> It grades every founder answer as postable, close, already told or thin. It tells you what's missing, gives the follow-up that would have got it, and says whether the call hit its target. 14 tests.</li>
+  <li><strong>A Claude Code skill</strong> for prep, live and debrief, written to sit next to the LinkedIn post writer skill you describe in your skill library post. The post writer drafts; this skill gets the story the post writer needs.</li>
+</ul>
+</div>
+<p class="note">Everything about Landbase comes from public podcast show notes, not full episodes, so "not in any show notes I found" doesn't mean he's never told it. The practice transcript in the tool is one I wrote, with a made-up founder and company, to show how the check works. Not affiliated with Workflows.io or Landbase.</p>
+
+<h2 id="saks">Worked example: Daniel Saks, Landbase</h2>
+<p>I picked Daniel because he's done a lot of podcasts. That's exactly the situation where LinkedIn content goes stale: the founder has a set of stories that work on stage, and every interviewer asks for them. Here's what 9 episodes' show notes say they covered.</p>
+
+<table>
+  <tr><th>Show</th><th>When</th><th class="n">Family business</th><th class="n">AppDirect</th><th class="n">Agentic AI / future of GTM</th><th class="n">Fundraising</th><th class="n">Anything else</th></tr>
+  <tr><td>The Alldus Podcast, E539</td><td>Oct 2024</td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot on"></span></td><td>Building a diverse AI team; giving people their time back</td></tr>
+  <tr><td>The Remarkable SaaS Podcast, #341</td><td>Dec 2024</td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td>Software for impact, not engagement; reclaiming your day</td></tr>
+  <tr><td>The Thread Podcast</td><td>—</td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td>"GTM credibility" before you do outreach</td></tr>
+  <tr><td>Sit Down Startup, S9E2</td><td>Jan 2025</td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot"></span></td><td>Persistence and rejection</td></tr>
+  <tr><td>Traction, Ep 148</td><td>Apr 2025</td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td>Why "move fast and break things" fails when trust matters; humans in control</td></tr>
+  <tr><td>Software Leaders Uncensored</td><td>Aug 2025</td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td>"Vibe AI"; building a category leader</td></tr>
+  <tr><td>A Founder's Life, S4E3</td><td>2025</td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td>Conviction</td></tr>
+  <tr><td>The Hard Part with Evan McCann</td><td>—</td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot"></span></td><td>—</td></tr>
+  <tr><td>Match Relevant Podcast</td><td>—</td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot"></span></td><td class="n"><span class="dot on"></span></td><td class="n"><span class="dot"></span></td><td>Campaigns in minutes instead of months</td></tr>
+  <tr><th>Told in</th><th></th><th class="n">4 of 9</th><th class="n">5 of 9</th><th class="n">5 of 9</th><th class="n">3 of 9</th><th></th></tr>
+</table>
+
+<h3>What that tells the interviewer</h3>
+<ul>
+  <li><strong>Worn:</strong> the furniture business closing, the AppDirect founding, and "AI will run GTM". Anyone who follows him has heard these. Don't spend the call on them unless there's a new angle.</li>
+  <li><strong>Said but never proven:</strong> "humans stay in control" and "move fast and break things doesn't work when trust matters". These are views with no story attached. A story is what turns a view into a post.</li>
+  <li><strong>Not in any show notes I found:</strong> a specific Landbase customer, something Landbase got wrong, how Landbase runs its own pipeline on Landbase, what he unlearned from AppDirect, and a hire or team call at Landbase.</li>
+</ul>
+
+<h3>The 30-minute call plan</h3>
+<div class="block">
+  <p class="t">0–5 min · Since last call</p>
+  <p class="q">"What happened at Landbase in the last two weeks that you'd tell a friend but not a customer?"</p>
+  <p>Opens with something recent instead of the bio. Even a small answer often turns into a behind-the-scenes post.</p>
+</div>
+<div class="block">
+  <p class="t">5–13 min · Story 1: what he unlearned</p>
+  <p class="q">"What's one thing that worked at AppDirect that you've banned at Landbase?"</p>
+  <ol><li>When did you decide that? Was there a moment?</li><li>Who on the team pushed back?</li><li>What has it cost you not to do it?</li></ol>
+  <p>Uses the AppDirect story everyone knows as the setup, then gets to what's new. Likely post: <em>changed my mind</em>.</p>
+</div>
+<div class="block">
+  <p class="t">13–21 min · Story 2: proof for "humans in control"</p>
+  <p class="q">"Walk me through the last time a campaign, yours or a customer's, went somewhere you didn't expect. What did you do in the next hour?"</p>
+  <ol><li>What did the agent get wrong, exactly?</li><li>Who caught it, and how?</li><li>What did you change in the product afterwards?</li></ol>
+  <p>He's already said humans should stay in control. This gets the story that proves it. Likely post: <em>story</em> (moment plus cost) and <em>lesson</em>.</p>
+</div>
+<div class="block">
+  <p class="t">21–27 min · Story 3: running Landbase on Landbase</p>
+  <p class="q">"How much of Landbase's own pipeline comes from Landbase? What did your team stop doing by hand first?"</p>
+  <ol><li>Roughly what share, and what was it six months ago?</li><li>Which campaign surprised you?</li><li>What do you still refuse to automate?</li></ol>
+  <p>Numbers plus a named campaign. Likely post: <em>result</em>, plus a <em>hot take</em> from the last follow-up.</p>
+</div>
+<div class="block">
+  <p class="t">27–30 min · The steer</p>
+  <p class="q">"You've told the furniture-store story on a lot of podcasts. What's happened in the last year that you haven't told anywhere yet?"</p>
+  <p>Said with a smile, this is the question founders tend to remember. It also tells him the team has done the homework.</p>
+</div>
+<p><strong>Expected yield:</strong> one post from the opener, at least one per story block, and two from the strongest block = 5. If the check below says the call came up short, the follow-up questions are already written.</p>
+
+<h2 id="check">The answer check</h2>
+<p>Paste a transcript (Granola, Otter, Zoom, or plain "Name: text"). The ledger is every story the founder has already posted or told in public. The practice transcript below is one I wrote with a made-up founder, to show the check on a call that goes the way a lot of calls go: a few great answers, a lot of pitch.</p>
+<div class="tool">
+  <div class="grid2">
+    <div><label class="small" for="transcript">Transcript</label><textarea id="transcript" spellcheck="false"></textarea></div>
+    <div><label class="small" for="ledger">Ledger: stories already told (title | what it was)</label><textarea id="ledger" spellcheck="false"></textarea></div>
+  </div>
+  <div class="row">
+    <label>Posts a week <input id="ppw" type="number" step="0.5" min="1" value="2.5"></label>
+    <label>Weeks between calls <input id="wbc" type="number" min="1" value="2"></label>
+    <button class="go" id="go">Check the call</button>
+  </div>
+  <div id="summary"></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="answers" class="on">Every answer</button>
+    <button data-tab="followup">Follow-up call</button>
+    <button data-tab="cards">Story cards for writers</button>
+    <button data-tab="questions">Questions to rewrite</button>
+  </div>
+  <div class="out" id="out"></div>
+</div>
+
+<h3>How it grades</h3>
+<p>A writer can post an answer when it has at least three of these, and one of them is a moment, a cost, a view or a change of mind:</p>
+<table>
+  <tr><th>Signal</th><th>Example from the practice call</th></tr>
+  <tr><td>A specific moment</td><td>"emailed me at 11pm on the last day of close"</td></tr>
+  <tr><td>A number</td><td>"trial-to-paid went from about 1 in 5 to 1 in 3"</td></tr>
+  <tr><td>A name</td><td>"Harbor Freight Logistics"</td></tr>
+  <tr><td>A view people could disagree with</td><td>"most people say it's because finance is conservative. I think that's wrong."</td></tr>
+  <tr><td>A cost or mistake</td><td>"We lost two deals in a month"</td></tr>
+  <tr><td>A change of mind</td><td>"We used to show a match score. Now…"</td></tr>
+</table>
+<p>Buzzwords count against an answer, and the follow-up quotes them back to the founder: <em>"You said 'really passionate'. What actually changed, for whom?"</em> An answer that overlaps heavily with a ledger story is marked <em>already told</em>, however good it is. It's rule-based on purpose: it runs in the browser, gives the same answer twice, and is easy to argue with. The judgement still sits with the interviewer.</p>
+
+<h2>The Claude Code skill</h2>
+<p>Your skill library post describes a LinkedIn post writer skill that drafts the post, while a person adds the specific story or insight. This skill is how that person gets the story. It has three modes:</p>
+<ul>
+  <li><strong>Prep (the day before):</strong> reads the client's ledger, pillars and recent posts, marks the stories told 3+ times as off limits, and writes a one-page plan with 3 target stories, each with a "one time" question and two follow-ups.</li>
+  <li><strong>Live:</strong> the follow-up ladder and the rules that keep answers specific. One question at a time, no yes/no questions, and at minute 25, count your stories.</li>
+  <li><strong>Debrief:</strong> runs the answer check, writes story cards with the founder's own words and what needs approval, sends written follow-ups the same day if the call came up short, and updates the ledger.</li>
+</ul>
+<p>Files: <a href="skill/content-interview/SKILL.md">SKILL.md</a> · <a href="skill/content-interview/references/question-bank.md">question bank</a> · <a href="skill/content-interview/templates/story-card.md">story card</a></p>
+
+<h2>What I'd track from week one</h2>
+<ul>
+  <li><strong>Postable stories per call, per client.</strong> It's the earliest warning that an account is drifting. Writers padding with generic posts shows up here weeks before it shows up in engagement or on a renewal call.</li>
+  <li><strong>Repeat rate:</strong> stories posted twice within 90 days. With a ledger per client, this should be zero unless it's a deliberate new angle.</li>
+  <li><strong>Questions that produce nothing.</strong> If a question gets a thin answer from two founders, it comes out of the bank.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li>The Landbase work is built from show notes, which summarise episodes and miss things. Before a real call I'd listen to the two most recent episodes and read his last month of posts.</li>
+  <li>The check reads words, not tone. It can't tell a great story told flatly from a flat one. It's there to catch the obvious misses fast, so the interviewer can spend attention on the rest.</li>
+  <li>I haven't seen Workflows' internal process. If calls already run against a story ledger, the useful part here is the check and the question bank.</li>
+</ul>
+
+<footer>
+  Code, skill and tests: <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/workflows-five-from-one-call">github.com/adimathur-creates/…/workflows-five-from-one-call</a> · Tests: <code>node --test tests/core.test.js</code><br>
+  Built with Claude Code. Show notes: Alldus, The Remarkable SaaS Podcast, The Thread, Sit Down Startup, Traction, Software Leaders Uncensored, A Founder's Life, The Hard Part, Match Relevant. Workflows facts are from workflows.io and its blog.<br>
+  <a href="resume.pdf">Resume (PDF)</a> · <a href="https://linkedin.com/in/adityaamathur">LinkedIn</a> · adityamathur2004@gmail.com
+</footer>
+</main>
+
+<script>
+// Five from one call: an answer check for founder content interviews.
+// Paste an interview transcript. For every founder answer it asks: could a writer post this as it is?
+// If not, it says what's missing and gives the follow-up question that would have got it.
+// Plain rules, no model calls, so the same transcript always gets the same read.
+
+(function (root) {
+  'use strict';
+
+  // ---------- signals ----------
+  // A postable answer usually has a moment, a number, a name, a view, a cost or a change of mind.
+
+  var MONTHS = 'january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec';
+  var SIGNALS = {
+    moment: {
+      label: 'a specific moment',
+      re: new RegExp('\\b(i remember|the day|that day|that night|that morning|last (week|month|year|quarter|tuesday|monday|wednesday|thursday|friday)|yesterday|this morning|in (19|20)\\d\\d|back in|the first time|the moment|on a call with|at \\d{1,2}(am|pm)|(' + MONTHS + ')\\b|one (day|night|morning)|we were sitting|i was (sitting|standing|in))', 'i')
+    },
+    number: {
+      label: 'a number',
+      re: /(\$\s?\d|\d+(\.\d+)?\s?(%|x\b|k\b|m\b|percent|times|customers|people|users|deals|weeks|days|months|years|hours|calls|meetings|clients|accounts|reps|engineers|leads)|\b\d{2,}\b|\b(two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|fifty|hundred|thousand|million|half)\b)/i
+    },
+    named: {
+      label: 'a named customer, person or thing',
+      // Capitalised words that aren't the first word of a sentence and aren't "I".
+      test: function (text) {
+        var hits = [];
+        text.replace(/(?:[a-z,;:]\s)([A-Z][a-zA-Z0-9]+(?:\s[A-Z][a-zA-Z0-9]+)?)/g, function (m, w) {
+          if (/^[A-Z]{2,5}s?$/.test(w)) return m; // acronyms like CFO, ARR, SDRs are roles and jargon, not names
+          if (!/^(I|I'm|I've|I'd|I'll|SaaS|LinkedIn|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Big Four)$/.test(w)) hits.push(w);
+          return m;
+        });
+        return hits.length ? hits.slice(0, 3).join(', ') : false;
+      }
+    },
+    opinion: {
+      label: 'a view people could disagree with',
+      re: /\b(i think|i believe|honestly|the truth is|most people|everyone (says|thinks)|nobody (talks|tells|says)|people get (this|it) wrong|is wrong|overrated|underrated|i disagree|unpopular|controversial|i'd argue|the mistake (most|everyone)|stop (doing|saying)|don't (believe|buy|pitch|hire|start)|never|always|myth)\b/i
+    },
+    cost: {
+      label: 'a cost, mistake or near miss',
+      re: /\b(mistake|failed|failure|lost|losing|almost|nearly|wrong|fired|churn(ed)?|struggl(ed|ing)|regret|painful|hardest|broke|burned|wasted|embarrass(ed|ing)|scared|panic(ked)?|blew up|went bust|shut down|ran out|cried|quit|our fault|my fault|rolled (it )?back|let (him|her|them) go|excuses|it wasn't)\b/i
+    },
+    change: {
+      label: 'a change of mind or a before/after',
+      re: /\b(used to|changed my mind|i was wrong|now (i|we)|we now|we stopped|we started|switched|turned out|realised|realized|it hit me|that's when|ever since|since then|what i took from|before (that|this)|after (that|this)|instead of|until we)\b/i
+    }
+  };
+  var CORE = ['moment', 'cost', 'opinion', 'change'];
+
+  // Phrases that sound like an answer but give a writer nothing to work with.
+  var FILLER = [
+    'at the end of the day', 'game changer', 'game-changer', 'leverage', 'synergy', 'it\'s all about', 'really passionate',
+    'super excited', 'we help companies', 'in today\'s world', 'in today\'s landscape', 'value proposition', 'innovative',
+    'customer-centric', 'cutting edge', 'cutting-edge', 'best-in-class', 'world-class', 'the future of', 'paradigm',
+    'holistic', 'seamless', 'empower', 'unlock', 'transform', 'revolutioniz', 'move the needle', 'it\'s important to',
+    'we\'re on a mission', 'disrupt', 'scalable solution', 'end-to-end', 'robust'
+  ];
+
+  // ---------- follow-ups ----------
+  // What to ask next, chosen by what the answer is missing. Ordered: the most useful gap first.
+
+  var FOLLOW = {
+    filler: function (a) { return 'You said "' + a.filler[0] + '". What actually changed, for whom, and when did you first see it?'; },
+    moment: function () { return 'When did you first notice that? Take me to that day: where were you and who was there?'; },
+    cost: function () { return 'What did you get wrong on the way there? What did it cost you?'; },
+    opinion: function () { return 'What do most founders in your space believe about this that you think is wrong?'; },
+    number: function () { return 'Roughly how much, or how many? What was it before, and what is it now?'; },
+    named: function () { return 'Which customer, deal or person made this click for you? (We can anonymise it in the post.)'; },
+    change: function () { return 'What did you believe about this a year ago that you don\'t believe now?'; }
+  };
+
+  // ---------- post formats ----------
+
+  function formatFor(s, text) {
+    if (s.cost && s.moment) return 'Story: the moment it went wrong, and what they did next';
+    if (s.change && s.opinion) return 'Hot take with proof: the common belief, why it\'s wrong, what changed when they acted on it';
+    if (s.cost && (s.named || s.number)) return 'Lesson: what went wrong, what it cost, what they do differently now';
+    if (s.change) return 'Changed my mind: what I believed, what happened, what I do now';
+    if (s.opinion) return 'Hot take: the common belief, why it\'s wrong, what to do instead';
+    if (/\b(step \d|steps|framework|three things|here's how|first,|the playbook)\b/i.test(text)) return 'Playbook: the steps, with one real example';
+    if (s.number && s.named) return 'Result: what happened for a named customer, in numbers';
+    if (s.moment) return 'Behind the scenes: one specific day at the company';
+    return 'Needs more before it\'s a post';
+  }
+
+  // ---------- parsing ----------
+
+  // Accepts "Name: text", "Q: / A:", "[00:12:03] Name: text", or Otter/Granola-style "Name  0:12" headers.
+  function parseTranscript(raw, opts) {
+    opts = opts || {};
+    var lines = String(raw || '').replace(/\r/g, '').split('\n');
+    var turns = [];
+    var cur = null;
+    var headerRe = /^\s*(?:\[?\(?\d{1,2}:\d{2}(?::\d{2})?\)?\]?\s*)?([A-Z][A-Za-z.'\- ]{0,30}?|Q|A|Interviewer|Founder)\s*(?:\(?\d{1,2}:\d{2}(?::\d{2})?\)?)?\s*:\s*(.*)$/;
+    var bareHeaderRe = /^\s*([A-Z][A-Za-z.'\- ]{0,30}?)\s+\(?\d{1,2}:\d{2}(?::\d{2})?\)?\s*$/;
+    lines.forEach(function (line) {
+      if (!line.trim()) return;
+      var m = line.match(headerRe);
+      var b = !m && line.match(bareHeaderRe);
+      if (m) {
+        cur = { speaker: m[1].trim(), text: m[2].trim() };
+        turns.push(cur);
+      } else if (b) {
+        cur = { speaker: b[1].trim(), text: '' };
+        turns.push(cur);
+      } else if (cur) {
+        cur.text += (cur.text ? ' ' : '') + line.trim();
+      } else {
+        cur = { speaker: 'Unknown', text: line.trim() };
+        turns.push(cur);
+      }
+    });
+    turns = turns.filter(function (t) { return t.text; });
+
+    // Who's the interviewer? The speaker whose turns end in "?" most often, unless told.
+    var speakers = {};
+    turns.forEach(function (t) {
+      var s = speakers[t.speaker] || (speakers[t.speaker] = { q: 0, n: 0, words: 0 });
+      s.n++; s.words += t.text.split(/\s+/).length;
+      if (/\?\s*$/.test(t.text)) s.q++;
+    });
+    var names = Object.keys(speakers);
+    var interviewer = opts.interviewer || (speakers.Q ? 'Q' : speakers.Interviewer ? 'Interviewer' :
+      names.sort(function (a, b) { return (speakers[b].q / speakers[b].n) - (speakers[a].q / speakers[a].n); })[0]);
+    return { turns: turns, interviewer: interviewer, speakers: speakers };
+  }
+
+  // ---------- scoring ----------
+
+  function signalsOf(text) {
+    var s = {};
+    // Filler can trip the signals ("at the end of the DAY" is not a moment), so strip it first.
+    FILLER.forEach(function (f) { text = text.split(new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig')).join(' '); });
+    Object.keys(SIGNALS).forEach(function (k) {
+      var sig = SIGNALS[k];
+      var hit = sig.test ? sig.test(text) : (text.match(sig.re) || [])[0];
+      if (hit) s[k] = hit;
+    });
+    return s;
+  }
+
+  function fillerOf(text) {
+    var low = text.toLowerCase();
+    return FILLER.filter(function (f) { return low.indexOf(f) >= 0; })
+      .sort(function (a, b) { return low.indexOf(a) - low.indexOf(b); });
+  }
+
+  function words(text) {
+    return (text.toLowerCase().match(/[a-z][a-z']{3,}/g) || []).filter(function (w) { return STOP.indexOf(w) < 0; });
+  }
+  var STOP = ['that', 'this', 'with', 'have', 'from', 'they', 'were', 'what', 'when', 'just', 'like', 'really', 'about', 'there',
+    'their', 'would', 'could', 'because', 'which', 'then', 'them', 'into', 'some', 'also', 'very', 'know', 'think', 'mean',
+    'yeah', 'kind', 'sort', 'thing', 'things', 'been', 'being', 'will', 'your', 'more', 'much', 'only', 'even', 'well', 'said',
+    'going', 'want', 'make', 'made', 'actually', 'basically', 'right', 'okay', 'pretty', 'lot', 'lots', 'where', 'here',
+    'those', 'these', 'other', 'than', 'over', 'back', 'still', 'didn\'t', 'don\'t', 'it\'s', 'that\'s', 'we\'re', 'i\'m'];
+
+  function overlap(a, b) {
+    var A = {}, B = {}, inter = 0, n = 0;
+    words(a).forEach(function (w) { A[w] = 1; });
+    words(b).forEach(function (w) { B[w] = 1; });
+    Object.keys(A).forEach(function (w) { n++; if (B[w]) inter++; });
+    var nb = Object.keys(B).length;
+    if (!n || !nb) return 0;
+    return inter / Math.min(n, nb);
+  }
+
+  // A ledger entry is a story already posted or already told in public: "title | keywords or a sentence".
+  function parseLedger(raw) {
+    return String(raw || '').split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && !/^#/.test(l); })
+      .map(function (l) {
+        var parts = l.split('|');
+        return { title: parts[0].trim(), text: (parts[1] || parts[0]).trim() };
+      });
+  }
+
+  function bestSentence(text) {
+    var raw = text.match(/[^.!?]+[.!?]?/g) || [text];
+    var sents = [];
+    raw.forEach(function (x) {
+      if (sents.length && x.trim().split(/\s+/).length < 6) sents[sents.length - 1] += x; else sents.push(x);
+    });
+    var best = sents[0], bestScore = -1;
+    sents.forEach(function (s) {
+      var sc = Object.keys(signalsOf(s)).length - fillerOf(s).length;
+      if (sc > bestScore && s.split(/\s+/).length >= 5) { best = s; bestScore = sc; }
+    });
+    var w = best.trim().split(/\s+/);
+    return w.length > 24 ? w.slice(0, 24).join(' ') + '…' : best.trim();
+  }
+
+  function gradeAnswer(text, ledger) {
+    var s = signalsOf(text);
+    var filler = fillerOf(text);
+    var n = Object.keys(s).length;
+    var hasCore = CORE.some(function (k) { return s[k]; });
+    var wc = text.split(/\s+/).length;
+
+    var repeat = null;
+    (ledger || []).forEach(function (e) {
+      var o = overlap(text, e.text);
+      if (o >= 0.5 && (!repeat || o > repeat.score)) repeat = { title: e.title, score: Math.round(o * 100) / 100 };
+    });
+
+    var grade;
+    if (wc < 12) grade = 'thin';
+    else if (n >= 3 && hasCore && filler.length <= 1) grade = 'postable';
+    else if (n >= 2 && hasCore) grade = 'close';
+    else grade = 'thin';
+    if (filler.length >= 3 && grade === 'postable') grade = 'close';
+    if (repeat && wc >= 12) grade = 'told';
+
+    var missing = [];
+    if (filler.length) missing.push('filler');
+    ['moment', 'cost', 'opinion', 'number', 'named', 'change'].forEach(function (k) { if (!s[k]) missing.push(k); });
+    var a = { filler: filler };
+    var follow = grade === 'postable' ? null : wc < 12
+      ? 'That\'s worth more than one line. Walk me through the last time it came up: what happened, step by step?'
+      : grade === 'told'
+      ? 'This is a story they\'ve already told ("' + repeat.title + '"). Ask: what happened after that, that you\'ve never said publicly?'
+      : FOLLOW[missing[0]](a);
+    var second = grade === 'postable' || grade === 'told' ? null : (missing[1] ? FOLLOW[missing[1]](a) : null);
+
+    return {
+      grade: grade,
+      signals: s,
+      signalCount: n,
+      filler: filler,
+      repeat: repeat,
+      format: grade === 'thin' ? 'Not a post yet' : grade === 'told' ? 'Already told: only worth posting with a new angle' : formatFor(s, text),
+      hook: bestSentence(text),
+      followUp: follow,
+      followUp2: second,
+      words: wc
+    };
+  }
+
+  // ---------- whole interview ----------
+
+  function analyze(raw, opts) {
+    opts = opts || {};
+    var postsPerWeek = opts.postsPerWeek || 2.5;
+    var weeksBetween = opts.weeksBetween || 2;
+    var target = Math.round(postsPerWeek * weeksBetween);
+    var ledger = parseLedger(opts.ledger || '');
+    var t = parseTranscript(raw, opts);
+
+    // Pair each founder answer with the question before it. Consecutive founder turns are one answer.
+    var answers = [];
+    var lastQ = null;
+    t.turns.forEach(function (turn) {
+      if (turn.speaker === t.interviewer) { lastQ = turn.text; return; }
+      var prev = answers[answers.length - 1];
+      if (prev && prev.question === lastQ && prev.speaker === turn.speaker) { prev.text += ' ' + turn.text; return; }
+      answers.push({ speaker: turn.speaker, question: lastQ, text: turn.text });
+    });
+
+    answers.forEach(function (a, i) { a.i = i + 1; a.result = gradeAnswer(a.text, ledger); });
+
+    var count = function (g) { return answers.filter(function (a) { return a.result.grade === g; }).length; };
+    var postable = count('postable');
+    var close = count('close');
+
+    // Questions that led to thin answers are worth rewriting for next time.
+    var weakQuestions = answers.filter(function (a) { return a.result.grade === 'thin' && a.question; })
+      .map(function (a) { return { question: a.question, why: whyWeak(a.question) }; })
+      .filter(function (q) { return q.why; });
+
+    return {
+      interviewer: t.interviewer,
+      founderTurns: answers.length,
+      target: target,
+      postable: postable,
+      close: close,
+      thin: count('thin'),
+      told: count('told'),
+      verdict: postable >= target ? 'Enough for the next ' + weeksBetween + ' weeks.'
+        : postable + close >= target ? 'Short by ' + (target - postable) + '. The "close" answers get there with one follow-up each.'
+        : 'Short by ' + (target - postable) + '. Book a 15-minute follow-up with the questions below, or the writers will be padding.',
+      answers: answers,
+      weakQuestions: weakQuestions,
+      followUpCall: answers.filter(function (a) { return a.result.grade !== 'postable' && a.result.words >= 6; })
+        .sort(function (x, y) { return rank(y) - rank(x); })
+        .slice(0, Math.max(3, target - postable + 1))
+        .map(function (a) { return { answer: a.i, about: a.result.hook, ask: a.result.followUp }; }),
+      cards: answers.filter(function (a) { return a.result.grade === 'postable' || a.result.grade === 'close'; }).map(card)
+    };
+  }
+
+  // Which unfinished answers are most worth going back to: half-stories first, then retold ones, then the rest.
+  function rank(a) {
+    var r = a.result;
+    return (r.grade === 'close' ? 30 : r.grade === 'told' ? 20 : 0) + r.signalCount * 3 + Math.min(r.words, 60) / 20 - r.filler.length;
+  }
+
+  function whyWeak(q) {
+    if (/\b(how do you|how does|what is|what are|what's your (approach|philosophy|vision|strategy))\b/i.test(q)) return 'Asks for a general view, so it gets a general answer. Ask about one time instead.';
+    if (/\b(tell me about (your company|yourself|the company)|what does .* do)\b/i.test(q)) return 'They\'ve answered this on every podcast. It gets the pitch, not a story.';
+    if (/\b(do you|did you|is it|are you|was it|would you)\b/i.test(q) && !/\b(why|how|what|when|which|who)\b/i.test(q)) return 'Yes/no question. Founders answer the yes and stop.';
+    if (/\b(and|or)\b.*\?.*\?|\?.*\b(and|or)\b.*\?/i.test(q) || (q.match(/\?/g) || []).length > 1) return 'Two questions at once. They answer the easier one.';
+    if (/\b(future|trends?|next (5|five|ten|10) years)\b/i.test(q)) return 'Predictions sound like every other founder. Ask what they\'ve already changed because of it.';
+    return null;
+  }
+
+  function card(a) {
+    var r = a.result;
+    var got = Object.keys(r.signals).map(function (k) { return SIGNALS[k].label; });
+    return {
+      answer: a.i,
+      grade: r.grade,
+      format: r.format,
+      hook: r.hook,
+      has: got,
+      needs: r.grade === 'close' ? r.followUp : null,
+      check: approvalCheck(a.text)
+    };
+  }
+
+  // Things the client will need to approve before a post goes out.
+  function approvalCheck(text) {
+    var out = [];
+    if (/\$\s?\d|\d+\s?(k|m)\b.*\b(arr|revenue|mrr|raised|round)\b|\b(arr|revenue|mrr)\b.*\d/i.test(text)) out.push('Revenue or funding figure: confirm it can be public');
+    if (SIGNALS.named.test(text) && /\b(customer|client|deal|account|signed|churned|logo)\b/i.test(text)) out.push('Names a customer: check they\'re OK being named, or anonymise');
+    if (/\b(investor|board|vc)\b/i.test(text) && /\b(said|told|wanted|pushed)\b/i.test(text)) out.push('Quotes an investor or board member: get approval');
+    if (/\b(fired|let go|laid off|quit)\b/i.test(text)) out.push('About people leaving: keep it about the lesson, not the person');
+    return out;
+  }
+
+  var api = { analyze: analyze, gradeAnswer: gradeAnswer, parseTranscript: parseTranscript, parseLedger: parseLedger, signalsOf: signalsOf, SIGNALS: SIGNALS, FILLER: FILLER };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.FiveFromOneCall = api;
+})(this);
+
+</script>
+<script>
+(function () {
+  var SAMPLE = "Adi: Thanks for making time. To start, tell me about the company?\nMeera: Sure. Tallyline helps finance teams close the books faster. We're really passionate about giving controllers their time back, and we leverage AI to make reconciliation seamless and end-to-end. At the end of the day it's about empowering finance teams.\nAdi: What's your vision for the next five years?\nMeera: I think the future of finance is autonomous. Every company will have agents doing the grunt work and humans doing the judgment. It's going to transform the CFO role.\nAdi: Last time you mentioned a customer almost left. What happened?\nMeera: Yeah, that was Harbor Freight Logistics, in March. Their controller emailed me at 11pm on the last day of close saying our matching had flagged 340 transactions as exceptions and her team would have to check every one by hand. I was sure it was their data. It wasn't. We'd shipped a change to how we read bank memos two days earlier and nobody tested it on their bank format. I got on a call at midnight, we rolled it back by 1am, and I called her the next morning to say it was our fault, no excuses. She renewed in June. What I took from it: we now run every parser change against a copy of each customer's last close before it ships.\nAdi: Why do you think finance teams are slow to adopt tools like yours?\nMeera: Honestly, most people say it's because finance is conservative. I think that's wrong. Controllers adopt tools fast when the tool can show its working. They won't sign off on a number they can't trace. We used to show a match score. Now every match shows the two lines it matched and why, and our trial-to-paid went from about 1 in 5 to 1 in 3.\nAdi: Do you use AI a lot internally?\nMeera: Yes, a lot.\nAdi: How do you hire?\nMeera: We look for people who are customer-centric and have a growth mindset. Culture is super important to us, and we want people who are innovative and want to disrupt finance.\nAdi: Is there a hire you got wrong?\nMeera: Our first sales hire. He'd sold to CFOs at a big company and I thought that was the job. But at our size the buyer is the controller, not the CFO, and he kept going over their heads. We lost two deals in a month because controllers felt bypassed. I let him go after four months and I took sales back myself until we hired someone who'd been a controller.\nAdi: Where did the idea come from?\nMeera: I was an auditor at a Big Four firm and I watched teams spend weeks on reconciliations in spreadsheets. I left my job to fix that and started Tallyline.\nAdi: What would you tell other founders selling to finance?\nMeera: Show your working. Every number you put in front of a controller should have a trail. And don't pitch the CFO first, pitch the person who closes the books, because they're the one who'll defend you in the room.\nAdi: Anything else on your mind this month?\nMeera: We're thinking a lot about pricing. Not sure yet.\n";
+  var LEDGER = "# Stories Meera has already posted or told on podcasts. One per line: title | what it was about\nOrigin story | left a Big Four audit job after watching teams do reconciliations in spreadsheets for weeks, started Tallyline\nSeed round | raised the seed round in 2025, investors, why they backed a finance tool\nAI won't replace finance teams | agents do grunt work, humans keep judgment, future of the CFO role\n";
+  var F = window.FiveFromOneCall;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var r = null, tab = 'answers';
+  var LABEL = { postable: 'Postable', close: 'Close', thin: 'Thin', told: 'Already told' };
+
+  $('transcript').value = SAMPLE;
+  $('ledger').value = LEDGER;
+
+  function run() {
+    r = F.analyze($('transcript').value, { ledger: $('ledger').value, postsPerWeek: +$('ppw').value || 2.5, weeksBetween: +$('wbc').value || 2 });
+    $('summary').innerHTML =
+      '<div class="summary">' +
+      kpi(r.postable + ' / ' + r.target, 'postable vs target') + kpi(r.close, 'close (one follow-up away)') +
+      kpi(r.told, 'already told') + kpi(r.thin, 'thin') + kpi(r.founderTurns, 'founder answers') + '</div>' +
+      '<p class="verdict">' + esc(r.verdict) + '</p>';
+    render();
+  }
+  function kpi(v, l) { return '<div class="kpi"><div class="big">' + esc(v) + '</div><div class="lbl">' + esc(l) + '</div></div>'; }
+
+  function render() {
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+    var out = $('out');
+    if (!r) return;
+    if (tab === 'answers') {
+      out.innerHTML = r.answers.map(function (a) {
+        var x = a.result;
+        var got = Object.keys(x.signals).map(function (k) { return F.SIGNALS[k].label; });
+        return '<div class="ans"><p class="qq">Q: ' + esc(a.question || '(no question)') + '</p>' +
+          '<p class="aa"><span class="pill g-' + x.grade + '">' + LABEL[x.grade] + '</span>' + esc(a.text) + '</p>' +
+          '<p class="meta">' + (got.length ? 'Has ' + esc(got.join(', ')) : 'No signals') + (x.filler.length ? ' · Buzzwords: ' + esc(x.filler.join(', ')) : '') +
+          (x.repeat ? ' · Matches ledger: "' + esc(x.repeat.title) + '"' : '') + ' · ' + esc(x.format) + '</p>' +
+          (x.followUp ? '<div class="fu"><strong>Ask next:</strong> ' + esc(x.followUp) + (x.followUp2 ? '<br><strong>Then:</strong> ' + esc(x.followUp2) : '') + '</div>' : '') + '</div>';
+      }).join('');
+    } else if (tab === 'followup') {
+      out.innerHTML = '<p>Send these the same day, or book 15 minutes. Best first:</p>' + r.followUpCall.map(function (f, i) {
+        return '<div class="ans"><p class="qq">On answer ' + f.answer + ': "' + esc(f.about) + '"</p><p class="aa"><strong>' + (i + 1) + '.</strong> ' + esc(f.ask) + '</p></div>';
+      }).join('');
+    } else if (tab === 'cards') {
+      out.innerHTML = r.cards.map(function (c) {
+        return '<div class="card ' + (c.grade === 'close' ? 'close' : '') + '"><p><span class="pill g-' + c.grade + '">' + LABEL[c.grade] + '</span><strong>' + esc(c.format) + '</strong></p>' +
+          '<p>Hook in their words: <em>"' + esc(c.hook) + '"</em></p>' +
+          '<p class="meta" style="font-size:13px;color:#5d5d58">Has ' + esc(c.has.join(', ')) + '</p>' +
+          (c.needs ? '<p><strong>Before writing, ask:</strong> ' + esc(c.needs) + '</p>' : '') +
+          (c.check.length ? '<p><strong>Needs approval:</strong> ' + esc(c.check.join('; ')) + '</p>' : '') + '</div>';
+      }).join('') || '<p>No postable answers yet.</p>';
+    } else {
+      out.innerHTML = r.weakQuestions.length ? r.weakQuestions.map(function (q) {
+        return '<div class="ans"><p class="aa"><strong>"' + esc(q.question) + '"</strong></p><p class="meta">' + esc(q.why) + '</p></div>';
+      }).join('') : '<p>No obviously weak questions.</p>';
+    }
+  }
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; render(); }; });
+  $('go').onclick = run;
+  run();
+})();
+</script>
+</body>
+</html>

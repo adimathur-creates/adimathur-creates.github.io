@@ -1,0 +1,20 @@
+Adi: Thanks for making time. To start, tell me about the company?
+Meera: Sure. Tallyline helps finance teams close the books faster. We're really passionate about giving controllers their time back, and we leverage AI to make reconciliation seamless and end-to-end. At the end of the day it's about empowering finance teams.
+Adi: What's your vision for the next five years?
+Meera: I think the future of finance is autonomous. Every company will have agents doing the grunt work and humans doing the judgment. It's going to transform the CFO role.
+Adi: Last time you mentioned a customer almost left. What happened?
+Meera: Yeah, that was Harbor Freight Logistics, in March. Their controller emailed me at 11pm on the last day of close saying our matching had flagged 340 transactions as exceptions and her team would have to check every one by hand. I was sure it was their data. It wasn't. We'd shipped a change to how we read bank memos two days earlier and nobody tested it on their bank format. I got on a call at midnight, we rolled it back by 1am, and I called her the next morning to say it was our fault, no excuses. She renewed in June. What I took from it: we now run every parser change against a copy of each customer's last close before it ships.
+Adi: Why do you think finance teams are slow to adopt tools like yours?
+Meera: Honestly, most people say it's because finance is conservative. I think that's wrong. Controllers adopt tools fast when the tool can show its working. They won't sign off on a number they can't trace. We used to show a match score. Now every match shows the two lines it matched and why, and our trial-to-paid went from about 1 in 5 to 1 in 3.
+Adi: Do you use AI a lot internally?
+Meera: Yes, a lot.
+Adi: How do you hire?
+Meera: We look for people who are customer-centric and have a growth mindset. Culture is super important to us, and we want people who are innovative and want to disrupt finance.
+Adi: Is there a hire you got wrong?
+Meera: Our first sales hire. He'd sold to CFOs at a big company and I thought that was the job. But at our size the buyer is the controller, not the CFO, and he kept going over their heads. We lost two deals in a month because controllers felt bypassed. I let him go after four months and I took sales back myself until we hired someone who'd been a controller.
+Adi: Where did the idea come from?
+Meera: I was an auditor at a Big Four firm and I watched teams spend weeks on reconciliations in spreadsheets. I left my job to fix that and started Tallyline.
+Adi: What would you tell other founders selling to finance?
+Meera: Show your working. Every number you put in front of a controller should have a trail. And don't pitch the CFO first, pitch the person who closes the books, because they're the one who'll defend you in the room.
+Adi: Anything else on your mind this month?
+Meera: We're thinking a lot about pricing. Not sure yet.

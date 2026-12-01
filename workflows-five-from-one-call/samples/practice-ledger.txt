@@ -1,0 +1,4 @@
+# Stories Meera has already posted or told on podcasts. One per line: title | what it was about
+Origin story | left a Big Four audit job after watching teams do reconciliations in spreadsheets for weeks, started Tallyline
+Seed round | raised the seed round in 2025, investors, why they backed a finance tool
+AI won't replace finance teams | agents do grunt work, humans keep judgment, future of the CFO role
