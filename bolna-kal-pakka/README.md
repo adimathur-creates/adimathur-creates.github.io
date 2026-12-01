@@ -17,3 +17,6 @@ node src/report.js && node src/build_page.js
 ```
 
 Independent work, not affiliated with Bolna. Brands and people in the test calls are invented.
+
+## Paste-ready
+`dispositions.json` has all the checks in Bolna's disposition format (`agentQA`: critical and quality failures; `outcome`: collections outcome, promise date and amount). They are written for a Hindi/English collections agent; change the outcome options for other use cases.
