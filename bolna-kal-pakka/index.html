@@ -100,8 +100,8 @@ td.off,.tile.off{background:var(--bad-soft)}td.held,.tile.held{background:var(--
 
 <h2><span class="n">7</span>What I'd tell product</h2>
 <ul>
-<li><b>Pre-call messages need a language.</b> A tool's pre-call message is one fixed string, so my Hindi call said "Thank you, one moment" in English. A per-language version, or speaking it in the active language, would remove a whole class of slips.</li>
-<li><b>Language switching should need a real ask.</b> My agent switched to Hindi because I said "chalo theek hai" after the goodbye.</li>
+<li><b>Warn when a pre-call message has no variant for a language.</b> Bolna lets a tool's pre-call message be written per language (an object keyed by <code>en</code>, <code>hi</code>), and falls back to English when a variant is missing. I had set it as a single string, so my Hindi call said "Thank you, one moment" in English. A warning before go-live, when a multilingual agent has a tool message missing a language, would catch this for self-serve users who never open that doc page.</li>
+<li><b>Closing words shouldn't switch the language.</b> My agent switched to Hindi because I said "chalo theek hai" after the goodbye. Setting <code>language_switch_trigger</code> to <code>caller_requested</code> is what I'd use on collections agents.</li>
 <li><b>Show interruption counts next to extractions.</b> Text can't see talking over someone. The execution already records it (9 interruptions on my Samjho call). As a filter beside extraction results, it would cover the one failure transcripts can't.</li>
 <li><b>Batch test-dispositions.</b> I ran it one transcript at a time. A saved set of labelled transcripts with a score after every edit would make extraction changes safe to ship.</li>
 </ul>
