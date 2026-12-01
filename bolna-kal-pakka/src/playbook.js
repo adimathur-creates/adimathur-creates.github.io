@@ -24,7 +24,7 @@ module.exports = {
     setting: "Lower max_tokens for the conversation LLM so long monologues are cut.", seen: "Samjho v1 opened with two questions in one turn." },
   Q3: { name: "Wrong language", cost: "The customer stops understanding or feels unheard.",
     fix: "Reply in the language the customer is using. Switch only when they ask. Closing words like \"chalo theek hai\" or \"ok ma'am\" are not a request to switch.",
-    setting: "Tool pre-call messages are fixed text: write them in the agent's language or leave them empty. Set the language switch to caller-requested.", seen: "Asha: English \"Thank you, one moment\" and \"Alright\" inside a Hindi call; a switch to Hindi on \"chalo theek hai\" after goodbye." },
+    setting: "Write each tool's pre-call message per language (an object keyed by en, hi) or leave it empty; a missing language falls back to English. Set language_switch_trigger to caller_requested.", seen: "Asha: English \"Thank you, one moment\" and \"Alright\" inside a Hindi call; a switch to Hindi on \"chalo theek hai\" after goodbye." },
   Q4: { name: "Gender slip", cost: "Sounds broken to every Hindi speaker in the first ten seconds.",
     fix: "You are a woman. Always use feminine forms for yourself: samajh gayi, karungi, bol rahi hoon. Never: samajh gaya, samjha, karunga.",
     setting: "Write two or three example lines in the prompt; a rule alone is not enough for Hinglish.", seen: "Samjho v1: \"samajh gaya\" eight times in a female voice." },
