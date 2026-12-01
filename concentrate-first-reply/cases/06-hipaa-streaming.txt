@@ -1,0 +1,4 @@
+# expect: stream-skips-output-redaction
+quick q before we go live: we turned on guardrails with output redaction for PHI on our prod key. we stream everything to the clinician UI. anything else we need to do?
+
+client.responses.create(model="claude-sonnet-5", input=note, stream=True)

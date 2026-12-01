@@ -1,0 +1,8 @@
+# expect: bearer-format
+curl https://api.concentrate.ai/v1/responses \
+  -H "Authorization: Bearer: sk-cn-v1-9f8a7b6c5d4e3f2a1b0c" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "gpt-6.1-terra", "input": "hi"}'
+
+{"error": "Unauthorized", "message": "Invalid API key"}
+just made this key 5 min ago, why is it invalid?

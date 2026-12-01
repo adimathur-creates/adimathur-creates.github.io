@@ -1,0 +1,6 @@
+# expect: zdr-no-provider
+Our org has ZDR enforced (we're a healthcare co, BAA signed). Trying a new model for our intake summaries and it errors every time:
+
+{"model": "kimi-k3", "input": "Summarise the intake note...", "stream": true, "text": {"format": {"type": "json_schema", "name": "intake", "schema": {"type": "object"}}}}
+
+status 422 Unprocessable Entity

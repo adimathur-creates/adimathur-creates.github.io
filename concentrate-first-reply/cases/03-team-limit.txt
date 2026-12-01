@@ -1,0 +1,4 @@
+# expect: spend-limit
+Prod is down for our support bot!! Getting 402s but our balance is $4,210 so it can't be credits. Can someone look ASAP
+
+{"error": {"code": "team_period_limit_exceeded", "message": "The team's recurring spend limit can't cover this request."}}

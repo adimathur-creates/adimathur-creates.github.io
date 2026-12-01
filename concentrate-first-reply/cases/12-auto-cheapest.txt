@@ -1,0 +1,4 @@
+# expect: auto-expect-cheapest
+We switched everything to model auto with cost sorting to cut the bill but spend went UP this month. Request shape:
+
+{"model": "auto", "input": "Tag this email", "routing": {"provider": {"sort": "cost"}}}

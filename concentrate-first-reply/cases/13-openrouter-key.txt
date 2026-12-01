@@ -1,0 +1,5 @@
+# expect: foreign-key
+Migrated from openrouter, getting 401 on every request from our worker. The web app works fine.
+
+OpenAI(base_url="https://api.concentrate.ai/v1", api_key=os.environ["OPENROUTER_API_KEY"])
+openai.AuthenticationError: Error code: 401 - {'error': 'Unauthorized', 'message': 'Invalid API key'}

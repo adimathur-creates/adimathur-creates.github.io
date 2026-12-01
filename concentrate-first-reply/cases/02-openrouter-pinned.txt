@@ -1,0 +1,7 @@
+# expect: pinned-no-failover
+We moved off OpenRouter last week following your guide. During the Anthropic incident this afternoon ~30% of our requests failed. I thought you guys did automatic failover?
+
+{"model": "anthropic/claude-opus-4-6", "input": "Classify this ticket...", "max_output_tokens": 300}
+
+HTTP/1.1 424 Failed Dependency
+{"error": "Model 'anthropic/claude-opus-4-6' Errored", "message": "Request to anthropic/claude-opus-4-6 failed because provider was unavailable", "model": "anthropic/claude-opus-4-6"}

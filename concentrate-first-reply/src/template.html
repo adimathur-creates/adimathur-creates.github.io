@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First reply: a support triage kit for Concentrate AI</title>
+<meta name="description" content="Paste what a customer sent. Get the likely cause, a reply, and a Linear ticket when it looks like ours. 32 checks from Concentrate's docs.">
+<style>
+  :root { --ink:#1c1c1a; --soft:#5d5d58; --line:#e2e0d9; --bg:#fbfaf7; --card:#fff; --accent:#1d4ed8; --accent-soft:#eef2ff;
+          --fix:#2f6b3a; --setting:#7a5a10; --risk:#a2461f; --ours:#7b2d8e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.62 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width:900px; margin:0 auto; padding:34px 20px 90px; }
+  h1 { font-size:36px; line-height:1.18; margin:10px 0 10px; letter-spacing:-.01em; }
+  h2 { font-size:25px; margin:54px 0 10px; padding-top:20px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:26px 0 6px; }
+  p, li { max-width:720px; }
+  a { color:var(--accent); }
+  .byline, .read, .ui, button, select, input, label, table, .pill, .note, textarea, .tabs, .out, .case { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .byline { color:var(--soft); font-size:14px; }
+  .note { font-size:14px; color:var(--soft); background:#f2f0ea; border-left:3px solid #c9c5b8; padding:10px 14px; margin:16px 0; max-width:720px; }
+  .short { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 24px 12px; }
+  .short li { margin:7px 0; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.86em; background:#f1efe8; padding:1px 4px; border-radius:3px; }
+  pre { font-family: ui-monospace, Menlo, Consolas, monospace; background:#f6f5f0; border:1px solid var(--line); border-radius:6px; padding:12px; overflow:auto; font-size:12.8px; line-height:1.5; white-space:pre-wrap; word-break:break-word; margin:8px 0; }
+
+  .tool { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-top:14px; }
+  .cases { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .case { font-size:13px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:5px 11px; cursor:pointer; }
+  .case:hover, .case.on { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+  textarea { width:100%; min-height:210px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:13px; line-height:1.5; padding:12px; border:1px solid var(--line); border-radius:6px; background:#fdfdfb; resize:vertical; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; font-size:14px; }
+  .row input { border:1px solid var(--line); border-radius:6px; padding:7px 9px; font-size:14px; width:170px; }
+  button.go { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; }
+  button.copy { background:#fff; color:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:4px 10px; font-size:12.5px; cursor:pointer; float:right; }
+  .read { font-size:13px; color:var(--soft); margin:14px 0 4px; }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-top:12px; }
+  .tabs button { background:none; border:0; border-bottom:2px solid transparent; padding:8px 12px; font-size:14px; cursor:pointer; color:var(--soft); }
+  .tabs button.on { color:var(--ink); border-bottom-color:var(--accent); font-weight:600; }
+  .tabs button:disabled { opacity:.35; cursor:default; }
+  .out { font-size:14.5px; line-height:1.55; padding-top:12px; min-height:120px; }
+  .finding { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; }
+  .finding.top { border-color:#c7d2fe; background:#fafbff; }
+  .finding h4 { margin:0 0 4px; font-size:15.5px; }
+  .finding p { margin:4px 0; }
+  .finding .ev { color:var(--soft); font-size:13px; }
+  .finding .docs a { font-size:12.5px; margin-right:10px; }
+  .pill { display:inline-block; font-size:11.5px; font-weight:600; letter-spacing:.02em; border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:2px; color:#fff; }
+  .k-fix { background:var(--fix); } .k-setting { background:var(--setting); } .k-risk { background:var(--risk); } .k-ours { background:var(--ours); }
+  .empty { color:var(--soft); font-style:italic; }
+
+  table { border-collapse:collapse; width:100%; font-size:14px; margin:10px 0; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--soft); font-weight:600; }
+  .doc { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:4px 18px 10px; margin:12px 0; max-width:760px; }
+  .doc h3 { margin-top:14px; }
+  .doc p { font-size:15.5px; }
+  .doc .src { font:13px/1.5 system-ui, sans-serif; color:var(--soft); }
+  footer { margin-top:60px; font:13px/1.6 system-ui, sans-serif; color:var(--soft); }
+</style>
+</head>
+<body>
+<main>
+<p class="byline">Aditya Mathur · for the Customer Success Engineer role at Concentrate AI · 1 December 2026</p>
+<h1>First reply: a support triage kit for Concentrate</h1>
+<p>Most support tickets for an API gateway start the same way: a customer pastes an error into Slack and asks why it broke. I wanted to see how much of the first reply could be worked out from Concentrate's own docs before anyone opens a log. So I read the docs end to end and turned what they say into checks.</p>
+
+<div class="short">
+<ul>
+  <li><strong>What it does:</strong> you paste what the customer sent (an error, a curl, a code snippet, half a stack trace). It reads the status, error code, model, SDK and request body, and runs <strong>32 checks</strong> taken from the docs.</li>
+  <li><strong>What you get back:</strong> the most likely cause and why, a reply written for the customer, and a <strong>Linear ticket with a curl repro</strong>. The ticket only appears when the problem looks like Concentrate's, not the customer's setup.</li>
+  <li><strong>Tested on 15 cases</strong> written like real Slack messages, with 28 automated tests. API keys are masked, and nothing you paste leaves the page.</li>
+  <li><strong>While building it I found 6 places where two doc pages disagree.</strong> The biggest one quietly turns off failover for anyone who follows the OpenRouter migration guide word for word. <a href="#docs">Notes below</a>.</li>
+</ul>
+</div>
+<p class="note">Built from Concentrate's public docs as of 1 Dec 2026. I don't have an account, so none of this has been run against live traffic. Model names in the cases come from the docs' own examples. Not affiliated with Concentrate AI.</p>
+
+<h2 id="try">Try it</h2>
+<p>Pick a case or paste your own. Each case is the kind of message a customer actually sends: vague, a bit panicked, with the useful part buried in the middle.</p>
+<div class="tool">
+  <div class="cases" id="cases"></div>
+  <textarea id="input" spellcheck="false" aria-label="Paste what the customer sent"></textarea>
+  <div class="row">
+    <label for="name">Customer first name (optional)</label>
+    <input id="name" placeholder="e.g. Priya">
+    <button class="go" id="go">Triage</button>
+  </div>
+  <div class="read" id="read"></div>
+  <div class="tabs" id="tabs">
+    <button data-tab="diag" class="on">What broke</button>
+    <button data-tab="reply">Reply to send</button>
+    <button data-tab="ticket">Linear ticket</button>
+    <button data-tab="team">For the team</button>
+  </div>
+  <div class="out" id="out"></div>
+</div>
+
+<h2>How it decides</h2>
+<p>There's no LLM in the loop, on purpose. The same paste always gives the same answer, and every claim links to the doc page it came from. If a check is wrong, you fix one rule and every future ticket gets the fix.</p>
+<ol>
+  <li><strong>Read.</strong> Pull the JSON out of the paste (including Python dicts and JS objects copied from code), the status from SDK exceptions or HTTP lines, any documented error code, the base URL, the key prefix and the SDK in use.</li>
+  <li><strong>Check.</strong> Run every check. Each one says what it matched on, so you can see why it fired.</li>
+  <li><strong>Prefer the specific.</strong> When a sharp check and a broad one both fire, the broad one is dropped. <code>team_period_limit_exceeded</code> beats "out of balance", because telling a customer with $4,210 in the bank to add credits is the fastest way to lose their trust.</li>
+  <li><strong>Sort it.</strong> Each finding is one of four kinds, and the kind decides what happens next:</li>
+</ol>
+<table>
+  <tr><th>Kind</th><th>Checks</th><th>What happens</th></tr>
+  <tr><td><span class="pill k-fix">Fix on their side</span></td><td>/*N_fix*/</td><td>Reply with the change and a snippet. No ticket.</td></tr>
+  <tr><td><span class="pill k-setting">Setting in their dashboard</span></td><td>/*N_setting*/</td><td>Reply with where the setting lives and who can change it (Owner, Admin, team manager).</td></tr>
+  <tr><td><span class="pill k-risk">Works today, but flag it</span></td><td>/*N_risk*/</td><td>Nothing is broken yet, but something will break or leak later. Say so before it does.</td></tr>
+  <tr><td><span class="pill k-ours">Possibly ours</span></td><td>/*N_ours*/</td><td>Reply honestly, and file a Linear ticket with a repro, the request id, and a list of customer-side causes already ruled out.</td></tr>
+</table>
+
+<h2 id="docs">Six places where the docs disagree</h2>
+<p>The docs are unusually thorough for an 11-person team, and the onboarding guide is better than most I've read. These are the few spots where two pages say different things. A customer who reads only one page gets the wrong idea. A support engineer finds out when the ticket arrives.</p>
+
+<div class="doc">
+<h3>1. Following the OpenRouter guide word for word turns off failover</h3>
+<p>The OpenRouter guide's "after" examples keep <code>anthropic/claude-opus-4-6</code> and say existing OpenRouter slugs "usually keep working". They do work. But the onboarding guide says a pinned <code>provider/model</code> request doesn't fall back to other providers unless <code>routing.provider.fallbacks</code> or <code>whitelist</code> is set. On OpenRouter, that same string meant "this model, any host". So a customer who migrates by copy-paste loses cross-provider failover, and finds out during the next Anthropic incident.</p>
+<p><strong>Suggested fix:</strong> use bare slugs in the "after" examples, and add one warning line under Step 3. This is case 2 in the tool.</p>
+<p class="src"><a href="https://concentrate.ai/docs/migrations/openrouter">migrations/openrouter</a> vs <a href="https://concentrate.ai/docs/getting-started/onboarding#routing-and-fallback">onboarding → Routing and fallback</a></p>
+</div>
+
+<div class="doc">
+<h3>2. The errors page suggests routing fields that the routing reference doesn't have</h3>
+<p>Under 402, the errors page suggests enabling auto routing with <code>routing: { strategy: "min", metric: "cost" }</code>. The routing reference has no <code>strategy</code> or <code>metric</code>; it uses <code>routing.provider.sort</code>. The code sample right below that line uses the correct field, so the page contradicts itself too.</p>
+<p class="src"><a href="https://concentrate.ai/docs/api-reference/endpoint/errors">errors → 402</a> vs <a href="https://concentrate.ai/docs/api-reference/endpoint/auto-routing">auto-routing</a></p>
+</div>
+
+<div class="doc">
+<h3>3. The "try a cheaper model" example may not pick a cheaper model</h3>
+<p>The same 402 example catches the error, comments "Try a cheaper model", and retries with <code>model: "auto"</code> plus <code>provider.sort: "cost"</code>. But the routing page says that with <code>auto</code>, <code>provider.sort</code> only ranks providers for whichever model is chosen and doesn't affect which model is selected. And <code>auto</code> picks from a pool of high-capability models. So the fallback for running out of money can cost more. This is case 12 in the tool.</p>
+<p class="src"><a href="https://concentrate.ai/docs/api-reference/endpoint/errors">errors → 402 example</a> vs <a href="https://concentrate.ai/docs/api-reference/endpoint/auto-routing">auto-routing → Performance-Optimized note</a></p>
+</div>
+
+<div class="doc">
+<h3>4. "Strategy-driven auto routing" vs "not currently applied"</h3>
+<p>The OpenRouter guide sells auto routing as letting you pick the target explicitly (minimize cost, minimize latency or maximize performance). The routing reference has a note saying model-based optimization isn't currently applied. One of these needs updating, and customers will quote whichever one they read.</p>
+<p class="src"><a href="https://concentrate.ai/docs/migrations/openrouter">migrations/openrouter → Why migrate</a> vs <a href="https://concentrate.ai/docs/api-reference/endpoint/auto-routing">auto-routing → routing.model.sort note</a></p>
+</div>
+
+<div class="doc">
+<h3>5. The error codes have nowhere to live in the documented error body</h3>
+<p>The errors page lists over 20 machine-readable codes (<code>insufficient_credits</code>, twelve spend-limit codes, <code>model_not_allowed</code>, <code>setting_enforced</code>…). But the documented body for <code>/v1/responses</code> is <code>{"error", "message", "model"}</code>, with no <code>code</code> field. The 404 example then shows a different, nested shape: <code>{"error": {"code", "message", "type", "param"}}</code>. Customers writing a handler (case 8 in the tool) can't tell where to read the code from. One example body per code family would fix it.</p>
+<p class="src"><a href="https://concentrate.ai/docs/api-reference/endpoint/errors">errors → Error Response Format vs 402 / 404</a></p>
+</div>
+
+<div class="doc">
+<h3>6. Is Retry-After on 429s a header, a body field, or both?</h3>
+<p>The 429 example body has <code>"retry_after": 60</code>. The code sample under it reads <code>response.headers.get('Retry-After')</code>. The 503 section mentions the header only. Small, but every retry library picks one, and teams usually find out which one is right during an incident.</p>
+<p class="src"><a href="https://concentrate.ai/docs/api-reference/endpoint/errors">errors → 429 and 503</a></p>
+</div>
+
+<p><strong>Smaller ones:</strong> the OpenRouter cURL example changes the model version between "before" (<code>claude-opus-4-7</code>) and "after" (<code>claude-opus-4-6</code>). And the key prefix is <code>sk-cn-v1-</code> in the Vercel guide and the errors page but <code>sk-cn</code> in the OpenRouter guide. That matters when you're triaging a 401 and checking prefixes.</p>
+
+<h2>Questions I'd want answered before replying to customers</h2>
+<p>Some checks need an engineer's answer before they're safe to say out loud. The tool shows these under "For the team" when they come up.</p>
+<ul>
+  <li><strong>BYOK fallback vs BYOK errors.</strong> Onboarding says that if every BYOK key for a provider fails, the request falls back to Concentrate capacity. The errors page lists <code>invalid_byok_credentials</code> (401) and <code>byok_insufficient_credits</code> (402). When does a customer get the error instead of the fallback?</li>
+  <li><strong>ZDR and <code>previous_response_id</code>.</strong> If ZDR means responses aren't stored, chaining can't work on ZDR keys. Healthcare customers will hit this first.</li>
+  <li><strong>Unknown fields.</strong> Does the API ignore OpenRouter's <code>provider</code> and <code>models</code> fields, or reject them? If it ignores them silently, a warning header would save migrating customers a confused week (case 7).</li>
+  <li><strong>Where the <code>code</code> sits</strong> in a <code>/v1/responses</code> error body, so handlers can match on it.</li>
+</ul>
+
+<h2>What I'd do with this in the first month</h2>
+<ul>
+  <li><strong>Tag every Pylon ticket with the check that explained it</strong>, or "none" when nothing did. After a month that's a ranked list of what to fix in the docs, what to fix in the API's error messages, and which checks to add. It's also the clearest input I could give Zach and Ajay on what to build next.</li>
+  <li><strong>Run onboarding calls off the launch checklist</strong> that's already in the docs, and leave each account with its open items written down: spend limits on production keys, auto top-up, the four alerts, bare slugs, retries on 424/429/5xx.</li>
+  <li><strong>A short pack for BAA customers:</strong> what ZDR rules out, that output redaction skips streamed responses (case 6), and that the Model Optimizer isn't available on HIPAA orgs. Better they hear it on the onboarding call than find it in production.</li>
+  <li><strong>A weekly check-in list</strong> from Logs and Errors: accounts with a rising error rate, keys near their limits, and anyone still sending pinned slugs without fallbacks.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li>It only knows what the docs say. Anything that depends on internal state (a provider incident, a bug, a customer's settings) shows up as "possibly ours" or as a question, never as a confident answer.</li>
+  <li>The checks are rules, so a paste in an unusual format can slip through. When nothing matches, the reply asks for the request id, the time, the model and the key name, which is what you'd ask anyway.</li>
+  <li>Not tested against the live API. With an account, the first thing I'd do is run the 15 cases for real and fix the checks where reality differs from the docs.</li>
+</ul>
+
+<footer>
+  Code, cases and tests: <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/concentrate-first-reply">github.com/adimathur-creates/…/concentrate-first-reply</a> · CLI: <code>node cli.js cases/02-openrouter-pinned.txt</code> · Tests: <code>node --test tests/core.test.js</code><br>
+  Built with Claude Code. The checks come from the docs, and the cases are written to read like real customer messages.<br>
+  <a href="resume.pdf">Resume (PDF)</a> · <a href="https://linkedin.com/in/adityaamathur">LinkedIn</a> · adityamathur2004@gmail.com
+</footer>
+</main>
+
+<script>
+/*CORE*/
+</script>
+<script>
+(function () {
+  var CASES = /*CASES*/;
+  var T = window.FirstReply;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var result = null, tab = 'diag';
+
+  CASES.forEach(function (c, i) {
+    var b = document.createElement('button');
+    b.className = 'case'; b.textContent = c.label; b.type = 'button';
+    b.onclick = function () {
+      document.querySelectorAll('.case').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); $('input').value = c.text; run();
+    };
+    $('cases').appendChild(b);
+  });
+
+  function run() {
+    result = T.analyze($('input').value, { customerName: $('name').value.trim() });
+    var p = result.parsed;
+    var bits = [];
+    bits.push('status ' + (p.status || '?'));
+    if (p.code) bits.push('code ' + p.code);
+    if (p.model) bits.push('model ' + p.model);
+    if (p.sdk.length) bits.push('SDK/tool: ' + p.sdk.join(', '));
+    if (p.keyPrefixes.length) bits.push('key prefix ' + p.keyPrefixes.join(', ') + ' (masked)');
+    if (p.requestId) bits.push('request id found');
+    $('read').textContent = 'Read from the paste: ' + bits.join(' · ');
+    document.querySelector('[data-tab=ticket]').disabled = !result.ticket;
+    document.querySelector('[data-tab=team]').disabled = !result.internal.length;
+    if ((tab === 'ticket' && !result.ticket) || (tab === 'team' && !result.internal.length)) tab = 'diag';
+    render();
+  }
+
+  function copyBtn(text) {
+    var id = 'c' + Math.random().toString(36).slice(2);
+    setTimeout(function () {
+      var b = document.getElementById(id);
+      if (b) b.onclick = function () {
+        try { navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Select and copy'; }
+      };
+    }, 0);
+    return '<button class="copy" id="' + id + '" type="button">Copy</button>';
+  }
+
+  function render() {
+    document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+    var out = $('out');
+    if (!result) { out.innerHTML = '<p class="empty">Pick a case above, or paste something and press Triage.</p>'; return; }
+    if (tab === 'diag') {
+      if (!result.findings.length) { out.innerHTML = '<p class="empty">No check matched. The reply tab asks for what you\'d need to trace it.' + (result.ticket ? ' It looks like a server-side failure, so a ticket is drafted too.' : '') + '</p>'; return; }
+      out.innerHTML = result.findings.map(function (f, i) {
+        return '<div class="finding' + (i === 0 ? ' top' : '') + '"><h4>' + (i === 0 ? 'Most likely: ' : '') + esc(f.title) +
+          '<span class="pill k-' + f.kind + '">' + esc(f.kindLabel) + '</span></h4>' +
+          '<p class="ev">Matched because: ' + esc(f.evidence) + (f.detail ? ' ' + esc(f.detail) : '') + '</p>' +
+          '<p>' + esc(f.why) + '</p><p><strong>Fix:</strong> ' + esc(f.fix) + '</p>' +
+          '<p class="docs">' + f.docs.map(function (d) { return '<a href="' + d + '" target="_blank" rel="noopener">' + esc(d.replace('https://concentrate.ai/docs/', 'docs/').replace('https://', '')) + '</a>'; }).join('') + '</p></div>';
+      }).join('');
+    } else if (tab === 'reply') {
+      out.innerHTML = copyBtn(result.reply) + '<pre>' + esc(result.reply) + '</pre>';
+    } else if (tab === 'ticket') {
+      var t = result.ticket.title + '\n\n' + result.ticket.body;
+      out.innerHTML = copyBtn(t) + '<pre>' + esc(t) + '</pre>';
+    } else {
+      out.innerHTML = result.internal.map(function (n) { return '<div class="finding"><h4>' + esc(n.type) + '</h4><p>' + esc(n.text) + '</p></div>'; }).join('');
+    }
+  }
+
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { if (!b.disabled) { tab = b.dataset.tab; render(); } }; });
+  $('go').onclick = run;
+  $('name').oninput = function () { if (result) run(); };
+  document.querySelector('.case').click();
+})();
+</script>
+</body>
+</html>

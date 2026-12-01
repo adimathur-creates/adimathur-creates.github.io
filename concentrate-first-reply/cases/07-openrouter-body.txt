@@ -1,0 +1,9 @@
+# expect: openrouter-body-params
+we set fallback order exactly like we had it on openrouter but logs show it always goes to the same provider. body:
+
+{
+  "model": "llama-4-maverick",
+  "input": "...",
+  "provider": {"order": ["groq", "together"], "allow_fallbacks": true},
+  "models": ["qwen-3-235b", "deepseek-v3.2"]
+}

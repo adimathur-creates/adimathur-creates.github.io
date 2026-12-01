@@ -1,0 +1,5 @@
+# expect: timeout-not-idempotent
+Our agent got a 504 Gateway Timeout on a call with tools, our retry logic re-sent it and the customer got charged twice by our billing tool. Should we stop retrying 504s?
+
+{"model": "claude-opus-5", "input": "Process refund for order 8812", "tools": [{"type": "function", "name": "issue_refund"}]}
+{"error": "Gateway Timeout", "message": "Upstream provider did not respond in time"}

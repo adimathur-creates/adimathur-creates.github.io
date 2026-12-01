@@ -1,0 +1,7 @@
+# expect: chat-body-on-responses
+getting a 400 Bad Request, copied this from our old code:
+
+POST https://api.concentrate.ai/v1/responses
+{"model": "gpt-6.1-terra", "messages": [{"role": "user", "content": "hello"}], "max_tokens": 200}
+
+{"error": "Bad Request", "message": "Missing required field: 'input'"}

@@ -1,0 +1,5 @@
+# expect: flex-capacity
+nightly batch failing with 429s since we added service_tier flex to save money
+
+{"model": "gpt-6.1-terra", "input": "...", "service_tier": "flex"}
+{"error": "Rate limit exceeded", "message": "Flex requests are at capacity", "code": "flex_capacity_unavailable"}

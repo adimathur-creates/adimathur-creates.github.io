@@ -1,0 +1,7 @@
+# expect: old-limit-codes
+Our alerting never fired when a key ran out of budget last night, we only found out from users. Our handler:
+
+if err.code == "key_credit_limit_exceeded":
+    page_oncall("key budget exhausted")
+else:
+    retry_with_backoff()

@@ -1,0 +1,10 @@
+# expect: anthropic-double-v1
+hey team, switched our summariser over to you guys this morning and every call 404s. key works fine in curl. code:
+
+client = anthropic.Anthropic(
+    base_url="https://api.concentrate.ai/v1",
+    api_key=os.environ["CONCENTRATE_API_KEY"],
+)
+msg = client.messages.create(model="claude-sonnet-5", max_tokens=800, messages=[{"role": "user", "content": doc}])
+
+anthropic.NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'Not Found'}, 'request_id': '073928fa-da5c-4a68-b11f-590de652f369'}
