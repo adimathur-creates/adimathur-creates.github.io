@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qualified, not filled: what a Paid Ads agent should own · Aditya Mathur</title>
+<meta name="description" content="A Paid Ads agent for small manufacturers that owns qualified leads instead of form fills, with an autonomy contract (what it does alone, what needs the owner) and a failure design that tests tracking instead of guessing. Simulated on 40 ad accounts.">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#15151f;--ink-soft:#3b414b;--muted:#5b6170;--line:#e4e3de;--accent:#4b3fd1;--accent-soft:#eeecfc;--tag:#f0efea;--good:#1f6b45;--good-soft:#e5f3eb;--bad:#a5332a;--bad-soft:#fbeae8;--s2:#9aa0ab;--grid:#ebeae6;--money:#b9e4cd}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--surface:#171a1f;--ink:#e9ebee;--ink-soft:#c3c8d0;--muted:#9aa1ad;--line:#2a2e36;--accent:#a49cff;--accent-soft:#1f1c40;--tag:#1f232a;--good:#6fd09c;--good-soft:#142a1e;--bad:#f09186;--bad-soft:#2d1816;--s2:#5d6470;--grid:#24272d;--money:#1d3a2b}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a.src{font-size:12px;white-space:nowrap}.wrap{max-width:1000px;margin:0 auto;padding:44px 18px 80px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 14px;max-width:840px}.byline{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:18px 0 0}
+h2{font-size:24px;line-height:1.2;margin:56px 0 10px;letter-spacing:-.01em}h2 .n{color:var(--muted);font-weight:500;margin-right:8px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+.tldr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:28px 0 0}.tldr h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 14px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--tag)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.top td{background:var(--accent-soft)}.tablewrap{overflow-x:auto}.note{font-size:13px;color:var(--muted)}
+.callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h3{margin-top:0}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:12px;font-family:inherit}.chart .lab{fill:var(--ink);font-size:13px;font-weight:600}.chart .val{fill:var(--ink);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;max-width:280px;line-height:1.4;z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft);margin:6px 0 0 4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+code{font-size:13px;background:var(--tag);padding:1px 5px;border-radius:4px}.sources li{font-size:13.5px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.rep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.rep .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.rep .tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rep .tile small{display:block;font-size:12px;color:var(--muted)}.rep .tile b{font-size:20px;font-variant-numeric:tabular-nums}
+td.off,.tile.off{background:var(--bad-soft)}td.held,.tile.held{background:var(--tag);color:var(--muted)}.flag{font-size:12.5px;color:var(--muted)}.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--tag);color:var(--ink-soft);margin-left:6px}
+.issues{font-size:13.5px;margin:8px 0 0}.issues li{margin:3px 0}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+@media (max-width:760px){.rep .tiles{grid-template-columns:1fr 1fr}}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}.controls label{font-size:12.5px;color:var(--muted);display:block}.controls input,.controls select{width:100%;font:inherit;font-size:14px;margin-top:4px;accent-color:var(--accent);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}.controls output{font-weight:600;color:var(--ink)}
+td.neg{color:var(--bad);font-weight:600}td.pos{color:var(--good);font-weight:600}.assume{border-bottom:1px dotted var(--muted)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.demo label{display:block;font-size:13px;color:var(--muted);margin:6px 0 2px}.demo input,.demo select{width:100%;font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.verdict{border-radius:10px;padding:10px 12px;margin-top:8px}.verdict.ok{background:var(--good-soft)}.verdict.flag{background:var(--bad-soft)}
+@media (max-width:760px){.controls{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}}
+pre.code{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+</style></head><body><div class="wrap">
+<p class="kicker">Paid Ads agent · metric, autonomy, failure design · written for Gushwork's product manager role</p>
+<h1>Qualified, not filled</h1>
+<p class="lede">Gushwork's agents each own one metric. For the SEO agent that's organic leads. For a Paid Ads agent the obvious choice is "leads" too, and that's the trap: Google Ads counts a form fill as a conversion. For a machining shop, many form fills come from people looking for a machinist job, hobbyists and vendors pitching their own services. An agent that owns form fills will buy those cheaply and report a great number. I wanted to see how big that gap is, what the agent should be allowed to change on its own, and how it should behave when the data breaks.</p>
+<div class="byline"><span>Aditya Mathur</span><span>Bengaluru</span><span>December 2026</span><span><a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/gushwork-qualified-not-filled">Simulator, agents and results</a></span></div>
+<p class="disclaimer">Independent work, not affiliated with Gushwork. The ad accounts are simulated: every rate (cost per click, form-fill rate, how many leads sales qualifies) is my assumption, listed in section 2 and in one file anyone can change. It shows how the choices behave, not what a real account will earn.</p>
+
+<section class="tldr"><h2>What I found</h2><ul>
+<li><b>The metric decides where the money goes.</b> An agent chasing the cheapest form fill paid $1,164 per qualified lead and ended with 45% of budget on job-seeker, DIY and vendor searches. The same agent chasing qualified leads paid $662, 43% less. On five other sets of accounts the gap was 33% to 40%.</li>
+<li><b>The CRM link is the first onboarding step, not a nice-to-have.</b> Accounts that sent back sales outcomes reached $598 per qualified lead. Accounts without it, where the agent fell back to intent rules, reached $887.</li>
+<li><b>Asking the owner costs less than I expected.</b> Capping what the agent moves alone at 10% of budget a week meant 0.5 approval requests per account a month. Qualified leads were 1,071 against 1,112 without the cap on this set, and about even across the other five.</li>
+<li><b>Test the tracking, don't infer it.</b> Small accounts get a few form fills a week, so a day with none means nothing. Inferring breaks from missing fills caught at best 10 of 13 tracking breaks, with 48 false alarms. One test form fill a day caught all 13, mostly the same day, with no false alarms, and cut days of broken tracking from 73 to 29.</li>
+</ul></section>
+
+<div class="stats">
+<div class="stat"><b>$1,164 → $662</b><span>cost per qualified lead, owning form fills → owning qualified leads</span></div>
+<div class="stat"><b>45%</b><span>of budget the form-fill agent ends up spending on jobs, DIY and vendor searches</span></div>
+<div class="stat"><b>0.5</b><span>owner approvals asked per account a month under the autonomy contract</span></div>
+<div class="stat"><b>13/13</b><span>tracking breaks caught by a daily test fill, 0 false alarms</span></div>
+</div>
+
+<h2><span class="n">1</span>Why the metric is the product</h2>
+<p>Gushwork's customers are manufacturers, distributors and commercial services with fewer than 200 people, selling high-value work. Three things make paid ads hard for them:</p>
+<ul>
+<li><b>Most clicks aren't buyers.</b> "CNC machining" pulls in job seekers, students and hobbyists, and they fill in forms more readily than buyers do.</li>
+<li><b>Volume is tiny.</b> A few qualified leads a month. Bidding systems that learn from conversions starve, and a quiet day looks the same as broken tracking.</li>
+<li><b>The truth arrives late.</b> Whether a lead was real is known only when sales calls it back, days later, and only if that outcome is sent back from the CRM.</li>
+</ul>
+<p>So "owns qualified leads" isn't a slogan. It decides what data the agent needs before day one, how long it waits before judging a keyword, and what it reports.</p>
+
+<h2><span class="n">2</span>How I tested it</h2>
+<p>40 simulated ad accounts, 120 days each, with $80 to $300 a day in budget. 29 send CRM outcomes back with a 3 to 14 day lag. Over the period, 13 accounts have a tracking break (form fills stop being recorded while ads keep running), 6 get bot form fills, and 8 see a competitor push costs up 60%. Two holiday stretches cut traffic by 45%, which is real and shouldn't set off alarms. Each account has keywords of six kinds:</p>
+<div class="tablewrap"><table><thead><tr><th>Keyword kind</th><th>Example</th><th class="num">Cost per click</th><th class="num">Click → form fill</th><th class="num">Fills sales qualifies</th></tr></thead><tbody><tr><td>buyer</td><td>cnc machining services houston</td><td class="num">$6–14</td><td class="num">4.5%</td><td class="num">55%</td></tr><tr><td>competitor</td><td>a rival shop&#x27;s name</td><td class="num">$5–10</td><td class="num">2.0%</td><td class="num">35%</td></tr><tr><td>research</td><td>what is 5 axis machining</td><td class="num">$2–4</td><td class="num">2.0%</td><td class="num">12%</td></tr><tr><td>jobs</td><td>cnc machinist jobs near me</td><td class="num">$1–2</td><td class="num">4.0%</td><td class="num">1%</td></tr><tr><td>diy</td><td>how to machine aluminium at home</td><td class="num">$1.5–3</td><td class="num">2.5%</td><td class="num">3%</td></tr><tr><td>vendor</td><td>people selling to the shop</td><td class="num">$2–5</td><td class="num">2.0%</td><td class="num">2%</td></tr></tbody></table></div>
+<p class="note">All assumptions, varied ±40% per account. Three agents run the same accounts with the same luck. Each week they move half the way toward the budget split their metric prefers.</p>
+
+<h2><span class="n">3</span>Results</h2>
+<div class="tablewrap"><table><thead><tr><th>Agent</th><th class="num">Qualified</th><th class="num">Cost / qualified</th><th class="num">CRM</th><th class="num">No CRM</th><th class="num">Junk-search budget</th><th class="num">Broken days</th><th class="num">Asks / month</th></tr></thead><tbody><tr><td>Owns form fills</td><td class="num">606</td><td class="num"><b>$1,164</b></td><td class="num">$1,140</td><td class="num">$1,223</td><td class="num">45%</td><td class="num">73</td><td class="num">0.00</td></tr><tr><td>Owns qualified leads</td><td class="num">1,112</td><td class="num"><b>$662</b></td><td class="num">$598</td><td class="num">$887</td><td class="num">20%</td><td class="num">73</td><td class="num">0.00</td></tr><tr class=top><td>Qualified + contract</td><td class="num">1,071</td><td class="num"><b>$688</b></td><td class="num">$650</td><td class="num">$798</td><td class="num">20%</td><td class="num">29</td><td class="num">0.49</td></tr></tbody></table></div>
+<p class="note">"CRM" and "No CRM" are cost per qualified lead for accounts with and without sales outcomes. "Junk-search budget" is the share on jobs, DIY and vendor searches at the end. "Asks / month" is owner approval requests per account.</p>
+<div class="tablewrap"><table><thead><tr><th>Same test, other account sets</th><th class="num">Form fills</th><th class="num">Qualified</th><th class="num">Qualified + contract</th><th class="num">Saving</th></tr></thead><tbody><tr><td>Account set 1</td><td class="num">$1,116</td><td class="num">$667</td><td class="num">$667</td><td class="num">40%</td></tr><tr><td>Account set 2</td><td class="num">$993</td><td class="num">$618</td><td class="num">$597</td><td class="num">38%</td></tr><tr><td>Account set 3</td><td class="num">$1,196</td><td class="num">$739</td><td class="num">$732</td><td class="num">38%</td></tr><tr><td>Account set 4</td><td class="num">$1,044</td><td class="num">$695</td><td class="num">$704</td><td class="num">33%</td></tr><tr><td>Account set 5</td><td class="num">$1,115</td><td class="num">$714</td><td class="num">$685</td><td class="num">36%</td></tr></tbody></table></div>
+
+<h2><span class="n">4</span>The autonomy contract</h2>
+<p>The owner sets the goal and decides what the agent may do. This is the default I'd ship, written so an owner can read it in a minute:</p>
+<div class="tablewrap"><table><thead><tr><th>Does on its own</th><th>Asks the owner first</th><th>Never does</th></tr></thead><tbody>
+<tr><td>Moves up to 10% of the budget a week between keywords</td><td>Moves more than 10% in a week</td><td>Spends above the monthly budget</td></tr>
+<tr><td>Adds negative keywords for job, DIY and vendor searches once their search terms show up</td><td>Raises the total budget, adds a new campaign or a new region</td><td>Changes billing or payment details</td></tr>
+<tr><td>Pauses a keyword that spent 3× the target cost per qualified lead with none in 30 days</td><td>Publishes ad copy with a specific claim (certification, price, lead time), after a fact check against the business profile</td><td>States a fact the business profile doesn't support</td></tr>
+<tr><td>Freezes all changes when tracking breaks, and reports it</td><td>Changes what counts as a conversion</td><td>Deletes campaigns or history</td></tr>
+</tbody></table></div>
+<p>Each week, a move above the cap becomes one plain question: "Move $X from research searches to buyer searches? Last 4 weeks: research cost $Y per qualified lead, buyer $Z." If the owner doesn't answer, the agent does only the part within its cap. In the test, owners answered 80% of the time.</p>
+
+<h2><span class="n">5</span>How it fails, recovers and reports</h2>
+<div class="tablewrap"><table><thead><tr><th>What breaks</th><th>How the agent knows</th><th>What it does</th><th>What the owner sees</th></tr></thead><tbody>
+<tr><td>Tracking stops recording form fills</td><td>Its daily test form fill doesn't arrive</td><td>Freezes changes, asks the Developer agent to fix the tag, re-checks daily</td><td>"Tracking broke on Tuesday. I froze budget changes; it was fixed Thursday."</td></tr>
+<tr><td>CRM outcomes stop arriving</td><td>No sales outcomes for 2× the usual lag</td><td>Stops judging keywords on quality and keeps the last split</td><td>"I haven't seen sales outcomes for 10 days. Is the CRM sync on?"</td></tr>
+<tr><td>Bot form fills</td><td>A burst of fills with no sales outcomes, from cheap research terms</td><td>Doesn't reward those keywords; flags them for a captcha</td><td>"30 fills from bots this week. Your real leads: 4."</td></tr>
+<tr><td>Costs jump</td><td>Cost per click up 50%+ on buyer terms for 3 days</td><td>Holds the split; asks before chasing with more budget</td><td>"A competitor is bidding up 'CNC machining Houston'. Match, or hold?"</td></tr>
+<tr><td>Too little data</td><td>Fewer than 3 qualified leads in 6 weeks</td><td>Makes only small moves; widens the window before judging</td><td>"Too few leads to judge keywords yet; here's what I'm watching."</td></tr>
+</tbody></table></div>
+<h3>Why the test fill wins</h3>
+<div class="tablewrap"><table><thead><tr><th>How a tracking break is detected</th><th class="num">Breaks caught</th><th class="num">False alarms</th><th class="num">Days to detect</th><th class="num">Days of broken tracking</th></tr></thead><tbody><tr><td>Infer from missing fills, 2-day window, p < 0.05</td><td class="num">3 of 13</td><td class="num">70</td><td class="num">1.0</td><td class="num">66</td></tr><tr><td>Infer from missing fills, 3-day window, p < 0.01</td><td class="num">4 of 13</td><td class="num">30</td><td class="num">2.0</td><td class="num">69</td></tr><tr><td>Infer from missing fills, 5-day window, p < 0.01</td><td class="num">10 of 13</td><td class="num">48</td><td class="num">2.9</td><td class="num">62</td></tr><tr><td>Infer from missing fills, 7-day window, p < 0.001</td><td class="num">4 of 13</td><td class="num">24</td><td class="num">3.8</td><td class="num">71</td></tr><tr><td>Daily test form fill (heartbeat)</td><td class="num">13 of 13</td><td class="num">0</td><td class="num">0.2</td><td class="num">29</td></tr></tbody></table></div>
+<p>A false alarm here costs trust: an owner pinged about "broken tracking" during a slow week stops reading the alerts. The test fill needs one filter in the CRM so it never reaches sales.</p>
+<h3>One account's 120 days</h3>
+<p>acct04: a $257/day account with CRM outcomes. Its tracking broke on day 14. The form-fill agent didn't notice for 5 days and finished with 20 qualified leads, with 22% of budget on jobs, DIY and vendor searches. The governed agent caught the break the same day and it was fixed 2 days later. It made 13 changes on its own, asked the owner 3 times, and finished with 37 qualified leads and 61% of budget on buyer searches.</p>
+
+<h2><span class="n">6</span>What it costs to run, per account</h2>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>How often</th><th>Runs on</th><th>Why</th></tr></thead><tbody>
+<tr><td>Tracking check (test fill) and anomaly checks</td><td>Daily</td><td>Code</td><td>Rules are free and never hallucinate</td></tr>
+<tr><td>Budget split from CRM outcomes</td><td>Weekly</td><td>Code</td><td>It's arithmetic on cost and outcomes</td></tr>
+<tr><td>Sorting new search terms into buyer, research, jobs, DIY, vendor</td><td>Weekly</td><td>Small model</td><td>The only judgement call; batch a week's terms in one request</td></tr>
+<tr><td>Owner report and approval questions</td><td>Weekly</td><td>Small model, fixed template</td><td>Short and structured; numbers filled in by code</td></tr>
+<tr><td>Ad copy drafts + fact check</td><td>When asked</td><td>Large model + claim check</td><td>The only step where a wrong word costs trust</td></tr>
+</tbody></table></div>
+<p>So the cost per account is close to (weekly search terms × tokens per term + one report) × small-model price, plus ad copy only when the owner asks for it. I'd track it per customer and per step from the first beta account; the step to watch is the search-term sort, which grows with spend.</p>
+
+<h2><span class="n">7</span>What I wouldn't build in v1</h2>
+<ul>
+<li><b>Bid strategy switching.</b> With a few conversions a month, Google's own bidding barely learns. Budget split and negatives move the metric more, and an owner can understand them.</li>
+<li><b>Meta and LinkedIn.</b> Search intent is where industrial buyers show up first. Second channel after the first one owns its number.</li>
+<li><b>Generated images and video.</b> Expensive, hard to fact-check, and not what a manufacturer's buyer clicks on.</li>
+<li><b>Multi-touch attribution.</b> Not enough data per account to say anything honest about it. Last click plus CRM outcome is enough to rank keywords.</li>
+</ul>
+
+<h2><span class="n">8</span>How I'd launch it</h2>
+<ul>
+<li><b>Before launch, write down the numbers:</b> cost per qualified lead against each account's baseline, approvals asked and answered, owner overrides, false alarms, and run cost per account.</li>
+<li><b>Weeks 1–2, shadow mode on 10 accounts with a CRM link:</b> the agent proposes, a person approves every change, and every proposal is logged to become the eval set.</li>
+<li><b>Weeks 3–6, contract on:</b> the agent acts within its cap; the weekly report goes to owners. Review every override, since each one is a missing rule or a wrong one.</li>
+<li><b>Then widen:</b> accounts without a CRM link, starting with the intent rules, plus an onboarding step that asks for the CRM connection first.</li>
+</ul>
+
+<h2><span class="n">9</span>What this doesn't show</h2>
+<ul>
+<li><b>Real accounts.</b> The rates are my assumptions. The gap between owning form fills and owning qualified leads depends on how much junk an account attracts, which varies a lot by industry and keyword list.</li>
+<li><b>Google's own bidding.</b> I modelled budget moves between keywords, not Google's automated bidding, which reacts to the same broken data in its own way.</li>
+<li><b>Owners.</b> I assumed owners answer 80% of approval questions. That number is the thing to measure first, because the contract only works if they answer.</li>
+<li><b>Simple agents.</b> These agents are rules on purpose, so the comparison is about the metric and the contract, not about a model. The search-term sorting step is where an LLM earns its place, and it needs its own eval on real search-term reports.</li>
+</ul>
+
+<h2><span class="n">10</span>Sources</h2>
+<ul class="sources">
+<li><a href="https://techcrunch.com/2026/02/25/gushwork-bets-on-ai-search-for-customer-leads-and-early-results-are-emerging/">TechCrunch: Gushwork's seed round, and AI search bringing 20% of traffic but 40% of leads</a></li>
+<li><a href="https://www.caplight.com/company/gushwork">Caplight: Gushwork building an agent for paid advertising (March 2026)</a></li>
+<li><a href="https://jobs.lever.co/gushwork">Gushwork careers: the Agent Operating System, SEO agent, Paid Ads and Developer agents</a></li>
+</ul>
+<p class="note">Run it yourself: <code>python3 src/evaluate.py &amp;&amp; python3 tests/test_sim.py &amp;&amp; python3 src/build_page.py</code> (a few seconds; needs numpy). Related: <a href="https://adimathur-creates.github.io/gushwork-content-fact-guard/">Fact Guard</a>, my earlier note on checking AI-written pages against the business profile, which is the fact check the ad copy step uses.</p>
+</div></body></html>

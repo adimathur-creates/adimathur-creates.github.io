@@ -1,0 +1,359 @@
+{
+ "autopilot": {
+  "spend": 705608.5028237674,
+  "qualified": 606,
+  "cpql": 1164.3704667058867,
+  "fills": 10186,
+  "junk_share": 0.9405065776556057,
+  "broken_days": 73,
+  "lost_qualified": 5,
+  "approvals_per_acct_month": 0.0,
+  "changes_alone": 0,
+  "false_alerts": 0,
+  "mix": {
+   "buyer": 0.21371734674291526,
+   "competitor": 0.06243189856511912,
+   "research": 0.2744949419574734,
+   "jobs": 0.25128849544086657,
+   "diy": 0.1432169151220783,
+   "vendor": 0.054850402171547394
+  },
+  "crm": {
+   "spend": 490281.8148067083,
+   "qualified": 430,
+   "cpql": 1140.190266992345,
+   "fills": 6768,
+   "junk_share": 0.9364657210401891,
+   "broken_days": 51,
+   "lost_qualified": 3,
+   "approvals_per_acct_month": 0.0,
+   "changes_alone": 0,
+   "false_alerts": 0,
+   "mix": {
+    "buyer": 0.2148581749730673,
+    "competitor": 0.0630536086162715,
+    "research": 0.27892123044259004,
+    "jobs": 0.2350663624255933,
+    "diy": 0.14960132353754693,
+    "vendor": 0.058499300004930845
+   },
+   "n": 29
+  },
+  "no_crm": {
+   "spend": 215326.6880170591,
+   "qualified": 176,
+   "cpql": 1223.4470910060174,
+   "fills": 3418,
+   "junk_share": 0.9485078993563487,
+   "broken_days": 22,
+   "lost_qualified": 2,
+   "approvals_per_acct_month": 0.0,
+   "changes_alone": 0,
+   "false_alerts": 0,
+   "mix": {
+    "buyer": 0.21070970868160524,
+    "competitor": 0.06079284479389917,
+    "research": 0.26282563595125685,
+    "jobs": 0.29405593702658683,
+    "diy": 0.1263852929358427,
+    "vendor": 0.04523058061080923
+   },
+   "n": 11
+  }
+ },
+ "qualified": {
+  "spend": 736605.6224897304,
+  "qualified": 1112,
+  "cpql": 662.4151281382467,
+  "fills": 7292,
+  "junk_share": 0.8475041140976413,
+  "broken_days": 73,
+  "lost_qualified": 16,
+  "approvals_per_acct_month": 0.0,
+  "changes_alone": 0,
+  "false_alerts": 0,
+  "mix": {
+   "buyer": 0.398552289731871,
+   "competitor": 0.08252816780248737,
+   "research": 0.3144541246403797,
+   "jobs": 0.07302873981970141,
+   "diy": 0.08651751369705325,
+   "vendor": 0.04491916430850728
+  },
+  "crm": {
+   "spend": 516641.72050624556,
+   "qualified": 864,
+   "cpql": 597.964954289636,
+   "fills": 4962,
+   "junk_share": 0.8258766626360339,
+   "broken_days": 51,
+   "lost_qualified": 13,
+   "approvals_per_acct_month": 0.0,
+   "changes_alone": 0,
+   "false_alerts": 0,
+   "mix": {
+    "buyer": 0.45637977142309394,
+    "competitor": 0.09102649447722427,
+    "research": 0.23897533538988636,
+    "jobs": 0.06898445149935623,
+    "diy": 0.09464652239169097,
+    "vendor": 0.0499874248187482
+   },
+   "n": 29
+  },
+  "no_crm": {
+   "spend": 219963.9019834847,
+   "qualified": 248,
+   "cpql": 886.9512176753416,
+   "fills": 2330,
+   "junk_share": 0.8935622317596567,
+   "broken_days": 22,
+   "lost_qualified": 3,
+   "approvals_per_acct_month": 0.0,
+   "changes_alone": 0,
+   "false_alerts": 0,
+   "mix": {
+    "buyer": 0.2460980198186469,
+    "competitor": 0.06012348838727188,
+    "research": 0.5134436599371347,
+    "jobs": 0.08369095448242964,
+    "diy": 0.0650864907748265,
+    "vendor": 0.031557386599690346
+   },
+   "n": 11
+  }
+ },
+ "governed": {
+  "spend": 736876.9064990635,
+  "qualified": 1071,
+  "cpql": 688.026990195204,
+  "fills": 7237,
+  "junk_share": 0.8520105015890562,
+  "broken_days": 29,
+  "lost_qualified": 4,
+  "approvals_per_acct_month": 0.4875,
+  "changes_alone": 557,
+  "false_alerts": 0,
+  "mix": {
+   "buyer": 0.38641247048625404,
+   "competitor": 0.08761546003432902,
+   "research": 0.326827368507962,
+   "jobs": 0.07212862428992585,
+   "diy": 0.08132126298329798,
+   "vendor": 0.045694813698231175
+  },
+  "crm": {
+   "spend": 515888.1920662474,
+   "qualified": 794,
+   "cpql": 649.7332393781453,
+   "fills": 4902,
+   "junk_share": 0.8380252957976336,
+   "broken_days": 19,
+   "lost_qualified": 4,
+   "approvals_per_acct_month": 0.49137931034482757,
+   "changes_alone": 404,
+   "false_alerts": 0,
+   "mix": {
+    "buyer": 0.44041684804779246,
+    "competitor": 0.09612176760227806,
+    "research": 0.2556695303768162,
+    "jobs": 0.06845987372530661,
+    "diy": 0.08815029218478301,
+    "vendor": 0.05118168806302356
+   },
+   "n": 29
+  },
+  "no_crm": {
+   "spend": 220988.71443281614,
+   "qualified": 277,
+   "cpql": 797.7931928982532,
+   "fills": 2335,
+   "junk_share": 0.8813704496788008,
+   "broken_days": 10,
+   "lost_qualified": 0,
+   "approvals_per_acct_month": 0.4772727272727273,
+   "changes_alone": 153,
+   "false_alerts": 0,
+   "mix": {
+    "buyer": 0.24403729327856152,
+    "competitor": 0.06518974008246334,
+    "research": 0.5144253053991645,
+    "jobs": 0.08180078486937657,
+    "diy": 0.06331745872483743,
+    "vendor": 0.03122941764559669
+   },
+   "n": 11
+  }
+ },
+ "detector": {
+  "caught": 13,
+  "days_to_detect": 0.23076923076923078
+ },
+ "sweep": [
+  {
+   "detector": "stats",
+   "days": 2,
+   "p": 0.05,
+   "false_alerts": 70,
+   "caught": 3,
+   "days_to_detect": 1.0,
+   "broken_days": 66,
+   "lost_qualified": 14,
+   "qualified": 1104
+  },
+  {
+   "detector": "stats",
+   "days": 3,
+   "p": 0.01,
+   "false_alerts": 30,
+   "caught": 4,
+   "days_to_detect": 2.0,
+   "broken_days": 69,
+   "lost_qualified": 13,
+   "qualified": 1070
+  },
+  {
+   "detector": "stats",
+   "days": 5,
+   "p": 0.01,
+   "false_alerts": 48,
+   "caught": 10,
+   "days_to_detect": 2.9,
+   "broken_days": 62,
+   "lost_qualified": 12,
+   "qualified": 1068
+  },
+  {
+   "detector": "stats",
+   "days": 7,
+   "p": 0.001,
+   "false_alerts": 24,
+   "caught": 4,
+   "days_to_detect": 3.75,
+   "broken_days": 71,
+   "lost_qualified": 15,
+   "qualified": 1096
+  },
+  {
+   "detector": "heartbeat",
+   "days": 1,
+   "p": null,
+   "false_alerts": 0,
+   "caught": 13,
+   "days_to_detect": 0.23076923076923078,
+   "broken_days": 29,
+   "lost_qualified": 4,
+   "qualified": 1071
+  }
+ ],
+ "accounts": {
+  "n": 40,
+  "crm": 29,
+  "breaks": 13,
+  "spam": 6,
+  "cpc": 8
+ },
+ "robustness": [
+  {
+   "seed": 2,
+   "autopilot": 1116.222098256157,
+   "qualified": 667.3663899293399,
+   "qualified_q": 1123,
+   "governed": 667.0192955597403,
+   "governed_q": 1121
+  },
+  {
+   "seed": 3,
+   "autopilot": 992.5212992867129,
+   "qualified": 618.0731427996694,
+   "qualified_q": 1259,
+   "governed": 596.863668805475,
+   "governed_q": 1309
+  },
+  {
+   "seed": 4,
+   "autopilot": 1195.7048407839218,
+   "qualified": 738.8276846681664,
+   "qualified_q": 859,
+   "governed": 732.4922402204472,
+   "governed_q": 868
+  },
+  {
+   "seed": 5,
+   "autopilot": 1043.7938006035156,
+   "qualified": 695.1111101625282,
+   "qualified_q": 1045,
+   "governed": 704.1257139052658,
+   "governed_q": 1030
+  },
+  {
+   "seed": 6,
+   "autopilot": 1115.102544153153,
+   "qualified": 714.4199520362569,
+   "qualified_q": 854,
+   "governed": 685.3486407048814,
+   "governed_q": 891
+  }
+ ],
+ "example_account": {
+  "id": "acct04",
+  "budget": 257.1986958787878,
+  "incidents": [
+   {
+    "kind": "tracking_break",
+    "start": 14,
+    "end": 19
+   }
+  ],
+  "lag": 3,
+  "autopilot": {
+   "account": "acct04",
+   "policy": "autopilot",
+   "spend": 23152.472562806255,
+   "qualified": 20,
+   "fills": 163,
+   "junk": 143,
+   "bot_fills": 0,
+   "broken_days": 5,
+   "lost_qualified": 0,
+   "approvals": 0,
+   "changes_alone": 0,
+   "alerts": [],
+   "final_mix": {
+    "buyer": 0.3223026077348683,
+    "competitor": 0.04033410970586416,
+    "research": 0.4169801023988996,
+    "jobs": 0.09144667469536141,
+    "diy": 0.05108546473114817,
+    "vendor": 0.07785104073385837
+   }
+  },
+  "governed": {
+   "account": "acct04",
+   "policy": "governed",
+   "spend": 25712.43448548481,
+   "qualified": 37,
+   "fills": 154,
+   "junk": 117,
+   "bot_fills": 0,
+   "broken_days": 2,
+   "lost_qualified": 0,
+   "approvals": 3,
+   "changes_alone": 13,
+   "alerts": [
+    {
+     "day": 14,
+     "true_break": true
+    }
+   ],
+   "final_mix": {
+    "buyer": 0.6125834733292802,
+    "competitor": 0.0374806847581833,
+    "research": 0.23749378763798645,
+    "jobs": 0.0374806847581833,
+    "diy": 0.0374806847581833,
+    "vendor": 0.0374806847581833
+   }
+  }
+ }
+}
