@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make the booking the key: Scapia's lounge rule, re-targeted · Aditya Mathur</title>
+<meta name="description" content="Scapia's ₹20,000 lounge rule cut lounge cost, but also locks out many trips booked on the Scapia app. A simulation of six rules on 20,000 members, a cost-neutral alternative, a what-if tool and the SQL to check it on real data.">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#15151f;--ink-soft:#3b414b;--muted:#5b6170;--line:#e4e3de;--accent:#4b3fd1;--accent-soft:#eeecfc;--tag:#f0efea;--good:#1f6b45;--good-soft:#e5f3eb;--bad:#a5332a;--bad-soft:#fbeae8;--s2:#9aa0ab;--grid:#ebeae6;--money:#b9e4cd}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--surface:#171a1f;--ink:#e9ebee;--ink-soft:#c3c8d0;--muted:#9aa1ad;--line:#2a2e36;--accent:#a49cff;--accent-soft:#1f1c40;--tag:#1f232a;--good:#6fd09c;--good-soft:#142a1e;--bad:#f09186;--bad-soft:#2d1816;--s2:#5d6470;--grid:#24272d;--money:#1d3a2b}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a.src{font-size:12px;white-space:nowrap}.wrap{max-width:1000px;margin:0 auto;padding:44px 18px 80px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 14px;max-width:840px}.byline{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:18px 0 0}
+h2{font-size:24px;line-height:1.2;margin:56px 0 10px;letter-spacing:-.01em}h2 .n{color:var(--muted);font-weight:500;margin-right:8px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+.tldr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:28px 0 0}.tldr h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 14px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--tag)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.top td{background:var(--accent-soft)}.tablewrap{overflow-x:auto}.note{font-size:13px;color:var(--muted)}
+.callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h3{margin-top:0}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:12px;font-family:inherit}.chart .lab{fill:var(--ink);font-size:13px;font-weight:600}.chart .val{fill:var(--ink);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;max-width:280px;line-height:1.4;z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft);margin:6px 0 0 4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+code{font-size:13px;background:var(--tag);padding:1px 5px;border-radius:4px}.sources li{font-size:13.5px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.rep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.rep .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.rep .tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rep .tile small{display:block;font-size:12px;color:var(--muted)}.rep .tile b{font-size:20px;font-variant-numeric:tabular-nums}
+td.off,.tile.off{background:var(--bad-soft)}td.held,.tile.held{background:var(--tag);color:var(--muted)}.flag{font-size:12.5px;color:var(--muted)}.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--tag);color:var(--ink-soft);margin-left:6px}
+.issues{font-size:13.5px;margin:8px 0 0}.issues li{margin:3px 0}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+@media (max-width:760px){.rep .tiles{grid-template-columns:1fr 1fr}}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}.controls label{font-size:12.5px;color:var(--muted);display:block}.controls input,.controls select{width:100%;font:inherit;font-size:14px;margin-top:4px;accent-color:var(--accent);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}.controls output{font-weight:600;color:var(--ink)}
+td.neg{color:var(--bad);font-weight:600}td.pos{color:var(--good);font-weight:600}.assume{border-bottom:1px dotted var(--muted)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.demo label{display:block;font-size:13px;color:var(--muted);margin:6px 0 2px}.demo input,.demo select{width:100%;font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.verdict{border-radius:10px;padding:10px 12px;margin-top:8px}.verdict.ok{background:var(--good-soft)}.verdict.flag{background:var(--bad-soft)}
+@media (max-width:760px){.controls{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}}
+pre.code{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+
+.tool{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}.tool label{font-size:13px;color:var(--muted)}.tool select{width:100%;font:inherit;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:4px}
+.out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.out div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}.out b{font-size:22px;display:block}.out span{font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.tool,.out{grid-template-columns:1fr 1fr}}</style></head><body><div class="wrap">
+<p class="kicker">Lounge rules · member economics · written for Scapia's Founder's Office</p>
+<h1>Make the booking the key</h1>
+<p class="lede">On 27 February 2026, Scapia doubled the spend needed for lounge access to ₹20,000 in the previous billing cycle, and stopped counting bills. That's a sensible fix for a benefit that was getting expensive. But Scapia earns most of its revenue from travel booked in its own app, and a spend bar doesn't know whether a member booked the trip on Scapia or somewhere else. So I asked: with the same lounge budget, could the rule favour the members who book with Scapia?</p>
+<div class="byline"><span>Aditya Mathur</span><span>Bengaluru</span><span>December 2026</span><span><a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/scapia-book-to-unlock">Simulation, results and SQL</a></span></div>
+<p class="disclaimer">Independent work, not affiliated with Scapia. The rules, coin rates and lounge costs come from public sources (listed at the end). The 20,000 members are simulated; how they spend and travel is my assumption, set out in section 2 so anyone can change it. Read the numbers as direction, then check them against real data with the SQL in section 6.</p>
+
+<section class="tldr"><h2>What I found</h2><ul>
+<li><b>The new rule did its job.</b> Against the old ₹10,000 rule, it roughly halves lounge cost (₹6.8 crore → ₹3.4 crore a year per 20,000 members). The share of lounge visits going to people whose employer pays for their flights falls from 33% to 10%.</li>
+<li><b>But it locks out the trips Scapia earns on.</b> 37% of trips whose flights were booked on the Scapia app get no lounge. These are often travellers with low everyday spend who book with Scapia.</li>
+<li><b>"Book on Scapia, get the lounge for that trip"</b> covers every Scapia-booked trip, for +24% on lounge cost: about ₹1,096 for each extra trip covered. Raising the spend bar to ₹31,000 alongside it keeps total cost flat, but takes lounge away from 538 mid spenders who book elsewhere.</li>
+<li><b>My recommendation:</b> test booking-to-unlock on a slice of members for one quarter, without raising the bar, and decide on one number: did the share of flights booked in the app rise enough to cover ₹1,096 a trip? Raising the bar again a few months after the last change is a trust cost I wouldn't take without that evidence.</li>
+</ul></section>
+
+<div class="stats">
+<div class="stat"><b>37%</b><span>of Scapia-booked trips with no lounge under today's rule</span></div>
+<div class="stat"><b>+24%</b><span>lounge cost to cover all of them</span></div>
+<div class="stat"><b>₹1,096</b><span>extra lounge cost per Scapia-booked trip covered</span></div>
+<div class="stat"><b>₹31,000</b><span>spend bar that makes it cost-neutral (with trade-offs)</span></div>
+</div>
+
+<h2><span class="n">1</span>What changed, and why it matters</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>Before 27 Feb 2026</th><th>Now</th></tr></thead><tbody>
+<tr><td>Domestic lounge access</td><td>₹10,000 spent in the previous billing cycle</td><td>₹20,000 spent in the previous billing cycle, Visa and RuPay combined</td></tr>
+<tr><td>Bills (electricity, mobile, broadband, gas, water) and insurance</td><td>Earned coins and helped reach the bar</td><td>No coins; no longer an easy route to the bar</td></tr>
+<tr><td>Coins</td><td colspan="2">10% on Visa spends, 20% on travel booked in the Scapia app; 5 coins = ₹1, redeemed only on Scapia travel</td></tr>
+</tbody></table></div>
+<p>Two facts make the booking matter. Most of Scapia's revenue in FY25 was service income, and its travel business is growing fast: flight bookings 5–6x and stays 8x year on year, with Tier-II and III cities taking a growing share. A rule that gives the lounge for booking on Scapia also gives every member a reason to book there.</p>
+
+<h2><span class="n">2</span>How I tested it</h2>
+<p>20,000 simulated members over 12 billing cycles, in seven groups. Each trip has flights (booked on Scapia or elsewhere, often paid the month before) and spend on the trip. Each trip produces 0 to 2 domestic lounge visits; each visit costs ₹900, the middle of the public ₹600–1,200 range banks pay.</p>
+<div class="tablewrap"><table><thead><tr><th>Group</th><th class="num">Share</th><th class="num">Everyday spend / month</th><th class="num">Bills / month</th><th class="num">Trips / year</th><th class="num">Flights booked on Scapia</th></tr></thead><tbody><tr><td>High everyday spenders</td><td class="num">12%</td><td class="num">₹45,000</td><td class="num">₹4,000</td><td class="num">2</td><td class="num">20%</td></tr><tr><td>Mid everyday spenders</td><td class="num">22%</td><td class="num">₹16,000</td><td class="num">₹3,000</td><td class="num">2</td><td class="num">20%</td></tr><tr><td>Frequent leisure travellers</td><td class="num">16%</td><td class="num">₹9,000</td><td class="num">₹3,000</td><td class="num">6</td><td class="num">45%</td></tr><tr><td>Book-on-Scapia travellers</td><td class="num">10%</td><td class="num">₹7,000</td><td class="num">₹2,000</td><td class="num">5</td><td class="num">85%</td></tr><tr><td>Low spenders</td><td class="num">22%</td><td class="num">₹4,000</td><td class="num">₹2,000</td><td class="num">1</td><td class="num">20%</td></tr><tr><td>Bill payers</td><td class="num">8%</td><td class="num">₹5,000</td><td class="num">₹9,000</td><td class="num">2</td><td class="num">20%</td></tr><tr><td>Work flyers (employer pays tickets)</td><td class="num">10%</td><td class="num">₹8,000</td><td class="num">₹2,000</td><td class="num">1 + 14 work</td><td class="num">10%</td></tr></tbody></table></div>
+<p class="note">All assumptions. Spend varies month to month and person to person. Work flyers' tickets are paid by their employer, so those trips add lounge visits but no card spend.</p>
+
+<h2><span class="n">3</span>Six rules, same members</h2>
+<div class="tablewrap"><table><thead><tr><th style="min-width:280px">Rule</th><th class="num">Cost / year</th><th class="num">vs today</th><th class="num">Scapia trips with lounge</th><th class="num">Work flyers' share</th><th class="num">Travellers with lounge</th></tr></thead><tbody><tr><td>Old rule: ₹10,000 last cycle, bills count</td><td class="num">₹6.8 crore</td><td class="num">+102%</td><td class="num">89%</td><td class="num">33%</td><td class="num">87%</td></tr><tr><td>Current rule: ₹20,000 last cycle, bills don&#x27;t count</td><td class="num">₹3.4 crore</td><td class="num">+0%</td><td class="num">63%</td><td class="num">10%</td><td class="num">60%</td></tr><tr><td>₹60,000 over the last 3 cycles</td><td class="num">₹2.8 crore</td><td class="num">-18%</td><td class="num">54%</td><td class="num">4%</td><td class="num">49%</td></tr><tr><td>Current rule, Scapia bookings count double</td><td class="num">₹3.9 crore</td><td class="num">+17%</td><td class="num">86%</td><td class="num">9%</td><td class="num">64%</td></tr><tr class=top><td>Current rule, or the trip&#x27;s flight was booked on Scapia</td><td class="num">₹4.2 crore</td><td class="num">+24%</td><td class="num">100%</td><td class="num">8%</td><td class="num">70%</td></tr><tr><td>Booking on Scapia unlocks the trip; bar raised to ₹31,000</td><td class="num">₹3.3 crore</td><td class="num">-1%</td><td class="num">100%</td><td class="num">2%</td><td class="num">60%</td></tr></tbody></table></div>
+<p class="note">Per 20,000 members. On four other sets of simulated members, booking-to-unlock cost +24% to +25% vs today, and the cost-neutral version stayed within 2% of today's cost. If members book on Scapia half as often as I assume, booking-to-unlock costs +12%.</p>
+<h3>Who gets the lounge on at least one trip</h3>
+<div class="tablewrap"><table><thead><tr><th>Group (members who flew)</th><th class="num">Old ₹10,000</th><th class="num">Today ₹20,000</th><th class="num">Today + booking unlocks</th><th class="num">₹31,000 + booking unlocks</th></tr></thead><tbody><tr><td>High everyday spenders</td><td class="num">1,874 / 2,044</td><td class="num">1,857 / 2,044</td><td class="num">1,861 / 2,044</td><td class="num">1,772 / 2,044</td></tr><tr><td>Mid everyday spenders</td><td class="num">3,484 / 3,747</td><td class="num">2,499 / 3,747</td><td class="num">2,782 / 3,747</td><td class="num">1,961 / 3,747</td></tr><tr><td>Frequent leisure travellers</td><td class="num">3,106 / 3,148</td><td class="num">2,925 / 3,148</td><td class="num">3,073 / 3,148</td><td class="num">2,973 / 3,148</td></tr><tr><td>Book-on-Scapia travellers</td><td class="num">1,910 / 1,991</td><td class="num">1,666 / 1,991</td><td class="num">1,946 / 1,991</td><td class="num">1,940 / 1,991</td></tr><tr><td>Low spenders</td><td class="num">1,178 / 2,585</td><td class="num">83 / 2,585</td><td class="num">671 / 2,585</td><td class="num">632 / 2,585</td></tr><tr><td>Bill payers</td><td class="num">1,211 / 1,318</td><td class="num">195 / 1,318</td><td class="num">535 / 1,318</td><td class="num">436 / 1,318</td></tr><tr><td>Work flyers (employer pays tickets)</td><td class="num">1,982 / 2,037</td><td class="num">827 / 2,037</td><td class="num">906 / 2,037</td><td class="num">333 / 2,037</td></tr></tbody></table></div>
+
+<h2><span class="n">4</span>The decision I'd put to leadership</h2>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>Gains</th><th>Costs</th></tr></thead><tbody>
+<tr><td><b>A. Keep today's rule</b></td><td>No change; the cost cut holds</td><td>37% of Scapia-booked trips get nothing for booking with Scapia</td></tr>
+<tr><td><b>B. Booking unlocks the trip, bar stays ₹20,000</b></td><td>Every Scapia-booked trip gets the lounge; a clear reason to book in the app</td><td>+24% lounge cost (about ₹1,096 per extra trip covered)</td></tr>
+<tr><td><b>C. Booking unlocks the trip, bar rises to ₹31,000</b></td><td>Same cost as today; work flyers' share of visits drops to 2%</td><td>538 mid spenders lose lounge on trips booked elsewhere; a second tightening within a year</td></tr>
+</tbody></table></div>
+<p><b>What I'd do:</b> run option B on 10% of members for one quarter, with the rest as control. Before starting, agree on the number that decides it: the share of flights booked in the app, test vs control, multiplied by the margin per booking. If that covers about ₹1,096 per extra covered trip, roll it out. If it doesn't, option C is the fallback, announced with the booking unlock as the headline so members hear what they gain, not just what tightened.</p>
+
+<h2><span class="n">5</span>Try other rules</h2>
+<p>Every combination below was run on the same 20,000 members.</p>
+<div class="tool">
+<label>Spend bar, previous cycle<select id="bar"><option value="10000">₹10,000</option><option value="15000">₹15,000</option><option value="20000" selected>₹20,000</option><option value="25000">₹25,000</option><option value="30000">₹30,000</option><option value="35000">₹35,000</option><option value="40000">₹40,000</option></select></label>
+<label>Do bills count?<select id="bills"><option value="0">No (today)</option><option value="1">Yes</option></select></label>
+<label>Booking on Scapia unlocks the trip?<select id="unlock"><option value="0">No (today)</option><option value="1">Yes</option></select></label>
+</div>
+<div class="out"><div><b id="o-cost"></b><span>lounge cost a year</span></div><div><b id="o-vs"></b><span>vs today</span></div><div><b id="o-sc"></b><span>Scapia-booked trips with lounge</span></div><div><b id="o-wk"></b><span>visits to work flyers</span></div></div>
+
+<h2><span class="n">6</span>Checking it on real data, in week one</h2>
+<p>Three queries settle whether the simulation's shape is real. Table and column names are placeholders for whatever Scapia's warehouse uses.</p>
+<pre class="code">-- 1. Lounge visits in the last two quarters, split by whether that trip's flight was booked in the app
+SELECT CASE WHEN b.booking_id IS NOT NULL THEN 'booked_on_scapia' ELSE 'booked_elsewhere' END AS trip_type,
+       COUNT(*) AS lounge_visits, COUNT(DISTINCT v.member_id) AS members
+FROM lounge_visits v
+LEFT JOIN flight_bookings b
+  ON b.member_id = v.member_id AND v.visit_date BETWEEN b.depart_date - 1 AND b.depart_date + 1
+WHERE v.visit_date &gt;= CURRENT_DATE - INTERVAL '180 days'
+GROUP BY 1;
+
+-- 2. Scapia-booked trips that got no lounge because last cycle's spend was under ₹20,000
+SELECT COUNT(*) AS trips, AVG(c.eligible_spend) AS avg_last_cycle_spend
+FROM flight_bookings b
+JOIN billing_cycles c ON c.member_id = b.member_id AND c.cycle_end &lt; b.depart_date
+     AND c.cycle_end &gt;= b.depart_date - INTERVAL '31 days'
+WHERE c.eligible_spend &lt; 20000;
+
+-- 3. How lumpy is spend? Members who cross ₹20,000 in some cycles but not others
+SELECT member_id, COUNT(*) FILTER (WHERE eligible_spend &gt;= 20000) AS cycles_over, COUNT(*) AS cycles
+FROM billing_cycles WHERE cycle_end &gt;= CURRENT_DATE - INTERVAL '6 months'
+GROUP BY 1 HAVING COUNT(*) FILTER (WHERE eligible_spend &gt;= 20000) BETWEEN 1 AND COUNT(*) - 1;</pre>
+
+<h2><span class="n">7</span>What this doesn't show</h2>
+<ul>
+<li><b>Real members.</b> The groups, their spend and how often they book on Scapia are my guesses. Query 1 replaces the most important one: how many lounge visits come from Scapia-booked trips.</li>
+<li><b>Behaviour change.</b> The simulation holds behaviour fixed. The point of option B is that it changes behaviour (more bookings in the app); only a test can measure that.</li>
+<li><b>Booking margin.</b> I don't know Scapia's margin per flight or hotel booking after the 20% coins. That number decides whether ₹1,096 per trip pays back.</li>
+<li><b>Lounge pricing.</b> I used one price per visit. Scapia's real cost depends on its lounge contracts, which changed after DreamFolks left domestic aggregation in 2025.</li>
+</ul>
+
+<h2><span class="n">8</span>Sources</h2>
+<ul class="sources">
+<li><a href="https://apps.apple.com/in/app/id1625270866">Scapia on the App Store: coin rates and the ₹20,000 previous-cycle lounge rule</a></li>
+<li><a href="https://cardadvisor.in/changes/2026-W09">CardAdvisor: the 27 February 2026 changes to coins on bills and insurance</a></li>
+<li><a href="https://www.pickmycard.in/blog/scapia-idfc-yes-bank-devaluation-2026">PickMyCard: lounge bar doubled from ₹10,000 to ₹20,000</a></li>
+<li><a href="https://www.scapia.cards/llms.txt">Scapia: coin earn rates and 5 coins = ₹1</a></li>
+<li><a href="https://yourstory.com/2026/05/scapia-raises-63-million-led-by-general-catalyst">YourStory: $63M round, flights 5–6x and stays 8x year on year</a></li>
+<li><a href="https://startup.siliconindia.com/startup-funding/scapia-posts-rs-83-cr-loss-on-rs-29-crore-revenue-in-fy25-nwid-52871.html">FY25 results: service income about 83% of operating revenue</a></li>
+<li><a href="https://news24online.com/business/airport-lounges-whos-really-paying-for-your-free-food-is-it-hidden-charges-on-credit-cards/621963/">News24: banks pay ₹600–1,200 per domestic lounge visit</a></li>
+</ul>
+<p class="note">Run it yourself: <code>python3 src/run.py &amp;&amp; python3 tests/test_sim.py &amp;&amp; python3 src/build_page.py</code> (needs numpy).</p>
+</div>
+<script>
+const G = {"10000_0_0": {"cost": 57505500, "work": 0.28668909930354486, "scapia": 0.8302396557762546, "trav": 0.8072910491997629, "visits": 63895}, "10000_0_1": {"cost": 61245000, "work": 0.27044819985304924, "scapia": 1.0, "trav": 0.8455838767042086, "visits": 68050}, "10000_1_0": {"cost": 67949100, "work": 0.3348653624551319, "scapia": 0.8939810877070096, "trav": 0.8740367516301126, "visits": 75499}, "10000_1_1": {"cost": 70294500, "work": 0.3242814160425069, "scapia": 1.0, "trav": 0.8947836395969176, "visits": 78105}, "15000_0_0": {"cost": 43055100, "work": 0.17080206526056146, "scapia": 0.7330764997248211, "trav": 0.6989922940130409, "visits": 47839}, "15000_0_1": {"cost": 48865500, "work": 0.15345796113822635, "scapia": 1.0, "trav": 0.7675163011262597, "visits": 54295}, "15000_1_0": {"cost": 50025600, "work": 0.20554476108232586, "scapia": 0.793765947866113, "trav": 0.7759336099585062, "visits": 55584}, "15000_1_1": {"cost": 54557100, "work": 0.19094673287253172, "scapia": 1.0, "trav": 0.8220509780675755, "visits": 60619}, "20000_0_0": {"cost": 33568200, "work": 0.09544747707651885, "scapia": 0.6252063841496973, "trav": 0.595850622406639, "visits": 37298}, "20000_0_1": {"cost": 41778900, "work": 0.08097628228603433, "scapia": 1.0, "trav": 0.6979253112033195, "visits": 46421}, "20000_1_0": {"cost": 38890800, "work": 0.11952698324539479, "scapia": 0.6919997998699154, "trav": 0.67036158861885, "visits": 43212}, "20000_1_1": {"cost": 45617400, "work": 0.10563074616264846, "scapia": 1.0, "trav": 0.7448725548310611, "visits": 50686}, "25000_0_0": {"cost": 26556300, "work": 0.056461178703358525, "scapia": 0.5153349677290239, "trav": 0.5064018968583284, "visits": 29507}, "25000_0_1": {"cost": 37188900, "work": 0.04578785605382251, "scapia": 1.0, "trav": 0.6445168938944873, "visits": 41321}, "25000_1_0": {"cost": 30545100, "work": 0.06933026901205103, "scapia": 0.5752238955320959, "trav": 0.5657379964433906, "visits": 33939}, "25000_1_1": {"cost": 39862800, "work": 0.058046599837442425, "scapia": 1.0, "trav": 0.6791345583876705, "visits": 44292}, "30000_0_0": {"cost": 21266100, "work": 0.03161369503576114, "scapia": 0.42142392555160857, "trav": 0.42886781268524005, "visits": 23629}, "30000_0_1": {"cost": 33951600, "work": 0.026057682112183227, "scapia": 1.0, "trav": 0.6027267338470658, "visits": 37724}, "30000_1_0": {"cost": 24263100, "work": 0.03820616491709633, "scapia": 0.4695552108870766, "trav": 0.47919383521043274, "visits": 26959}, "30000_1_1": {"cost": 35865900, "work": 0.03166796316278136, "scapia": 1.0, "trav": 0.6298162418494369, "visits": 39851}, "35000_0_0": {"cost": 17312400, "work": 0.016739446870451237, "scapia": 0.34772602191424423, "trav": 0.36953171310017785, "visits": 19236}, "35000_0_1": {"cost": 31571100, "work": 0.01607799538185239, "scapia": 1.0, "trav": 0.5743924125666864, "visits": 35079}, "35000_1_0": {"cost": 19540800, "work": 0.02040346352247605, "scapia": 0.3875018762195427, "trav": 0.4050978067575578, "visits": 21712}, "35000_1_1": {"cost": 32958900, "work": 0.01859588760547227, "scapia": 1.0, "trav": 0.5914048606994665, "visits": 36621}, "40000_0_0": {"cost": 14238000, "work": 0.010429835651074588, "scapia": 0.2854355330965127, "trav": 0.3206283343212804, "visits": 15820}, "40000_0_1": {"cost": 29825100, "work": 0.012281601738133318, "scapia": 1.0, "trav": 0.5554238292827505, "visits": 33139}, "40000_1_0": {"cost": 15950700, "work": 0.012808215313434521, "scapia": 0.31810676940011007, "trav": 0.34777711914641374, "visits": 17723}, "40000_1_1": {"cost": 30834900, "work": 0.013689034178803888, "scapia": 1.0, "trav": 0.5668642560758743, "visits": 34261}}; const CUR = G["20000_0_0"].cost;
+const $ = id => document.getElementById(id);
+function draw() {
+  const g = G[$("bar").value + "_" + $("bills").value + "_" + $("unlock").value];
+  $("o-cost").textContent = "₹" + (g.cost / 1e7).toFixed(1) + " crore";
+  const d = g.cost / CUR - 1; $("o-vs").textContent = (d >= 0 ? "+" : "") + Math.round(d * 100) + "%";
+  $("o-sc").textContent = Math.round(g.scapia * 100) + "%"; $("o-wk").textContent = Math.round(g.work * 100) + "%";
+}
+["bar", "bills", "unlock"].forEach(id => $(id).addEventListener("change", draw)); draw();
+</script>
+</body></html>

@@ -1,0 +1,827 @@
+{
+ "flat_bar": 31000,
+ "rules": {
+  "old_10k": {
+   "rule": "old_10k",
+   "label": "Old rule: \u20b910,000 last cycle, bills count",
+   "total": {
+    "visits": 75499,
+    "cost": 67949100,
+    "work_flyer_share": 0.3348653624551319,
+    "scapia_trips_with_lounge": 0.8939810877070096,
+    "scapia_gmv": 261327858.029851,
+    "travellers_with_lounge": 0.8740367516301126
+   },
+   "by_persona": {
+    "steady_high": {
+     "members": 2421,
+     "travelled": 2044,
+     "got_lounge": 1874,
+     "visits": 5350,
+     "scapia_gmv": 9360276.138133055,
+     "scapia_trips": 876,
+     "scapia_trips_lounge": 876
+    },
+    "steady_mid": {
+     "members": 4455,
+     "travelled": 3747,
+     "got_lounge": 3484,
+     "visits": 9766,
+     "scapia_gmv": 12097757.307593875,
+     "scapia_trips": 1672,
+     "scapia_trips_lounge": 1643
+    },
+    "lumpy_traveller": {
+     "members": 3155,
+     "travelled": 3148,
+     "got_lounge": 3106,
+     "visits": 19987,
+     "scapia_gmv": 123809344.97187811,
+     "scapia_trips": 7973,
+     "scapia_trips_lounge": 7468
+    },
+    "scapia_native": {
+     "members": 2009,
+     "travelled": 1991,
+     "got_lounge": 1910,
+     "visits": 9591,
+     "scapia_gmv": 107608730.71137063,
+     "scapia_trips": 7881,
+     "scapia_trips_lounge": 6800
+    },
+    "low_spend": {
+     "members": 4351,
+     "travelled": 2585,
+     "got_lounge": 1178,
+     "visits": 2186,
+     "scapia_gmv": 3896012.430323533,
+     "scapia_trips": 810,
+     "scapia_trips_lounge": 359
+    },
+    "bill_payer": {
+     "members": 1572,
+     "travelled": 1318,
+     "got_lounge": 1211,
+     "visits": 3337,
+     "scapia_gmv": 3411939.9041799214,
+     "scapia_trips": 582,
+     "scapia_trips_lounge": 564
+    },
+    "work_flyer": {
+     "members": 2037,
+     "travelled": 2037,
+     "got_lounge": 1982,
+     "visits": 25282,
+     "scapia_gmv": 1143796.566371816,
+     "scapia_trips": 193,
+     "scapia_trips_lounge": 158
+    }
+   }
+  },
+  "new_20k": {
+   "rule": "new_20k",
+   "label": "Current rule: \u20b920,000 last cycle, bills don't count",
+   "total": {
+    "visits": 37298,
+    "cost": 33568200,
+    "work_flyer_share": 0.09544747707651885,
+    "scapia_trips_with_lounge": 0.6252063841496973,
+    "scapia_gmv": 261327858.029851,
+    "travellers_with_lounge": 0.595850622406639
+   },
+   "by_persona": {
+    "steady_high": {
+     "members": 2421,
+     "travelled": 2044,
+     "got_lounge": 1857,
+     "visits": 5230,
+     "scapia_gmv": 9360276.138133055,
+     "scapia_trips": 876,
+     "scapia_trips_lounge": 853
+    },
+    "steady_mid": {
+     "members": 4455,
+     "travelled": 3747,
+     "got_lounge": 2499,
+     "visits": 5983,
+     "scapia_gmv": 12097757.307593875,
+     "scapia_trips": 1672,
+     "scapia_trips_lounge": 1009
+    },
+    "lumpy_traveller": {
+     "members": 3155,
+     "travelled": 3148,
+     "got_lounge": 2925,
+     "visits": 15396,
+     "scapia_gmv": 123809344.97187811,
+     "scapia_trips": 7973,
+     "scapia_trips_lounge": 5801
+    },
+    "scapia_native": {
+     "members": 2009,
+     "travelled": 1991,
+     "got_lounge": 1666,
+     "visits": 6641,
+     "scapia_gmv": 107608730.71137063,
+     "scapia_trips": 7881,
+     "scapia_trips_lounge": 4725
+    },
+    "low_spend": {
+     "members": 4351,
+     "travelled": 2585,
+     "got_lounge": 83,
+     "visits": 127,
+     "scapia_gmv": 3896012.430323533,
+     "scapia_trips": 810,
+     "scapia_trips_lounge": 19
+    },
+    "bill_payer": {
+     "members": 1572,
+     "travelled": 1318,
+     "got_lounge": 195,
+     "visits": 361,
+     "scapia_gmv": 3411939.9041799214,
+     "scapia_trips": 582,
+     "scapia_trips_lounge": 52
+    },
+    "work_flyer": {
+     "members": 2037,
+     "travelled": 2037,
+     "got_lounge": 827,
+     "visits": 3560,
+     "scapia_gmv": 1143796.566371816,
+     "scapia_trips": 193,
+     "scapia_trips_lounge": 37
+    }
+   }
+  },
+  "trailing_60k": {
+   "rule": "trailing_60k",
+   "label": "\u20b960,000 over the last 3 cycles",
+   "total": {
+    "visits": 30719,
+    "cost": 27647100,
+    "work_flyer_share": 0.0398776001822976,
+    "scapia_trips_with_lounge": 0.5444538950317707,
+    "scapia_gmv": 261327858.029851,
+    "travellers_with_lounge": 0.49312388855957323
+   },
+   "by_persona": {
+    "steady_high": {
+     "members": 2421,
+     "travelled": 2044,
+     "got_lounge": 1822,
+     "visits": 5003,
+     "scapia_gmv": 9360276.138133055,
+     "scapia_trips": 876,
+     "scapia_trips_lounge": 827
+    },
+    "steady_mid": {
+     "members": 4455,
+     "travelled": 3747,
+     "got_lounge": 2044,
+     "visits": 4819,
+     "scapia_gmv": 12097757.307593875,
+     "scapia_trips": 1672,
+     "scapia_trips_lounge": 827
+    },
+    "lumpy_traveller": {
+     "members": 3155,
+     "travelled": 3148,
+     "got_lounge": 2768,
+     "visits": 14196,
+     "scapia_gmv": 123809344.97187811,
+     "scapia_trips": 7973,
+     "scapia_trips_lounge": 5361
+    },
+    "scapia_native": {
+     "members": 2009,
+     "travelled": 1991,
+     "got_lounge": 1406,
+     "visits": 5406,
+     "scapia_gmv": 107608730.71137063,
+     "scapia_trips": 7881,
+     "scapia_trips_lounge": 3851
+    },
+    "low_spend": {
+     "members": 4351,
+     "travelled": 2585,
+     "got_lounge": 1,
+     "visits": 1,
+     "scapia_gmv": 3896012.430323533,
+     "scapia_trips": 810,
+     "scapia_trips_lounge": 1
+    },
+    "bill_payer": {
+     "members": 1572,
+     "travelled": 1318,
+     "got_lounge": 40,
+     "visits": 69,
+     "scapia_gmv": 3411939.9041799214,
+     "scapia_trips": 582,
+     "scapia_trips_lounge": 7
+    },
+    "work_flyer": {
+     "members": 2037,
+     "travelled": 2037,
+     "got_lounge": 238,
+     "visits": 1225,
+     "scapia_gmv": 1143796.566371816,
+     "scapia_trips": 193,
+     "scapia_trips_lounge": 8
+    }
+   }
+  },
+  "book_unlock": {
+   "rule": "book_unlock",
+   "label": "Current rule, or the trip's flight was booked on Scapia",
+   "total": {
+    "visits": 46421,
+    "cost": 41778900,
+    "work_flyer_share": 0.08097628228603433,
+    "scapia_trips_with_lounge": 1.0,
+    "scapia_gmv": 261327858.029851,
+    "travellers_with_lounge": 0.6979253112033195
+   },
+   "by_persona": {
+    "steady_high": {
+     "members": 2421,
+     "travelled": 2044,
+     "got_lounge": 1861,
+     "visits": 5254,
+     "scapia_gmv": 9360276.138133055,
+     "scapia_trips": 876,
+     "scapia_trips_lounge": 876
+    },
+    "steady_mid": {
+     "members": 4455,
+     "travelled": 3747,
+     "got_lounge": 2782,
+     "visits": 6780,
+     "scapia_gmv": 12097757.307593875,
+     "scapia_trips": 1672,
+     "scapia_trips_lounge": 1672
+    },
+    "lumpy_traveller": {
+     "members": 3155,
+     "travelled": 3148,
+     "got_lounge": 3073,
+     "visits": 18044,
+     "scapia_gmv": 123809344.97187811,
+     "scapia_trips": 7973,
+     "scapia_trips_lounge": 7973
+    },
+    "scapia_native": {
+     "members": 2009,
+     "travelled": 1991,
+     "got_lounge": 1946,
+     "visits": 10493,
+     "scapia_gmv": 107608730.71137063,
+     "scapia_trips": 7881,
+     "scapia_trips_lounge": 7881
+    },
+    "low_spend": {
+     "members": 4351,
+     "travelled": 2585,
+     "got_lounge": 671,
+     "visits": 1095,
+     "scapia_gmv": 3896012.430323533,
+     "scapia_trips": 810,
+     "scapia_trips_lounge": 810
+    },
+    "bill_payer": {
+     "members": 1572,
+     "travelled": 1318,
+     "got_lounge": 535,
+     "visits": 996,
+     "scapia_gmv": 3411939.9041799214,
+     "scapia_trips": 582,
+     "scapia_trips_lounge": 582
+    },
+    "work_flyer": {
+     "members": 2037,
+     "travelled": 2037,
+     "got_lounge": 906,
+     "visits": 3759,
+     "scapia_gmv": 1143796.566371816,
+     "scapia_trips": 193,
+     "scapia_trips_lounge": 193
+    }
+   }
+  },
+  "booking_2x": {
+   "rule": "booking_2x",
+   "label": "Current rule, Scapia bookings count double",
+   "total": {
+    "visits": 43757,
+    "cost": 39381300,
+    "work_flyer_share": 0.0864775921566835,
+    "scapia_trips_with_lounge": 0.861359883924551,
+    "scapia_gmv": 261327858.029851,
+    "travellers_with_lounge": 0.6381742738589211
+   },
+   "by_persona": {
+    "steady_high": {
+     "members": 2421,
+     "travelled": 2044,
+     "got_lounge": 1860,
+     "visits": 5254,
+     "scapia_gmv": 9360276.138133055,
+     "scapia_trips": 876,
+     "scapia_trips_lounge": 875
+    },
+    "steady_mid": {
+     "members": 4455,
+     "travelled": 3747,
+     "got_lounge": 2683,
+     "visits": 6526,
+     "scapia_gmv": 12097757.307593875,
+     "scapia_trips": 1672,
+     "scapia_trips_lounge": 1413
+    },
+    "lumpy_traveller": {
+     "members": 3155,
+     "travelled": 3148,
+     "got_lounge": 3056,
+     "visits": 17900,
+     "scapia_gmv": 123809344.97187811,
+     "scapia_trips": 7973,
+     "scapia_trips_lounge": 7566
+    },
+    "scapia_native": {
+     "members": 2009,
+     "travelled": 1991,
+     "got_lounge": 1888,
+     "visits": 9533,
+     "scapia_gmv": 107608730.71137063,
+     "scapia_trips": 7881,
+     "scapia_trips_lounge": 7031
+    },
+    "low_spend": {
+     "members": 4351,
+     "travelled": 2585,
+     "got_lounge": 142,
+     "visits": 213,
+     "scapia_gmv": 3896012.430323533,
+     "scapia_trips": 810,
+     "scapia_trips_lounge": 87
+    },
+    "bill_payer": {
+     "members": 1572,
+     "travelled": 1318,
+     "got_lounge": 282,
+     "visits": 547,
+     "scapia_gmv": 3411939.9041799214,
+     "scapia_trips": 582,
+     "scapia_trips_lounge": 166
+    },
+    "work_flyer": {
+     "members": 2037,
+     "travelled": 2037,
+     "got_lounge": 855,
+     "visits": 3784,
+     "scapia_gmv": 1143796.566371816,
+     "scapia_trips": 193,
+     "scapia_trips_lounge": 78
+    }
+   }
+  },
+  "book_unlock_flat": {
+   "rule": "book_unlock_flat",
+   "label": "Booking on Scapia unlocks the trip; spend bar raised so cost stays flat",
+   "total": {
+    "visits": 37108,
+    "cost": 33397200,
+    "work_flyer_share": 0.023202543925838093,
+    "scapia_trips_with_lounge": 1.0,
+    "scapia_gmv": 261327858.029851,
+    "travellers_with_lounge": 0.5955542382928275
+   },
+   "by_persona": {
+    "steady_high": {
+     "members": 2421,
+     "travelled": 2044,
+     "got_lounge": 1772,
+     "visits": 4820,
+     "scapia_gmv": 9360276.138133055,
+     "scapia_trips": 876,
+     "scapia_trips_lounge": 876
+    },
+    "steady_mid": {
+     "members": 4455,
+     "travelled": 3747,
+     "got_lounge": 1961,
+     "visits": 4124,
+     "scapia_gmv": 12097757.307593875,
+     "scapia_trips": 1672,
+     "scapia_trips_lounge": 1672
+    },
+    "lumpy_traveller": {
+     "members": 3155,
+     "travelled": 3148,
+     "got_lounge": 2973,
+     "visits": 15439,
+     "scapia_gmv": 123809344.97187811,
+     "scapia_trips": 7973,
+     "scapia_trips_lounge": 7973
+    },
+    "scapia_native": {
+     "members": 2009,
+     "travelled": 1991,
+     "got_lounge": 1940,
+     "visits": 10110,
+     "scapia_gmv": 107608730.71137063,
+     "scapia_trips": 7881,
+     "scapia_trips_lounge": 7881
+    },
+    "low_spend": {
+     "members": 4351,
+     "travelled": 2585,
+     "got_lounge": 632,
+     "visits": 1009,
+     "scapia_gmv": 3896012.430323533,
+     "scapia_trips": 810,
+     "scapia_trips_lounge": 810
+    },
+    "bill_payer": {
+     "members": 1572,
+     "travelled": 1318,
+     "got_lounge": 436,
+     "visits": 745,
+     "scapia_gmv": 3411939.9041799214,
+     "scapia_trips": 582,
+     "scapia_trips_lounge": 582
+    },
+    "work_flyer": {
+     "members": 2037,
+     "travelled": 2037,
+     "got_lounge": 333,
+     "visits": 861,
+     "scapia_gmv": 1143796.566371816,
+     "scapia_trips": 193,
+     "scapia_trips_lounge": 193
+    }
+   }
+  }
+ },
+ "n": 20000,
+ "visit_cost": 900,
+ "robust": [
+  {
+   "seed": 2,
+   "old_10k": {
+    "cost": 67759200,
+    "work": 0.3418340240144512,
+    "scapia": 0.8985924175485461
+   },
+   "new_20k": {
+    "cost": 33057000,
+    "work": 0.10476449768581542,
+    "scapia": 0.6199013664851536
+   },
+   "trailing_60k": {
+    "cost": 27354600,
+    "work": 0.04435085872211621,
+    "scapia": 0.5452070276379328
+   },
+   "book_unlock": {
+    "cost": 41005800,
+    "work": 0.08873622755805276,
+    "scapia": 1.0
+   },
+   "booking_2x": {
+    "cost": 38900700,
+    "work": 0.093653841704648,
+    "scapia": 0.8665365252234666
+   },
+   "book_unlock_flat": {
+    "cost": 32521500,
+    "work": 0.024961948249619482,
+    "scapia": 1.0
+   }
+  },
+  {
+   "seed": 3,
+   "old_10k": {
+    "cost": 68431500,
+    "work": 0.33591109357532717,
+    "scapia": 0.8968740576942407
+   },
+   "new_20k": {
+    "cost": 33856200,
+    "work": 0.10463076186931788,
+    "scapia": 0.6215197507287165
+   },
+   "trailing_60k": {
+    "cost": 27506700,
+    "work": 0.04063737198573438,
+    "scapia": 0.5376419740677455
+   },
+   "book_unlock": {
+    "cost": 41994000,
+    "work": 0.08808401200171453,
+    "scapia": 1.0
+   },
+   "booking_2x": {
+    "cost": 39753000,
+    "work": 0.09400045279601539,
+    "scapia": 0.8598351593124938
+   },
+   "book_unlock_flat": {
+    "cost": 33280200,
+    "work": 0.023148899345556816,
+    "scapia": 1.0
+   }
+  },
+  {
+   "seed": 4,
+   "old_10k": {
+    "cost": 66885300,
+    "work": 0.33759435929868,
+    "scapia": 0.8917672107877928
+   },
+   "new_20k": {
+    "cost": 32830200,
+    "work": 0.10101979275179561,
+    "scapia": 0.6199432221433641
+   },
+   "trailing_60k": {
+    "cost": 27015300,
+    "work": 0.04660692274377853,
+    "scapia": 0.5376660245361452
+   },
+   "book_unlock": {
+    "cost": 40923000,
+    "work": 0.08478117440070376,
+    "scapia": 1.0
+   },
+   "booking_2x": {
+    "cost": 38702700,
+    "work": 0.08999372136827663,
+    "scapia": 0.8645442563114671
+   },
+   "book_unlock_flat": {
+    "cost": 32570100,
+    "work": 0.02415098510597143,
+    "scapia": 1.0
+   }
+  },
+  {
+   "seed": 5,
+   "old_10k": {
+    "cost": 67715100,
+    "work": 0.3388402291364851,
+    "scapia": 0.8977613076805929
+   },
+   "new_20k": {
+    "cost": 33045300,
+    "work": 0.10109758422529073,
+    "scapia": 0.6192700137062795
+   },
+   "trailing_60k": {
+    "cost": 27405900,
+    "work": 0.044727595152868546,
+    "scapia": 0.5442915884055028
+   },
+   "book_unlock": {
+    "cost": 41138100,
+    "work": 0.08503795751383754,
+    "scapia": 1.0
+   },
+   "booking_2x": {
+    "cost": 38854800,
+    "work": 0.09038265542481237,
+    "scapia": 0.8613127569927408
+   },
+   "book_unlock_flat": {
+    "cost": 32867100,
+    "work": 0.024781620526301378,
+    "scapia": 1.0
+   }
+  }
+ ],
+ "half_booking": {
+  "new_20k": {
+   "visits": 37298,
+   "cost": 33568200,
+   "work_flyer_share": 0.09544747707651885,
+   "scapia_trips_with_lounge": 0.6284918978029626,
+   "scapia_gmv": 131319719.85687211,
+   "travellers_with_lounge": 0.595850622406639
+  },
+  "book_unlock": {
+   "visits": 41824,
+   "cost": 37641600,
+   "work_flyer_share": 0.0877486610558531,
+   "scapia_trips_with_lounge": 1.0,
+   "scapia_gmv": 131319719.85687211,
+   "travellers_with_lounge": 0.6522821576763486
+  },
+  "book_unlock_flat": {
+   "visits": 29899,
+   "cost": 26909100,
+   "work_flyer_share": 0.025184788788922708,
+   "scapia_trips_with_lounge": 1.0,
+   "scapia_gmv": 131319719.85687211,
+   "travellers_with_lounge": 0.5234143449911085
+  }
+ },
+ "grid": {
+  "10000_0_0": {
+   "cost": 57505500,
+   "work": 0.28668909930354486,
+   "scapia": 0.8302396557762546,
+   "trav": 0.8072910491997629,
+   "visits": 63895
+  },
+  "10000_0_1": {
+   "cost": 61245000,
+   "work": 0.27044819985304924,
+   "scapia": 1.0,
+   "trav": 0.8455838767042086,
+   "visits": 68050
+  },
+  "10000_1_0": {
+   "cost": 67949100,
+   "work": 0.3348653624551319,
+   "scapia": 0.8939810877070096,
+   "trav": 0.8740367516301126,
+   "visits": 75499
+  },
+  "10000_1_1": {
+   "cost": 70294500,
+   "work": 0.3242814160425069,
+   "scapia": 1.0,
+   "trav": 0.8947836395969176,
+   "visits": 78105
+  },
+  "15000_0_0": {
+   "cost": 43055100,
+   "work": 0.17080206526056146,
+   "scapia": 0.7330764997248211,
+   "trav": 0.6989922940130409,
+   "visits": 47839
+  },
+  "15000_0_1": {
+   "cost": 48865500,
+   "work": 0.15345796113822635,
+   "scapia": 1.0,
+   "trav": 0.7675163011262597,
+   "visits": 54295
+  },
+  "15000_1_0": {
+   "cost": 50025600,
+   "work": 0.20554476108232586,
+   "scapia": 0.793765947866113,
+   "trav": 0.7759336099585062,
+   "visits": 55584
+  },
+  "15000_1_1": {
+   "cost": 54557100,
+   "work": 0.19094673287253172,
+   "scapia": 1.0,
+   "trav": 0.8220509780675755,
+   "visits": 60619
+  },
+  "20000_0_0": {
+   "cost": 33568200,
+   "work": 0.09544747707651885,
+   "scapia": 0.6252063841496973,
+   "trav": 0.595850622406639,
+   "visits": 37298
+  },
+  "20000_0_1": {
+   "cost": 41778900,
+   "work": 0.08097628228603433,
+   "scapia": 1.0,
+   "trav": 0.6979253112033195,
+   "visits": 46421
+  },
+  "20000_1_0": {
+   "cost": 38890800,
+   "work": 0.11952698324539479,
+   "scapia": 0.6919997998699154,
+   "trav": 0.67036158861885,
+   "visits": 43212
+  },
+  "20000_1_1": {
+   "cost": 45617400,
+   "work": 0.10563074616264846,
+   "scapia": 1.0,
+   "trav": 0.7448725548310611,
+   "visits": 50686
+  },
+  "25000_0_0": {
+   "cost": 26556300,
+   "work": 0.056461178703358525,
+   "scapia": 0.5153349677290239,
+   "trav": 0.5064018968583284,
+   "visits": 29507
+  },
+  "25000_0_1": {
+   "cost": 37188900,
+   "work": 0.04578785605382251,
+   "scapia": 1.0,
+   "trav": 0.6445168938944873,
+   "visits": 41321
+  },
+  "25000_1_0": {
+   "cost": 30545100,
+   "work": 0.06933026901205103,
+   "scapia": 0.5752238955320959,
+   "trav": 0.5657379964433906,
+   "visits": 33939
+  },
+  "25000_1_1": {
+   "cost": 39862800,
+   "work": 0.058046599837442425,
+   "scapia": 1.0,
+   "trav": 0.6791345583876705,
+   "visits": 44292
+  },
+  "30000_0_0": {
+   "cost": 21266100,
+   "work": 0.03161369503576114,
+   "scapia": 0.42142392555160857,
+   "trav": 0.42886781268524005,
+   "visits": 23629
+  },
+  "30000_0_1": {
+   "cost": 33951600,
+   "work": 0.026057682112183227,
+   "scapia": 1.0,
+   "trav": 0.6027267338470658,
+   "visits": 37724
+  },
+  "30000_1_0": {
+   "cost": 24263100,
+   "work": 0.03820616491709633,
+   "scapia": 0.4695552108870766,
+   "trav": 0.47919383521043274,
+   "visits": 26959
+  },
+  "30000_1_1": {
+   "cost": 35865900,
+   "work": 0.03166796316278136,
+   "scapia": 1.0,
+   "trav": 0.6298162418494369,
+   "visits": 39851
+  },
+  "35000_0_0": {
+   "cost": 17312400,
+   "work": 0.016739446870451237,
+   "scapia": 0.34772602191424423,
+   "trav": 0.36953171310017785,
+   "visits": 19236
+  },
+  "35000_0_1": {
+   "cost": 31571100,
+   "work": 0.01607799538185239,
+   "scapia": 1.0,
+   "trav": 0.5743924125666864,
+   "visits": 35079
+  },
+  "35000_1_0": {
+   "cost": 19540800,
+   "work": 0.02040346352247605,
+   "scapia": 0.3875018762195427,
+   "trav": 0.4050978067575578,
+   "visits": 21712
+  },
+  "35000_1_1": {
+   "cost": 32958900,
+   "work": 0.01859588760547227,
+   "scapia": 1.0,
+   "trav": 0.5914048606994665,
+   "visits": 36621
+  },
+  "40000_0_0": {
+   "cost": 14238000,
+   "work": 0.010429835651074588,
+   "scapia": 0.2854355330965127,
+   "trav": 0.3206283343212804,
+   "visits": 15820
+  },
+  "40000_0_1": {
+   "cost": 29825100,
+   "work": 0.012281601738133318,
+   "scapia": 1.0,
+   "trav": 0.5554238292827505,
+   "visits": 33139
+  },
+  "40000_1_0": {
+   "cost": 15950700,
+   "work": 0.012808215313434521,
+   "scapia": 0.31810676940011007,
+   "trav": 0.34777711914641374,
+   "visits": 17723
+  },
+  "40000_1_1": {
+   "cost": 30834900,
+   "work": 0.013689034178803888,
+   "scapia": 1.0,
+   "trav": 0.5668642560758743,
+   "visits": 34261
+  }
+ }
+}
