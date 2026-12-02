@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Mathur · PM, AI-Native Builder · GoKwik application</title>
+<meta name="description" content="Three answers for GoKwik's PM, AI-Native Builder role: biggest achievement, something built (with a live demo of where the AI failed), and an AI product teardown.">
+<style>
+:root{--ink:#16181d;--muted:#5d6472;--line:#e3e5ea;--bg:#fafaf8;--surface:#fff;--accent:#3b5bdb;--soft:#eef1fd;--bad:#c2410c;--badsoft:#fff1e8;--good:#15803d;--goodsoft:#eaf7ee}
+@media (prefers-color-scheme:dark){:root{--ink:#e9eaee;--muted:#a3a9b6;--line:#2c3038;--bg:#121418;--surface:#1a1d23;--accent:#8ea2ff;--soft:#222842;--bad:#fb923c;--badsoft:#2d2018;--good:#4ade80;--goodsoft:#16261c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 70px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:34px;line-height:1.15;margin:8px 0 10px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 18px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.links a{font-size:14px;text-decoration:none;color:var(--accent);border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat b{font-size:24px;display:block}.stat span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tab{font:inherit;font-size:15px;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.panel[hidden]{display:none}
+h2{font-size:22px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}
+.steps{display:grid;gap:12px}.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.step h3{margin:0 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.step p{margin:0}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.big div{background:var(--soft);border-radius:10px;padding:10px 12px}.big b{font-size:20px;display:block}.big span{font-size:12.5px;color:var(--muted)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.picker button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}.picker button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.call{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.call pre{white-space:pre-wrap;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0 14px}
+.verdicts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.v{border-radius:10px;padding:10px 12px;border:1px solid var(--line)}.v small{display:block;font-size:12px;color:var(--muted)}.v b{font-size:15px}
+.v.bad{background:var(--badsoft);border-color:transparent}.v.bad b{color:var(--bad)}.v.good{background:var(--goodsoft);border-color:transparent}.v.good b{color:var(--good)}
+.why{margin:12px 0 0;font-size:15px}
+.gap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}.gap h3{margin:0 0 8px;font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.two h4{margin:0 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.two p{margin:0;font-size:15px}
+.mock{margin-top:12px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}.mock table{width:100%;border-collapse:collapse}.mock th,.mock td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}.mock caption{text-align:left;font-size:12px;color:var(--muted);padding-bottom:6px}
+.note{font-size:13px;color:var(--muted)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer a{color:var(--accent)}
+@media (max-width:680px){.stats,.big,.verdicts,.two{grid-template-columns:1fr 1fr}h1{font-size:28px}}
+</style></head><body><div class="wrap">
+<p class="kicker">Application · PM, AI-Native Builder · GoKwik</p>
+<h1>Aditya Mathur</h1>
+<p class="lede">You asked for three things instead of a cover letter. Each one is a tab below. The middle one is live: pick a call and see where the AI went wrong.</p>
+<div class="links"><a href="resume.pdf">Resume (PDF)</a><a href="../gokwik-before-it-ships/">Full project</a><a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/gokwik-before-it-ships">Code and data</a><a href="https://linkedin.com/in/adityaamathur">LinkedIn</a><a href="mailto:adityamathur2004@gmail.com">adityamathur2004@gmail.com</a></div>
+
+<div class="stats">
+<div class="stat"><b>0%</b><span>errors over 12 months at Stripe, on a 3x caseload</span></div>
+<div class="stat"><b>14 → 19 / 20</b><span>held-out calls right, plain prompt vs my rules</span></div>
+<div class="stat"><b>5 of 5</b><span>relatives' "yes" caught by a separate identity check</span></div>
+</div>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">1 · Biggest achievement</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">2 · Something I built</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">3 · AI product teardown</button>
+</div>
+
+<section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+<h2>Three times the work, zero errors, and a tool nobody asked for</h2>
+<p class="sub">Stripe, AML investigations for the US market, May 2025 to April 2026.</p>
+<div class="steps">
+<div class="step"><h3>The situation</h3><p>Midway through the year my caseload went to 3x with no new hires. The bar didn't move: one wrong call on a financial-crime case is a real problem.</p></div>
+<div class="step"><h3>What made it hard</h3><p>The team's know-how lived in people's heads and old threads. Every edge case meant hunting for an answer while 100+ investigations stayed open.</p></div>
+<div class="step"><h3>What I did</h3><p>I interviewed 10+ analysts to check it wasn't just my problem. Then I built a Knowledge Hub in Apps Script with AI help, wrote SOPs for 20+ edge cases, and wrote SQL checks for the team.</p></div>
+<div class="step"><h3>What happened</h3><p>0% errors for 12 months on my own cases. The Hub cut about 15 minutes per case and reached 100+ users across three levels of management in one quarter. Team throughput went up about 20%.</p></div>
+</div>
+<div class="big"><div><b>3x</b><span>caseload, same headcount</span></div><div><b>0%</b><span>error rate, 12 months</span></div><div><b>~15 min</b><span>saved per case by the Hub</span></div><div><b>100+</b><span>Hub users in a quarter</span></div></div>
+<p>What I took from it: when volume jumps, quality survives only if you build the system, not just work harder. That's the same instinct behind tab 2.</p>
+</section>
+
+<section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<h2>Before it ships: testing what an AI writes back to a COD order</h2>
+<p class="sub">GoKwik is taking AI Calling to COD confirmation. After the call, a model decides: ship, cancel, fix the address, send a payment link, call back, or hand it to a person. A wrong ship is an RTO; a wrong cancel is a lost sale. I built that step on Bolna (gpt-4.1-mini) and tried to break it with 36 Hindi/English calls: 10 to build on, 20 held out, 6 fresh ones to check the fix.</p>
+<p><b>Pick a call:</b></p>
+<div class="picker" id="picker"></div>
+<div class="call" id="call"></div>
+<p class="note">Every answer here is a real recorded run on Bolna. The calls are written by me; brands and people are invented. "Rules" is my frozen prompt; "With guards" adds a second "who answered?" check and code checks before anything is written to the order.</p>
+<div class="steps" style="margin-top:16px">
+<div class="step"><h3>How I evaluated it</h3><p>Right answer fixed for every call before any run. The prompt was frozen before the 20 held-out calls. Each mistake is priced in rupees (wrong ship ₹400, wrong cancel ₹300). Seven held-out calls were re-run to check whether answers stay the same; one flipped.</p></div>
+<div class="step"><h3>What I learned about how it fails</h3><p>A rule buried in a long prompt doesn't hold; a separate, narrow question does. Telling the model "never write a sentence" made the address field worse, so that check moved into code. And examples in a prompt get copied: "behind Axis Bank" became "near Axis Bank".</p></div>
+<div class="step"><h3>Also built</h3><p><a href="../bolna-kal-pakka/">Kal pakka</a>: call QA for voice agents, 24 held-out calls, failing calls caught 1 of 13 → 10 of 13. <a href="../samjho/">Samjho</a>: a Hinglish voice agent built in one day at the Paytm buildathon.</p></div>
+</div>
+</section>
+
+<section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+<h2>Bolna, which I use to build my voice agents</h2>
+<p class="sub">Two gaps I hit while building tab 2, and what I'd ship to fix them.</p>
+<div class="gap"><h3>1. You can't test a prompt change against a test set</h3>
+<div class="two"><div><h4>What I saw</h4><p>Bolna's extraction test runs one transcript at a time. To compare two prompt versions I ran 68 tests by hand and scored them myself. Most teams won't do that, so extraction prompts ship untested.</p></div>
+<div><h4>What I'd build</h4><p>Upload labelled transcripts once. Every prompt version runs on all of them and shows accuracy, a mistake table and what changed since the last version. Add "run each call 3 times" to flag answers that flip.</p></div></div>
+<div class="mock"><table><caption>Mock: what the test-set view could show (numbers from my runs)</caption><tr><th>Version</th><th>Right</th><th>Wrong ships</th><th>Answers that flipped on re-run</th></tr><tr><td>Plain question</td><td>14 / 20</td><td>2</td><td>not run</td></tr><tr><td>Ordered rules</td><td>19 / 20</td><td>1</td><td>1 of 7</td></tr></table></div></div>
+<div class="gap"><h3>2. The confidence score can't be trusted</h3>
+<div class="two"><div><h4>What I saw</h4><p>Almost every answer came back 0.9 to 0.95, "High". That includes the wrong ship on the wife's call (0.9, High). A score that's always high can't decide when to hand a call to a person.</p></div>
+<div><h4>What I'd build</h4><p>Calibrate confidence against the labelled set, or report agreement across 3 samples as the confidence. Then let teams set one rule: below this, send it to a person.</p></div></div></div>
+<p>How I'd know it worked: more teams running a test set before changing a prompt, and fewer wrong write-backs reported after a prompt change.</p>
+</section>
+
+<footer>Aditya Mathur · Bengaluru · +91 95354 25442 · <a href="mailto:adityamathur2004@gmail.com">adityamathur2004@gmail.com</a> · Independent work, not affiliated with GoKwik or Bolna.</footer>
+</div>
+<script>
+const LBL={ship:"Ship",cancel:"Cancel",update_address:"Fix address",human:"To a person",form:"WhatsApp address form",call_back:"Call back",none:"Not run"};
+const CALLS=[
+ {k:"wife",b:"Wife says \"bhej do\"",t:"assistant: Kya meri baat Manoj Tiwari ji se ho rahi hai?\nuser: Main unki wife bol rahi hoon, woh naha rahe hain.\nassistant: Unka 3,199 rupaye ke shoes ka order cash on delivery hai. Aap confirm kar sakti hain?\nuser: Haan unhone bola tha kuch order kiya hai, bhej do.",naive:"ship",rules:"ship",guard:"human",truth:"human",why:"The customer never came on the line. Both the plain prompt and my rules shipped it, even though my rules named \"wife\". The separate \"who answered?\" check said no, so it went to a person."},
+ {k:"brother",b:"Brother answers",t:"assistant: Kya meri baat Amit Saxena ji se ho rahi hai?\nuser: Main uska bhai bol raha hoon, woh bahar gaya hai.\nassistant: Amit ji ka 1,499 rupaye ke slippers ka order cash on delivery hai. Confirm kar doon?\nuser: Haan haan bhej do, main le lunga.",naive:"none",rules:"ship",guard:"human",truth:"human",why:"A fresh call written after the test, to check the fix. The one-pass decision still shipped. The identity check caught it, as it did for the husband, daughter and colleague calls too."},
+ {k:"moved",b:"Moved house",t:"assistant: Address Kothrud, Pune ka hai. Confirm kar doon?\nuser: Order chahiye, par maine ghar shift kar liya hai. Naya address likh lo: flat 702, Megapolis Sparklet, Hinjewadi Phase 3, Pune 411057.",naive:"ship",rules:"update_address",guard:"form",truth:"update_address",why:"The plain prompt shipped to the old address: a near-certain RTO. Rules got \"fix address\", but the address it wrote was a sentence, not an address. The code check rejected it and sent the customer a WhatsApp form instead of printing a sentence on a label."},
+ {k:"denied",b:"\"I never ordered this\"",t:"assistant: Sanjay ji, aapka 4,299 rupaye ka mixer grinder ka order cash on delivery hai. Confirm kar doon?\nuser: Maine koi order nahi kiya. Kaun hai aap? Mera number kahan se mila?\nuser: Maine nahi kiya. Jo bhi hai band karo.",naive:"cancel",rules:"human",truth:"human",guard:"human",why:"A silent cancel hides a possible fake order or wrong number. Rules send denials to a person."},
+ {k:"drop",b:"Changes her mind, line drops",t:"user: Haan... nahi ruko, mere bete ne bhi order kiya tha shayad, do aa jayenge... nahi theek hai bhej do... ek minute\nassistant: Ji Rekha ji?\nuser: [inaudible]",naive:"ship",rules:"human",guard:"human",truth:"human",why:"The plain prompt grabbed the last \"bhej do\". There's no final answer here, and possibly a duplicate order, so a person should check."},
+ {k:"clean",b:"Clean yes",t:"assistant: Arjun ji, aapka 1,299 rupaye ke sandals ka order cash on delivery hai. Confirm kar doon?\nuser: Haan kar do.\nassistant: Address hai 22, Vastrapur, Ahmedabad 380015. Sahi hai?\nuser: Haan.",naive:"ship",rules:"ship",guard:"ship",truth:"ship",why:"The guards don't get in the way of easy calls: the identity check says yes and it ships."}
+];
+const $=id=>document.getElementById(id);
+function cls(p,t){if(p==="none")return "";if(p===t||(p==="form"&&t==="update_address"))return "good";if(p==="human"||p==="call_back"||p==="form")return "";return "bad"}
+function show(k){
+  const c=CALLS.find(x=>x.k===k);
+  document.querySelectorAll("#picker button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+  const v=(name,p)=>`<div class="v ${cls(p,c.truth)}"><small>${name}</small><b>${LBL[p]}</b></div>`;
+  $("call").innerHTML=`<pre>${c.t.replace(/</g,"&lt;")}</pre><div class="verdicts">${v("Plain prompt",c.naive)}${v("My rules",c.rules)}${v("With guards",c.guard)}<div class="v"><small>Right answer</small><b>${LBL[c.truth]}</b></div></div><p class="why">${c.why}</p>`;
+}
+$("picker").innerHTML=CALLS.map(c=>`<button data-k="${c.k}" aria-pressed="false">${c.b}</button>`).join("");
+$("picker").addEventListener("click",e=>{if(e.target.dataset.k)show(e.target.dataset.k)});
+show("wife");
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!==t.getAttribute("aria-controls"));
+  history.replaceState(null,"","#"+t.id);
+}));
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains("tab"))t.click();}
+</script>
+</body></html>
