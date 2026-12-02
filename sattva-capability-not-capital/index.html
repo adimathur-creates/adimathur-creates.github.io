@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capability, not just capital: a CSR proposal for a Bengaluru GCC · Aditya Mathur</title>
+<meta name="description" content="A proposal of the kind an Analyst helps write: a Bengaluru GCC wants measurable impact and employee involvement from a ₹6 crore CSR budget. Landscape, options with an editable scoring model, a recommended portfolio, a results framework and a 12-week plan.">
+<style>
+:root{--ink:#16181d;--muted:#5d6472;--line:#e3e5ea;--bg:#fafaf8;--surface:#fff;--accent:#0f766e;--soft:#e8f5f3;--warn:#b45309;--warnsoft:#fdf3e4}
+@media (prefers-color-scheme:dark){:root{--ink:#e9eaee;--muted:#a3a9b6;--line:#2c3038;--bg:#121418;--surface:#1a1d23;--accent:#5eead4;--soft:#16302d;--warn:#fbbf24;--warnsoft:#2c2416}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 70px}
+.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:34px;line-height:1.15;margin:8px 0 10px}h2{font-size:23px;margin:38px 0 8px}h2 .n{color:var(--accent);margin-right:8px}h3{font-size:17px;margin:20px 0 6px}
+.lede{font-size:18px;color:var(--muted);margin:0 0 14px}
+.byline{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin-bottom:14px}.byline a{color:var(--accent)}
+.disclaimer{font-size:13.5px;color:var(--muted);border-left:3px solid var(--line);padding:6px 12px;margin:0 0 22px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}.box h2{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.box ul{margin:0;padding-left:20px}.box li{margin:6px 0}
+.ask{background:var(--soft);border-radius:14px;padding:16px 20px;font-size:18px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.stat b{font-size:22px;display:block}.stat span{font-size:12.5px;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}td.num,th.num{text-align:right;white-space:nowrap}tr.top td{background:var(--soft)}
+.note{font-size:13px;color:var(--muted)}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.sliders label{font-size:13.5px;display:block}.sliders input{width:100%}.sliders output{font-weight:600}
+.rank{display:grid;gap:8px;margin:10px 0}.bar{display:grid;grid-template-columns:230px 1fr 52px;gap:10px;align-items:center;font-size:14.5px}.track{background:var(--bg);border:1px solid var(--line);border-radius:6px;height:16px;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:4px;transition:width .25s}.bar.win{font-weight:700}
+.callout{background:var(--warnsoft);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15px}.callout b{color:var(--warn)}
+.alloc{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}.alloc div{display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden}
+.sources li{font-size:14px;margin:5px 0}.sources a{color:var(--accent)}
+@media (max-width:700px){.stats,.sliders{grid-template-columns:1fr 1fr}.bar{grid-template-columns:120px 1fr 44px}h1{font-size:28px}}
+</style></head><body><div class="wrap">
+<p class="kicker">CSR advisory · Karnataka · written for Sattva's Analyst role</p>
+<h1>Capability, not just capital</h1>
+<p class="lede">A proposal of the kind I'd help write as an Analyst. A Bengaluru GCC spends ₹6 crore a year on CSR across small grants in the city. Leadership wants two things the current portfolio can't show: outcomes it can measure, and a real role for its engineers. Here is how I'd frame the problem, compare the options, and what I'd recommend.</p>
+<div class="byline"><span>Aditya Mathur</span><span>Bengaluru</span><span>December 2026</span></div>
+<p class="disclaimer">The client is illustrative: a composite of a mid-size Bengaluru GCC, not a real company. Every number about CSR flows, need and law comes from a public source listed at the end. The option scores are my judgement, shown openly in section 4 so anyone can change the weights. Independent work, not affiliated with Sattva.</p>
+
+<div class="ask"><b>The client's question:</b> "We spend ₹6 crore a year and can't say what changed because of it. Our people want to help, but volunteering doesn't count toward our 2%. What should our next three years look like?"</div>
+
+<section class="box"><h2>The answer in one screen</h2><ul>
+<li><b>Most of the money sits where CSR is already crowded.</b> Bengaluru Urban received about ₹1,074 crore of CSR in a single year (2021-22). Raichur got about ₹59 crore and Yadgir about ₹5 crore across five years.</li>
+<li><b>The need runs the other way.</b> In Raichur, 31.7% of women aged 15-49 have 10 or more years of schooling, against 70.1% in Bengaluru. Stunting is 39.8% against 31.3%; anaemia among women is 60.4% against 35.5%.</li>
+<li><b>Recommendation: an "anchor and bridge" portfolio.</b> About 60% goes to one anchor program on girls' transition from school to work in Kalyana Karnataka (Raichur and Koppal). About 25% goes to a Bengaluru program built around employee mentoring that connects to the same girls. The rest funds partner capacity, an independent evaluation and admin, all within the CSR rules.</li>
+<li><b>The trade-off, said plainly.</b> If the board's top priority is local visibility and employee turnout, a single Bengaluru flagship scores higher. The scoring model in section 4 shows exactly where that tipping point is.</li>
+</ul></section>
+
+<div class="stats">
+<div class="stat"><b>₹3,661 cr</b><span>GCC CSR in FY25, about 9% of India's total</span></div>
+<div class="stat"><b>65%+</b><span>of GCC CSR spent in Tier-1 cities</span></div>
+<div class="stat"><b>₹59 cr</b><span>CSR to Raichur over five years</span></div>
+<div class="stat"><b>₹1,074 cr</b><span>CSR to Bengaluru Urban in 2021-22 alone</span></div>
+</div>
+
+<h2><span class="n">1</span>The situation</h2>
+<ul>
+<li><b>GCCs are now a major CSR source.</b> Sattva and India Data Insights put GCC CSR at ₹3,661 crore in FY25, growing at 20.4% a year against 15% for CSR overall, with more than 65% spent in Tier-1 cities.</li>
+<li><b>Karnataka's CSR is growing but concentrated.</b> CSR in Karnataka rose from ₹1,448 crore in 2019-20 to ₹2,255 crore in 2023-24. As a Sattva manager told Deccan Herald, companies usually invest where they operate.</li>
+<li><b>Volunteering is the GCC's real asset, but it sits outside the 2%.</b> GCC leaders surveyed by SoulAce named the non-recognition of employee volunteering towards the 2% obligation as a concern. So volunteering has to be designed on top of the funded program, not instead of it.</li>
+<li><b>The rules are moving.</b> Since May 2026, companies can deploy up to 10% of their CSR through Social Stock Exchange instruments. A Bill in Parliament would raise the CSR net-profit threshold from ₹5 crore to ₹10 crore and give 90 days, not 30, to move unspent money for ongoing projects.</li>
+</ul>
+
+<h2><span class="n">2</span>Where the money goes, and where the need is</h2>
+<div class="tablewrap"><table><thead><tr><th>Indicator (NFHS-5, 2019-20)</th><th class="num">Bengaluru</th><th class="num">Raichur</th><th class="num">Koppal</th></tr></thead><tbody>
+<tr><td>Women 15-49 who are literate</td><td class="num">87.3%</td><td class="num">54.3%</td><td class="num">59.8%</td></tr>
+<tr><td>Women 15-49 with 10+ years of schooling</td><td class="num">70.1%</td><td class="num">31.7%</td><td class="num">34.4%</td></tr>
+<tr><td>Women 20-24 married before 18</td><td class="num">14.5%</td><td class="num">21.9%</td><td class="num">27.1%</td></tr>
+<tr><td>Children under 5 who are stunted</td><td class="num">31.3%</td><td class="num">39.8%</td><td class="num">49.1%</td></tr>
+<tr><td>Women 15-49 who are anaemic</td><td class="num">35.5%</td><td class="num">60.4%</td><td class="num">54.8%</td></tr>
+<tr><td>Population below age 15</td><td class="num">20.6%</td><td class="num">29.3%</td><td class="num">28.8%</td></tr>
+</tbody></table></div>
+<p class="note">Bengaluru here is the NFHS-5 "Bangalore" district. Yadgir, also in Kalyana Karnataka and an aspirational district, received about ₹5 crore of CSR over five years; I couldn't source its NFHS-5 sheet, so it's not in the table.</p>
+<p><b>Why girls' school-to-work transition, of all the gaps:</b> the schooling gap is the widest (70.1% vs 31.7%), it sits upstream of early marriage, nutrition and income, and it is where a tech company's people add something money can't: mentoring, digital skills and job exposure. Sattva's own 2026 CSR report lists school-to-work transition among five areas where focused capital can move the needle.</p>
+
+<h2><span class="n">3</span>The options</h2>
+<div class="tablewrap"><table><thead><tr><th>Option</th><th>What it is</th><th>Strongest point</th><th>Weakest point</th></tr></thead><tbody>
+<tr><td><b>A. Keep the current grants</b></td><td>8 to 10 small grants to Bengaluru NGOs, renewed yearly</td><td>No disruption; local visibility</td><td>Nothing adds up to a measurable outcome</td></tr>
+<tr><td><b>B. One Bengaluru flagship</b></td><td>Consolidate into one city program with heavy volunteering</td><td>Employees can show up every week</td><td>Crowded district; lower need</td></tr>
+<tr><td><b>C. Kalyana Karnataka anchor + Bengaluru bridge</b></td><td>One multi-year program for girls in Raichur and Koppal; employees mentor the same cohort remotely and through visits</td><td>Highest need and additionality; volunteering is tied to the same outcome</td><td>Harder to run; fewer proven partners on the ground</td></tr>
+<tr><td><b>D. Join a collaborative</b></td><td>Pool funds with other companies on one theme, run by an orchestrator</td><td>Scale and shared learning</td><td>Less control and less visible role for employees</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">4</span>Compare them yourself</h2>
+<p>Each option is scored 1 to 5 on six criteria (scores and reasons below). Move the weights to see how the answer changes. This is how I'd run the conversation with the client's CSR committee: agree the weights first, then the answer follows.</p>
+<div class="sliders" id="sliders"></div>
+<div class="rank" id="rank"></div>
+<div class="callout" id="tip"></div>
+<div class="tablewrap"><table><thead><tr><th>Criterion</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th>Why</th></tr></thead><tbody id="scores"></tbody></table></div>
+
+<h2><span class="n">5</span>Recommendation: anchor and bridge</h2>
+<div class="alloc" aria-label="Budget split">
+<div style="width:60.5%;background:#0f766e">Anchor ₹3.63 cr</div><div style="width:25%;background:#14b8a6">Bridge ₹1.50 cr</div><div style="width:7.5%;background:#64748b">Capacity</div><div style="width:2%;background:#b45309"></div><div style="width:5%;background:#94a3b8">Admin</div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Line</th><th class="num">Per year</th><th>What it buys</th><th>Rule it respects</th></tr></thead><tbody>
+<tr><td><b>Anchor:</b> girls' school-to-work program, Raichur and Koppal</td><td class="num">₹3.63 cr</td><td>Support from class 9 to a first job or course: learning support, counselling, digital skills, placement links. A 3-year commitment, so the partner can hire and plan.</td><td>Multi-year "ongoing project", so unspent money moves to the Unspent CSR Account instead of being lost</td></tr>
+<tr><td><b>Bridge:</b> employee mentoring program</td><td class="num">₹1.50 cr</td><td>Structured mentoring, mock interviews and project work for the same cohort; some funds for a Bengaluru-side digital skills centre where employees can teach in person</td><td>The program cost counts as CSR; employee time is on top</td></tr>
+<tr><td><b>Partner capacity</b></td><td class="num">₹0.45 cr</td><td>Data systems and staff for the implementing partner, so outcomes can actually be tracked</td><td>Part of project cost</td></tr>
+<tr><td><b>Independent evaluation</b></td><td class="num">₹0.12 cr</td><td>Baseline and endline by an external evaluator</td><td>Within the cap of 2% of CSR spend or ₹50 lakh, whichever is less. Not mandatory here (average obligation under ₹10 crore), but the board asked for outcomes</td></tr>
+<tr><td><b>Admin overheads</b></td><td class="num">₹0.30 cr</td><td>Program management on the company side</td><td>Within the 5% overhead cap</td></tr>
+</tbody></table></div>
+
+<h3>How we'd know it worked</h3>
+<div class="tablewrap"><table><thead><tr><th>Level</th><th>Measure</th><th>Source</th></tr></thead><tbody>
+<tr><td>Reach</td><td>Girls enrolled from class 9, by village and caste group</td><td>Partner records, checked against school rolls</td></tr>
+<tr><td>Outcome</td><td>Class 10 pass rate and transition to class 11 or a skilling course, against similar schools not in the program</td><td>School results, UDISE+ data</td></tr>
+<tr><td>Outcome</td><td>Share in a job, apprenticeship or course 12 months after leaving school</td><td>Partner follow-up survey, independent check on a sample</td></tr>
+<tr><td>Bridge</td><td>Mentoring hours delivered and kept up over a year, not sign-ups</td><td>Volunteering platform data</td></tr>
+<tr><td>Partner health</td><td>Staff retained, data quality, cost per girl supported</td><td>Quarterly reviews</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">6</span>The first 12 weeks</h2>
+<div class="tablewrap"><table><thead><tr><th>Weeks</th><th>Work</th><th>Output for the client</th></tr></thead><tbody>
+<tr><td>1-2</td><td>Portfolio review of current grants; interviews with the CSR head, HR and 10+ employees; agree decision criteria and weights with the CSR committee</td><td>Diagnostic and agreed scoring</td></tr>
+<tr><td>3-5</td><td>District deep-dive: who else funds Raichur and Koppal and on what (to avoid duplication); government programs the anchor should plug into; field visits</td><td>District landscape brief</td></tr>
+<tr><td>6-8</td><td>Partner search: long list of 15, short list of 5 after desk diligence (registration, CSR-1, finances, track record), 2 to 3 field visits</td><td>Partner recommendation</td></tr>
+<tr><td>9-10</td><td>Program design with the partner; results framework and baseline plan; volunteering design with HR</td><td>Program design and budget</td></tr>
+<tr><td>11-12</td><td>Board note; transition plan for current grantees (no abrupt exits); 3-year roadmap</td><td>Board-ready recommendation</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">7</span>Risks and how I'd handle them</h2>
+<div class="tablewrap"><table><thead><tr><th>Risk</th><th>Mitigation</th></tr></thead><tbody>
+<tr><td>Few strong partners in Raichur and Koppal</td><td>Fund partner capacity explicitly; consider a lead partner with a local sub-partner; start in one district</td></tr>
+<tr><td>Employees drift away after the first month</td><td>Small, fixed commitments (2 hours a month) and a named cohort per team; report retention, not sign-ups</td></tr>
+<tr><td>The board wants Bengaluru visibility</td><td>The bridge keeps a visible Bengaluru presence; show the scoring model so the trade-off is a choice, not a surprise</td></tr>
+<tr><td>Current grantees lose funding suddenly</td><td>A 12-month taper and help finding other funders</td></tr>
+<tr><td>Outcomes take years to show</td><td>Report leading measures each quarter (attendance, class 10 results) while the job outcomes build up</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">8</span>What I'd check first with real data</h2>
+<ul>
+<li><b>Company-level spend by district and sector</b> in Raichur, Koppal and Yadgir (from India Data Insights), to see who is already there.</li>
+<li><b>School-level data</b> on class 10 results and girls' transition rates by block, to pick where to start.</li>
+<li><b>The client's own giving history</b>: how much of the ₹6 crore is tied up in renewals, and when each grant ends.</li>
+</ul>
+
+<h2><span class="n">9</span>Sources</h2>
+<ul class="sources">
+<li><a href="https://yourstory.com/enterprise-story/2026/10/csr-spending-by-gccs-rises-64x-over-a-decade-study">YourStory (Oct 2026): Sattva and IDI, GCC CSR ₹3,661 crore in FY25, 20.4% CAGR, over 65% in Tier-1 cities</a></li>
+<li><a href="https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fcsr-money-flows-to-power-centres-avoids-backward-regions-3753013">Deccan Herald: Karnataka CSR ₹1,448 cr to ₹2,255 cr; Bengaluru Urban ₹1,074 cr (2021-22); Raichur ₹59 cr and Yadgir ₹5 cr over five years</a></li>
+<li><a href="https://data.opencity.in/dataset/530ee93a-d24c-43df-b90b-272a067d5a4e/resource/4104925d-8122-4199-932f-fb046d607d7d/download/karnataka-nhfs.pdf">IIPS: NFHS-5 State and District Factsheets, Karnataka</a></li>
+<li><a href="https://indiacsr.in/?p=201819">India CSR: SoulAce, State of CSR in India's GCCs 2025-26 (employee volunteering and the 2% obligation)</a></li>
+<li><a href="https://www.tribuneindia.com/news/business/companies-allowed-to-deploy-up-to-10-of-csr-spend-through-social-stock-exchange-instruments/">Tribune: CSR Amendment Rules 2026, up to 10% through Social Stock Exchange instruments</a></li>
+<li><a href="https://www.cyrilshroff.com/wp-content/uploads/2026/03/Client-Alert-The-Corporate-Laws-Amendment-Bill-2026.pdf">Cyril Amarchand Mangaldas: Corporate Laws (Amendment) Bill 2026, threshold and unspent-transfer changes</a></li>
+<li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226018">PIB (Feb 2026): Rule 8 impact assessment for companies with average CSR obligation of ₹10 crore or more</a></li>
+<li><a href="https://thecsruniverse.com/articles/sattva-report-identifies-five-gaps-in-india-s-csr-funding-priorities">The CSR Universe: Sattva's 2026 report and its five focus areas, including school-to-work transition</a></li>
+</ul>
+<p class="note">Built by Aditya Mathur. Comments and corrections welcome: adityamathur2004@gmail.com</p>
+</div>
+<script>
+const CRIT=[
+ {k:"need",n:"Need in the area",w:25,s:[2,2,5,4],why:"Raichur and Koppal trail Bengaluru on every NFHS-5 measure above; a collaborative can pick a high-need theme"},
+ {k:"add",n:"Additionality (not crowded)",w:15,s:[1,2,5,4],why:"Bengaluru Urban already gets far more CSR than Kalyana Karnataka"},
+ {k:"meas",n:"Can outcomes be measured?",w:20,s:[1,3,4,4],why:"Small grants rarely add up to a measurable outcome; one multi-year program with a baseline can"},
+ {k:"emp",n:"Employee involvement",w:15,s:[3,5,3,2],why:"A city program is easiest to volunteer in; remote mentoring works but needs design; pooled funds leave little role"},
+ {k:"risk",n:"Ease of execution",w:15,s:[4,4,2,3],why:"Fewer proven partners in Raichur and Koppal; collaboratives depend on the orchestrator"},
+ {k:"vis",n:"Visibility and speed",w:10,s:[4,5,2,2],why:"Results in a district four hundred kilometres away take longer to see and to show"}];
+const OPT=["A. Keep current grants","B. One Bengaluru flagship","C. Anchor + bridge","D. Join a collaborative"];
+const $=id=>document.getElementById(id);
+$("sliders").innerHTML=CRIT.map(c=>`<label>${c.n}: <output id="o-${c.k}">${c.w}</output><input type="range" min="0" max="40" step="5" value="${c.w}" id="w-${c.k}"></label>`).join("");
+$("scores").innerHTML=CRIT.map(c=>`<tr><td>${c.n}</td>${c.s.map(x=>`<td class="num">${x}</td>`).join("")}<td>${c.why}</td></tr>`).join("");
+function draw(){
+  let tw=0;const tot=[0,0,0,0];
+  CRIT.forEach(c=>{const w=+$("w-"+c.k).value;$("o-"+c.k).textContent=w;tw+=w;c.s.forEach((x,i)=>tot[i]+=x*w)});
+  const sc=tot.map(t=>tw?t/tw:0);const best=sc.indexOf(Math.max(...sc));
+  $("rank").innerHTML=sc.map((v,i)=>`<div class="bar${i===best?" win":""}"><span>${OPT[i]}</span><div class="track"><div class="fill" style="width:${(v/5*100).toFixed(0)}%"></div></div><span>${v.toFixed(2)}</span></div>`).join("");
+  $("tip").innerHTML=best===2?"<b>With these weights, C wins.</b> Raise employee involvement and visibility to 25 each and B overtakes. That's the real choice for the committee: need and measurable outcomes, or local turnout and speed.":`<b>With these weights, ${OPT[best]} wins.</b> That's a legitimate answer if those are the committee's priorities. The proposal would then say what the company gives up on need and measurability.`;
+}
+document.querySelectorAll("#sliders input").forEach(i=>i.addEventListener("input",draw));draw();
+</script>
+</body></html>
