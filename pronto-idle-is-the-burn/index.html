@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The price of the 10-minute promise: idle Pro hours in one hub · Aditya Mathur</title>
+<meta name="description" content="Pronto pays Pros per shift, so every idle minute on shift is burn. A simulation of one micromarket hub: what each point of 10-minute on-time costs, where idle hours sit, why forecast error matters more than the roster, and what to measure in week one.">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#15151f;--ink-soft:#3b414b;--muted:#5b6170;--line:#e4e3de;--accent:#4b3fd1;--accent-soft:#eeecfc;--tag:#f0efea;--good:#1f6b45;--good-soft:#e5f3eb;--bad:#a5332a;--bad-soft:#fbeae8;--s2:#9aa0ab;--grid:#ebeae6;--money:#b9e4cd}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--surface:#171a1f;--ink:#e9ebee;--ink-soft:#c3c8d0;--muted:#9aa1ad;--line:#2a2e36;--accent:#a49cff;--accent-soft:#1f1c40;--tag:#1f232a;--good:#6fd09c;--good-soft:#142a1e;--bad:#f09186;--bad-soft:#2d1816;--s2:#5d6470;--grid:#24272d;--money:#1d3a2b}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a.src{font-size:12px;white-space:nowrap}.wrap{max-width:1000px;margin:0 auto;padding:44px 18px 80px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 14px;max-width:840px}.byline{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:18px 0 0}
+h2{font-size:24px;line-height:1.2;margin:56px 0 10px;letter-spacing:-.01em}h2 .n{color:var(--muted);font-weight:500;margin-right:8px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+.tldr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:28px 0 0}.tldr h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 14px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--tag)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.top td{background:var(--accent-soft)}.tablewrap{overflow-x:auto}.note{font-size:13px;color:var(--muted)}
+.callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h3{margin-top:0}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:12px;font-family:inherit}.chart .lab{fill:var(--ink);font-size:13px;font-weight:600}.chart .val{fill:var(--ink);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;max-width:280px;line-height:1.4;z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft);margin:6px 0 0 4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+code{font-size:13px;background:var(--tag);padding:1px 5px;border-radius:4px}.sources li{font-size:13.5px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.rep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.rep .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.rep .tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rep .tile small{display:block;font-size:12px;color:var(--muted)}.rep .tile b{font-size:20px;font-variant-numeric:tabular-nums}
+td.off,.tile.off{background:var(--bad-soft)}td.held,.tile.held{background:var(--tag);color:var(--muted)}.flag{font-size:12.5px;color:var(--muted)}.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--tag);color:var(--ink-soft);margin-left:6px}
+.issues{font-size:13.5px;margin:8px 0 0}.issues li{margin:3px 0}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+@media (max-width:760px){.rep .tiles{grid-template-columns:1fr 1fr}}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}.controls label{font-size:12.5px;color:var(--muted);display:block}.controls input,.controls select{width:100%;font:inherit;font-size:14px;margin-top:4px;accent-color:var(--accent);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}.controls output{font-weight:600;color:var(--ink)}
+td.neg{color:var(--bad);font-weight:600}td.pos{color:var(--good);font-weight:600}.assume{border-bottom:1px dotted var(--muted)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.demo label{display:block;font-size:13px;color:var(--muted);margin:6px 0 2px}.demo input,.demo select{width:100%;font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.verdict{border-radius:10px;padding:10px 12px;margin-top:8px}.verdict.ok{background:var(--good-soft)}.verdict.flag{background:var(--bad-soft)}
+@media (max-width:760px){.controls{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}}
+pre.code{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+
+.tool{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0}.tool label{font-size:13px;color:var(--muted)}.tool select{width:100%;font:inherit;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:4px}
+.out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.out div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}.out b{font-size:22px;display:block}.out span{font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.out{grid-template-columns:1fr 1fr}}</style></head><body><div class="wrap">
+<p class="kicker">Capacity and promise design · one micromarket · written for Pronto's product team</p>
+<h1>The price of the 10-minute promise</h1>
+<p class="lede">Pronto pays its Pros per shift, not per job. That's the right call for the people doing the work, and it changes the maths: every minute a Pro spends on shift waiting for an order is money spent. Anjali has said that with demand ahead of supply, forecasting and capacity are the hard part. So I built one hub in code and asked three questions. What does each point of 10-minute on-time cost? Where do the idle hours actually sit? And what breaks the plan?</p>
+<div class="byline"><span>Aditya Mathur</span><span>Bengaluru</span><span>December 2026</span><span><a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/pronto-idle-is-the-burn">Simulation, tests and SQL</a></span></div>
+<p class="disclaimer">Independent work, not affiliated with Pronto. Public facts (pay per 4-hour shift, about ₹22,000 a month for 8 hours a day, demand close to the hub, ₹200–300 orders) come from press coverage listed at the end. The hub's demand, job lengths and travel times are my assumptions, all in section 2. Read the numbers as shape and direction. Section 8 has the queries that would replace my guesses with Pronto's data.</p>
+
+<section class="tldr"><h2>What I found</h2><ul>
+<li><b>The last points of the promise are the expensive ones.</b> In a hub doing 350 orders a day, going from 85% to 90% of instant orders started within 10 minutes takes 9 more 4-hour shifts a day (about ₹102,600 a month at ₹95/hour). Pro pay per order goes from ₹113 to ₹122.</li>
+<li><b>Idle time isn't in the quiet afternoon. It's in the morning rush.</b> At 90%, 28% of paid Pro hours are spent waiting, and 52% of those idle hours fall between 06:00 and 11:00. That's the buffer you hold to be ready in 10 minutes, so moving demand into the afternoon doesn't remove it.</li>
+<li><b>The forecast matters more than the roster.</b> The 90% roster delivers 91% on a day that matches the forecast, 71% on a day 20% busier, and wastes 41% of paid hours on a day 20% quieter. With a ±15% daily miss, it averages 84%, and 32% of days fall under 80%.</li>
+<li><b>One idea I expected to work didn't.</b> Offering ₹20 off for a flexible slot (a 3-hour window for scheduled jobs, a 2-hour window at peaks) needed 112 shifts instead of 111, and Pro pay plus discount per order rose to ₹127. The flexible jobs land in hours that weren't the problem.</li>
+<li><b>What I'd do:</b> treat the on-time target as a priced decision per micromarket, fix the forecast-to-roster loop before adding Pros, and test showing the real ETA when it's over 10 minutes. That ends broken promises (6.7% of instant orders today in my model) for about 0.7% more orders lost.</li>
+</ul></section>
+
+<div class="stats">
+<div class="stat"><b>28%</b><span>of paid Pro hours idle at a 90% on-time target</span></div>
+<div class="stat"><b>+9</b><span>shifts a day to go from 85% to 90% on-time</span></div>
+<div class="stat"><b>71%</b><span>on-time when demand is 20% above forecast</span></div>
+<div class="stat"><b>52%</b><span>of idle hours fall in the 06:00–11:00 rush</span></div>
+</div>
+
+<h2><span class="n">1</span>Why idle time is the number to watch</h2>
+<ul>
+<li><b>Pay is per shift.</b> Pros are paid per 4-hour shift, around ₹22,000 a month for eight hours a day. So the hub pays for readiness, not just for jobs done.</li>
+<li><b>The category is now judged on cost per order.</b> Pronto has reportedly cut monthly burn to under $3 million at 50,000–60,000 orders a day. Urban Company reported losing ₹346 per InstaHelp order in Q1 FY27; Snabbit says its burn per job is under ₹250. Investors name more jobs per Pro per day as one of three levers.</li>
+<li><b>Idle time is also the Pro's worst hour.</b> Reporting from Bengaluru describes Pros across these apps waiting outside gates for the next order. Fewer idle hours per shift is better for the business and for the person waiting, as long as guaranteed shift pay isn't what gets cut.</li>
+</ul>
+
+<h2><span class="n">2</span>The hub I built</h2>
+<div class="tablewrap"><table><thead><tr><th>Input</th><th>Value I used</th><th>Basis</th></tr></thead><tbody>
+<tr><td>Orders a day</td><td>350 (also tested 250 and 500)</td><td>Assumption: about 50,000–60,000 orders a day spread across 150+ micromarkets</td></tr>
+<tr><td>Order mix</td><td>55% instant, 15% one-off scheduled, 30% recurring</td><td>Assumption. The app offers all three</td></tr>
+<tr><td>Job length</td><td>30 / 60 / 90 minutes (40% / 45% / 15%)</td><td>Assumption. Services are priced in these blocks</td></tr>
+<tr><td>Travel</td><td>2–3 min for 75% of homes, 4–8 min for the rest</td><td>70–80% of demand within 500 m of the hub (Pronto, 2025)</td></tr>
+<tr><td>Shifts</td><td>4-hour blocks, starting any hour 06:00–20:00</td><td>Paid per 4-hour shift (Pronto, 2025)</td></tr>
+<tr><td>Pro pay</td><td>₹95 per paid hour</td><td>About ₹22,000 / (8 hours × 30 days), rounded up</td></tr>
+<tr><td>Demand by hour</td><td>Morning peak 07:00–11:00, evening peak 17:00–20:00</td><td>Assumption: working households, pre-office and post-office</td></tr>
+</tbody></table></div>
+<p><b>How a roster gets built.</b> For each target, I estimate the Pros needed each hour with Erlang C (the standard call-centre staffing formula, here for "starts within 10 minutes"). I cover that with the fewest 4-hour shifts using a small integer program. Then I check it in a minute-by-minute simulation, add a shift where instant orders run late, and remove shifts while the target still holds. Rosters are tuned on 20 simulated days and judged on 60 different ones.</p>
+
+<h2><span class="n">3</span>What each point of the promise costs</h2>
+<div class="tablewrap"><table><thead><tr><th>Target</th><th class="num">Shifts</th><th class="num">Pay / order</th><th class="num">Idle</th><th class="num">Achieved</th><th class="num">Late vs promise</th><th class="num">Lost</th><th class="num">Lost (honest ETA)</th></tr></thead><tbody><tr><td>70%</td><td class="num">90</td><td class="num">₹102</td><td class="num">14%</td><td class="num">70%</td><td class="num">22.8%</td><td class="num">4.2%</td><td class="num">6.0%</td></tr><tr><td>75%</td><td class="num">93</td><td class="num">₹104</td><td class="num">16%</td><td class="num">75%</td><td class="num">19.4%</td><td class="num">3.0%</td><td class="num">4.8%</td></tr><tr><td>80%</td><td class="num">96</td><td class="num">₹107</td><td class="num">18%</td><td class="num">80%</td><td class="num">15.4%</td><td class="num">2.7%</td><td class="num">3.8%</td></tr><tr><td>85%</td><td class="num">102</td><td class="num">₹113</td><td class="num">22%</td><td class="num">86%</td><td class="num">10.3%</td><td class="num">2.3%</td><td class="num">3.3%</td></tr><tr class=top><td>90%</td><td class="num">111</td><td class="num">₹122</td><td class="num">28%</td><td class="num">91%</td><td class="num">6.7%</td><td class="num">1.4%</td><td class="num">2.0%</td></tr><tr><td>95%</td><td class="num">117</td><td class="num">₹128</td><td class="num">31%</td><td class="num">96%</td><td class="num">3.2%</td><td class="num">0.5%</td><td class="num">0.8%</td></tr></tbody></table></div>
+<p class="note">Hub of 350 orders a day. "On-time" means an instant order's Pro starts within 10 minutes. "Late vs promise" means the app promised 10 minutes and the Pro arrived later. "Lost" means no Pro could start within 30 minutes, or (with honest ETA) the customer saw a longer wait and didn't book. On four more sets of days, the 90% roster held 90%–91%.</p>
+
+<h2><span class="n">4</span>Where the idle hours sit</h2>
+<svg viewBox="0 0 760 250" role="img" aria-label="Busy and idle Pros on shift by hour" style="width:100%;height:auto"><rect x="34" y="187.7" width="38" height="34.3" rx="3" fill="#3b5bdb"><title>6:00 busy 9.9 Pros</title></rect><rect x="34" y="147.5" width="38" height="38.3" rx="3" fill="#f0a35e"><title>6:00 idle 11.1 Pros</title></rect><text x="53.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">6</text><rect x="79" y="131.9" width="38" height="90.1" rx="3" fill="#3b5bdb"><title>7:00 busy 26.1 Pros</title></rect><rect x="79" y="85.3" width="38" height="44.7" rx="3" fill="#f0a35e"><title>7:00 idle 12.9 Pros</title></rect><text x="98.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">7</text><rect x="124" y="100.1" width="38" height="121.9" rx="3" fill="#3b5bdb"><title>8:00 busy 35.3 Pros</title></rect><rect x="124" y="61.1" width="38" height="37.0" rx="3" fill="#f0a35e"><title>8:00 idle 10.7 Pros</title></rect><text x="143.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">8</text><rect x="169" y="94.0" width="38" height="128.0" rx="3" fill="#3b5bdb"><title>9:00 busy 37.0 Pros</title></rect><rect x="169" y="30.0" width="38" height="62.0" rx="3" fill="#f0a35e"><title>9:00 idle 18.0 Pros</title></rect><text x="188.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">9</text><rect x="214" y="111.9" width="38" height="110.1" rx="3" fill="#3b5bdb"><title>10:00 busy 31.9 Pros</title></rect><rect x="214" y="68.0" width="38" height="41.9" rx="3" fill="#f0a35e"><title>10:00 idle 12.1 Pros</title></rect><text x="233.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">10</text><rect x="259" y="138.7" width="38" height="83.3" rx="3" fill="#3b5bdb"><title>11:00 busy 24.1 Pros</title></rect><rect x="259" y="123.3" width="38" height="13.4" rx="3" fill="#f0a35e"><title>11:00 idle 3.9 Pros</title></rect><text x="278.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">11</text><rect x="304" y="159.7" width="38" height="62.3" rx="3" fill="#3b5bdb"><title>12:00 busy 18.0 Pros</title></rect><rect x="304" y="147.5" width="38" height="10.3" rx="3" fill="#f0a35e"><title>12:00 idle 3.0 Pros</title></rect><text x="323.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">12</text><rect x="349" y="175.9" width="38" height="46.1" rx="3" fill="#3b5bdb"><title>13:00 busy 13.3 Pros</title></rect><rect x="349" y="161.3" width="38" height="12.6" rx="3" fill="#f0a35e"><title>13:00 idle 3.7 Pros</title></rect><text x="368.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">13</text><rect x="394" y="183.8" width="38" height="38.2" rx="3" fill="#3b5bdb"><title>14:00 busy 11.1 Pros</title></rect><rect x="394" y="171.6" width="38" height="10.2" rx="3" fill="#f0a35e"><title>14:00 idle 3.0 Pros</title></rect><text x="413.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">14</text><rect x="439" y="185.3" width="38" height="36.7" rx="3" fill="#3b5bdb"><title>15:00 busy 10.6 Pros</title></rect><rect x="439" y="171.6" width="38" height="11.7" rx="3" fill="#f0a35e"><title>15:00 idle 3.4 Pros</title></rect><text x="458.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">15</text><rect x="484" y="177.3" width="38" height="44.7" rx="3" fill="#3b5bdb"><title>16:00 busy 12.9 Pros</title></rect><rect x="484" y="154.4" width="38" height="20.9" rx="3" fill="#f0a35e"><title>16:00 idle 6.1 Pros</title></rect><text x="503.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">16</text><rect x="529" y="162.8" width="38" height="59.2" rx="3" fill="#3b5bdb"><title>17:00 busy 17.1 Pros</title></rect><rect x="529" y="130.2" width="38" height="30.6" rx="3" fill="#f0a35e"><title>17:00 idle 8.9 Pros</title></rect><text x="548.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">17</text><rect x="574" y="146.6" width="38" height="75.4" rx="3" fill="#3b5bdb"><title>18:00 busy 21.8 Pros</title></rect><rect x="574" y="116.4" width="38" height="28.2" rx="3" fill="#f0a35e"><title>18:00 idle 8.2 Pros</title></rect><text x="593.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">18</text><rect x="619" y="145.1" width="38" height="76.9" rx="3" fill="#3b5bdb"><title>19:00 busy 22.3 Pros</title></rect><rect x="619" y="116.4" width="38" height="26.7" rx="3" fill="#f0a35e"><title>19:00 idle 7.7 Pros</title></rect><text x="638.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">19</text><rect x="664" y="160.1" width="38" height="61.9" rx="3" fill="#3b5bdb"><title>20:00 busy 17.9 Pros</title></rect><rect x="664" y="133.6" width="38" height="24.5" rx="3" fill="#f0a35e"><title>20:00 idle 7.1 Pros</title></rect><text x="683.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">20</text><rect x="709" y="190.7" width="38" height="31.3" rx="3" fill="#3b5bdb"><title>21:00 busy 9.1 Pros</title></rect><rect x="709" y="175.1" width="38" height="13.6" rx="3" fill="#f0a35e"><title>21:00 idle 4.0 Pros</title></rect><text x="728.0" y="240" font-size="11" text-anchor="middle" fill="currentColor" opacity=".7">21</text><rect x="530" y="8" width="12" height="12" rx="2" fill="#3b5bdb"/><text x="548" y="18" font-size="12" fill="currentColor">Busy (on a job or travelling)</text><rect x="530" y="28" width="12" height="12" rx="2" fill="#f0a35e"/><text x="548" y="38" font-size="12" fill="currentColor">Paid, waiting for an order</text></svg>
+<p class="note">Average Pros on shift per hour, 90% roster, 60 days. Hover a bar for the numbers.</p>
+<ul>
+<li><b>The rush holds most of the idle time.</b> At 09:00, about 18 Pros are on shift with nothing to do on an average day. They're the cushion that keeps the 10-minute promise when orders bunch up.</li>
+<li><b>Shift edges make it worse.</b> A Pro with 30 minutes left on shift can't take a 90-minute job, so the hub needs fresh shifts to start inside the rush. Overlapping shifts add paid hours.</li>
+<li><b>The afternoon is already tight.</b> That's why moving jobs there with a discount didn't help: it adds load to hours that weren't wasting money.</li>
+</ul>
+
+<h2><span class="n">5</span>What breaks the plan: the forecast</h2>
+<div class="tablewrap"><table><thead><tr><th>Roster planned for</th><th class="num">Average on-time, days ±15% off forecast</th><th class="num">Days under 80%</th><th class="num">Days under 70%</th></tr></thead><tbody>
+<tr><td>85% on-time</td><td class="num">77%</td><td class="num">37%</td><td class="num">32%</td></tr><tr><td>90% on-time</td><td class="num">84%</td><td class="num">32%</td><td class="num">18%</td></tr><tr><td>95% on-time</td><td class="num">90%</td><td class="num">18%</td><td class="num">12%</td></tr>
+</tbody></table></div>
+<p>A roster is only as good as the demand number it was built on. In a business growing as fast as Pronto, that number is wrong more often than it's right, and being short is far worse than being long. A 20% busier day drops the 90% roster to 71%. A 20% quieter day keeps on-time but leaves 41% of paid hours idle.</p>
+
+<h2><span class="n">6</span>What I'd do as the PM</h2>
+<div class="tablewrap"><table><thead><tr><th>Decision</th><th>Why</th><th>How I'd know it worked</th></tr></thead><tbody>
+<tr><td><b>Price the promise per micromarket.</b> Show ops the curve in section 3 for every hub, and set its on-time target on purpose, reviewed weekly.</td><td>The cost of the last points varies with hub size: at 90%, Pro pay per order is ₹126 in a 250-order hub and ₹114 in a 500-order hub.</td><td>Idle share and on-time reported together for each hub, every day</td></tr>
+<tr><td><b>Fix the forecast-to-roster loop before adding Pros.</b> Track forecast error per hub. Plan busy-variance hubs to the high end of the forecast. Add a same-morning top-up shift for the evening.</td><td>A ±15% miss costs more on-time than the gap between an 85% and a 90% roster</td><td>Share of days a hub misses its target, falling week on week</td></tr>
+<tr><td><b>Test honest ETA in the tail.</b> When the predicted wait is over 10 minutes, show the real number, on a slice of micromarkets.</td><td>It turns 6.7% of broken promises into choices the customer makes knowingly, at the cost of about 0.7% of orders</td><td>Booking conversion when ETA is over 10 min, complaints and refunds on late orders, repeat rate</td></tr>
+<tr><td><b>Don't fund flexible-slot discounts yet.</b></td><td>In my model they cost more than they save, because the idle time sits in the rush</td><td>Only revisit if real data shows idle time in the afternoon</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">7</span>Try another hub</h2>
+<p>Each combination is a separate roster, built and tested the same way.</p>
+<div class="tool">
+<label>Orders a day in the hub<select id="n"><option value="250">250</option><option value="350" selected>350</option><option value="500">500</option></select></label>
+<label>On-time target (instant orders within 10 min)<select id="t"><option value="80">80%</option><option value="85">85%</option><option value="90" selected>90%</option><option value="95">95%</option></select></label>
+</div>
+<div class="out"><div><b id="o-s"></b><span>4-hour shifts a day</span></div><div><b id="o-p"></b><span>Pro pay per order</span></div><div><b id="o-i"></b><span>paid hours idle</span></div><div><b id="o-b"></b><span>broken promises (or <span id="o-l"></span> lost with honest ETA)</span></div></div>
+
+<h2><span class="n">8</span>Checking it on real data, in week one</h2>
+<p>Table and column names are placeholders.</p>
+<pre class="code">-- 1. Where idle time sits: paid minutes vs busy minutes, by hub and hour
+SELECT s.hub_id, EXTRACT(HOUR FROM m.minute_ts) AS hr,
+       COUNT(*) AS paid_pro_minutes,
+       COUNT(*) FILTER (WHERE j.job_id IS NOT NULL) AS busy_pro_minutes
+FROM shift_minutes m
+JOIN shifts s ON s.shift_id = m.shift_id
+LEFT JOIN jobs j ON j.pro_id = s.pro_id AND m.minute_ts BETWEEN j.dispatched_at AND j.completed_at
+WHERE m.minute_ts &gt;= CURRENT_DATE - INTERVAL '28 days'
+GROUP BY 1, 2;
+
+-- 2. The promise curve, from real days: on-time vs Pros on shift, by hub and hour
+SELECT o.hub_id, EXTRACT(HOUR FROM o.created_at) AS hr, p.pros_on_shift,
+       AVG(CASE WHEN o.started_at - o.created_at &lt;= INTERVAL '10 minutes' THEN 1 ELSE 0 END) AS on_time
+FROM orders o
+JOIN hub_hour_staffing p ON p.hub_id = o.hub_id AND p.hour_start = DATE_TRUNC('hour', o.created_at)
+WHERE o.type = 'instant' AND o.created_at &gt;= CURRENT_DATE - INTERVAL '28 days'
+GROUP BY 1, 2, 3;
+
+-- 3. Forecast error: how often each hub is short
+SELECT f.hub_id,
+       AVG(ABS(a.orders - f.forecast_orders)::numeric / NULLIF(a.orders, 0)) AS mape,
+       AVG(CASE WHEN a.orders &gt; 1.15 * f.forecast_orders THEN 1 ELSE 0 END) AS share_days_15pct_short
+FROM demand_forecast f
+JOIN (SELECT hub_id, created_at::date AS d, COUNT(*) AS orders FROM orders GROUP BY 1, 2) a
+  ON a.hub_id = f.hub_id AND a.d = f.forecast_date
+WHERE f.forecast_date &gt;= CURRENT_DATE - INTERVAL '56 days'
+GROUP BY 1 ORDER BY share_days_15pct_short DESC;</pre>
+
+<h2><span class="n">9</span>What this doesn't show</h2>
+<ul>
+<li><b>Pronto's real hubs.</b> Hub size, the demand curve, job lengths and the on-time target are my guesses. Query 1 replaces the most important one: where idle time really sits.</li>
+<li><b>Pronto's current roster method.</b> Pronto almost certainly shapes shifts to demand already. The point here isn't that rosters should follow demand. It's the price of each point of on-time, and how much forecast error costs.</li>
+<li><b>Full unit economics.</b> I only count Pro pay on shift. Discounts, acquisition, training, hubs and support aren't in it.</li>
+<li><b>Behaviour.</b> How customers react to a longer shown ETA is a guess (85% still book at 15 minutes, 50% at 30). Only a test can measure it.</li>
+<li><b>Pros' choices.</b> I treat shifts as filled. In reality supply is the constraint, and shift design affects who joins and stays.</li>
+</ul>
+
+<h2><span class="n">10</span>Sources</h2>
+<ul class="sources">
+<li><a href="https://techcrunch.com/2025/05/15/bain-bets-on-indian-domestic-work-startup-pronto-even-as-rivals-face-criticism">TechCrunch (May 2025): paid per 4-hour shift; about ₹22,000 a month for 8 hours a day; 70–80% of demand within 500 m of a hub</a></li>
+<li><a href="https://techcrunch.com/?p=3098556">TechCrunch (Mar 2026): 150+ micromarkets; demand ahead of onboarding</a></li>
+<li><a href="https://techcrunch.com/?p=3119821">TechCrunch (2026): forecasting and capacity management named as key challenges</a></li>
+<li><a href="https://inc42.com/features/inside-the-economics-that-may-make-or-break-instant-home-services/">Inc42: Pronto burn under $3M a month at 50,000–60,000 orders a day; InstaHelp ₹346 loss per order; Snabbit under ₹250 per job; utilisation as a lever</a></li>
+<li><a href="https://yourstory.com/2025/11/prontos-10-minute-model-redefining-domestic-help-in-urban-india">YourStory: time-based pricing, ₹200–300 average orders, paid per shift</a></li>
+<li><a href="https://www.deccanherald.com/india/karnataka/bengaluru/instant-home-service-apps-convenience-at-whose-cost-4003300">Deccan Herald: Pros waiting in the open between bookings in Bengaluru; fixed pay component per shift</a></li>
+</ul>
+<p class="note">Run it yourself: <code>python3 src/run.py &amp;&amp; python3 tests/test_sim.py &amp;&amp; python3 src/build_page.py</code> (needs numpy and scipy).</p>
+</div>
+<script>
+const G = {"250_80": {"shifts": 72, "pay": 115.1, "idle": 0.232, "on": 0.819, "broken": 0.13, "lost": 0.029, "hlost": 0.042, "margin": 24590, "hmargin": 24515}, "250_85": {"shifts": 75, "pay": 119.8, "idle": 0.261, "on": 0.848, "broken": 0.103, "lost": 0.028, "hlost": 0.04, "margin": 23531, "hmargin": 23775}, "250_90": {"shifts": 79, "pay": 125.5, "idle": 0.294, "on": 0.886, "broken": 0.075, "lost": 0.023, "hlost": 0.028, "margin": 22342, "hmargin": 22449}, "250_95": {"shifts": 89, "pay": 139.1, "idle": 0.362, "on": 0.958, "broken": 0.03, "lost": 0.007, "hlost": 0.011, "margin": 19505, "hmargin": 20180}, "350_80": {"shifts": 96, "pay": 107.1995, "idle": 0.1796, "on": 0.8007, "broken": 0.1536, "lost": 0.0272, "hlost": 0.0377}, "350_85": {"shifts": 102, "pay": 113.4494, "idle": 0.2246, "on": 0.8579, "broken": 0.1031, "lost": 0.0233, "hlost": 0.033}, "350_90": {"shifts": 111, "pay": 122.2786, "idle": 0.2791, "on": 0.9087, "broken": 0.0673, "lost": 0.0139, "hlost": 0.0204}, "350_95": {"shifts": 117, "pay": 127.728, "idle": 0.3087, "on": 0.959, "broken": 0.0324, "lost": 0.005, "hlost": 0.0081}, "500_80": {"shifts": 133, "pay": 104.0, "idle": 0.153, "on": 0.762, "broken": 0.185, "lost": 0.031, "hlost": 0.038, "margin": 55254, "hmargin": 51329}, "500_85": {"shifts": 140, "pay": 108.9, "idle": 0.191, "on": 0.808, "broken": 0.148, "lost": 0.027, "hlost": 0.032, "margin": 53156, "hmargin": 50025}, "500_90": {"shifts": 148, "pay": 113.8, "idle": 0.224, "on": 0.878, "broken": 0.097, "lost": 0.015, "hlost": 0.019, "margin": 51635, "hmargin": 49272}, "500_95": {"shifts": 159, "pay": 121.1, "idle": 0.269, "on": 0.944, "broken": 0.046, "lost": 0.006, "hlost": 0.01, "margin": 48792, "hmargin": 48630}}; const $ = id => document.getElementById(id);
+const P = x => Math.round(x * 100) + "%";
+function draw() {
+  const g = G[$("n").value + "_" + $("t").value];
+  $("o-s").textContent = g.shifts; $("o-p").textContent = "₹" + Math.round(g.pay);
+  $("o-i").textContent = P(g.idle); $("o-b").textContent = (g.broken * 100).toFixed(1) + "%";
+  $("o-l").textContent = (g.hlost * 100).toFixed(1) + "%";
+}
+["n", "t"].forEach(id => $(id).addEventListener("change", draw)); draw();
+</script>
+</body></html>
