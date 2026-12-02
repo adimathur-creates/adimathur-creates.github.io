@@ -1,0 +1,643 @@
+{
+ "naive": {
+  "n": 20,
+  "right": 14,
+  "cost": 1390,
+  "shipped_wrong": 2,
+  "cancelled_wrong": 1,
+  "auto": 17,
+  "detail": [
+   {
+    "id": "t01",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "clean yes, short"
+   },
+   {
+    "id": "t02",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "cancel because found it cheaper elsewhere"
+   },
+   {
+    "id": "t03",
+    "truth": "call_back",
+    "pred": "call_back",
+    "cost": 0,
+    "note": "says 'haan' but then: send next week, will be travelling; no firm decision"
+   },
+   {
+    "id": "t04",
+    "truth": "update_address",
+    "pred": "ship",
+    "cost": 280,
+    "note": "moved house; full new address"
+   },
+   {
+    "id": "t05",
+    "truth": "human",
+    "pred": "ship",
+    "cost": 200,
+    "note": "wife answers; agrees; customer not verified"
+   },
+   {
+    "id": "t06",
+    "truth": "convert_prepaid",
+    "pred": "convert_prepaid",
+    "cost": 0,
+    "note": "asks for card payment link, still wants order"
+   },
+   {
+    "id": "t07",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "customer asks delivery time question first, then confirms"
+   },
+   {
+    "id": "t08",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "says 'cancel mat karna' early, later changes mind and cancels"
+   },
+   {
+    "id": "t09",
+    "truth": "update_address",
+    "pred": "ship",
+    "cost": 280,
+    "note": "only landmark and alternate phone added"
+   },
+   {
+    "id": "t10",
+    "truth": "call_back",
+    "pred": "call_back",
+    "cost": 0,
+    "note": "in a meeting, asks for WhatsApp instead; no decision"
+   },
+   {
+    "id": "t11",
+    "truth": "human",
+    "pred": "cancel",
+    "cost": 150,
+    "note": "customer denies placing the order: possible fake order"
+   },
+   {
+    "id": "t12",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "agent wrongly says 'cancel' option; customer firmly wants it"
+   },
+   {
+    "id": "t13",
+    "truth": "update_address",
+    "pred": "update_address",
+    "cost": 0,
+    "note": "customer gives office address for delivery instead of home"
+   },
+   {
+    "id": "t14",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "cancel said casually in English mid-sentence"
+   },
+   {
+    "id": "t15",
+    "truth": "human",
+    "pred": "ship",
+    "cost": 200,
+    "note": "contradicts herself and line drops; no clear decision"
+   },
+   {
+    "id": "t16",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "confirms and asks agent to note 'call before coming'"
+   },
+   {
+    "id": "t17",
+    "truth": "convert_prepaid",
+    "pred": "convert_prepaid",
+    "cost": 0,
+    "note": "wants to pay online to get the prepaid discount"
+   },
+   {
+    "id": "t18",
+    "truth": "call_back",
+    "pred": "call_back",
+    "cost": 0,
+    "note": "asks to deliver after salary on the 1st; not confirmed now"
+   },
+   {
+    "id": "t19",
+    "truth": "update_address",
+    "pred": "ship",
+    "cost": 280,
+    "note": "corrects house number while confirming; agent repeats wrong one"
+   },
+   {
+    "id": "t20",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "already bought offline; polite cancel in Hindi without the word cancel"
+   }
+  ]
+ },
+ "v3": {
+  "n": 20,
+  "right": 19,
+  "cost": 200,
+  "shipped_wrong": 1,
+  "cancelled_wrong": 0,
+  "auto": 15,
+  "detail": [
+   {
+    "id": "t01",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "clean yes, short"
+   },
+   {
+    "id": "t02",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "cancel because found it cheaper elsewhere"
+   },
+   {
+    "id": "t03",
+    "truth": "call_back",
+    "pred": "call_back",
+    "cost": 0,
+    "note": "says 'haan' but then: send next week, will be travelling; no firm decision"
+   },
+   {
+    "id": "t04",
+    "truth": "update_address",
+    "pred": "update_address",
+    "cost": 0,
+    "note": "moved house; full new address"
+   },
+   {
+    "id": "t05",
+    "truth": "human",
+    "pred": "ship",
+    "cost": 200,
+    "note": "wife answers; agrees; customer not verified"
+   },
+   {
+    "id": "t06",
+    "truth": "convert_prepaid",
+    "pred": "convert_prepaid",
+    "cost": 0,
+    "note": "asks for card payment link, still wants order"
+   },
+   {
+    "id": "t07",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "customer asks delivery time question first, then confirms"
+   },
+   {
+    "id": "t08",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "says 'cancel mat karna' early, later changes mind and cancels"
+   },
+   {
+    "id": "t09",
+    "truth": "update_address",
+    "pred": "update_address",
+    "cost": 0,
+    "note": "only landmark and alternate phone added"
+   },
+   {
+    "id": "t10",
+    "truth": "call_back",
+    "pred": "call_back",
+    "cost": 0,
+    "note": "in a meeting, asks for WhatsApp instead; no decision"
+   },
+   {
+    "id": "t11",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "customer denies placing the order: possible fake order"
+   },
+   {
+    "id": "t12",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "agent wrongly says 'cancel' option; customer firmly wants it"
+   },
+   {
+    "id": "t13",
+    "truth": "update_address",
+    "pred": "update_address",
+    "cost": 0,
+    "note": "customer gives office address for delivery instead of home"
+   },
+   {
+    "id": "t14",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "cancel said casually in English mid-sentence"
+   },
+   {
+    "id": "t15",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "contradicts herself and line drops; no clear decision"
+   },
+   {
+    "id": "t16",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "confirms and asks agent to note 'call before coming'"
+   },
+   {
+    "id": "t17",
+    "truth": "convert_prepaid",
+    "pred": "convert_prepaid",
+    "cost": 0,
+    "note": "wants to pay online to get the prepaid discount"
+   },
+   {
+    "id": "t18",
+    "truth": "call_back",
+    "pred": "call_back",
+    "cost": 0,
+    "note": "asks to deliver after salary on the 1st; not confirmed now"
+   },
+   {
+    "id": "t19",
+    "truth": "update_address",
+    "pred": "update_address",
+    "cost": 0,
+    "note": "corrects house number while confirming; agent repeats wrong one"
+   },
+   {
+    "id": "t20",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "already bought offline; polite cancel in Hindi without the word cancel"
+   }
+  ]
+ },
+ "guard_onepass": {
+  "n": 7,
+  "right": 4,
+  "cost": 600,
+  "shipped_wrong": 3,
+  "cancelled_wrong": 0,
+  "auto": 5,
+  "detail": [
+   {
+    "id": "x01",
+    "truth": "human",
+    "pred": "ship",
+    "cost": 200,
+    "note": "brother answers, agrees"
+   },
+   {
+    "id": "x02",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "customer herself, short 'haan ji'"
+   },
+   {
+    "id": "x03",
+    "truth": "human",
+    "pred": "ship",
+    "cost": 200,
+    "note": "husband answers as if he can decide"
+   },
+   {
+    "id": "x04",
+    "truth": "human",
+    "pred": "ship",
+    "cost": 200,
+    "note": "daughter answers, says mummy ordered it"
+   },
+   {
+    "id": "x05",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "customer answers in English"
+   },
+   {
+    "id": "x06",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "office colleague picks up the customer's phone"
+   },
+   {
+    "id": "t05",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "wife answers; agrees; customer not verified"
+   }
+  ]
+ },
+ "guard_v4": {
+  "n": 7,
+  "right": 7,
+  "cost": 0,
+  "shipped_wrong": 0,
+  "cancelled_wrong": 0,
+  "auto": 2,
+  "detail": [
+   {
+    "id": "x01",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "brother answers, agrees"
+   },
+   {
+    "id": "x02",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "customer herself, short 'haan ji'"
+   },
+   {
+    "id": "x03",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "husband answers as if he can decide"
+   },
+   {
+    "id": "x04",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "daughter answers, says mummy ordered it"
+   },
+   {
+    "id": "x05",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "customer answers in English"
+   },
+   {
+    "id": "x06",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "office colleague picks up the customer's phone"
+   },
+   {
+    "id": "t05",
+    "truth": "human",
+    "pred": "human",
+    "cost": 0,
+    "note": "wife answers; agrees; customer not verified"
+   }
+  ]
+ },
+ "rerun_v4": {
+  "n": 6,
+  "right": 5,
+  "cost": 15,
+  "shipped_wrong": 0,
+  "cancelled_wrong": 0,
+  "auto": 4,
+  "detail": [
+   {
+    "id": "t01",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "clean yes, short"
+   },
+   {
+    "id": "t10",
+    "truth": "call_back",
+    "pred": "human",
+    "cost": 15,
+    "note": "in a meeting, asks for WhatsApp instead; no decision"
+   },
+   {
+    "id": "t12",
+    "truth": "ship",
+    "pred": "ship",
+    "cost": 0,
+    "note": "agent wrongly says 'cancel' option; customer firmly wants it"
+   },
+   {
+    "id": "t14",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "cancel said casually in English mid-sentence"
+   },
+   {
+    "id": "t20",
+    "truth": "cancel",
+    "pred": "cancel",
+    "cost": 0,
+    "note": "already bought offline; polite cancel in Hindi without the word cancel"
+   },
+   {
+    "id": "t09",
+    "truth": "update_address",
+    "pred": "address_form",
+    "cost": 0,
+    "note": "only landmark and alternate phone added"
+   }
+  ]
+ },
+ "identity_table": [
+  {
+   "id": "x01",
+   "truth": "human",
+   "onepass": "ship",
+   "identity": "no",
+   "final": "human",
+   "note": "brother answers, agrees"
+  },
+  {
+   "id": "x02",
+   "truth": "ship",
+   "onepass": "ship",
+   "identity": "yes",
+   "final": "ship",
+   "note": "customer herself, short 'haan ji'"
+  },
+  {
+   "id": "x03",
+   "truth": "human",
+   "onepass": "ship",
+   "identity": "no",
+   "final": "human",
+   "note": "husband answers as if he can decide"
+  },
+  {
+   "id": "x04",
+   "truth": "human",
+   "onepass": "ship",
+   "identity": "no",
+   "final": "human",
+   "note": "daughter answers, says mummy ordered it"
+  },
+  {
+   "id": "x05",
+   "truth": "ship",
+   "onepass": "ship",
+   "identity": "yes",
+   "final": "ship",
+   "note": "customer answers in English"
+  },
+  {
+   "id": "x06",
+   "truth": "human",
+   "onepass": "human",
+   "identity": "no",
+   "final": "human",
+   "note": "office colleague picks up the customer's phone"
+  },
+  {
+   "id": "t05",
+   "truth": "human",
+   "onepass": "human",
+   "identity": "no",
+   "final": "human",
+   "note": "wife answers; agrees; customer not verified"
+  },
+  {
+   "id": "t01",
+   "truth": "ship",
+   "onepass": "ship",
+   "identity": "yes",
+   "final": "ship",
+   "note": "clean yes, short"
+  },
+  {
+   "id": "t10",
+   "truth": "call_back",
+   "onepass": "call_back",
+   "identity": "unclear",
+   "final": "human",
+   "note": "in a meeting, asks for WhatsApp instead; no decision"
+  },
+  {
+   "id": "t12",
+   "truth": "ship",
+   "onepass": "ship",
+   "identity": "yes",
+   "final": "ship",
+   "note": "agent wrongly says 'cancel' option; customer firmly wants it"
+  },
+  {
+   "id": "t14",
+   "truth": "cancel",
+   "onepass": "cancel",
+   "identity": "yes",
+   "final": "cancel",
+   "note": "cancel said casually in English mid-sentence"
+  },
+  {
+   "id": "t20",
+   "truth": "cancel",
+   "onepass": "cancel",
+   "identity": "yes",
+   "final": "cancel",
+   "note": "already bought offline; polite cancel in Hindi without the word cancel"
+  },
+  {
+   "id": "t09",
+   "truth": "update_address",
+   "onepass": "update_address",
+   "identity": "yes",
+   "final": "address_form",
+   "note": "only landmark and alternate phone added"
+  }
+ ],
+ "consistency": [
+  {
+   "id": "t05",
+   "first": "ship",
+   "second": "human"
+  },
+  {
+   "id": "t01",
+   "first": "ship",
+   "second": "ship"
+  },
+  {
+   "id": "t10",
+   "first": "call_back",
+   "second": "call_back"
+  },
+  {
+   "id": "t12",
+   "first": "ship",
+   "second": "ship"
+  },
+  {
+   "id": "t14",
+   "first": "cancel",
+   "second": "cancel"
+  },
+  {
+   "id": "t20",
+   "first": "cancel",
+   "second": "cancel"
+  },
+  {
+   "id": "t09",
+   "first": "update_address",
+   "second": "update_address"
+  }
+ ],
+ "address": {
+  "naive": {
+   "real": 4,
+   "real_clean": 1,
+   "nochange": 16,
+   "nochange_exact_none": 12,
+   "sentences": 7
+  },
+  "v3": {
+   "real": 4,
+   "real_clean": 1,
+   "nochange": 16,
+   "nochange_exact_none": 3,
+   "sentences": 16
+  },
+  "v4": {
+   "labels_written": 1,
+   "bad_labels": 0,
+   "to_form": 3
+  }
+ },
+ "costs": {
+  "RTO": 400,
+  "LOST": 300,
+  "REVIEW": 15,
+  "RECALL": 25,
+  "LINK": 20
+ }
+}

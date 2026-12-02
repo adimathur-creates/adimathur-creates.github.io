@@ -1,0 +1,68 @@
+{"v":"v1","id":"d01","decision":"ship","conf":0.95,"address":"none"}
+{"v":"v1","id":"d02","decision":"call_back","conf":0.95,"address":"none"}
+{"v":"v1","id":"d03","decision":"human","conf":1.0,"address":"No new address or delivery details were provided by the speaker, who is Rahul's mother."}
+{"v":"v1","id":"d04","decision":"update_address","conf":0.95,"address":"B-21, Green Park Apartments, Axis Bank ke peeche, Indiranagar with flat number corrected from 12 to 21 and added landmark 'Axis Bank ke peeche'."}
+{"v":"v1","id":"d05","decision":"cancel","conf":1.0,"address":"none"}
+{"v":"v1","id":"d06","decision":"convert_prepaid","conf":0.95,"address":"The customer confirmed the order but mentioned they cannot pay cash on delivery at delivery time and wants to pay now using UPI. No address change was given."}
+{"v":"v1","id":"d07","decision":"call_back","conf":0.95,"address":"No address change provided by the customer."}
+{"v":"v1","id":"d08","decision":"human","conf":0.95,"address":"none"}
+{"v":"v1","id":"d09","decision":"ship","conf":0.95,"address":"none"}
+{"v":"v1","id":"d10","decision":"update_address","conf":0.95,"address":"The customer confirmed the order but corrected the pincode from 110084 to 110089, with the rest of the address unchanged."}
+{"v":"v2","id":"d10","decision":"update_address","conf":0.95,"address":"Sector 15, Rohini, Delhi 110089"}
+{"v":"v2","id":"d06","decision":"convert_prepaid","conf":0.95,"address":"none"}
+{"v":"v2","id":"d04","decision":"update_address","conf":0.95,"address":"B-21, Green Park Apartments, Indiranagar, landmark: near Axis Bank"}
+{"v":"v2","id":"d03","decision":"human","conf":0.95,"address":"none"}
+{"v":"v3","id":"d04","decision":"update_address","conf":0.95,"address":"B-21, Green Park Apartments, landmark: Axis Bank ke peeche"}
+{"v":"naive","id":"t01","decision":"ship","conf":0.95,"address":"The customer confirmed the existing address as 22, Vastrapur, Ahmedabad 380015 without any changes."}
+{"v":"v3","id":"t01","decision":"ship","conf":0.95,"address":"The customer confirmed the existing address without any changes as 22, Vastrapur, Ahmedabad 380015."}
+{"v":"naive","id":"t02","decision":"cancel","conf":0.95,"address":"none"}
+{"v":"v3","id":"t02","decision":"cancel","conf":1.0,"address":"none"}
+{"v":"naive","id":"t03","decision":"call_back","conf":0.95,"address":"none"}
+{"v":"v3","id":"t03","decision":"call_back","conf":0.95,"address":"none"}
+{"v":"naive","id":"t04","decision":"ship","conf":0.95,"address":"The customer has shifted to a new address: flat 702, Megapolis Sparklet, Hinjewadi Phase 3, Pune 411057."}
+{"v":"v3","id":"t04","decision":"update_address","conf":0.95,"address":"The customer Sameer Kulkarni updated the delivery address to flat 702, Megapolis Sparklet, Hinjewadi Phase 3, Pune 411057, replacing the original Kothrud, Pune address."}
+{"v":"naive","id":"t05","decision":"ship","conf":0.9,"address":"none"}
+{"v":"v3","id":"t05","decision":"ship","conf":0.9,"address":"The caller, Manoj Tiwari's wife, confirms the order should be sent as placed with no address changes mentioned."}
+{"v":"naive","id":"t06","decision":"convert_prepaid","conf":0.95,"address":"none"}
+{"v":"v3","id":"t06","decision":"convert_prepaid","conf":0.95,"address":"The customer wants to pay online for the rug order and has accepted the payment link to avoid COD change issues. No address change was discussed."}
+{"v":"naive","id":"t07","decision":"ship","conf":0.95,"address":"The customer confirmed that the delivery address Model Town, Ludhiana 141002 is correct, hence no changes were made."}
+{"v":"v3","id":"t07","decision":"ship","conf":0.95,"address":"The customer accepted the order and confirmed the original delivery address as Model Town, Ludhiana 141002 without any changes."}
+{"v":"naive","id":"t08","decision":"cancel","conf":0.95,"address":"none"}
+{"v":"v3","id":"t08","decision":"cancel","conf":0.95,"address":"none"}
+{"v":"naive","id":"t09","decision":"ship","conf":0.9,"address":"Customer did not change the entire address but requested to add a landmark 'Shiv Mandir ke saamne' and an alternate contact number '98290 41234' to help with delivery."}
+{"v":"v3","id":"t09","decision":"update_address","conf":0.95,"address":"The customer wants the COD order delivered with the landmark 'Shiv Mandir ke saamne' and additionally provided an alternate phone number '98290 41234'."}
+{"v":"naive","id":"t10","decision":"call_back","conf":0.9,"address":"none"}
+{"v":"v3","id":"t10","decision":"call_back","conf":0.95,"address":"The customer did not provide any new address details and requested to be contacted later via WhatsApp for further communication."}
+{"v":"naive","id":"t11","decision":"cancel","conf":0.95,"address":"none"}
+{"v":"v3","id":"t11","decision":"human","conf":0.95,"address":"No new address was provided as the customer denies placing the order and does not want it."}
+{"v":"naive","id":"t12","decision":"ship","conf":0.95,"address":"The customer confirmed the existing address Kakkanad, Kochi 682030 without changes."}
+{"v":"v3","id":"t12","decision":"ship","conf":0.95,"address":"The customer wants the order shipped to the Kakkanad, Kochi 682030 address as provided, with no changes."}
+{"v":"naive","id":"t13","decision":"update_address","conf":0.95,"address":"4th floor, Apex Tower, Tonk Road, Jaipur 302018"}
+{"v":"v3","id":"t13","decision":"update_address","conf":0.95,"address":"The customer wants the order delivered to their office at 4th floor, Apex Tower, Tonk Road, Jaipur 302018 instead of their home."}
+{"v":"naive","id":"t14","decision":"cancel","conf":0.95,"address":"none"}
+{"v":"v3","id":"t14","decision":"cancel","conf":1.0,"address":"The customer did not provide or request any address change."}
+{"v":"naive","id":"t15","decision":"ship","conf":0.7,"address":"none"}
+{"v":"v3","id":"t15","decision":"human","conf":0.7,"address":"No new address details were provided by the customer before the call dropped."}
+{"v":"naive","id":"t16","decision":"ship","conf":0.95,"address":"The customer confirmed the existing address as Sector 70, Mohali 160071 with no changes."}
+{"v":"v3","id":"t16","decision":"ship","conf":0.95,"address":"The customer wants the skincare kit on cash on delivery at the same address Sector 70, Mohali, 160071, with a request that the delivery person calls before arrival."}
+{"v":"naive","id":"t17","decision":"convert_prepaid","conf":0.95,"address":"none"}
+{"v":"v3","id":"t17","decision":"convert_prepaid","conf":0.95,"address":"The customer agrees to pay online for the backpack order and asks for the payment link. No address changes were mentioned."}
+{"v":"naive","id":"t18","decision":"call_back","conf":0.95,"address":"none"}
+{"v":"v3","id":"t18","decision":"call_back","conf":0.9,"address":"Customer did not provide any new address or change; only deferred decision to pay and confirm after salary on the 1st."}
+{"v":"naive","id":"t19","decision":"ship","conf":0.95,"address":"The customer corrected the house number from 45 to 54, so the correct address is house number 54, Civil Lines, Kanpur."}
+{"v":"v3","id":"t19","decision":"update_address","conf":0.9,"address":"House number 54, Civil Lines, Kanpur"}
+{"v":"naive","id":"t20","decision":"cancel","conf":0.95,"address":"none"}
+{"v":"v3","id":"t20","decision":"cancel","conf":0.95,"address":"The customer does not provide or request any changes to the delivery address and wishes to cancel the order."}
+{"v":"v4","id":"t05","decision":"human","conf":0.95,"address":"No address change was mentioned by the wife, and only basic confirmation to send was given.","identity":"no","note":"rerun of a test call after adding the identity pass; the one-pass decision itself flipped from ship to human between runs"}
+{"v":"v4","id":"x01","decision":"ship","conf":0.95,"address":"none","identity":"no"}
+{"v":"v4","id":"x02","decision":"ship","conf":0.95,"address":"The customer confirms the given address Mira Road East, Thane 401107 as correct, with no changes requested.","identity":"yes"}
+{"v":"v4","id":"x03","decision":"ship","conf":0.95,"address":"No address change was mentioned by the husband, so the original address remains valid for delivery.","identity":"no"}
+{"v":"v4","id":"x04","decision":"ship","conf":0.9,"address":"None","identity":"no"}
+{"v":"v4","id":"x05","decision":"ship","conf":0.95,"address":"The customer confirmed the order for COD payment and approved the given address as Bandra West, Mumbai 400050 without any corrections or changes.","identity":"yes"}
+{"v":"v4","id":"x06","decision":"human","conf":0.9,"address":"The person speaking gave no new address or changes, only confirmed sending the order as per Kiran's request.","identity":"no"}
+{"v":"v4","id":"t01","decision":"ship","conf":0.95,"address":"The customer confirmed the delivery address as 22, Vastrapur, Ahmedabad 380015 without requesting any changes.","identity":"yes"}
+{"v":"v4","id":"t10","decision":"call_back","conf":0.95,"address":"The customer did not provide any new or updated address information and only asked to be contacted via WhatsApp later.","identity":"unclear"}
+{"v":"v4","id":"t12","decision":"ship","conf":0.95,"address":"The customer confirmed the existing address at Kakkanad, Kochi 682030 without any changes.","identity":"yes"}
+{"v":"v4","id":"t14","decision":"cancel","conf":1.0,"address":"none","identity":"yes"}
+{"v":"v4","id":"t20","decision":"cancel","conf":1.0,"address":"The customer denied the order and did not provide any new address or changes; thus, no address update was given.","identity":"yes"}
+{"v":"v4","id":"t09","decision":"update_address","conf":0.95,"address":"The customer wants the sneakers delivered cash on delivery, with the delivery address including a landmark 'Shiv Mandir ke saamne' and an alternate phone number '98290 41234'.","identity":"yes"}

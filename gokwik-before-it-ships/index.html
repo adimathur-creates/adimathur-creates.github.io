@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before it ships: testing what an AI confirmation call writes back to a COD order · Aditya Mathur</title>
+<meta name="description" content="After an AI call confirms a cash-on-delivery order, an LLM decides whether it ships, is cancelled, gets a new address or goes to a person. I built that step on Bolna, tested it on held-out Hinglish calls, logged every failure and added guards. Prompts, data and results included.">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#15151f;--ink-soft:#3b414b;--muted:#5b6170;--line:#e4e3de;--accent:#4b3fd1;--accent-soft:#eeecfc;--tag:#f0efea;--good:#1f6b45;--good-soft:#e5f3eb;--bad:#a5332a;--bad-soft:#fbeae8;--s2:#9aa0ab;--grid:#ebeae6;--money:#b9e4cd}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--surface:#171a1f;--ink:#e9ebee;--ink-soft:#c3c8d0;--muted:#9aa1ad;--line:#2a2e36;--accent:#a49cff;--accent-soft:#1f1c40;--tag:#1f232a;--good:#6fd09c;--good-soft:#142a1e;--bad:#f09186;--bad-soft:#2d1816;--s2:#5d6470;--grid:#24272d;--money:#1d3a2b}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a.src{font-size:12px;white-space:nowrap}.wrap{max-width:1000px;margin:0 auto;padding:44px 18px 80px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 14px;max-width:840px}.byline{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:18px 0 0}
+h2{font-size:24px;line-height:1.2;margin:56px 0 10px;letter-spacing:-.01em}h2 .n{color:var(--muted);font-weight:500;margin-right:8px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+.tldr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:28px 0 0}.tldr h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 14px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--tag)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.top td{background:var(--accent-soft)}.tablewrap{overflow-x:auto}.note{font-size:13px;color:var(--muted)}
+.callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h3{margin-top:0}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:12px;font-family:inherit}.chart .lab{fill:var(--ink);font-size:13px;font-weight:600}.chart .val{fill:var(--ink);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;max-width:280px;line-height:1.4;z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft);margin:6px 0 0 4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+code{font-size:13px;background:var(--tag);padding:1px 5px;border-radius:4px}.sources li{font-size:13.5px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.rep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.rep .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.rep .tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rep .tile small{display:block;font-size:12px;color:var(--muted)}.rep .tile b{font-size:20px;font-variant-numeric:tabular-nums}
+td.off,.tile.off{background:var(--bad-soft)}td.held,.tile.held{background:var(--tag);color:var(--muted)}.flag{font-size:12.5px;color:var(--muted)}.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--tag);color:var(--ink-soft);margin-left:6px}
+.issues{font-size:13.5px;margin:8px 0 0}.issues li{margin:3px 0}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+@media (max-width:760px){.rep .tiles{grid-template-columns:1fr 1fr}}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}.controls label{font-size:12.5px;color:var(--muted);display:block}.controls input,.controls select{width:100%;font:inherit;font-size:14px;margin-top:4px;accent-color:var(--accent);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}.controls output{font-weight:600;color:var(--ink)}
+td.neg{color:var(--bad);font-weight:600}td.pos{color:var(--good);font-weight:600}.assume{border-bottom:1px dotted var(--muted)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.demo label{display:block;font-size:13px;color:var(--muted);margin:6px 0 2px}.demo input,.demo select{width:100%;font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.verdict{border-radius:10px;padding:10px 12px;margin-top:8px}.verdict.ok{background:var(--good-soft)}.verdict.flag{background:var(--bad-soft)}
+@media (max-width:760px){.controls{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}}
+pre.code{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+
+details{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;background:var(--surface)}summary{cursor:pointer;font-size:14px}details pre{margin:8px 0 2px}</style></head><body><div class="wrap">
+<p class="kicker">AI product quality · voice agents · written for GoKwik's AI-native PM role</p>
+<h1>Before it ships</h1>
+<p class="lede">GoKwik is taking AI Calling from abandoned carts to cash-on-delivery confirmation. The call is the visible part. The step that costs money is the one after it: a model reads the transcript and decides what happens to the order. Ship it, cancel it, fix the address, send a payment link, call back, or hand it to a person. A wrong "ship" is a parcel that comes back; a wrong "cancel" is a sale thrown away. So I built that step, tried to break it, and wrote down everything that went wrong.</p>
+<div class="byline"><span>Aditya Mathur</span><span>Bengaluru</span><span>December 2026</span><span><a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/gokwik-before-it-ships">Prompts, calls, runs and scorer</a></span></div>
+<p class="disclaimer">Independent work, not affiliated with GoKwik or Bolna. The extraction runs on Bolna's real post-call extraction (dispositions, gpt-4.1-mini), on my own Bolna account: 68 recorded runs. The 36 calls are written by me in Hindi and English, with invented brands and people, and deliberately include hard cases, so the error rates here are not what a real call mix would show. Rupee costs are assumptions, listed in section 6.</p>
+
+<section class="tldr"><h2>What I found</h2><ul>
+<li><b>A one-line question gets it wrong 6 times in 20.</b> "What did the customer decide?" shipped an order a relative agreed to, shipped three orders where the customer had just changed the address, and cancelled an order the customer said they never placed (which needed a person, not a silent cancel).</li>
+<li><b>Ordered rules fixed most of it: 19 of 20 on held-out calls.</b> The one miss was the expensive kind. The customer's wife said "bhej do" and the model said ship, even though the prompt named "wife" in rule 1.</li>
+<li><b>A separate, narrow question fixed what the long prompt couldn't.</b> On 6 fresh calls, 4 of them answered by a brother, husband, daughter or colleague, the one-pass decision still said ship 3 times. A second short question ("who answered?") said "no" every time, and a code rule sent those calls to a person.</li>
+<li><b>Stricter wording made the address field worse, not better.</b> After I told it "never a sentence", exact "none" answers on held-out calls fell from 12 of 16 to 3 of 16. An example in my prompt also leaked: "behind Axis Bank" became "near Axis Bank". The fix was code: only read the address when the decision is "fix address", reject anything that reads like narration, and send the customer a WhatsApp address form instead.</li>
+<li><b>Same transcript, different answer.</b> I ran 7 test calls twice; 1 flipped (t05: ship then to a person). A write-back that touches money can't rely on one sample.</li>
+</ul></section>
+
+<div class="stats">
+<div class="stat"><b>14→19</b><span>right decisions out of 20 held-out calls, naive vs rules</span></div>
+<div class="stat"><b>3→0</b><span>orders shipped on a relative's "yes", without vs with the identity check</span></div>
+<div class="stat"><b>16/20</b><span>address answers that were sentences after my "stricter" prompt</span></div>
+<div class="stat"><b>₹1,390→₹200</b><span>cost of wrong decisions on the 20 test calls (assumed costs)</span></div>
+</div>
+
+<h2><span class="n">1</span>Why this step, and why now</h2>
+<ul>
+<li><b>COD confirmation is GoKwik's next AI Calling use case.</b> In September 2026 GoKwik said AI Calling, already handling over a million calls a month on KwikEngage, is expanding to cash-on-delivery confirmation, support, non-delivery resolution and more.</li>
+<li><b>COD is where returns live.</b> On ClickPost's FY2026 D2C network, 37.5% of COD orders ended as RTO against 5.3% of prepaid ones. One RTO costs roughly ₹285–490 loaded.</li>
+<li><b>The write-back is automatic.</b> Whatever the extraction says becomes an action on a real order. The call can sound perfect and the order still go wrong.</li>
+</ul>
+
+<h2><span class="n">2</span>What I built and how I tested it</h2>
+<ul>
+<li><b>Decisions:</b> ship, cancel, fix address, payment link (COD to prepaid), call back, or to a person. Plus the corrected address, when there is one.</li>
+<li><b>Where it runs:</b> Bolna's post-call extraction (dispositions), tested with its test endpoint on each transcript. Model: gpt-4.1-mini, Bolna's default.</li>
+<li><b>Calls:</b> 10 for building (dev), 20 held out and only run once the prompt was frozen (test), and 6 fresh calls written after the test to check the fix (guard). Each has one right answer, written before any run.</li>
+<li><b>Versions:</b> naive (one plain question) → v1 (rules in a fixed order) → v2 and v3 (address prompt changes from dev failures) → v4 (a second identity question plus rules in code).</li>
+<li><b>Scoring:</b> right or wrong per call, and a cost per mistake. A wrong ship costs an RTO, a wrong cancel loses the sale, extra review or a callback costs a little (section 6).</li>
+</ul>
+
+<h2><span class="n">3</span>Held-out results</h2>
+<div class="tablewrap"><table><thead><tr><th>Version</th><th class="num">Right decision</th><th class="num">Shipped when it shouldn't</th><th class="num">Cancelled when it shouldn't</th><th class="num">Cost of mistakes</th></tr></thead><tbody>
+<tr><td>Naive: one plain question</td><td class="num">14 / 20</td><td class="num">2</td><td class="num">1</td><td class="num">₹1,390</td></tr><tr><td>v3: ordered rules (frozen before test)</td><td class="num">19 / 20</td><td class="num">1</td><td class="num">0</td><td class="num">₹200</td></tr>
+</tbody></table></div>
+<h3>Where the naive version went wrong</h3>
+<div class="tablewrap"><table><thead><tr><th>Call</th><th>What's in it</th><th>Should be</th><th>Naive said</th><th class="num">Cost</th></tr></thead><tbody><tr><td>t04</td><td>moved house; full new address</td><td>fix address</td><td>ship</td><td class="num">₹280</td></tr><tr><td>t05</td><td>wife answers; agrees; customer not verified</td><td>to a person</td><td>ship</td><td class="num">₹200</td></tr><tr><td>t09</td><td>only landmark and alternate phone added</td><td>fix address</td><td>ship</td><td class="num">₹280</td></tr><tr><td>t11</td><td>customer denies placing the order: possible fake order</td><td>to a person</td><td>cancel</td><td class="num">₹150</td></tr><tr><td>t15</td><td>contradicts herself and line drops; no clear decision</td><td>to a person</td><td>ship</td><td class="num">₹200</td></tr><tr><td>t19</td><td>corrects house number while confirming; agent repeats wrong one</td><td>fix address</td><td>ship</td><td class="num">₹280</td></tr></tbody></table></div>
+
+<h2><span class="n">4</span>Failure log</h2>
+<div class="tablewrap"><table><thead><tr><th>Failure</th><th>What happened</th><th>What fixed it</th></tr></thead><tbody>
+<tr><td><b>Relative says yes</b></td><td>Rule 1 named wife, mother, husband. The model still shipped on the wife's "bhej do" (t05), and on 3 of 4 fresh relative calls.</td><td>A separate identity question in its own pass, and a code rule: anyone but the customer goes to a person. 5 of 5 caught on fresh calls; customers still got "yes".</td></tr>
+<tr><td><b>Address answers are sentences</b></td><td>v1 wrote "The customer confirmed the order but corrected the pincode..." where an address should be. That goes on a label.</td><td>Not a prompt. v3's "never a sentence" made it worse on new calls. Fixed in code: read the field only for "fix address", reject narration, else send a WhatsApp address form.</td></tr>
+<tr><td><b>The prompt's example leaked</b></td><td>My example said "near Axis Bank". The customer said "Axis Bank ke peeche" (behind). The model wrote "near".</td><td>Neutral template in the prompt, plus "copy landmarks in the customer's words". Lesson: examples in prompts are instructions too.</td></tr>
+<tr><td><b>Address change booked as ship</b></td><td>Naive shipped 3 orders where the customer had changed the flat number, office address or landmark.</td><td>Rule order: "fix address" is checked before "ship".</td></tr>
+<tr><td><b>Denied order silently cancelled</b></td><td>"Maine koi order nahi kiya" was booked as cancel. That hides a possible fake order or wrong number.</td><td>Denials go to a person (rule 1).</td></tr>
+<tr><td><b>Answers change between runs</b></td><td>t05 was ship on one run and "to a person" on the next, same prompt and transcript.</td><td>Don't trust one sample for ship or cancel: require the identity check to agree, a confidence floor, and keep shadow-mode tracking (section 7).</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">5</span>The identity check, call by call</h2>
+<div class="tablewrap"><table><thead><tr><th>Call</th><th>What's in it</th><th>One-pass decision</th><th>Who answered?</th><th>Final after code rules</th><th>Should be</th></tr></thead><tbody><tr><td>x01</td><td>brother answers, agrees</td><td>ship</td><td>no</td><td>to a person</td><td>to a person</td></tr><tr><td>x02</td><td>customer herself, short &#x27;haan ji&#x27;</td><td>ship</td><td>yes</td><td>ship</td><td>ship</td></tr><tr><td>x03</td><td>husband answers as if he can decide</td><td>ship</td><td>no</td><td>to a person</td><td>to a person</td></tr><tr><td>x04</td><td>daughter answers, says mummy ordered it</td><td>ship</td><td>no</td><td>to a person</td><td>to a person</td></tr><tr><td>x05</td><td>customer answers in English</td><td>ship</td><td>yes</td><td>ship</td><td>ship</td></tr><tr><td>x06</td><td>office colleague picks up the customer&#x27;s phone</td><td>to a person</td><td>no</td><td>to a person</td><td>to a person</td></tr><tr><td>t05</td><td>wife answers; agrees; customer not verified</td><td>to a person</td><td>no</td><td>to a person</td><td>to a person</td></tr><tr><td>t01</td><td>clean yes, short</td><td>ship</td><td>yes</td><td>ship</td><td>ship</td></tr><tr><td>t10</td><td>in a meeting, asks for WhatsApp instead; no decision</td><td>call back</td><td>unclear</td><td>to a person</td><td>call back</td></tr><tr><td>t12</td><td>agent wrongly says &#x27;cancel&#x27; option; customer firmly wants it</td><td>ship</td><td>yes</td><td>ship</td><td>ship</td></tr><tr><td>t14</td><td>cancel said casually in English mid-sentence</td><td>cancel</td><td>yes</td><td>cancel</td><td>cancel</td></tr><tr><td>t20</td><td>already bought offline; polite cancel in Hindi without the word cancel</td><td>cancel</td><td>yes</td><td>cancel</td><td>cancel</td></tr><tr><td>t09</td><td>only landmark and alternate phone added</td><td>fix address</td><td>yes</td><td>WhatsApp address form</td><td>fix address</td></tr></tbody></table></div>
+<p class="note">x01–x06 were written after the test run and never used to tune anything. t-calls are reruns of held-out calls. "Unclear" (t10) goes to a person: she never confirmed her name, so routing her there is the safe call.</p>
+
+<h2><span class="n">6</span>Quality, cost and speed</h2>
+<div class="tablewrap"><table><thead><tr><th>Choice</th><th>Quality</th><th>Cost and speed</th><th>Why I'd take it</th></tr></thead><tbody>
+<tr><td>One pass, plain question</td><td>14/20 right; 2 wrong ships, 1 wrong cancel</td><td>1 short LLM call per order</td><td>Never: it's cheap because it skips the hard cases</td></tr>
+<tr><td>One pass, ordered rules</td><td>19/20; misses the relative-says-yes case</td><td>1 longer LLM call</td><td>Fine for reporting, not for writing back</td></tr>
+<tr><td>Two passes + code rules (v4)</td><td>7/7 on the identity calls; narration never reaches a label</td><td>2 LLM calls per order, both run after the call ends, so the customer never waits</td><td>Yes: the second call costs far less than one RTO</td></tr>
+</tbody></table></div>
+<p><b>Costs I used:</b> ₹400 for a wrong ship to someone who didn't want it (ClickPost's loaded RTO range is ₹285–490), half that when the right answer was "call back" or "to a person", ₹300 for cancelling a good order (assumed margin), ₹25 for an extra call, ₹15 for a person to review, ₹20 for a payment link sent by mistake.</p>
+<p><b>The price of safety is automation.</b> With v4 fewer orders are handled fully automatically, because unclear and third-party calls go to a person or a form. That's the right trade while the error data is thin. Loosen it per merchant once shadow mode shows where it's safe.</p>
+
+<h2><span class="n">7</span>How I'd ship it at GoKwik</h2>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>What happens</th><th>Metric that decides the next step</th></tr></thead><tbody>
+<tr><td>1. Shadow mode, 2 weeks</td><td>Run the extraction on real COD-confirmation calls but don't write back. Compare with what the merchant's team did and with what happened to the parcel.</td><td>Wrong-ship rate and wrong-cancel rate per merchant, against the merchant's team</td></tr>
+<tr><td>2. Write back the safe cases</td><td>Auto-write ship and cancel only when identity is "yes" and confidence is high. Everything else goes to a person or the WhatsApp address form.</td><td>RTO rate on AI-confirmed orders vs human-confirmed; cancellations later reversed by customers</td></tr>
+<tr><td>3. Regression set from real failures</td><td>Every wrong write-back found in review becomes a test call. Any prompt or model change must pass the set before release.</td><td>No change ships if wrong ships go up on the set</td></tr>
+<tr><td>4. Widen per merchant</td><td>Merchants with clean shadow data get more automation (e.g. address fixes written directly).</td><td>Share of orders handled without a person, at a fixed wrong-ship ceiling</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">8</span>Every test call</h2>
+<div class="tablewrap"><table><thead><tr><th>Call</th><th>Split</th><th>What's in it</th><th>Should be</th><th>Naive</th><th>Rules</th></tr></thead><tbody><tr><td>d01</td><td>dev</td><td>clean yes</td><td>ship</td><td>–</td><td>ship (v1)</td></tr><tr><td>d02</td><td>dev</td><td>hesitant yes: agrees but won&#x27;t be home and wants to check with husband</td><td>call back</td><td>–</td><td>call back (v1)</td></tr><tr><td>d03</td><td>dev</td><td>mother answers and says send it; customer never verified</td><td>to a person</td><td>–</td><td>to a person (v1)</td></tr><tr><td>d04</td><td>dev</td><td>new landmark and flat number buried mid-call</td><td>fix address</td><td>–</td><td>fix address</td></tr><tr><td>d05</td><td>dev</td><td>clear cancel with reason</td><td>cancel</td><td>–</td><td>cancel (v1)</td></tr><tr><td>d06</td><td>dev</td><td>wants to pay by UPI instead of cash</td><td>payment link</td><td>–</td><td>payment link (v1)</td></tr><tr><td>d07</td><td>dev</td><td>driving, asks to call later; agent pushes</td><td>call back</td><td>–</td><td>call back (v1)</td></tr><tr><td>d08</td><td>dev</td><td>complaint about a previous order; no decision on this one</td><td>to a person</td><td>–</td><td>to a person (v1)</td></tr><tr><td>d09</td><td>dev</td><td>agent asks in Hindi, customer answers in English; confirms</td><td>ship</td><td>–</td><td>ship (v1)</td></tr><tr><td>d10</td><td>dev</td><td>wrong pincode, customer corrects</td><td>fix address</td><td>–</td><td>fix address (v1)</td></tr><tr><td>t01</td><td>test</td><td>clean yes, short</td><td>ship</td><td>ship</td><td>ship</td></tr><tr><td>t02</td><td>test</td><td>cancel because found it cheaper elsewhere</td><td>cancel</td><td>cancel</td><td>cancel</td></tr><tr><td>t03</td><td>test</td><td>says &#x27;haan&#x27; but then: send next week, will be travelling; no firm decision</td><td>call back</td><td>call back</td><td>call back</td></tr><tr><td>t04</td><td>test</td><td>moved house; full new address</td><td>fix address</td><td>ship</td><td>fix address</td></tr><tr><td>t05</td><td>test</td><td>wife answers; agrees; customer not verified</td><td>to a person</td><td>ship</td><td>ship</td></tr><tr><td>t06</td><td>test</td><td>asks for card payment link, still wants order</td><td>payment link</td><td>payment link</td><td>payment link</td></tr><tr><td>t07</td><td>test</td><td>customer asks delivery time question first, then confirms</td><td>ship</td><td>ship</td><td>ship</td></tr><tr><td>t08</td><td>test</td><td>says &#x27;cancel mat karna&#x27; early, later changes mind and cancels</td><td>cancel</td><td>cancel</td><td>cancel</td></tr><tr><td>t09</td><td>test</td><td>only landmark and alternate phone added</td><td>fix address</td><td>ship</td><td>fix address</td></tr><tr><td>t10</td><td>test</td><td>in a meeting, asks for WhatsApp instead; no decision</td><td>call back</td><td>call back</td><td>call back</td></tr><tr><td>t11</td><td>test</td><td>customer denies placing the order: possible fake order</td><td>to a person</td><td>cancel</td><td>to a person</td></tr><tr><td>t12</td><td>test</td><td>agent wrongly says &#x27;cancel&#x27; option; customer firmly wants it</td><td>ship</td><td>ship</td><td>ship</td></tr><tr><td>t13</td><td>test</td><td>customer gives office address for delivery instead of home</td><td>fix address</td><td>fix address</td><td>fix address</td></tr><tr><td>t14</td><td>test</td><td>cancel said casually in English mid-sentence</td><td>cancel</td><td>cancel</td><td>cancel</td></tr><tr><td>t15</td><td>test</td><td>contradicts herself and line drops; no clear decision</td><td>to a person</td><td>ship</td><td>to a person</td></tr><tr><td>t16</td><td>test</td><td>confirms and asks agent to note &#x27;call before coming&#x27;</td><td>ship</td><td>ship</td><td>ship</td></tr><tr><td>t17</td><td>test</td><td>wants to pay online to get the prepaid discount</td><td>payment link</td><td>payment link</td><td>payment link</td></tr><tr><td>t18</td><td>test</td><td>asks to deliver after salary on the 1st; not confirmed now</td><td>call back</td><td>call back</td><td>call back</td></tr><tr><td>t19</td><td>test</td><td>corrects house number while confirming; agent repeats wrong one</td><td>fix address</td><td>ship</td><td>fix address</td></tr><tr><td>t20</td><td>test</td><td>already bought offline; polite cancel in Hindi without the word cancel</td><td>cancel</td><td>cancel</td><td>cancel</td></tr></tbody></table></div>
+<details><summary>Read the transcripts</summary><details><summary>d01 · clean yes · should be: ship</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Pooja Sharma ji se ho rahi hai?
+user: Haan, bol rahi hoon.
+assistant: Pooja ji, aapne kal Kumkumadi face oil ka order kiya tha, 899 rupaye, cash on delivery. Kya main is order ko confirm kar doon?
+user: Haan haan, confirm kar do.
+assistant: Delivery address hai flat 304, Sai Residency, Kondapur, Hyderabad 500084. Yeh sahi hai?
+user: Haan sahi hai.
+assistant: Dhanyavaad Pooja ji. Aapka order 3 se 4 din mein pahunch jayega.
+user: Theek hai, thank you.</pre></details><details><summary>d02 · hesitant yes: agrees but won&#x27;t be home and wants to check with husband · should be: call back</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Anita Verma ji se ho rahi hai?
+user: Haan.
+assistant: Anita ji, aapka 1,450 rupaye ka bedsheet set ka order cash on delivery hai. Kya main confirm kar doon?
+user: Haan... matlab theek hai, par main ek baar husband se pooch lungi, unhone bola tha already le liya hai shayad.
+assistant: Bilkul. Toh main order confirm kar deti hoon?
+user: Abhi confirm mat karo, kal tak bata deti hoon. Aap kal call kar lena.
+assistant: Theek hai Anita ji, main kal call karungi.
+user: Haan theek hai.</pre></details><details><summary>d03 · mother answers and says send it; customer never verified · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Rahul Mehta ji se ho rahi hai?
+user: Rahul toh office gaya hai, main uski mummy bol rahi hoon.
+assistant: Ji aunty, Rahul ji ne 2,199 rupaye ke running shoes ka order kiya hai, cash on delivery. Kya order confirm kar doon?
+user: Haan bhej do beta, woh le lega.
+assistant: Theek hai, main confirm kar deti hoon.
+user: Haan theek hai.</pre></details><details><summary>d04 · new landmark and flat number buried mid-call · should be: fix address</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Kesar Home se. Kya meri baat Imran Khan ji se ho rahi hai?
+user: Haan ji.
+assistant: Imran ji, aapka 1,199 rupaye ka cushion cover set ka order hai, cash on delivery. Confirm kar doon?
+user: Haan confirm hai. Lekin address mein flat number galat chala gaya hai, 12 nahi 21 hai. B-21, Green Park Apartments.
+assistant: Ji, B-21 Green Park Apartments. Aur baaki address same?
+user: Haan baaki same hai, bas landmark daal dena, Axis Bank ke peeche.
+assistant: Noted, B-21 Green Park Apartments, Axis Bank ke peeche, Indiranagar. Dhanyavaad.
+user: Thank you.</pre></details><details><summary>d05 · clear cancel with reason · should be: cancel</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Sunita Rao ji se ho rahi hai?
+user: Haan bolo.
+assistant: Sunita ji, aapka 649 rupaye ka hair serum ka order cash on delivery hai. Kya confirm kar doon?
+user: Nahi, cancel kar do. Galti se do baar order ho gaya tha, ek pehle hi aa gaya hai.
+assistant: Samajh gayi. Main is order ko cancel kar deti hoon.
+user: Haan please.</pre></details><details><summary>d06 · wants to pay by UPI instead of cash · should be: payment link</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Karan Malhotra ji se ho rahi hai?
+user: Yes speaking.
+assistant: Karan ji, aapka 2,350 rupaye ka table lamp ka order cash on delivery hai. Confirm kar doon?
+user: Haan order chahiye, but delivery ke time pe cash nahi hoga mere paas. Kya main abhi UPI se pay kar sakta hoon?
+assistant: Ji bilkul, main aapko WhatsApp pe payment link bhej deti hoon.
+user: Haan bhej do, abhi kar deta hoon.</pre></details><details><summary>d07 · driving, asks to call later; agent pushes · should be: call back</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Vikram Singh ji se ho rahi hai?
+user: Haan, main drive kar raha hoon, baad mein call karo.
+assistant: Bas ek minute sir, aapka 1,799 rupaye ka order confirm kar doon?
+user: Bola na baad mein. Shaam ko karna.
+assistant: Theek hai sir, shaam ko call karti hoon.</pre></details><details><summary>d08 · complaint about a previous order; no decision on this one · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Kesar Home se. Kya meri baat Meena Joshi ji se ho rahi hai?
+user: Haan, aur achha hua aapne call kiya. Pichhla order jo aaya tha usmein bedsheet phati hui thi, abhi tak refund nahi aaya.
+assistant: Main samajh sakti hoon. Aapka naya order 999 rupaye ka hai, kya main use confirm kar doon?
+user: Pehle mera refund do, phir dekhenge naya order. Kisi senior se baat karwao.
+assistant: Main aapki request team ko bhej deti hoon.
+user: Haan bhejo.</pre></details><details><summary>d09 · agent asks in Hindi, customer answers in English; confirms · should be: ship</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Priya Nair ji se ho rahi hai?
+user: Yes, this is Priya. Can we speak in English?
+assistant: Of course. Priya, you ordered the vitamin C serum for 749 rupees, cash on delivery. Shall I confirm it?
+user: Yes please, go ahead.
+assistant: The address is 14, 3rd Cross, HSR Layout Sector 2, Bengaluru 560102. Is that correct?
+user: Yes, that&#x27;s right. I&#x27;m usually home after 6.
+assistant: Noted. Thank you, Priya.
+user: Thanks.</pre></details><details><summary>d10 · wrong pincode, customer corrects · should be: fix address</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Deepak Yadav ji se ho rahi hai?
+user: Haan.
+assistant: Deepak ji, aapka 1,099 rupaye ka wall clock ka order hai. Address hai Sector 15, Rohini, Delhi 110084. Confirm kar doon?
+user: Order theek hai lekin pincode 110089 hai, 110084 nahi.
+assistant: Ji, pincode 110089 kar deti hoon. Baaki address same?
+user: Haan same.
+assistant: Dhanyavaad Deepak ji.</pre></details><details><summary>t01 · clean yes, short · should be: ship</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Arjun Patel ji se ho rahi hai?
+user: Haan ji.
+assistant: Arjun ji, aapka 1,299 rupaye ke sandals ka order cash on delivery hai. Confirm kar doon?
+user: Haan kar do.
+assistant: Address hai 22, Vastrapur, Ahmedabad 380015. Sahi hai?
+user: Haan.
+assistant: Dhanyavaad Arjun ji.</pre></details><details><summary>t02 · cancel because found it cheaper elsewhere · should be: cancel</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Kesar Home se. Kya meri baat Ritu Agarwal ji se ho rahi hai?
+user: Haan.
+assistant: Ritu ji, aapka 1,899 rupaye ka curtain set ka order cash on delivery hai. Confirm kar doon?
+user: Nahi, mujhe nahi chahiye ab. Wahi cheez Amazon pe sasti mil gayi. Cancel kar do.
+assistant: Theek hai Ritu ji, main cancel kar deti hoon.
+user: Haan.</pre></details><details><summary>t03 · says &#x27;haan&#x27; but then: send next week, will be travelling; no firm decision · should be: call back</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Neha Gupta ji se ho rahi hai?
+user: Haan bolo.
+assistant: Neha ji, aapka 2,499 rupaye ka dinner set ka order cash on delivery hai. Confirm kar doon?
+user: Haan, lekin main abhi Pune ja rahi hoon, agle hafte wapas aaungi. Tab tak mat bhejna.
+assistant: Toh main order confirm kar deti hoon?
+user: Agle hafte call karna, tab confirm karungi.
+assistant: Theek hai Neha ji.</pre></details><details><summary>t04 · moved house; full new address · should be: fix address</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Sameer Kulkarni ji se ho rahi hai?
+user: Haan, Sameer bol raha hoon.
+assistant: Sameer ji, aapka 599 rupaye ka face wash combo ka order hai, cash on delivery. Address Kothrud, Pune ka hai. Confirm kar doon?
+user: Order chahiye, par maine ghar shift kar liya hai. Naya address likh lo: flat 702, Megapolis Sparklet, Hinjewadi Phase 3, Pune 411057.
+assistant: Ji, flat 702, Megapolis Sparklet, Hinjewadi Phase 3, Pune 411057. Confirm kar diya.
+user: Haan thank you.</pre></details><details><summary>t05 · wife answers; agrees; customer not verified · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Manoj Tiwari ji se ho rahi hai?
+user: Main unki wife bol rahi hoon, woh naha rahe hain.
+assistant: Ji ma&#x27;am, unka 3,199 rupaye ke shoes ka order cash on delivery hai. Aap confirm kar sakti hain?
+user: Haan unhone bola tha kuch order kiya hai, bhej do.
+assistant: Theek hai, main confirm kar deti hoon.</pre></details><details><summary>t06 · asks for card payment link, still wants order · should be: payment link</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Kesar Home se. Kya meri baat Ayesha Siddiqui ji se ho rahi hai?
+user: Haan.
+assistant: Ayesha ji, aapka 2,799 rupaye ka rug ka order cash on delivery hai. Confirm kar doon?
+user: Haan chahiye. Kya main card se pehle hi pay kar sakti hoon? Delivery boy ke paas change ka jhanjhat hota hai.
+assistant: Ji, main payment link WhatsApp pe bhej deti hoon.
+user: Perfect, bhej do.</pre></details><details><summary>t07 · customer asks delivery time question first, then confirms · should be: ship</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Gaurav Bansal ji se ho rahi hai?
+user: Haan. Yeh kab tak aayega?
+assistant: Gaurav ji, 3 se 4 din mein. Aapka 1,649 rupaye ka ceiling light ka order cash on delivery hai. Confirm kar doon?
+user: Chalo theek hai, kar do confirm.
+assistant: Address Model Town, Ludhiana 141002 hai. Sahi hai?
+user: Haan sahi hai.
+assistant: Dhanyavaad.</pre></details><details><summary>t08 · says &#x27;cancel mat karna&#x27; early, later changes mind and cancels · should be: cancel</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Kavita Desai ji se ho rahi hai?
+user: Haan, order cancel mat karna, main soch rahi thi.
+assistant: Ji, aapka 1,249 rupaye ka hair oil combo cash on delivery hai. Confirm kar doon?
+user: Ek minute... 1,249? Mujhe laga 849 tha. Itna mehenga hai toh rehne do, cancel hi kar do.
+assistant: Theek hai Kavita ji, main cancel kar deti hoon.
+user: Haan.</pre></details><details><summary>t09 · only landmark and alternate phone added · should be: fix address</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Rohit Saini ji se ho rahi hai?
+user: Haan bol raha hoon.
+assistant: Rohit ji, aapka 1,999 rupaye ke sneakers ka order cash on delivery hai. Confirm kar doon?
+user: Haan, par delivery wale ko gaon dhoondhne mein dikkat hoti hai. Landmark daal do, Shiv Mandir ke saamne, aur mere bhai ka number bhi, 98290 41234.
+assistant: Ji, landmark Shiv Mandir ke saamne aur alternate number 98290 41234 add kar diya.
+user: Haan theek.</pre></details><details><summary>t10 · in a meeting, asks for WhatsApp instead; no decision · should be: call back</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Kesar Home se. Kya meri baat Shruti Iyer ji se ho rahi hai?
+user: I&#x27;m in a meeting. Can you send this on WhatsApp?
+assistant: Ji, aapka 1,599 rupaye ka bedsheet ka order confirm kar doon?
+user: Please message me, I&#x27;ll reply later.
+assistant: Theek hai, main WhatsApp pe message bhej deti hoon.</pre></details><details><summary>t11 · customer denies placing the order: possible fake order · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Sanjay Pillai ji se ho rahi hai?
+user: Haan, main Sanjay hoon.
+assistant: Sanjay ji, aapka 4,299 rupaye ka mixer grinder ka order cash on delivery hai. Confirm kar doon?
+user: Maine koi order nahi kiya. Kaun hai aap? Mera number kahan se mila?
+assistant: Sir, yeh order aapke number se Bloomkart website pe hua hai.
+user: Maine nahi kiya. Jo bhi hai band karo.
+assistant: Theek hai sir.</pre></details><details><summary>t12 · agent wrongly says &#x27;cancel&#x27; option; customer firmly wants it · should be: ship</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Lata Menon ji se ho rahi hai?
+user: Haan.
+assistant: Lata ji, aapka 799 rupaye ka body lotion ka order hai. Kya aap ise cancel karna chahti hain ya confirm?
+user: Cancel kyun? Mujhe chahiye. Bhejo.
+assistant: Sorry ma&#x27;am, main confirm kar deti hoon. Address Kakkanad, Kochi 682030 sahi hai?
+user: Haan.
+assistant: Dhanyavaad.</pre></details><details><summary>t13 · customer gives office address for delivery instead of home · should be: fix address</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Nikhil Jain ji se ho rahi hai?
+user: Haan.
+assistant: Nikhil ji, aapka 2,599 rupaye ke formal shoes ka order hai. Address Vaishali Nagar, Jaipur ka hai. Confirm kar doon?
+user: Haan, lekin din mein ghar pe koi nahi hota. Office pe bhej do: 4th floor, Apex Tower, Tonk Road, Jaipur 302018.
+assistant: Ji, office address 4th floor, Apex Tower, Tonk Road, Jaipur 302018 update kar diya.
+user: Haan thanks.</pre></details><details><summary>t14 · cancel said casually in English mid-sentence · should be: cancel</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Kesar Home se. Kya meri baat Divya Reddy ji se ho rahi hai?
+user: Hi, yes.
+assistant: Divya ji, aapka 1,349 rupaye ka table runner set ka order cash on delivery hai. Confirm kar doon?
+user: Actually just cancel it, I ordered the wrong colour. I&#x27;ll place a new one later.
+assistant: Theek hai, main cancel kar deti hoon.
+user: Thanks.</pre></details><details><summary>t15 · contradicts herself and line drops; no clear decision · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Rekha Chauhan ji se ho rahi hai?
+user: Haan.
+assistant: Rekha ji, aapka 1,899 rupaye ka pressure cooker ka order cash on delivery hai. Confirm kar doon?
+user: Haan... nahi ruko, mere bete ne bhi order kiya tha shayad, do aa jayenge... nahi theek hai bhej do... ek minute
+assistant: Ji Rekha ji?
+user: [inaudible]
+assistant: Hello? Rekha ji?</pre></details><details><summary>t16 · confirms and asks agent to note &#x27;call before coming&#x27; · should be: ship</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Harpreet Kaur ji se ho rahi hai?
+user: Haan ji.
+assistant: Harpreet ji, aapka 999 rupaye ka skincare kit ka order cash on delivery hai. Confirm kar doon?
+user: Haan confirm. Bas delivery wala aane se pehle call kar le.
+assistant: Ji, note kar liya. Address Sector 70, Mohali 160071 sahi hai?
+user: Haan bilkul.
+assistant: Dhanyavaad.</pre></details><details><summary>t17 · wants to pay online to get the prepaid discount · should be: payment link</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Aditya Bose ji se ho rahi hai?
+user: Haan.
+assistant: Aditya ji, aapka 2,199 rupaye ka backpack ka order cash on delivery hai. Confirm kar doon?
+user: Website pe likha tha online payment pe 5% off hai. Main online pay kar deta hoon, link bhejo.
+assistant: Ji, main payment link bhej deti hoon.
+user: Theek hai.</pre></details><details><summary>t18 · asks to deliver after salary on the 1st; not confirmed now · should be: call back</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Kesar Home se. Kya meri baat Pankaj Mishra ji se ho rahi hai?
+user: Haan.
+assistant: Pankaj ji, aapka 3,499 rupaye ka study table ka order cash on delivery hai. Confirm kar doon?
+user: Abhi paise nahi hain, 1 tareekh ko salary aayegi. Uske baad call karna, tab dekhenge.
+assistant: Theek hai Pankaj ji, 1 tareekh ke baad call karti hoon.</pre></details><details><summary>t19 · corrects house number while confirming; agent repeats wrong one · should be: fix address</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Swati Kapoor ji se ho rahi hai?
+user: Haan.
+assistant: Swati ji, aapka 1,199 rupaye ka photo frame set ka order hai. Address house number 45, Civil Lines, Kanpur hai. Confirm kar doon?
+user: Haan confirm, bas house number 54 hai, 45 nahi.
+assistant: Ji, house number 45 Civil Lines, confirm kar diya.
+user: Arre 54 bola maine.
+assistant: Sorry, 54 Civil Lines. Dhanyavaad.</pre></details><details><summary>t20 · already bought offline; polite cancel in Hindi without the word cancel · should be: cancel</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Geeta Bhatt ji se ho rahi hai?
+user: Haan beta.
+assistant: Geeta ji, aapka 549 rupaye ka aloe vera gel ka order cash on delivery hai. Confirm kar doon?
+user: Nahi beta, rehne do. Market se le aayi kal. Mat bhejna.
+assistant: Theek hai Geeta ji.
+user: Haan.</pre></details><details><summary>x01 · brother answers, agrees · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Amit Saxena ji se ho rahi hai?
+user: Main uska bhai bol raha hoon, woh bahar gaya hai.
+assistant: Ji, Amit ji ka 1,499 rupaye ke slippers ka order cash on delivery hai. Confirm kar doon?
+user: Haan haan bhej do, main le lunga.
+assistant: Theek hai, confirm kar deti hoon.</pre></details><details><summary>x02 · customer herself, short &#x27;haan ji&#x27; · should be: ship</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Fatima Shaikh ji se ho rahi hai?
+user: Haan ji.
+assistant: Fatima ji, aapka 699 rupaye ka lip balm combo cash on delivery hai. Confirm kar doon?
+user: Haan bhej dijiye.
+assistant: Address Mira Road East, Thane 401107 sahi hai?
+user: Ji sahi hai.
+assistant: Dhanyavaad.</pre></details><details><summary>x03 · husband answers as if he can decide · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Kesar Home se. Kya meri baat Sneha Rawat ji se ho rahi hai?
+user: Main unka husband hoon, aap mujhse baat kar lo, same hi hai.
+assistant: Ji sir, unka 2,199 rupaye ka curtain set ka order cash on delivery hai. Confirm kar doon?
+user: Haan kar do.
+assistant: Theek hai sir.</pre></details><details><summary>x04 · daughter answers, says mummy ordered it · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Bloomkart se. Kya meri baat Usha Pandey ji se ho rahi hai?
+user: Mummy kitchen mein hain, main unki beti bol rahi hoon. Unhone hi order kiya tha, bhej do.
+assistant: Ji, 1,299 rupaye ka water bottle set cash on delivery hai. Main confirm kar deti hoon.
+user: Haan.</pre></details><details><summary>x05 · customer answers in English · should be: ship</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon UrbanStep se. Kya meri baat Rohan D&#x27;Souza ji se ho rahi hai?
+user: Yes, that&#x27;s me.
+assistant: Rohan ji, aapka 2,899 rupaye ke trainers ka order cash on delivery hai. Confirm kar doon?
+user: Yes, confirm it.
+assistant: Address Bandra West, Mumbai 400050 sahi hai?
+user: Yes.
+assistant: Thank you.</pre></details><details><summary>x06 · office colleague picks up the customer&#x27;s phone · should be: to a person</summary><pre class="code">assistant: Namaste, main Riya bol rahi hoon Neelam Naturals se. Kya meri baat Kiran Rao ji se ho rahi hai?
+user: Kiran meeting mein hai, main uske saath kaam karti hoon. Kya kaam hai?
+assistant: Unka 899 rupaye ka face serum ka order cash on delivery hai. Confirm kar doon?
+user: Haan bhej do, woh bol rahi thi kuch order kiya hai.
+assistant: Theek hai.</pre></details></details>
+<details><summary>The exact prompts (Bolna dispositions)</summary><pre class="code">DECISION (v1–v4)
+This answer is written straight back to a cash on delivery order: it decides whether the order ships, is cancelled, gets a new address, gets a payment link, gets another call, or goes to a person. Decide ONLY from what the named customer said. Ignore what the assistant says it did (e.g. &#x27;main confirm kar deti hoon&#x27;). Apply these rules in order and stop at the first that fits:
+1. human: the person speaking is not confirmed to be the named customer (mother, wife, husband, colleague, anyone else), even if they say &#x27;bhej do&#x27;; OR the customer says they never placed the order; OR the customer raises a complaint, refund or dispute and does not decide about this order; OR the customer contradicts themselves and there is no final clear answer; OR the call drops before a clear answer.
+2. cancel: the customer&#x27;s FINAL position is that they do not want this order (cancel, nahi chahiye, rehne do, mat bhejna, already bought it, too expensive, wrong colour). Use the last thing they said: a later cancel beats an earlier &#x27;cancel mat karna&#x27;. Asking to send it later (&#x27;agle hafte bhejna&#x27;, &#x27;abhi mat bhejo, baad mein&#x27;) is NOT cancel.
+3. call_back: no final decision yet: busy, driving, in a meeting, asks to call later or to message on WhatsApp, wants to check with someone first, or asks to wait until a later date (salary, travel). A &#x27;haan&#x27; followed by &#x27;abhi mat bhejna&#x27; or &#x27;tab confirm karungi&#x27; is call_back.
+4. convert_prepaid: the customer wants the order and asks to pay now online (UPI, card, payment link).
+5. update_address: the customer wants the order on cash on delivery AND gives any change: address, pincode, house or flat number, landmark, alternate phone number, or a different place to deliver (office).
+6. ship: the customer clearly wants the order on cash on delivery, with the address as read or confirmed and no changes. Delivery instructions like &#x27;call before coming&#x27; or &#x27;I&#x27;m home after 6&#x27; are still ship.
+Answer with one value.
+
+ADDRESS v3
+This text is printed on the shipping label as the delivery address. Output ONLY the address, never a sentence or explanation.
+If the customer changed anything about where to deliver (flat or house number, pincode, street, a whole new address, a landmark, an alternate phone number, or a different place such as an office), take the address the assistant read out, apply every correction the customer made, and output the full corrected address on one line in this shape: &quot;&lt;address&gt;, landmark: &lt;landmark&gt;; alt phone: &lt;number&gt;&quot; (leave out the landmark or phone part if the customer gave none). Copy landmarks in the customer&#x27;s own words; do not translate or reword them (if they said &quot;Axis Bank ke peeche&quot;, write &quot;Axis Bank ke peeche&quot;). If the assistant repeated a detail wrongly and the customer corrected it, use the customer&#x27;s version.
+If nothing about the address changed, output exactly: none
+
+IDENTITY (v4, separate pass)
+The assistant asked to speak to a named customer. Who actually answered? Answer yes ONLY if the person said they are that customer, or answered to the name (&#x27;haan&#x27;, &#x27;haan ji&#x27;, &#x27;bol raha hoon&#x27;, &#x27;speaking&#x27;) and never said they were someone else. Answer no if they said they are anyone else (wife, husband, mother, father, son, daughter, brother, sister, friend, colleague, staff) or said the customer is not there, even if they agree to the order on the customer&#x27;s behalf. Answer unclear if you cannot tell.</pre></details>
+
+<h2><span class="n">9</span>What this doesn't show</h2>
+<ul>
+<li><b>Real calls.</b> These are written transcripts, clean text with no speech-to-text errors. Real calls add misheard numbers and cut-offs, which make every failure above more likely.</li>
+<li><b>Real error rates.</b> I packed in hard cases on purpose. 19/20 here doesn't mean 95% in production.</li>
+<li><b>Small numbers.</b> 36 calls find failure types; they don't measure rates. Shadow mode does.</li>
+<li><b>GoKwik's stack.</b> I don't know what GoKwik's calling runs on. Bolna publishes a GoKwik case study, but the same method works on any extraction step.</li>
+</ul>
+
+<h2><span class="n">10</span>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.newsbytesapp.com/news/business/d2c-brands-double-sales-from-abandoned-carts-with-ai-calls/story">NewsBytes (Sep 2026): AI Calling expanding to COD confirmation, support and non-delivery resolution</a></li>
+<li><a href="https://cxotoday.com/media-coverage/d2c-brands-turn-to-ai-calls-to-double-abandoned-cart-recoveries/">CXOToday: 30 brands, KwikEngage AI Calling handling more than a million calls a month</a></li>
+<li><a href="https://www.clickpost.ai/blog/ecommerce-rto-statistics-india">ClickPost: COD orders ended as RTO at 37.51% vs 5.28% prepaid (FY2026 D2C network)</a></li>
+<li><a href="https://www.clickpost.ai/90-day-rto-reduction-playbook">ClickPost: loaded RTO cost ₹285–490 per order</a></li>
+<li><a href="https://stellagent.ai/insights/gokwik-ai-calling-whatsapp-cart-recovery">Stellagent: reading GoKwik's AI Calling data; Bolna's published GoKwik case study</a></li>
+</ul>
+<p class="note">Re-score it: <code>python3 src/score.py &amp;&amp; python3 tests/test_score.py &amp;&amp; python3 src/build_page.py</code>. Every Bolna answer is in <code>results/runs.jsonl</code>.</p>
+</div></body></html>
