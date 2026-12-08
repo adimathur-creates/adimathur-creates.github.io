@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistakes come back: a 15-minute daily habit for JEE aspirants · Aditya Mathur</title>
+<meta name="description" content="A 0 to 1 prototype for Infinity Learn: a daily 15-minute set built from a learner's own mock-test mistakes, with a weekly goal instead of a fragile daily streak, plus the experiment to test it.">
+<style>
+:root{--ink:#1d1f24;--muted:#5d6470;--line:#e3e6ea;--bg:#fafaf8;--card:#fff;--brand:#2b4fd8;--ok:#1f8a4c;--bad:#c0392b;--warn:#b7791f;--soft:#eef2ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 60px}
+header .kicker{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:34px;line-height:1.2;margin:8px 0 10px}
+.lede{font-size:18px;color:#333;max-width:760px}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:14px 0 0}
+.hero{display:grid;grid-template-columns:360px 1fr;gap:36px;margin-top:30px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.phone{background:#111;border-radius:36px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.screen{background:#fff;border-radius:26px;min-height:620px;padding:18px 16px;position:relative;overflow:hidden}
+.topbar{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.s-title{font-size:20px;font-weight:700;margin:6px 0 2px}
+.s-sub{font-size:13px;color:var(--muted)}
+.ring-row{display:flex;gap:14px;align-items:center;margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:14px}
+.days{display:flex;gap:6px;margin-top:6px}
+.day{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;border:1px solid var(--line);color:var(--muted)}
+.day.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.day.test{background:#7c5cd6;color:#fff;border-color:#7c5cd6}
+.day.miss{background:#fde8e6;color:var(--bad);border-color:#f3c1bb}
+.day.today{outline:2px solid var(--brand);outline-offset:1px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--brand);margin-right:4px}
+.pill.red{background:#fde8e6;color:var(--bad)}.pill.green{background:#e6f4ec;color:var(--ok)}
+.btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:10px}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.small{display:inline-block;width:auto;padding:6px 10px;font-size:12px;margin:0}
+.list{margin:10px 0;padding:0;list-style:none}
+.list li{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;font-size:13px}
+.opt{display:block;width:100%;text-align:left;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:7px 0;font-size:14px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:#e6f4ec}.opt.wrong{border-color:var(--bad);background:#fde8e6}
+.explain{font-size:13px;background:#f6f7f9;border-radius:10px;padding:10px;margin-top:8px}
+.progress{height:6px;background:var(--line);border-radius:6px;margin:8px 0 12px}
+.progress>div{height:6px;background:var(--brand);border-radius:6px}
+.toggle{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+.toggle button{flex:1;padding:8px;border:0;background:#fff;font-size:12px;cursor:pointer}
+.toggle button.on{background:var(--ink);color:#fff}
+.side h3{margin:0 0 6px;font-size:16px}
+.side p{margin:0 0 12px;color:#333}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+section{margin-top:46px}
+h2{font-size:24px;margin:0 0 10px}
+h2 .n{color:var(--brand);margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.card b{display:block;margin-bottom:4px}
+footer{margin-top:50px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.tag{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">0 to 1 prototype · written for the Associate Product Manager, Innovation role at Infinity Learn</div>
+  <h1>Mistakes come back: a 15-minute daily habit built from a learner's own mock-test errors</h1>
+  <p class="lede">A JEE aspirant finishes a mock test, sees a score and a list of wrong answers, and usually never meets those questions again. This prototype turns that list into a short daily practice: each mistake comes back after 1, 3 and 7 days until the learner gets it right three times. The habit is measured by a weekly goal of 5 days out of 7, not a daily streak that breaks the first time a learner has a test or a bad day.</p>
+  <p class="note">Independent work by Aditya Mathur, December 2026. Not affiliated with Infinity Learn or Sri Chaitanya. The 10 practice questions are simple ones I wrote for the demo. Every learner insight below is a hypothesis to check with learners and data, not something I have measured.</p>
+</header>
+
+<div class="hero">
+  <div class="phone"><div class="screen" id="screen"></div></div>
+  <div class="side">
+    <div class="callout">
+      <h3>Try it</h3>
+      <p>You are Arjun, Class 12, JEE. Your last mock test was on Monday. Start today's set, get a question wrong on purpose, and see when it comes back.</p>
+      <p>Then use <b>"Skip a day"</b> on the home screen and switch between the two goal types. That switch is the experiment at the heart of this page.</p>
+    </div>
+    <div class="callout">
+      <h3>The three rules of the product</h3>
+      <p><b>1. 15 minutes, 5 questions.</b> Small enough to do on a coaching day.</p>
+      <p><b>2. Your own mistakes come back</b> after 1, 3 and 7 days. Three correct returns clears a mistake for good. A wrong answer sends it back to 1 day.</p>
+      <p><b>3. A weekly goal, not a daily streak.</b> 5 days out of 7 count as a full week. Mock test days count automatically.</p>
+    </div>
+    <div class="callout">
+      <h3>What success looks like, decided before launch</h3>
+      <p>Primary metric: share of learners who practise on 3 or more days in week 4. Details and guardrails are in section 5.</p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2><span class="n">1</span>The problem</h2>
+  <p><b>Problem statement.</b> Infinity Learn's JEE and NEET learners take mock tests regularly, but the mistakes from each test are reviewed once, if at all, and then forgotten. Meanwhile, self-study habits on learning apps tend to be built on daily streaks, which break on exactly the days these learners are busiest: school, coaching and test days. When a streak breaks, many people stop altogether. So the product has two jobs: give learners a reason to come back every day that is personal to them, and make the habit survive a missed day.</p>
+  <table>
+    <tr><th>What I believe</th><th>Why it matters</th><th>How I would check it in week 1</th></tr>
+    <tr><td>Most wrong answers in a mock test are never practised again.</td><td>The same chapter keeps costing marks in the next mock.</td><td>Learner data: how often a learner opens solutions after a mock, and repeated errors by chapter across mocks.</td></tr>
+    <tr><td>A learner's own mistakes are more motivating than a generic daily quiz.</td><td>Relevance is what makes a daily habit feel worth 15 minutes.</td><td>Talk to 10 learners: show both options, ask which they would open tomorrow.</td></tr>
+    <tr><td>Daily streaks break on test and coaching days, and learners quit after a break.</td><td>A habit product that punishes busy students loses its most serious users.</td><td>Existing streak or activity data: what happens to activity in the week after a learner misses a day.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Why each design choice</h2>
+  <div class="grid3">
+    <div class="card"><b>15 minutes, 5 questions</b>A fixed, small task is easier to start than an open-ended study session. The learner always knows when they are done.</div>
+    <div class="card"><b>Own mistakes first</b>3 of the 5 questions are the learner's own past mistakes that are due today; 2 are new questions from their weakest chapter. Progress is visible: "12 mistakes, 4 cleared".</div>
+    <div class="card"><b>1, 3, 7 days</b>Spacing the returns out means a mistake is retried just as it is being forgotten. The rule is simple enough to explain on screen and to an engineer.</div>
+    <div class="card"><b>Cleared after 3 correct returns</b>Gives every mistake a finish line. "Cleared" is a real achievement, not a badge for opening the app.</div>
+    <div class="card"><b>5 of 7 days</b>Forgiveness is built in. A learner who misses Tuesday is still on track, so a bad day does not end the habit.</div>
+    <div class="card"><b>Test days count</b>Taking a mock test is studying. Counting it respects the learner's real schedule and links the habit back to mocks.</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Where AI helps, and where it should not decide</h2>
+  <table>
+    <tr><th>Step</th><th>Who decides</th><th>Why</th></tr>
+    <tr><td>Explaining a wrong answer step by step, in English or Hinglish, by voice or text</td><td><b>AI</b> (AINA)</td><td>This is where a tutor helps most and where AINA already exists.</td></tr>
+    <tr><td>Suggesting why the learner got it wrong (concept, calculation, misread)</td><td><b>AI suggests, learner confirms</b></td><td>The learner knows whether they misread the question. Their answer shapes what comes next.</td></tr>
+    <tr><td>Picking new questions from the weakest chapter</td><td><b>Rules</b> on the academic team's tagged question bank</td><td>Predictable, easy to test, and every question is checked by faculty.</td></tr>
+    <tr><td>When a mistake comes back (1, 3, 7 days)</td><td><b>Rules</b></td><td>A schedule should be the same every time. No reason to use a model here.</td></tr>
+    <tr><td>Writing new questions</td><td><b>Not AI, in v1</b></td><td>One wrong answer key in exam prep costs trust that is very hard to win back.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">4</span>What I would build first, and what I would leave out</h2>
+  <div class="grid3">
+    <div class="card"><b>In v1</b>Daily 15 for Class 11 and 12 JEE learners who took at least one mock in the last 30 days. Uses existing mock results and the existing tagged question bank. Push notification after each mock result.</div>
+    <div class="card"><b>Not in v1</b>Leaderboards, coins and rewards, AI-written questions, NEET and school boards. Each is a separate bet that would blur what the first test tells us.</div>
+    <div class="card"><b>What engineering needs</b>Store each wrong answer with a due date, pick 5 questions a day by the rules above, and log every attempt. No new model, no new content.</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>The experiment</h2>
+  <p><b>Who:</b> Class 11 and 12 JEE learners with at least one mock in the last 30 days, randomly split into three groups for 4 weeks.</p>
+  <table>
+    <tr><th>Group</th><th>What they get</th><th>What it tells us</th></tr>
+    <tr><td>A. Control</td><td>Today's mock report, no Daily 15</td><td>The baseline</td></tr>
+    <tr><td>B. Daily streak</td><td>Daily 15 with a classic daily streak</td><td>Does the mistake loop itself create a habit?</td></tr>
+    <tr><td>C. Weekly goal</td><td>Daily 15 with the 5-of-7 weekly goal, test days counted</td><td>Does forgiveness keep the habit going after a missed day?</td></tr>
+  </table>
+  <p style="margin-top:14px"><b>Success metrics, fixed before launch</b></p>
+  <table>
+    <tr><th>Type</th><th>Metric</th></tr>
+    <tr><td>Primary</td><td>Share of learners active on 3 or more days in week 4 (a habit, not a spike)</td></tr>
+    <tr><td>Secondary</td><td>Day 7 and day 28 retention; mistakes cleared per learner; activity in the week after a missed day (B vs C); score on repeated chapters in the next mock</td></tr>
+    <tr><td>Guardrails</td><td>Mock test participation must not fall; very fast answers (guessing to keep a streak) must not rise; late-night use after 11 pm must not rise</td></tr>
+  </table>
+  <p style="margin-top:14px"><b>Size.</b> If about 30% of learners in the control group are active 3+ days in week 4, detecting a lift to 35% needs roughly 1,400 learners per group (80% power, 5% significance, rough formula: n ≈ 16 × p(1−p) ÷ d²). That is a small slice of a platform with close to a million paid subscribers.</p>
+  <p><b>Decision rules, written before the test:</b></p>
+  <ul>
+    <li><b>C beats A and B on the primary metric, guardrails hold:</b> roll out to all JEE learners, then test NEET.</li>
+    <li><b>B and C both beat A, no difference between them:</b> the mistake loop works; keep the simpler goal and test other ways to forgive a missed day.</li>
+    <li><b>Neither beats A:</b> talk to learners who stopped by day 10 before building anything else.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Go-to-market: how learners find it</h2>
+  <div class="grid3">
+    <div class="card"><b>The moment after a mock result</b>The highest-intent moment: "You got 12 wrong. Fix them in 15 minutes a day." One tap from the result screen.</div>
+    <div class="card"><b>Sri Chaitanya schools</b>Infinity Learn's advantage is its link to Sri Chaitanya's schools. A teacher seeing "mistakes cleared this week" for a class can nudge students in person, something an app-only competitor cannot do.</div>
+    <div class="card"><b>Parents, opt-in</b>A short weekly summary for parents: days practised and mistakes cleared. Learners and parents choose whether to turn it on.</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>What I don't know yet</h2>
+  <ul>
+    <li>Whether mock results are already tagged by chapter and question in a form the app can reuse. If not, that is the first engineering task.</li>
+    <li>Current day 7 and day 28 retention for JEE learners, which sets the real baseline for the test.</li>
+    <li>Whether learners would rather practise mistakes in the evening after coaching or early morning. I would ask in the first 10 conversations and check usage by hour.</li>
+  </ul>
+</section>
+
+<footer>
+  Aditya Mathur · Bengaluru · adityamathur2004@gmail.com · <a href="https://linkedin.com/in/adityaamathur">linkedin.com/in/adityaamathur</a> · <a href="https://adimathur-creates.github.io">adimathur-creates.github.io</a><br>
+  Independent prototype. Not affiliated with Infinity Learn or Sri Chaitanya. Questions are sample questions written for this demo.
+</footer>
+</div>
+
+<script>
+const Q={
+ k1:{ch:"Kinematics",q:"A body starts from rest with acceleration 2 m/s². How far does it travel in 5 s?",o:["10 m","25 m","50 m","20 m"],a:1,e:"s = ½at² = ½ × 2 × 5² = 25 m."},
+ k2:{ch:"Kinematics",q:"A ball is thrown straight up at 20 m/s (g = 10 m/s²). How long does it take to reach the top?",o:["1 s","2 s","4 s","0.5 s"],a:1,e:"At the top v = 0, so t = u/g = 20/10 = 2 s."},
+ m1:{ch:"Mole concept",q:"How many moles are there in 22 g of CO₂? (Molar mass 44 g/mol)",o:["2","0.25","0.5","1"],a:2,e:"Moles = mass / molar mass = 22 / 44 = 0.5."},
+ m2:{ch:"Mole concept",q:"How many molecules are in 1 mole of any substance?",o:["6.022 × 10²³","3.011 × 10²³","6.022 × 10²²","1"],a:0,e:"One mole contains Avogadro's number of particles: 6.022 × 10²³."},
+ c1:{ch:"Calculus",q:"What is the derivative of x³ at x = 2?",o:["8","6","12","4"],a:2,e:"d/dx x³ = 3x². At x = 2: 3 × 4 = 12."},
+ c2:{ch:"Calculus",q:"What is ∫ 2x dx from 0 to 3?",o:["6","9","3","18"],a:1,e:"∫ 2x dx = x². From 0 to 3: 9 − 0 = 9."},
+ n1:{ch:"Laws of motion",q:"A 2 kg body accelerates at 3 m/s². What is the net force on it?",o:["5 N","1.5 N","6 N","0.67 N"],a:2,e:"F = ma = 2 × 3 = 6 N."},
+ p1:{ch:"Periodic table",q:"Which element has the highest electronegativity?",o:["Oxygen","Chlorine","Nitrogen","Fluorine"],a:3,e:"Fluorine is the most electronegative element (about 4.0 on the Pauling scale)."},
+ r1:{ch:"Quadratics",q:"What is the sum of the roots of x² − 5x + 6 = 0?",o:["6","−5","5","−6"],a:2,e:"For ax² + bx + c = 0, sum of roots = −b/a = 5. (The roots are 2 and 3.)"},
+ e1:{ch:"Current electricity",q:"A 12 V supply is connected across a 4 Ω resistor. What current flows?",o:["3 A","48 A","0.33 A","8 A"],a:0,e:"I = V/R = 12/4 = 3 A."}
+};
+// Arjun's mistake log from his last mocks. due = days from today (0 = due today). streak = correct returns so far.
+const MISTAKES=[
+ {id:"k1",from:"Mock 6, Mon",due:0,ok:0,why:"Calculation"},
+ {id:"m1",from:"Mock 5, last week",due:0,ok:1,why:"Concept"},
+ {id:"c1",from:"Mock 6, Mon",due:0,ok:0,why:"Misread"},
+ {id:"n1",from:"Mock 6, Mon",due:2,ok:0,why:"Concept"},
+ {id:"r1",from:"Mock 5, last week",due:4,ok:2,why:"Calculation"},
+ {id:"p1",from:"Mock 4",due:6,ok:1,why:"Concept"}
+];
+const WEAK=["k2","e1"]; // 2 new questions from his weakest chapters
+const GAP=[1,3,7];
+let state={mode:"weekly",week:["done","done","test","today","","",""],strictStreak:9,skipped:false,i:0,set:[],answered:false,score:0,log:[],cleared:4};
+
+function el(h){document.getElementById("screen").innerHTML=h}
+function weekRow(){
+ const names=["M","T","W","T","F","S","S"];
+ return '<div class="days">'+state.week.map((d,i)=>{
+   let c="day"+(d==="done"?" done":d==="test"?" test":d==="miss"?" miss":"")+(d==="today"?" today":"");
+   return '<div class="'+c+'" title="'+(d==="test"?"Mock test day":"")+'">'+names[i]+'</div>'}).join("")+'</div>';
+}
+function weeklyCount(){return state.week.filter(d=>d==="done"||d==="test").length}
+function goalBox(){
+ if(state.mode==="weekly"){
+   const n=weeklyCount(),left=state.week.filter(d=>d===""||d==="today").length;
+   const need=Math.max(0,5-n);
+   const msg=need===0?'<span class="pill green">Week complete</span>':(need<=left?'<span class="pill green">On track</span> '+need+' more day'+(need>1?'s':'')+', '+left+' left':'<span class="pill red">Off track this week</span>');
+   return '<div class="ring-row"><div><div style="font-size:13px;font-weight:600">This week: '+n+' of 5 days</div>'+weekRow()+'<div class="tag" style="margin-top:6px">'+msg+' · purple = mock test day, counts automatically</div></div></div>';
+ }
+ const s=state.strictStreak;
+ return '<div class="ring-row"><div><div style="font-size:13px;font-weight:600">Daily streak: '+s+' day'+(s===1?'':'s')+'</div>'+weekRow()+'<div class="tag" style="margin-top:6px">'+(s===0?'<span class="pill red">Streak lost</span> Start again from day 1':'Miss a day and it resets to 0')+'</div></div></div>';
+}
+function home(){
+ const due=MISTAKES.filter(m=>m.due===0).length;
+ el('<div class="topbar"><span>Infinity Learn</span><span>Thu, 7:40 pm</span></div>'+
+ '<div class="s-title">Hi Arjun</div><div class="s-sub">Class 12 · JEE · last mock: Monday</div>'+
+ '<div class="toggle"><button id="tw" class="'+(state.mode==="weekly"?"on":"")+'">Weekly goal (5 of 7)</button><button id="td" class="'+(state.mode==="daily"?"on":"")+'">Daily streak</button></div>'+
+ goalBox()+
+ '<div class="card" style="padding:12px"><b>Today\'s 15</b><div class="s-sub">5 questions · about 15 minutes</div>'+
+ '<ul class="list" style="margin-top:8px"><li><span class="pill red">Your mistakes</span> '+due+' are due back today</li><li><span class="pill">New</span> 2 from your weakest chapters: Kinematics, Current electricity</li></ul>'+
+ '<div class="tag">Mistakes from your mocks: '+MISTAKES.length+' open · '+state.cleared+' cleared for good</div></div>'+
+ (state.doneToday?'<div class="explain"><b>Done for today.</b> Your mistakes come back on their own dates. Nothing to plan.</div><button class="btn ghost" id="rs">Reset the demo</button>':
+ '<button class="btn" id="go">Start today\'s 15</button>'+
+ '<button class="btn ghost" id="skip">'+(state.skipped?'Undo the skipped day':'Skip a day (try it)')+'</button>'));
+ if(state.doneToday){document.getElementById("rs").onclick=()=>location.reload()}
+ else{document.getElementById("go").onclick=start;document.getElementById("skip").onclick=skipDay;}
+ document.getElementById("tw").onclick=()=>{state.mode="weekly";home()};
+ document.getElementById("td").onclick=()=>{state.mode="daily";home()};
+}
+function skipDay(){
+ if(!state.skipped){state.week[3]="miss";state.week[4]="today";state.strictStreak=0;state.skipped=true}
+ else{state.week[3]="today";state.week[4]="";state.strictStreak=9;state.skipped=false}
+ home();
+}
+function start(){
+ state.set=MISTAKES.filter(m=>m.due===0).map(m=>({id:m.id,own:m})).concat(WEAK.map(id=>({id,own:null})));
+ state.i=0;state.score=0;state.log=[];ask();
+}
+function ask(){
+ const it=state.set[state.i],q=Q[it.id];state.answered=false;
+ el('<div class="topbar"><span>'+(state.i+1)+' of '+state.set.length+'</span><span>'+q.ch+'</span></div>'+
+ '<div class="progress"><div style="width:'+(state.i/state.set.length*100)+'%"></div></div>'+
+ (it.own?'<span class="pill red">Your mistake · '+it.own.from+'</span><div class="tag" style="margin:4px 0">Correct returns so far: '+it.own.ok+' of 3 · last time: '+it.own.why.toLowerCase()+' slip</div>':'<span class="pill">New · weak chapter</span>')+
+ '<div style="font-size:15px;margin:10px 0">'+q.q+'</div>'+
+ q.o.map((t,k)=>'<button class="opt" data-k="'+k+'">'+t+'</button>').join("")+'<div id="fb"></div>');
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+}
+function answer(k){
+ if(state.answered)return;state.answered=true;
+ const it=state.set[state.i],q=Q[it.id],right=k===q.a;
+ document.querySelectorAll(".opt").forEach((b,j)=>{if(j===q.a)b.classList.add("right");else if(j===k)b.classList.add("wrong")});
+ let next="",why="";
+ if(right){state.score++;
+   if(it.own){const ok=it.own.ok+1;next=ok>=3?"Cleared for good. It won't come back.":"Comes back in "+GAP[ok]+" days ("+(ok)+" of 3 correct returns).";}
+   else next="Nice. Not added to your mistakes.";
+ }else{
+   next=it.own?"Back to 1 day. It returns tomorrow (correct returns reset to 0).":"Added to your mistakes. It returns tomorrow.";
+   why='<div class="tag" style="margin-top:8px">Why did you get it wrong? AINA suggests: <b>'+(it.own?it.own.why:"Concept")+'</b>. Change it if that\'s not right: '+
+   ['Concept','Calculation','Misread'].map(w=>'<button class="btn small ghost" style="margin:2px" onclick="this.parentNode.querySelectorAll(\'button\').forEach(x=>x.style.background=\'#fff\');this.style.background=\'#eef2ff\'">'+w+'</button>').join("")+'</div>';
+ }
+ state.log.push({ch:q.ch,right,next,own:!!it.own});
+ document.getElementById("fb").innerHTML='<div class="explain"><b>'+(right?'Correct.':'Not quite.')+'</b> '+q.e+'<br><span class="tag">Ask AINA to explain this by voice, in English or Hinglish.</span></div>'+why+
+ '<div class="tag" style="margin-top:8px"><b>Next:</b> '+next+'</div><button class="btn" id="nx">'+(state.i+1<state.set.length?'Next question':'Finish')+'</button>';
+ document.getElementById("nx").onclick=()=>{state.i++;state.i<state.set.length?ask():done()};
+}
+function done(){
+ const ti=state.week.indexOf("today");if(ti>=0)state.week[ti]="done";
+ state.strictStreak=state.strictStreak+1;state.doneToday=true;
+ const newly=state.log.filter(l=>l.own&&l.right&&l.next.startsWith("Cleared")).length;state.cleared+=newly;
+ el('<div class="topbar"><span>Done</span><span>about 15 min</span></div><div class="s-title">'+state.score+' of '+state.set.length+' today</div>'+
+ '<div class="s-sub">'+(newly?newly+' mistake cleared for good · ':'')+state.cleared+' cleared in total</div>'+goalBox()+
+ '<ul class="list">'+state.log.map(l=>'<li><span class="pill '+(l.right?'green':'red')+'">'+(l.right?'Right':'Wrong')+'</span> '+l.ch+'<div class="tag">'+l.next+'</div></li>').join("")+'</ul>'+
+ '<button class="btn" id="hm">Back to home</button>');
+ document.getElementById("hm").onclick=()=>home();
+}
+function resetDay(){
+ // advance the demo by marking today done; keep state simple for replay
+ MISTAKES.forEach(m=>{if(m.due===0)m.due=-1});
+}
+home();
+</script>
+</body>
+</html>
