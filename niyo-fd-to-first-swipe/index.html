@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From FD to first swipe: a funnel teardown of Niyo's FD-backed credit card · Aditya Mathur</title>
+<meta name="description" content="A teardown of the funnel for Niyo's SBM FD-backed credit card, from FD booking to month-3 use: the problem, a metric tree, likely drop-offs, hypotheses, four experiments, a PRD and open questions for the bank partner. Public information only; every number marked as an assumption or simulated.">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#15151f;--soft:#3b414b;--muted:#5b6170;--line:#e4e3de;--accent:#0f6a5c;--accent-soft:#e3f2ef;--tag:#f0efea;--warn:#8a5a00;--warn-soft:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--surface:#171a1f;--ink:#e9ebee;--soft:#c3c8d0;--muted:#9aa1ad;--line:#2a2e36;--accent:#5fd0bb;--accent-soft:#12302a;--tag:#1f232a;--warn:#f2c46b;--warn-soft:#2e2510}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}.wrap{max-width:980px;margin:0 auto;padding:44px 18px 80px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 14px;max-width:820px}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:18px 0 0}
+h2{font-size:24px;margin:54px 0 10px}h2 .n{color:var(--muted);font-weight:500;margin-right:8px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:1px 7px;border-radius:6px;vertical-align:1px}
+.A{background:var(--warn-soft);color:var(--warn)}.P{background:var(--accent-soft);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--tag);font-weight:600}
+.tree{font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;white-space:pre}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.sim{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:170px 1fr 48px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+input[type=range]{width:100%}.bar{height:22px;background:var(--accent);border-radius:4px;margin:4px 0;color:#fff;font-size:12px;padding:2px 8px;white-space:nowrap;min-width:40px}
+@media (prefers-color-scheme:dark){.bar{color:#0b1412}}
+.small{font-size:13px;color:var(--muted)}
+</style></head><body><div class="wrap">
+
+<p class="kicker">Product teardown · Secured credit cards · Niyo</p>
+<h1>From FD to first swipe</h1>
+<p class="lede">Niyo's credit card is backed by a fixed deposit. That removes the usual credit-card problem (who do we approve?) and replaces it with a different one: a customer has to lock up money before they get anything. This page works out where that funnel most likely leaks, how I'd measure it, what I'd test first, and what I'd need to ask SBM Bank.</p>
+<p class="small">Aditya Mathur · December 2026 · <a href="https://adimathur-creates.github.io/">portfolio</a></p>
+<p class="disclaimer">Independent work, not affiliated with Niyo or SBM Bank, and not based on any Niyo internal data. Built with Claude; the product reasoning and choices are mine. Facts tagged <span class="tag P">PUBLIC</span> come from public sources listed at the end. Every number tagged <span class="tag A">ASSUMPTION</span> is my estimate, and the funnel in section 4 is <b>simulated</b>. Read the numbers as a way to rank questions, not as findings.</p>
+
+<h2><span class="n">1</span>What the product is, from public sources</h2>
+<ul>
+<li><span class="tag P">PUBLIC</span> The Niyo SBM card is a secured credit card backed by a fixed deposit with SBM Bank, aimed at people new to credit, people rebuilding a score, and frequent travellers. No credit score or income proof needed.</li>
+<li><span class="tag P">PUBLIC</span> Minimum FD is ₹5,000. Card limit is 90% of the FD (a ₹50,000 FD gives a ₹45,000 limit).</li>
+<li><span class="tag P">PUBLIC</span> No forex markup on international spends (SBM key fact statement).</li>
+<li><span class="tag P">PUBLIC</span> A 2024 upgrade added paying the card bill from the FD, breaking an FD for emergency funds while keeping the card, zero TCS, free ATM withdrawals abroad, and lounge access abroad after ₹50,000 international spend in a quarter (Niyo community post).</li>
+<li><span class="tag P">PUBLIC</span> A Mint report said Niyo's credit card was issued only to passport holders, under the Niyo Global programme. I don't know if that still holds; it matters a lot (section 8).</li>
+<li><span class="tag P">PUBLIC</span> Users on Niyo's community forum describe SBM debit cards losing international use after RBI action on SBM, and being moved to Equitas. This shows how much the partner bank can change the product under the customer.</li>
+</ul>
+
+<h2><span class="n">2</span>The problem, defined</h2>
+<div class="box">
+<p><b>Problem statement.</b> Of people who start a Niyo secured-card application, too few reach the point where the card is a habit. The expensive losses are not at approval (an FD-backed card is close to auto-approved) but at two places: <b>funding the FD</b>, where the customer must lock money before seeing value, and <b>the gap between card issued and second month of use</b>, where a card that was opened for one trip or one goal goes quiet.</p>
+<p><b>North-star metric:</b> share of application starts that are <b>"active at month 3"</b> (at least 3 transactions in month 3 after issuance). <span class="tag A">ASSUMPTION</span> my definition; Niyo may define active differently.</p>
+<p><b>Why this metric and not issuance:</b> a secured card earns from spend (interchange) and from staying alive (the FD stays with the bank, the bureau line builds). An issued card with no spend costs KYC, card and delivery money and earns almost nothing.</p>
+</div>
+<p><b>Who is in the funnel</b> (my segmentation, <span class="tag A">ASSUMPTION</span>):</p>
+<table><tr><th>Segment</th><th>Job they hire the card for</th><th>Likely biggest leak</th></tr>
+<tr><td>New to credit (students, first jobbers)</td><td>Build a CIBIL score</td><td>FD funding: ₹5,000+ locked is a lot of their balance; and month-2 silence, because nothing tells them how to build a score</td></tr>
+<tr><td>Rebuilders (past default, low score)</td><td>Get back into credit</td><td>Trust: "is this a real credit card that reports to the bureau?"</td></tr>
+<tr><td>Travellers</td><td>Zero forex, no TCS, lounges</td><td>Usage drops to zero between trips; card lives in a drawer</td></tr></table>
+
+<h2><span class="n">3</span>Metric tree</h2>
+<div class="tree">Active at month 3 / application starts                       (north star)
+├── Issuance rate  = cards issued / starts
+│   ├── KYC pass rate          (eKYC / vKYC done ÷ starts)
+│   │   ├── vKYC slot shown → joined → passed
+│   │   └── doc / name mismatch rejects (Aadhaar vs PAN vs passport)
+│   ├── FD funded rate         (FD booked ÷ KYC passed)
+│   │   ├── amount picked → payment started → payment success
+│   │   └── time from KYC pass to FD booked (median, p90)
+│   └── Card created rate      (card issued ÷ FD booked)   ← bank-side SLA
+├── Activation rate  = first transaction within 30 days / issued
+│   ├── virtual card shown immediately?  (yes / no)
+│   ├── PIN set, card controls on (online, intl, contactless)
+│   ├── UPI linked (if RuPay variant exists)
+│   └── physical card delivered → first POS use
+└── Retention  = active at month 3 / activated
+    ├── transactions per active card per month
+    ├── first statement paid on time  (and paid from FD vs from bank)
+    ├── FD broken / card closed within 90 days
+    └── for travellers: international spend share, days between trips
+
+Guardrails (must not get worse):
+  overdue rate at first statement · FD-break rate · complaint rate per 1,000 cards
+  KYC fraud / mule flags · cost per issued card</div>
+
+<h2><span class="n">4</span>Where the drop-offs likely are (simulated)</h2>
+<p>I can't see Niyo's numbers, so this is a model, not data. Every rate below is <span class="tag A">ASSUMPTION</span>, chosen from what's common in Indian digital onboarding and the product's design. Move the sliders to see which stage matters most. The point: whichever stage you believe is weakest, the second half of the funnel (activation and month-3 use) loses as many people as the first.</p>
+<div class="box sim">
+<div id="sl"></div>
+<div><b>Per 10,000 application starts (simulated)</b><div id="bars"></div><p class="small" id="out"></p></div>
+</div>
+<p><b>My ranking of likely leaks, and why</b> (reasoning, not measured):</p>
+<ol>
+<li><b>KYC pass → FD funded.</b> This is the only step where the customer pays before getting anything. Everyone who hesitates about locking money, or about trusting a neobank with an FD, leaves here. It also tends to be where "I'll do it later" turns into never.</li>
+<li><b>Issued → first transaction.</b> If the card is only physical, or a virtual card isn't obvious in the app, the customer waits days for delivery and the moment passes. New-to-credit users also don't know what to buy first.</li>
+<li><b>Month 1 → month 3.</b> Travellers stop between trips; score builders don't know that a small monthly spend, paid in full, is what builds the score.</li>
+<li><b>vKYC.</b> Slot availability, call drops and name mismatches across documents. Usually fixable with ops and slot timing, not product redesign.</li>
+</ol>
+
+<h2><span class="n">5</span>Hypotheses</h2>
+<table><tr><th>#</th><th>Hypothesis</th><th>Signal I'd check first</th></tr>
+<tr><td>H1</td><td>Users drop at FD funding because ₹5,000 feels like a cost, not savings. Showing the FD interest they'll earn and the card limit they unlock, side by side, will lift funding.</td><td>FD funded rate by amount screen version; time-on-screen; share who pick the minimum.</td></tr>
+<tr><td>H2</td><td>Users who leave at FD funding mostly intend to return. A reminder within 24 hours with their KYC already saved recovers a large share.</td><td>Share of FD bookings that happen more than 1 day after KYC pass; returns after app-open with no push.</td></tr>
+<tr><td>H3</td><td>A usable virtual card at issuance (with a suggested first spend) shortens time to first transaction and raises 30-day activation.</td><td>Activation by whether the user opened the card details screen on day 0.</td></tr>
+<tr><td>H4</td><td>Score builders stay active if the app shows a simple "score-building plan": one small spend a month, paid in full, auto-paid from FD if they forget.</td><td>Month-3 active rate for users who set up auto-pay vs those who didn't.</td></tr>
+<tr><td>H5</td><td>Travellers go dormant between trips; a domestic reason to use the card (e.g., UPI on credit, if the card is on RuPay) keeps it alive.</td><td>Share of travellers with zero domestic spend; gap between trips.</td></tr></table>
+
+<h2><span class="n">6</span>Experiments</h2>
+<table><tr><th>Test</th><th>Change</th><th>Primary metric</th><th>Guardrails</th><th>Size and duration</th></tr>
+<tr><td>E1 · FD screen</td><td>Replace a plain amount field with three presets (₹5k / ₹15k / ₹25k), each showing limit, FD interest per year, and "your money stays yours".</td><td>FD funded ÷ KYC passed</td><td>Average FD amount (must not fall sharply); FD break in 30 days</td><td><span class="tag A">ASSUMPTION</span> with a 30% baseline and a 3-point lift to detect, about 3,800 users per arm (80% power, 5% significance); 2–4 weeks depending on traffic</td></tr>
+<tr><td>E2 · Recovery nudge</td><td>Push + WhatsApp at 2h and 24h after KYC pass without FD: "Your KYC is done. Book the FD to get your card today."</td><td>FD funded within 7 days</td><td>Opt-out and uninstall rate; complaints</td><td>Holdout 20% gets no nudge; 2 weeks</td></tr>
+<tr><td>E3 · Day-0 card</td><td>On issuance, open straight to the virtual card with controls preset and one suggested first spend by segment (a subscription, a recharge, a booking).</td><td>First transaction within 7 days</td><td>Fraud flags in first 7 days (new card is a target); support tickets</td><td>50/50 split; 3 weeks plus 30-day read</td></tr>
+<tr><td>E4 · Score plan</td><td>For new-to-credit users: opt-in plan with auto-pay of the full bill from linked bank or FD, plus a monthly "you're on track" note.</td><td>Active at month 3</td><td>Overdue at first statement; FD-break rate</td><td>Needs 3 months to read; run with a 50/50 split from week 1</td></tr></table>
+<p class="small">Run E1 and E2 together only if users are split so each sees one change, or read E2 inside E1's control arm. E3 and E4 are later in the funnel and can run in parallel with E1.</p>
+
+<h2><span class="n">7</span>PRD-style recommendation: "First swipe in 24 hours"</h2>
+<div class="box">
+<p><b>Goal.</b> Cut the time from KYC pass to first transaction, and keep new cards active to month 3.</p>
+<p><b>Scope, in priority order</b></p>
+<ul>
+<li><b>P0 · FD screen with presets and a clear "your money stays yours" message</b> (E1). Acceptance: amount picked in one tap; limit and interest shown before payment; FD booking resumable after app close without redoing KYC.</li>
+<li><b>P0 · Resume and recovery</b> (E2). Acceptance: KYC state saved; one deep link takes the user to the FD step; no more than 2 nudges; stops on booking or opt-out.</li>
+<li><b>P0 · Virtual card on day 0</b> (E3), only if SBM can issue it at card creation. Acceptance: card number visible after re-auth; controls default to the safest setting the user can change in one tap; first-spend suggestion per segment.</li>
+<li><b>P1 · Score plan with auto-pay</b> (E4). Acceptance: auto-pay mandate set in under a minute; bill due and paid states shown; plan explains in plain words what builds a score.</li>
+<li><b>P2 · Dormancy rules for travellers.</b> Reminder before a trip if the user saved a trip date; re-check controls.</li>
+</ul>
+<p><b>Out of scope:</b> changing FD rates, limit ratio, fees or rewards (bank and business decisions); unsecured upgrades.</p>
+<p><b>Success:</b> lift in active-at-month-3 per start, with every guardrail in section 3 flat or better. <b>Kill rule:</b> any change that raises first-statement overdue or 30-day FD-break rate by more than an agreed margin is rolled back.</p>
+<p><b>Instrumentation (CleverTap):</b> events for kyc_passed, fd_amount_selected, fd_payment_started, fd_booked, card_issued, virtual_card_viewed, controls_changed, first_txn, autopay_set, statement_generated, bill_paid (source: bank / FD), fd_broken. Each with segment, app version and bank partner as properties.</p>
+<p><b>Rollout:</b> 10% → 50% → 100% after each experiment read; partner bank sign-off on any customer-facing wording about the FD and the card.</p>
+</div>
+
+<h2><span class="n">8</span>Open questions for SBM Bank</h2>
+<ol>
+<li>Can a virtual card be issued and usable the moment the FD is booked, or does card creation run on a batch? What is the SLA?</li>
+<li>Is the passport still required for the credit card? If yes, the card is limited to passport holders, and the new-to-credit segment shrinks a lot. If not, can onboarding skip it?</li>
+<li>Which bureaus does the card report to, and how soon after issuance does the line appear? (This is the main promise to score builders.)</li>
+<li>Can auto-pay of the full bill come from the FD by default, and what happens to the FD and the card if the FD is broken in an emergency?</li>
+<li>Are there limits on how many FD-backed cards SBM wants to issue per month, or on minimum FD, that would cap any funnel gains?</li>
+<li>What data does Niyo get back per application (KYC reject reasons, card creation failures), and how fast? Without reject reasons by stage, the funnel can't be fixed.</li>
+<li>Can the card run on RuPay for UPI payments, to give travellers a domestic reason to use it?</li>
+<li>What is the plan for existing customers if the bank's regulatory position changes again, as it did for SBM's debit cards?</li>
+</ol>
+
+<h2><span class="n">9</span>What I'd do in the first 30 days</h2>
+<ul>
+<li>Week 1: get the real funnel by segment and by partner bank, and replace every assumption on this page.</li>
+<li>Week 2: listen to 20 vKYC calls and read 50 support tickets from users who passed KYC but didn't fund an FD.</li>
+<li>Week 3: agree the north-star definition and guardrails with business, risk and SBM.</li>
+<li>Week 4: ship E2 (cheapest, fastest), and write the PRD for E1 and E3 against real numbers.</li>
+</ul>
+
+<h2><span class="n">10</span>Sources</h2>
+<ul class="small">
+<li>Niyo, "How does the Niyo SBM Secured Credit Card work?" — <a href="https://goniyo.com/sbm-scc/how-scc-works">goniyo.com/sbm-scc/how-scc-works</a></li>
+<li>SBM Bank India, Niyo Global SBM Credit Card key fact statement — <a href="https://www.sbm.bank.in/pdf/kfs/Niyo-KFS.pdf">sbm.bank.in/pdf/kfs/Niyo-KFS.pdf</a></li>
+<li>Niyo community, "New and Powerful Niyo | SBM Credit Card" — <a href="https://community.goniyo.com/t/new-and-powerful-niyo-sbm-credit-card/18206">community.goniyo.com</a></li>
+<li>Niyo community, SBM vs Equitas debit card threads — <a href="https://community.goniyo.com/t/state-of-niyo-global-sbm-debit-card-and-how-it-compares-to-the-equitas-card/17751">thread 1</a>, <a href="https://community.goniyo.com/t/need-to-change-sbm-debit-card-to-equitas-debit-card/17162">thread 2</a></li>
+<li>Mint, "Unpacking Niyo Solutions' zero forex markup cards" (via Magzter)</li>
+<li>Inc42, Niyo FY26 results</li>
+</ul>
+<p class="small">Sample-size estimate uses the standard two-proportion formula; inputs are assumptions. Nothing here reflects Niyo's actual funnel.</p>
+</div>
+<script>
+const st=[["KYC passed",65],["FD funded",40],["Card issued",95],["First txn in 30 days",60],["Active at month 3",55]];
+const sl=document.getElementById('sl');
+st.forEach((s,i)=>{sl.insertAdjacentHTML('beforeend',`<div class="row"><label for="s${i}">${s[0]} <span class="tag A">ASSUMPTION</span></label><input type="range" id="s${i}" min="10" max="100" value="${s[1]}"><span id="v${i}">${s[1]}%</span></div>`)});
+function draw(){let n=10000,h=`<div class="bar" style="width:100%">Starts: 10,000</div>`,loss=[];
+st.forEach((s,i)=>{const r=+document.getElementById('s'+i).value;document.getElementById('v'+i).textContent=r+'%';const m=Math.round(n*r/100);loss.push([s[0],n-m]);n=m;h+=`<div class="bar" style="width:${Math.max(n/100,4)}%">${s[0]}: ${n.toLocaleString('en-IN')}</div>`});
+document.getElementById('bars').innerHTML=h;loss.sort((a,b)=>b[1]-a[1]);
+document.getElementById('out').textContent=`Simulated: ${n.toLocaleString('en-IN')} of 10,000 starts are active at month 3. Largest loss is at "${loss[0][0]}" (${loss[0][1].toLocaleString('en-IN')} people), then "${loss[1][0]}".`}
+document.querySelectorAll('#sl input').forEach(e=>e.addEventListener('input',draw));draw();
+</script>
+</body></html>
