@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First task, first try</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--ink:#1d1b18;--muted:#6b665d;--line:#e4dfd5;--accent:#0f5c4d;--warn:#9a5b00;--warn-bg:#fbefd9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.label{background:var(--warn-bg);color:var(--warn);border:1px solid #f0d9ad;border-radius:8px;padding:10px 14px;font-size:14px;font-weight:600}
+h1{font:600 34px/1.2 "Source Serif 4",Georgia,serif;margin:22px 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px}
+h2{font:600 22px/1.3 "Source Serif 4",Georgia,serif;margin:40px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h2 span{color:var(--accent);margin-right:8px}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px}
+nav a{color:var(--accent);text-decoration:none;margin-right:14px;white-space:nowrap;line-height:2}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+.callout{border-left:4px solid var(--accent);background:#e8f3f0;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efebe3}
+code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#efebe3;padding:1px 5px;border-radius:4px}
+pre{background:#1d1b18;color:#f1ede4;padding:16px;border-radius:10px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}
+.steps b.t{flex:0 0 92px;color:var(--accent)}
+ul li{margin:4px 0}
+footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<div class="label">Independent concept, built with Claude. Not affiliated with Karya. All numbers are simulated assumptions.</div>
+
+<h1>First task, first try: getting a new worker to pass their first paid transcription task</h1>
+<p class="sub">A product spec for a Karya Learn Hub module, written for a new Odia-speaking worker on a low-end Android phone.</p>
+
+<nav>
+<a href="#problem">1. Problem</a><a href="#user">2. User</a><a href="#ten">3. First 10 minutes</a><a href="#metric">4. Metric</a><a href="#events">5. Events</a><a href="#sql">6. SQL</a><a href="#constraints">7. Constraints</a><a href="#release">8. Release plan</a><a href="#experiment">9. Experiment</a><a href="#risks">10. Risks</a><a href="#first30">11. First 30 days</a>
+</nav>
+
+<h2 id="problem"><span>1</span>Problem</h2>
+<p>Karya Learn exists to move workers into more complex, better-paid tasks. The risk is a module that workers finish but that doesn't change how well they work. If workers fail their first real task, three things go wrong:</p>
+<ul>
+<li>the work gets rejected</li>
+<li>the worker loses confidence</li>
+<li>Karya pays for rework</li>
+</ul>
+<div class="callout"><b>Problem statement:</b> New workers who complete the transcription module still fail their first real task too often. And we can't tell which part of the module failed them.</div>
+
+<h2 id="user"><span>2</span>The user</h2>
+<div class="card">
+<p style="margin-top:0"><b>Meena, 34, rural Odisha</b> (an illustrative persona, not a real person). She speaks and reads only Odia.</p>
+<ul>
+<li><b>Phone:</b> an Android phone that cost about ₹7,000, 3GB RAM, often under 1GB of free storage.</li>
+<li><b>Habits:</b> uses WhatsApp for voice notes and video. Has never typed in a form.</li>
+<li><b>Context:</b> patchy data connection; the phone may be shared with family.</li>
+</ul>
+</div>
+
+<h2 id="ten"><span>3</span>The first 10 minutes</h2>
+<ol class="steps">
+<li><b class="t">0–1 min</b><span>An Odia voice note from a Karya coordinator explains the work, the pay, and that the practice isn't scored.</span></li>
+<li><b class="t">1–3 min</b><span>A worked example. She hears a 5-second clip and watches the text appear word by word, with the audio replaying on tap.</span></li>
+<li><b class="t">3–6 min</b><span>She tries 3 clips. If she gets a word wrong, the app replays only that word. There's no red X and no "wrong".</span></li>
+<li><b class="t">6–8 min</b><span>One clip with background noise. She learns the rule for words she can't hear: tap "unclear" instead of guessing.</span></li>
+<li><b class="t">8–10 min</b><span>One practice clip graded like real work. Then she sees: "You're ready, first paid task unlocked."</span></li>
+</ol>
+<p><b>Design rules:</b></p>
+<ul>
+<li>Voice before text.</li>
+<li>One action per screen.</li>
+<li>Big tap targets.</li>
+<li>Works offline once downloaded.</li>
+</ul>
+
+<h2 id="metric"><span>4</span>The metric</h2>
+<div class="callout"><b>Main metric: first-task pass rate.</b> The share of module finishers whose first paid task passes quality review within 7 days.</div>
+<p><b>Why not completion rate:</b> it counts who tapped to the end, not who can do the work. A module can raise completion by being easy, and pass rate falls.</p>
+<p><b>Guardrails:</b></p>
+<ul>
+<li>Module drop-off on screen 1 (the module is confusing)</li>
+<li>Time to first paid task (we're adding delay)</li>
+<li>Reviewer rework minutes per task (passes are inflated)</li>
+</ul>
+<p><b>Diagnostic:</b> the error type on failed first tasks, for example skipping words, guessing instead of tapping "unclear", or spelling. Each error type points to which module screen to fix.</p>
+
+<h2 id="events"><span>5</span>Events (Mixpanel)</h2>
+<table>
+<tr><th>Event</th><th>Properties</th></tr>
+<tr><td><code>learn_module_downloaded</code></td><td>module_id, version, size_mb, network_type</td></tr>
+<tr><td><code>learn_module_started</code></td><td>module_id, language, device_ram_gb, offline (true/false)</td></tr>
+<tr><td><code>learn_step_completed</code></td><td>step_no, attempts, replays, seconds</td></tr>
+<tr><td><code>learn_practice_graded</code></td><td>score, errors_by_type</td></tr>
+<tr><td><code>learn_module_completed</code></td><td>total_seconds, sessions_count</td></tr>
+<tr><td><code>first_task_started</code></td><td>task_id, days_since_module</td></tr>
+<tr><td><code>first_task_reviewed</code></td><td>passed, error_types, rework_minutes</td></tr>
+</table>
+<p><b>Recording rules:</b></p>
+<ul>
+<li>Events are stored on the phone when it's offline. Each one keeps the time it happened on the phone, not the time it reaches the server.</li>
+<li>They sync when the network is back. A unique <code>event_id</code> stops the same event being counted twice.</li>
+</ul>
+
+<h2 id="sql"><span>6</span>SQL</h2>
+<p>First-task pass rate by module version:</p>
+<pre>SELECT m.version,
+       COUNT(DISTINCT m.worker_id) AS finishers,
+       AVG(CASE WHEN r.passed THEN 1.0 ELSE 0 END) AS first_task_pass_rate
+FROM learn_module_completed m
+JOIN first_task_reviewed r
+  ON r.worker_id = m.worker_id
+ AND r.reviewed_at &lt;= m.completed_at + INTERVAL '7 days'
+GROUP BY m.version;</pre>
+<p>Where workers drop inside the module:</p>
+<pre>SELECT step_no, COUNT(DISTINCT worker_id) AS reached
+FROM learn_step_completed
+WHERE module_id = 'transcribe_odia_v2'
+GROUP BY step_no
+ORDER BY step_no;</pre>
+
+<h2 id="constraints"><span>7</span>Constraints on cheap phones (acceptance criteria)</h2>
+<ul>
+<li>The module pack is under 15MB and downloads over Wi-Fi or on user tap. If free storage is below 200MB, show a warning in Odia.</li>
+<li>Every step works with no network once downloaded. Progress is saved after each step, so a call or app kill doesn't lose work.</li>
+<li>Audio plays within 1 second on a 3GB-RAM device. Test on the 3 most common device models in Karya's install base.</li>
+<li>If the phone is shared, progress ties to the logged-in worker, not the device.</li>
+</ul>
+
+<h2 id="release"><span>8</span>Release plan</h2>
+<ul>
+<li>Ship behind a feature flag (<code>learn_transcribe_v2</code>). Old and new modules can run side by side.</li>
+<li><b>Play Store staged rollout:</b> 5% for 3 days, then 20%, then 50%, then 100%. Watch crash-free rate, ANRs (app freezes) and module start rate at each step.</li>
+<li><b>Kill rule:</b> turn the flag off if any of these happen:
+<ul>
+<li>first-task pass rate falls 5 points below the old module</li>
+<li>crash-free sessions fall below 99%</li>
+<li>screen-1 drop-off rises above 30%</li>
+</ul></li>
+<li><b>Release notes:</b> a voice note in Odia for workers, a written note for the Program and Ops teams.</li>
+</ul>
+
+<h2 id="experiment"><span>9</span>Experiment (simulated numbers)</h2>
+<ul>
+<li>Assume the current first-task pass rate is 55%, and we want to detect a lift to 62%.</li>
+<li>That needs about 800 workers per arm at 80% power. At an assumed 150 new Odia transcription workers a week, it takes about 11 weeks.</li>
+<li><b>Decision:</b> run it across all Indic languages at once to finish faster, and split results by language.</li>
+<li><b>Honest caveat:</b> these numbers are invented. Replace them with Karya's real rate in week 1.</li>
+</ul>
+
+<h2 id="risks"><span>10</span>Risks</h2>
+<table>
+<tr><th>Risk</th><th>Mitigation</th></tr>
+<tr><td>Reviewers grade first tasks more gently</td><td>Keep blind review</td></tr>
+<tr><td>Workers learn by retrying until the practice passes</td><td>Cap retries and track attempts</td></tr>
+<tr><td>The Odia voice notes need native speakers to review them</td><td>Plan time with the Program team</td></tr>
+</table>
+
+<h2 id="first30"><span>11</span>What I'd do first (30 days)</h2>
+<ul>
+<li>Get the real first-task pass rate.</li>
+<li>Sit in on 5 onboarding calls with the Program team.</li>
+<li>Watch 3 workers use the current module on their own phones.</li>
+<li>Only then change screens.</li>
+</ul>
+
+<footer>Aditya Mathur · <a href="https://adimathur-creates.github.io/">adimathur-creates.github.io</a> · Independent concept, built with Claude. Not affiliated with Karya. All numbers are simulated assumptions.</footer>
+</main>
+</body>
+</html>
