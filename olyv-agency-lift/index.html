@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Which collection agency is actually better?</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;line-height:1.5;color:#222}
+.warn{background:#fff4d6;border:1px solid #e0b84f;padding:10px;border-radius:6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px;text-align:left}</style></head><body>
+<div class="warn"><b>Simulation on fictional data.</b> Not Olyv data. The agency effects are planted on purpose so the method can be checked. Built with Claude by Aditya Mathur.</div>
+<h1>Which collection agency is actually better?</h1>
+<p><b>Problem.</b> A lender that hands delinquent accounts to several partner agencies usually ranks them on raw recovery rate. But agencies do not get the same accounts. One that mostly gets 1-30 DPD accounts will beat one that gets 90+ DPD accounts, even if it is worse at the job. Allocation, payouts and renewals then reward the easy book, not the good agency.</p>
+<p><b>Setup.</b> 12,000 fictional accounts, 4 agencies, 4 DPD buckets. Agency B is planted as truly best (+4 pts), C as truly worst (-3 pts) and C also calls outside 8am-7pm on some accounts.</p>
+<h2>Raw view vs mix-adjusted view</h2>
+<table><tr><th>Agency</th><th>Raw 30-day recovery</th><th>Expected on its mix</th><th>Lift vs expected</th><th>Accounts with off-hours calls</th></tr><tr><td>A</td><td>50.9%</td><td>49.8%</td><td><b>+1.1</b> pts</td><td>0.0%</td></tr><tr><td>B</td><td>28.0%</td><td>25.0%</td><td><b>+3.0</b> pts</td><td>0.0%</td></tr><tr><td>C</td><td>35.0%</td><td>39.1%</td><td><b>-4.1</b> pts</td><td>17.4%</td></tr><tr><td>D</td><td>37.5%</td><td>37.5%</td><td><b>+0.0</b> pts</td><td>0.0%</td></tr></table>
+<ul><li>Raw ranking: A > D > C > B. It crowns A and puts B last.</li>
+<li>Adjusted ranking: B > A > D > C. It finds the planted best (B) and worst (C).</li>
+<li>A vs D (+1.1 vs 0.0) is inside the noise at this sample size; I would not move volume on that gap.</li>
+<li>C is both below expected and the only agency with off-hours calls (17.4% of its accounts). That is a conduct issue before it is a performance issue.</li></ul>
+<h2>What I would ship</h2>
+<ol><li><b>Agency scorecard on lift, not raw rate.</b> Expected recovery = each account's bucket rate across all agencies. Show raw next to it so ops trusts the change.</li>
+<li><b>A 10% random allocation slice.</b> Mix adjustment only corrects what we measure (bucket). A small random slice gives a clean read on hidden factors like ticket size or geography.</li>
+<li><b>Contact-hours guardrail in the dialer/LMS.</b> Block or flag calls outside 8am-7pm and repeat-contact breaches, logged per agency for audit.</li>
+<li><b>Reallocation rule.</b> Move volume only when lift stays outside the noise band for 2 straight cycles. Conduct breaches pause new allocation regardless of recovery.</li></ol>
+<p><b>Metrics:</b> mix-adjusted lift per agency, roll-forward rate by bucket, cost per rupee recovered, complaint and off-hours contact rate.</p>
+<p><b>Limits:</b> one adjustment variable; 30-day window; no cost data; real allocation also depends on capacity and geography.</p>
+<p>Code: sim.py (Python, standard library). The script fails if the adjusted ranking does not recover the planted best and worst agency.</p>
+</body></html>
