@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze with proof: a mule-ring case copilot for bank AML teams</title>
+<style>
+:root{--ink:#16181d;--mute:#5b6270;--line:#e3e5ea;--bg:#fafaf7;--ok:#1f7a4d;--warn:#b26a00;--bad:#b3261e;--acc:#2445a8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,Segoe UI,Inter,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:40px 0 8px;border-top:1px solid var(--line);padding-top:24px}h3{font-size:16px;margin:20px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}.tag{display:inline-block;font-size:12px;background:#fff3d6;border:1px solid #f0d58a;padding:2px 8px;border-radius:4px;margin-right:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f2f5}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.pill{font-weight:600;padding:2px 8px;border-radius:4px;color:#fff}.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.out p{margin:6px 0}.small{font-size:13px;color:var(--mute)}code{background:#f1f2f5;padding:1px 4px;border-radius:3px}
+select{font:inherit;padding:4px}
+</style>
+</head>
+<body><main>
+<span class="tag">Fictional accounts and simulated numbers</span><span class="tag">Built with Claude</span>
+<h1>Freeze with proof</h1>
+<p class="sub">A case copilot spec for bank AML teams reviewing suspected mule rings. Written by Aditya Mathur for the Modus AI Product Manager role, December 2026.</p>
+
+<h2>1. The problem</h2>
+<p>Indian banks now get mule flags from more places than before: their own transaction monitoring, RBI's MuleHunter.AI (which RBI reported as running in 26 banks by March 2026), cyber-cell requests and NPCI reports. The flag is cheap. The decision is not.</p>
+<p>An investigator who gets a mule flag has to answer one question: do I debit-freeze this account today, and can I defend that to the customer, to the ombudsman and to an auditor later? Two failure modes cost real money:</p>
+<ul>
+<li><b>Freeze too late.</b> A mule account empties within hours of receiving victim funds. Every hour of review is money gone.</li>
+<li><b>Freeze wrongly.</b> A genuine customer (often a student or a gig worker who got paid by many people) loses access to salary or rent money. That becomes a complaint, a reputational hit, and sometimes a court order.</li>
+</ul>
+<p>I saw a version of this at Stripe, on US cases: most of an investigator's time went into stitching evidence from different screens, not into the judgement call. An LLM copilot can do the stitching. The risk is that it also starts making the judgement call, in a regulated setting, without anyone noticing. This spec is about getting the first without the second.</p>
+
+<h2>2. Who uses it</h2>
+<table>
+<tr><th>User</th><th>Job</th><th>What they need from the product</th></tr>
+<tr><td>L1 investigator</td><td>Clear the mule queue</td><td>One screen per case: the network, the money trail, a draft decision with reasons</td></tr>
+<tr><td>L2 / team lead</td><td>Approve freezes and STRs</td><td>Confidence in why a case was escalated; a fast reject path</td></tr>
+<tr><td>Principal Officer / compliance</td><td>Defend decisions to RBI and FIU-IND</td><td>An audit trail where every claim points to a source row</td></tr>
+</table>
+
+<h2>3. What the copilot does and does not do</h2>
+<div class="grid">
+<div class="card"><h3>Does</h3><ul>
+<li>Pulls the account's 2-hop network from the graph (shared devices, shared beneficiaries, shared KYC fields)</li>
+<li>Writes a case summary where every sentence cites a transaction ID, a device ID or a KYC field</li>
+<li>Proposes one of four actions: close, monitor, freeze (needs L2), freeze plus STR draft (needs L2)</li>
+<li>Shows a confidence band and the signals behind it</li>
+</ul></div>
+<div class="card"><h3>Does not</h3><ul>
+<li>Freeze, unfreeze or file anything on its own</li>
+<li>Use a signal it cannot cite (no "pattern suggests" without rows)</li>
+<li>Use protected attributes (religion, caste, location of birth) as reasons, even if present in data</li>
+<li>Hide that it is unsure; low confidence is shown, not rounded up</li>
+</ul></div>
+</div>
+
+<h2>4. Guardrails</h2>
+<table>
+<tr><th>#</th><th>Rule</th><th>Why</th></tr>
+<tr><td>G1</td><td>Freeze is only offered when there are at least 2 independent signal families (money flow, device, identity, external report). One strong signal alone gives "monitor" or "escalate", never "freeze".</td><td>Single-signal freezes are where most wrongful freezes come from: a student receiving many small UPI payments looks like a mule on flow alone.</td></tr>
+<tr><td>G2</td><td>Every sentence in the summary must cite a source ID. Uncited sentences are removed before the investigator sees the draft, and the removal is logged.</td><td>Stops the model from inventing a reason that sounds right.</td></tr>
+<tr><td>G3</td><td>Freeze and STR need a named human approver. The copilot's draft, the human's final text and any edits are stored side by side.</td><td>Audit needs to see what the AI said versus what the bank decided.</td></tr>
+<tr><td>G4</td><td>If a linked account belongs to a staff member or a politically exposed person, the case is routed to L2 regardless of confidence.</td><td>Conflict of interest and enhanced due diligence rules.</td></tr>
+<tr><td>G5</td><td>Low-confidence cases older than 4 hours with active outflows are escalated, not left in queue.</td><td>Speed matters more than polish when money is leaving.</td></tr>
+</table>
+
+<h2>5. Try it: one fictional case</h2>
+<p class="small">Account <code>SB-00417</code> (fictional). Opened 23 days ago. Flagged by the bank's own monitoring. Toggle the evidence the investigator has confirmed and see what the copilot is allowed to propose.</p>
+<div class="grid">
+<div class="card">
+<h3>Confirmed evidence</h3>
+<label><input type="checkbox" id="s1" checked> <span><b>Money flow:</b> 41 inbound UPI credits from 38 senders in 6 hours, 92% moved out within 30 minutes (txn range T-88120 to T-88201)</span></label>
+<label><input type="checkbox" id="s2"> <span><b>Device:</b> same device ID D-5531 logged into 4 other accounts in the last 14 days</span></label>
+<label><input type="checkbox" id="s3"> <span><b>Identity:</b> mobile number on file also used on 2 accounts closed for fraud</span></label>
+<label><input type="checkbox" id="s4"> <span><b>External:</b> cyber-cell complaint (1930 helpline) names a sender who paid this account</span></label>
+<label><input type="checkbox" id="s5"> <span><b>Context:</b> customer declared occupation "student", account opened at a college branch drive</span></label>
+<label><input type="checkbox" id="s6"> <span><b>Linked account is a bank staff member</b></span></label>
+<p class="small">Hours since flag: <select id="hrs"><option>1</option><option>3</option><option selected>5</option></select></p>
+</div>
+<div class="card out" id="out"></div>
+</div>
+<p class="small">How confidence works here: each confirmed signal family adds weight; the "student" context lowers it because flow-only patterns are common in that group. The thresholds are illustrative, not tuned on real data.</p>
+
+<h2>6. How I would measure it</h2>
+<table>
+<tr><th>Metric</th><th>Type</th><th>Target direction</th></tr>
+<tr><td>Median time from flag to decision on mule cases</td><td>Primary</td><td>Down</td></tr>
+<tr><td>Freeze precision: share of freezes upheld after customer appeal or 30-day review</td><td>Guardrail</td><td>Must not drop</td></tr>
+<tr><td>Funds preserved per freeze (amount still in account at freeze time)</td><td>Outcome</td><td>Up</td></tr>
+<tr><td>Override rate: human changes the copilot's proposed action</td><td>Health</td><td>Watch both ends: very low may mean rubber-stamping</td></tr>
+<tr><td>Citation coverage: share of summary sentences with a valid source ID</td><td>Quality</td><td>100% shown to user (G2)</td></tr>
+</table>
+<p>The metric I would watch hardest is a falling override rate. If investigators stop disagreeing with the copilot, either it got good or they stopped reading. The way to tell: plant a small number of known-answer cases in the queue each week and check whether reviewers catch the wrong drafts.</p>
+
+<h2>7. Evaluation before launch</h2>
+<ul>
+<li>A labelled set of past cases, split by outcome (confirmed mule, wrongful freeze reversed, closed as genuine). The wrongful-freeze slice matters most and is usually the smallest, so it gets oversampled.</li>
+<li>Fail conditions: any uncited claim reaching the investigator; any freeze proposal with one signal family; any use of a protected attribute in reasoning.</li>
+<li>Shadow mode for 4 weeks: copilot drafts, humans decide as today, we compare.</li>
+</ul>
+
+<h2>8. Open questions I would take to a bank's AML team</h2>
+<ul>
+<li>How do you handle a freeze request from a cyber cell when your own data shows nothing? Should the copilot treat that as one signal or as a mandate?</li>
+<li>What does your ombudsman complaint data say about wrongful freezes, and which customer groups show up most?</li>
+<li>Do investigators want the network graph first or the money trail first? (I would test both.)</li>
+</ul>
+<p class="small">Sources for public facts: RBI and Ministry of Finance statements on MuleHunter.AI (Dec 2024 launch; reply in Parliament, 16 Mar 2026). Everything about account SB-00417, the thresholds and the case flow is fictional and for illustration only.</p>
+</main>
+<script>
+function render(){
+ const g=id=>document.getElementById(id).checked;
+ const fam=[g('s1'),g('s2'),g('s3'),g('s4')].filter(Boolean).length;
+ let conf=fam*25 - (g('s5')&&fam<=1?15:0); conf=Math.max(0,Math.min(95,conf));
+ const hrs=+document.getElementById('hrs').value;
+ let act,cls,why=[];
+ if(fam===0){act='Close';cls='ok';why.push('No confirmed signal.');}
+ else if(fam===1){act='Monitor and escalate';cls='warn';why.push('G1: one signal family only. Freeze is not offered.');
+   if(g('s5'))why.push('Student context: flow-only pattern is common for genuine accounts in this group.');
+   if(hrs>=4&&g('s1'))why.push('G5: outflows are active and case is over 4 hours old, so it goes to L2 now.');}
+ else if(fam===2||fam===3){act='Propose debit freeze (needs L2 approval)';cls='bad';why.push('G1 met: '+fam+' independent signal families.');}
+ else {act='Propose freeze + STR draft (needs L2 approval)';cls='bad';why.push('All four signal families confirmed.');}
+ if(g('s6')){why.push('G4: staff-linked account. Routed to L2 whatever the confidence.');}
+ const cites=[g('s1')?'T-88120..T-88201':null,g('s2')?'D-5531':null,g('s3')?'KYC.mobile':null,g('s4')?'1930 complaint ref':null].filter(Boolean);
+ document.getElementById('out').innerHTML='<h3>Copilot output</h3><p><span class="pill '+cls+'">'+act+'</span></p><p>Confidence: <b>'+conf+'%</b> (illustrative)</p><p><b>Reasons</b></p><ul>'+why.map(w=>'<li>'+w+'</li>').join('')+'</ul><p><b>Cited sources</b>: '+(cites.length?cites.join(', '):'none')+'</p><p class="small">Nothing is executed. A named human approves or rejects, and both texts are logged.</p>';
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',render));render();
+</script>
+</body></html>
