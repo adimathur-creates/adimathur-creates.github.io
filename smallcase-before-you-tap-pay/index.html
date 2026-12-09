@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A promise engine for mutual fund orders: NAV date, units and payout dates at checkout, a KYC gate, a stuck-order queue and a SIP third-strike rescue. Independent work for CASE Platforms on synthetic data.">
+</head><body>
+<title>Before You Tap Pay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F6F6F2; --panel:#FFFFFF; --ink:#141A2E; --muted:#5A6172; --rule:#E1E1DA; --soft:#EEEEE8;
+  --acc:#0E6E58; --acc-soft:#DDF0E9; --late:#B4441C; --late-soft:#F8E4DA; --early:#2C5DA8; --early-soft:#E2EBF8; --warn:#8F6200; --warn-soft:#F6ECD3;
+  --f-display:"Source Serif 4",Georgia,serif; --f-body:"Inter","Segoe UI",Helvetica,Arial,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1320; --panel:#161B2A; --ink:#E9EBF1; --muted:#9BA2B3; --rule:#272D3D; --soft:#1C2232;
+  --acc:#5CCBA9; --acc-soft:#123128; --late:#F2946E; --late-soft:#3A1F15; --early:#8DB2F0; --early-soft:#18243A; --warn:#E5B95A; --warn-soft:#30260F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1320; --panel:#161B2A; --ink:#E9EBF1; --muted:#9BA2B3; --rule:#272D3D; --soft:#1C2232;
+  --acc:#5CCBA9; --acc-soft:#123128; --late:#F2946E; --late-soft:#3A1F15; --early:#8DB2F0; --early-soft:#18243A; --warn:#E5B95A; --warn-soft:#30260F; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:15.5px/1.6 var(--f-body);margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+@media (max-width:600px){.wrap{padding:20px 16px 60px}}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,50px);letter-spacing:-.01em}
+h2{font-size:clamp(23px,3.4vw,31px)}
+h3{font-size:18.5px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--acc)}
+.kicker{font:600 12px/1.4 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.dek{font-size:18px;color:var(--muted);max-width:68ch}
+section{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.grid{display:grid;gap:14px}
+.grid>*,.form>*{min-width:0}
+select,input{min-width:0;max-width:100%}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media (max-width:640px){.g2{grid-template-columns:1fr}}
+.stat .v{font:700 30px/1.1 var(--f-display);display:block;margin-bottom:4px}
+.stat .s{color:var(--muted);font-size:13.5px}
+.late{color:var(--late)} .good{color:var(--acc)} .early{color:var(--early)} .warn{color:var(--warn)} .muted{color:var(--muted)} .small{font-size:13.5px}
+.mono{font-family:var(--f-mono);font-size:13px}
+.pill{display:inline-block;font:600 11.5px/1 var(--f-body);padding:5px 8px;border-radius:99px;white-space:nowrap}
+.p-late{background:var(--late-soft);color:var(--late)} .p-ok{background:var(--acc-soft);color:var(--acc)} .p-early{background:var(--early-soft);color:var(--early)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-mute{background:var(--soft);color:var(--muted)}
+.btn{font:600 13.5px/1 var(--f-body);padding:10px 13px;border-radius:9px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+select,input{font:14px var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:9px;padding:9px 10px;width:100%}
+input[type=range]{padding:0;accent-color:var(--acc)}
+input[type=checkbox]{width:auto}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:500}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.form{grid-template-columns:1fr 1fr}}
+.receipt{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px;position:relative}
+.receipt .big{font:700 24px/1.25 var(--f-display);margin:6px 0 14px}
+.receipt .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--rule);font-size:14.5px}
+.receipt .row b{font-family:var(--f-mono);font-weight:500;font-size:14px}
+.blocked{border-color:var(--late);background:var(--late-soft)}
+ol.why{margin:8px 0 0;padding-left:20px} ol.why li{margin:5px 0;font-size:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:var(--soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--f-mono);font-size:13.5px;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--soft);position:relative;min-width:80px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--late)}
+.bar i.b2{background:var(--acc)}
+.callout{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0}
+ul.tight{margin:0;padding-left:18px} ul.tight li{margin:5px 0}
+.sl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.sl input{grid-column:1/-1}
+.sl b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.toggle{position:fixed;top:12px;right:12px;z-index:5}
+.foot{margin-top:60px;padding-top:24px;border-top:1px solid var(--rule)}
+.timeline{display:flex;gap:0;margin:14px 0 4px;overflow-x:auto}
+.tl{flex:1;min-width:92px;border-top:3px solid var(--rule);padding-top:8px;font-size:12.5px;color:var(--muted)}
+.tl.on{border-color:var(--acc);color:var(--ink)}
+.tl b{display:block;font-family:var(--f-mono);font-weight:500;font-size:12.5px;color:var(--ink)}
+</style>
+
+<div class="wrap">
+<button class="btn toggle" id="theme" aria-label="Toggle dark mode">◐</button>
+<header>
+  <div class="kicker">For CASE Platforms · Mutual Fund pod · independent work by Aditya Mathur on synthetic data</div>
+  <h1>Tell investors “when” before they tap Pay</h1>
+  <p class="dek">An investor who buys a fund at 2:40 PM thinks they got today’s NAV. Often they didn’t. I built a promise engine that tells them, at checkout, the exact NAV date, when units will show up and when money will land, explains why in one line, and stops orders that are going to bounce. Then I replayed five weeks of orders and a SIP book through it.</p>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card stat"><span class="v late" id="s1"></span><span class="s" id="s1s"></span></div>
+    <div class="card stat"><span class="v" id="s2"></span><span class="s" id="s2s"></span></div>
+    <div class="card stat"><span class="v good" id="s3"></span><span class="s" id="s3s"></span></div>
+    <div class="card stat"><span class="v" id="s4"></span><span class="s" id="s4s"></span></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">The orders, SIPs, fund houses and exception rates are invented to show the method. The regulatory rules are real (sources at the end). Platform cut-offs are assumptions you can change below. Nothing here is smallcase data or a claim about how smallcase works today.</p>
+</header>
+
+<section id="problem">
+  <div class="kicker">The problem</div>
+  <h2>The worst part of buying a mutual fund is the two days after you pay</h2>
+  <div class="grid g2">
+    <div>
+      <p>Since February 2021, a purchase gets the NAV of the day the money <b>reaches the fund</b>, not the day you placed the order. Money has to clear the payment aggregator, the exchange rails and the registrar first, so a platform’s practical cut-off is earlier than SEBI’s 3:00 PM. Liquid funds use the previous day’s NAV. A NACH SIP debited on Friday usually buys at Monday’s NAV. Equity redemptions pay out T+2.</p>
+      <p>None of this is visible to an investor who sees “Processing”. So the questions arrive later, in the support queue: <i>why didn’t I get today’s NAV, where are my units, my SIP date was the 5th, why is the NAV of the 8th?</i></p>
+    </div>
+    <div class="card">
+      <h3>Why it matters to the MF pod</h3>
+      <ul class="tight small">
+        <li><b>Support load.</b> “Where is my order” is the kind of ticket a clear screen removes.</li>
+        <li><b>Trust at the moment of commitment.</b> A first-time direct-plan investor who is surprised by the NAV date is less likely to set up a SIP.</li>
+        <li><b>Money that bounces.</b> Since April 2024 a KYC “on hold” blocks every transaction, and “registered” KYC can’t open a new fund house. Taking payment for those orders creates refund loops.</li>
+        <li><b>SIPs that quietly die.</b> Three failed instalments in a row and the fund house cancels the SIP. Some of those failures are certain, and visible, before they happen.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="kicker">1 · The promise engine</div>
+  <h2>Place an order and see exactly what the investor would be told</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="form">
+        <label class="f">Order<select id="fType"><option value="purchase">Lumpsum purchase</option><option value="sip">SIP instalment</option><option value="redeem">Redemption</option></select></label>
+        <label class="f">Fund type<select id="fCat"><option value="equity">Equity</option><option value="hybrid">Hybrid</option><option value="debt">Debt</option><option value="liquid">Liquid</option><option value="overnight">Overnight</option></select></label>
+        <label class="f">Payment<select id="fPay"><option value="upi">UPI</option><option value="netbanking">Netbanking</option><option value="nach">NACH mandate</option><option value="autopay">UPI AutoPay</option></select></label>
+        <label class="f">Date<input type="date" id="fDay" value="2026-12-04" min="2026-11-30" max="2027-01-31"></label>
+        <label class="f">Time<input type="time" id="fTime" value="14:40"></label>
+        <label class="f">KYC status<select id="fKyc"><option value="validated">Validated</option><option value="registered">Registered</option><option value="onhold">On hold</option></select></label>
+      </div>
+      <label class="small muted" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="fNew"> First investment with this fund house</label>
+      <h3 style="margin-top:18px;font-size:15px">Platform timings (assumptions, used everywhere on this page)</h3>
+      <div class="sl"><span>Purchase cut-off (equity, debt, hybrid)</span><b id="vCutP"></b><input type="range" id="cutP" min="720" max="900" step="15" value="840"></div>
+      <div class="sl"><span>Purchase cut-off (liquid, overnight)</span><b id="vCutL"></b><input type="range" id="cutL" min="660" max="810" step="15" value="750"></div>
+      <div class="sl"><span>Redemption cut-off</span><b id="vCutR"></b><input type="range" id="cutR" min="720" max="900" step="15" value="870"></div>
+      <div class="sl"><span>NACH: business days from debit to money at the fund</span><b id="vNach"></b><input type="range" id="nach" min="0" max="2" step="1" value="1"></div>
+    </div>
+    <div>
+      <div class="receipt" id="receipt"></div>
+      <div class="card" style="margin-top:12px"><h3 style="font-size:15px">Why</h3><ol class="why" id="why"></ol><p class="small muted" id="naiveNote" style="margin:10px 0 0"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="kicker">2 · What the rules do vs what investors assume</div>
+  <h2 id="gapH"></h2>
+  <p id="gapP"></p>
+  <div class="tw"><table id="gapT"></table></div>
+  <p class="small muted" style="margin-top:10px">“What investors assume” is itself an assumption: before 3 PM means today’s NAV, the SIP date is the NAV date, units show the next business day, redemption money arrives the next business day. It is what “where is my order” tickets typically reveal, and it is the first thing I would check against real tickets.</p>
+</section>
+
+<section id="tickets">
+  <div class="kicker">3 · What a clear promise could change</div>
+  <h2>Sizing the support load, with the assumptions on the table</h2>
+  <div class="grid g2">
+    <div class="tw"><table id="drvT"></table></div>
+    <div class="card">
+      <h3 style="font-size:15px">Ticket assumptions (change them)</h3>
+      <div class="sl"><span>Share of “surprise” tickets a clear promise prevents</span><b id="vDefE"></b><input type="range" id="defE" min="0" max="0.95" step="0.05" value="0.7"></div>
+      <div class="sl"><span>Share of exception tickets prevented by telling the investor first</span><b id="vDefP"></b><input type="range" id="defP" min="0" max="0.9" step="0.05" value="0.4"></div>
+      <div class="sl"><span>Ticket rate when the NAV date is later than assumed</span><b id="vNav"></b><input type="range" id="tNav" min="0.01" max="0.2" step="0.01" value="0.06"></div>
+      <p class="small" id="tickSum" style="margin-top:8px"></p>
+    </div>
+  </div>
+  <div class="callout small">The sure part of this section is the count of surprised orders, which comes from the rules. The ticket rates are guesses. The point is which driver matters most, and that is stable across a wide range of guesses.</div>
+</section>
+
+<section id="queue">
+  <div class="kicker">4 · Orders that break their promise</div>
+  <h2>Every stuck order goes to someone who can fix it, the morning after the promised date</h2>
+  <p>Today an exception usually surfaces when the investor writes in. With a promise on every order, “past its promised date” becomes a daily queue, and each cause has an owner and a playbook.</p>
+  <div class="tw"><table id="qT"></table></div>
+</section>
+
+<section id="sip">
+  <div class="kicker">5 · SIPs: the third strike</div>
+  <h2 id="sipH"></h2>
+  <div class="grid">
+    <div class="tw"><table id="sipT"></table></div>
+    <div class="card">
+      <h3 style="font-size:15px">The rescue plan (assumptions you can change)</h3>
+      <p class="small"><b>Cap guard:</b> a step-up that would exceed the mandate limit is caught at setup, with a prompt to raise the mandate. Without it, the next instalment fails every time.</p>
+      <div class="sl"><span>Investors who re-authorise an expiring mandate when prompted 15 days early</span><b id="vExp"></b><input type="range" id="pExp" min="0" max="1" step="0.05" value="0.6"></div>
+      <div class="sl"><span>Drop in balance failures from a reminder 2 days before the debit</span><b id="vRem"></b><input type="range" id="pRem" min="0" max="0.7" step="0.05" value="0.3"></div>
+      <div class="sl"><span>Investors at two strikes who choose “skip this month” (a pause is not a failure)</span><b id="vSkip"></b><input type="range" id="pSkip" min="0" max="0.6" step="0.05" value="0.25"></div>
+      <p class="small" id="sipSum"></p>
+    </div>
+  </div>
+</section>
+
+<section id="ship">
+  <div class="kicker">6 · What I would ship</div>
+  <h2>Version 1 is a screen and a queue, not a platform</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Scope</h3>
+      <ul class="tight small">
+        <li><b>Checkout:</b> one line under the Pay button: “You’ll get Mon 7 Dec’s NAV. Units by Tue 8 Dec.” The line changes live as the clock passes the cut-off.</li>
+        <li><b>Order status:</b> a four-step timeline (paid, money at fund, NAV date, units) with the promised date on each step, replacing “Processing”.</li>
+        <li><b>KYC gate:</b> check KRA status before payment; send “on hold” and “registered + new fund house” to the fix flow instead of taking money.</li>
+        <li><b>SIP setup and step-up:</b> refuse a step-up above the mandate limit without a mandate change; warn when the mandate expires before the next debit.</li>
+        <li><b>Ops:</b> a daily queue of orders past their promised date, by cause and owner.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How I’d know it worked</h3>
+      <ul class="tight small">
+        <li><b>Primary:</b> “where is my order / why this NAV” tickets per 1,000 orders.</li>
+        <li><b>Guardrail:</b> promise accuracy, the share of orders whose units arrive by the promised date. Ship only above 99% in shadow mode.</li>
+        <li><b>Guardrail:</b> checkout conversion. Showing a next-day NAV at 2:40 PM may cost some orders; measure it, don’t assume it.</li>
+        <li><b>SIP health:</b> auto-cancelled SIPs per 1,000 active SIPs, and money left uninvested by failed instalments.</li>
+        <li><b>Refund loops:</b> payments refunded because of KYC rejection should go to zero.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Rollout</h3>
+      <ul class="tight small">
+        <li><b>Weeks 1–2, shadow:</b> compute a promise for every order without showing it. Compare it with the actual NAV and allotment from RTA feeds. Fix every rule that misses.</li>
+        <li><b>Weeks 3–4:</b> order-status timeline for all, checkout line for 50% (A/B on conversion and tickets).</li>
+        <li><b>Then:</b> KYC gate and SIP cap guard (small engineering, certain wins), then reminders and skip, which need careful copy and testing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What I’d check in smallcase’s data first</h3>
+      <ul class="tight small">
+        <li>The real platform cut-off per payment mode, and how often money settles later than it should.</li>
+        <li>The top ticket reasons in the MF queue, tagged by order type and time of day.</li>
+        <li>How many SIP failures come from mandate limits and expiry vs low balance.</li>
+        <li>What the RTA and exchange feeds return when an order is rejected, and how fast.</li>
+        <li>Whether Tickertape users see a different version of the same problem.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="kicker">Limits</div>
+  <h2>What this is not</h2>
+  <ul class="tight">
+    <li>The orders and SIPs are synthetic. The share of surprised orders depends on the platform cut-off and NACH timing, which you can change above; I don’t know smallcase’s actual values.</li>
+    <li>Payout days for debt, liquid and overnight funds, and the “units visible” lag, are assumptions. Equity T+2 is AMFI’s published cycle.</li>
+    <li>The holiday list has two real exchange holidays in the window (25 Dec 2026, 26 Jan 2027). A production engine would read the full trading-holiday calendar.</li>
+    <li>Ticket rates and policy effects are guesses, shown as sliders. The method is the point, not the numbers.</li>
+  </ul>
+  <p class="small muted">Sources: AMFI NAV applicability matrix and cut-off timings (from 1 Feb 2021); AMFI on the T+2 redemption cycle for equity schemes (from 1 Feb 2023); KRA KYC statuses validated / registered / on hold (from 1 Apr 2024); uniform SIP auto-cancellation after three consecutive failed instalments (from 1 Apr 2024).</p>
+</section>
+
+<footer class="foot">
+  <div class="grid g2">
+    <div>
+      <h3>About me</h3>
+      <p class="small">I’m Aditya Mathur, in Bengaluru. I was an APM on acquiring at EnKash, where I owned payment-link and UPI QR flows and traced merchant failures to their root cause. Before that I spent a year at Stripe on AML and financial-crimes operations, where I held a 0% error rate while our caseload tripled and built SQL detection frameworks that lifted team throughput by about 20%. I care about the boring parts of investing products: cut-offs, mandates and order states.</p>
+    </div>
+    <div>
+      <h3>Links</h3>
+      <p class="small"><a href="resume.pdf">Resume (PDF)</a> · <a href="https://www.linkedin.com/in/adityaamathur">LinkedIn</a> · <a href="mailto:adityamathur2004@gmail.com">adityamathur2004@gmail.com</a> · <a href="https://adimathur-creates.github.io/">More work</a></p>
+      <p class="small muted">Plain JavaScript, no backend. 44 automated tests cover the cut-off, NAV, payout and KYC rules, the replay and the SIP model.</p>
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+// MF: four weeks of fictional mutual fund orders on a direct-plan platform, plus a book of monthly SIPs.
+// Volumes, timings, payment modes and exception rates are invented to show the method. They are not smallcase data.
+var MF = (function () {
+  'use strict';
+  function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function pick(r, items) { var x = r(), acc = 0; for (var i = 0; i < items.length; i++) { acc += items[i][1]; if (x < acc) return items[i][0]; } return items[items.length - 1][0]; }
+  function addDays(d, n) { var t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function dow(d) { return new Date(d + 'T00:00:00Z').getUTCDay(); }
+
+  // Market holidays inside the sample window that are real exchange holidays. Everything else is a weekday/weekend rule.
+  var HOLIDAYS = ['2026-12-25', '2027-01-26'];
+  var CATS = [['equity', 0.62], ['hybrid', 0.08], ['debt', 0.10], ['liquid', 0.14], ['overnight', 0.06]];
+  var AMCS = ['Alder', 'Banyan', 'Cedar', 'Deodar', 'Elm', 'Fig', 'Gulmohar', 'Hazel'];   // fictional fund houses
+
+  // Minutes since midnight, shaped like app traffic: a morning bump, a lunch peak, a pre-close rush and an evening tail.
+  function orderMinute(r) {
+    var band = pick(r, [['morning', 0.20], ['lunch', 0.26], ['preclose', 0.18], ['afternoon', 0.10], ['evening', 0.20], ['night', 0.06]]);
+    var lo = { morning: 540, lunch: 720, preclose: 810, afternoon: 900, evening: 1080, night: 1320 }[band];
+    var hi = { morning: 720, lunch: 810, preclose: 900, afternoon: 1080, evening: 1320, night: 1439 }[band];
+    return lo + Math.floor(r() * (hi - lo));
+  }
+
+  function orders(seed, start, days, perDay) {
+    var r = rng(seed), out = [], id = 1;
+    for (var k = 0; k < days; k++) {
+      var day = addDays(start, k), wk = dow(day), n = Math.round(perDay * (wk === 0 || wk === 6 ? 0.45 : 1) * (0.85 + 0.3 * r()));
+      for (var i = 0; i < n; i++) {
+        var type = pick(r, [['purchase', 0.50], ['sip', 0.30], ['redeem', 0.20]]);
+        var cat = pick(r, CATS);
+        var kyc = pick(r, [['validated', 0.955], ['registered', 0.035], ['onhold', 0.010]]);
+        var o = { id: 'O' + (id++), day: day, minute: type === 'sip' ? 420 : orderMinute(r), type: type, cat: cat, amc: AMCS[Math.floor(r() * AMCS.length)],
+          amount: Math.round((type === 'sip' ? 500 + r() * 9500 : 1000 + Math.pow(r(), 2.2) * 199000) / 100) * 100,
+          pay: type === 'sip' ? pick(r, [['nach', 0.55], ['autopay', 0.45]]) : type === 'purchase' ? pick(r, [['upi', 0.68], ['netbanking', 0.32]]) : null,
+          kyc: kyc, newAmc: type !== 'redeem' && r() < 0.18, exception: null };
+        // Planted exceptions: things that break the normal timeline after the order is placed.
+        var x = r();
+        if (o.type !== 'redeem' && o.pay !== 'nach' && o.pay !== 'autopay' && x < 0.025) o.exception = 'late_realisation';     // bank or aggregator settles a day late
+        else if (o.type !== 'redeem' && x < 0.030) o.exception = 'rta_reject';                                                 // name / PAN / bank mismatch at the registrar
+        else if (o.type === 'redeem' && x < 0.012) o.exception = 'payout_bounce';                                               // investor's bank account rejects the credit
+        out.push(o);
+      }
+    }
+    return out;
+  }
+
+  // A book of monthly SIPs with their recent history and the mandate behind them, for the next instalment.
+  function sips(seed, n) {
+    var r = rng(seed), out = [];
+    for (var i = 0; i < n; i++) {
+      var amount = Math.round((500 + Math.pow(r(), 1.8) * 24500) / 100) * 100;
+      var mandate = pick(r, [['nach', 0.55], ['autopay', 0.45]]);
+      var cap = Math.max(amount, Math.round(amount * (1 + r() * 1.5) / 500) * 500);
+      var stepUp = r() < 0.22 ? Math.round(amount * (r() < 0.5 ? 0.10 : 0.20) / 100) * 100 : 0;
+      var strikes = pick(r, [[0, 0.86], [1, 0.10], [2, 0.04]]);   // consecutive failed instalments so far
+      var balanceRisk = strikes > 0 ? pick(r, [['high', 0.55], ['medium', 0.45]]) : pick(r, [['low', 0.9], ['medium', 0.1]]);
+      out.push({ id: 'S' + (i + 1), amount: amount, next: amount + stepUp, stepUp: stepUp, mandate: mandate, cap: cap,
+        mandateExpiresBeforeNext: r() < 0.025, strikes: strikes, balanceRisk: balanceRisk, sipDay: [1, 5, 7, 10, 15, 20, 25, 28][Math.floor(r() * 8)] });
+    }
+    // Make sure the deterministic cases exist in a small book: a step-up past the mandate cap.
+    for (var j = 0; j < Math.round(n * 0.03); j++) { var s = out[Math.floor(r() * n)]; s.stepUp = Math.round(s.amount * 0.2 / 100) * 100 || 100; s.next = s.amount + s.stepUp; s.cap = s.amount; }
+    return out;
+  }
+
+  function build(seed) {
+    seed = seed || 7;
+    return { holidays: HOLIDAYS.slice(), start: '2026-11-30', days: 35, orders: orders(seed, '2026-11-30', 35, 180), sips: sips(seed + 101, 4000) };
+  }
+  return { build: build, addDays: addDays, dow: dow, HOLIDAYS: HOLIDAYS };
+})();
+
+
+// PE: the promise engine. Pure functions. Given an order, the rules and the platform's own timings, it works out the
+// NAV date, when units show up and when money lands, explains why in plain words, and blocks orders that will bounce.
+// Then it replays a month of orders and a SIP book to size what clear promises would change.
+var PE = (function () {
+  'use strict';
+  // Regulatory timings (SEBI/AMFI, from 1 Feb 2021): NAV follows when money reaches the fund, not when the order is placed.
+  var SEBI = { purchase: 900, liquid: 810, redeem: 900 };          // 3:00 PM, 1:30 PM (liquid/overnight purchase), 3:00 PM
+  // Platform timings are assumptions: money has to clear the payment and exchange rails before the SEBI cut-off.
+  var DEFAULTS = {
+    platformCutoff: { purchase: 840, liquid: 750, redeem: 870 },   // 2:00 PM, 12:30 PM, 2:30 PM
+    nachLag: 1, autopayLag: 0,                                      // business days from SIP debit to money reaching the fund
+    visibleLag: 1,                                                  // business days from money reaching the fund to units showing
+    payoutDays: { equity: 2, hybrid: 2, debt: 1, liquid: 1, overnight: 1 },  // equity T+2 is AMFI's cycle; the rest are assumptions
+    holidays: []
+  };
+  var LIQUID = { liquid: 1, overnight: 1 };
+  function cfgOf(c) { var o = JSON.parse(JSON.stringify(DEFAULTS)); if (c) Object.keys(c).forEach(function (k) { o[k] = c[k]; }); return o; }
+
+  // ---------- calendar ----------
+  function addDays(d, n) { var t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function dow(d) { return new Date(d + 'T00:00:00Z').getUTCDay(); }
+  function isBiz(d, cfg) { var w = dow(d); return w !== 0 && w !== 6 && cfg.holidays.indexOf(d) < 0; }
+  function nextBiz(d, cfg) { var x = addDays(d, 1); while (!isBiz(x, cfg)) x = addDays(x, 1); return x; }
+  function onOrAfterBiz(d, cfg) { return isBiz(d, cfg) ? d : nextBiz(d, cfg); }
+  function addBiz(d, n, cfg) { var x = d; for (var i = 0; i < n; i++) x = nextBiz(x, cfg); return x; }
+  function hhmm(m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12 || 12; return h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap; }
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function nice(d) { var t = new Date(d + 'T00:00:00Z'); return DAYS[t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()]; }
+
+  // ---------- KYC gate (KRA statuses since 1 Apr 2024) ----------
+  function kycGate(o) {
+    if (o.kyc === 'onhold') return { blocked: true, reason: 'kyc_onhold', fix: 'KYC is on hold at the KRA, so no fund house can accept any transaction, including redemptions. Re-verify mobile and email, or redo KYC with Aadhaar.' };
+    if (o.kyc === 'registered' && o.newAmc && o.type !== 'redeem') return { blocked: true, reason: 'kyc_registered_new_amc', fix: 'KYC is “registered”, not “validated”, so a fund house you have never invested with will reject this order. Validate KYC with Aadhaar first, or pick a fund house you already hold.' };
+    return { blocked: false };
+  }
+
+  // ---------- the promise ----------
+  // ex: apply the order's planted exception (the actual outcome). Without it, this is what the app can promise at checkout.
+  function promise(o, cfg, ex) {
+    cfg = cfg || cfgOf(); var why = [], liquid = !!LIQUID[o.cat], out = { type: o.type, cat: o.cat };
+    var g = kycGate(o); if (g.blocked) return { blocked: true, reason: g.reason, fix: g.fix, why: [g.fix] };
+    if (o.type === 'redeem') {
+      var pc = cfg.platformCutoff.redeem, T;
+      if (isBiz(o.day, cfg) && o.minute <= pc) { T = o.day; why.push('Placed before the ' + hhmm(pc) + ' redemption cut-off on a business day, so it is sold at that day’s NAV.'); }
+      else { T = nextBiz(o.day, cfg); why.push(isBiz(o.day, cfg) ? 'Placed after the ' + hhmm(pc) + ' redemption cut-off, so it is sold at the next business day’s NAV.' : 'Placed on a market holiday or weekend, so it is sold at the next business day’s NAV.'); }
+      var pd = cfg.payoutDays[o.cat]; out.navDate = T; out.payoutDate = addBiz(T, pd, cfg);
+      why.push((o.cat === 'equity' || o.cat === 'hybrid' ? 'Equity-oriented funds pay out in T+' : 'This fund type pays out in about T+') + pd + ' business days.');
+      if (ex && o.exception === 'payout_bounce') { out.stuck = 'payout_bounce'; out.payoutDate = null; }
+      out.why = why; return out;
+    }
+    var realised;
+    if (o.type === 'sip') {
+      var debit = onOrAfterBiz(o.day, cfg), lag = o.pay === 'nach' ? cfg.nachLag : cfg.autopayLag;
+      realised = addBiz(debit, lag, cfg);
+      why.push((o.pay === 'nach' ? 'A NACH mandate' : 'A UPI AutoPay mandate') + ' debits on ' + nice(debit) + (debit !== o.day ? ' (the SIP date falls on a non-business day)' : '') +
+        (lag ? ' and the money reaches the fund ' + lag + ' business day later' : ' and the money reaches the fund the same day') + '.');
+    } else {
+      var cut = liquid ? cfg.platformCutoff.liquid : cfg.platformCutoff.purchase;
+      if (isBiz(o.day, cfg) && o.minute <= cut) { realised = o.day; why.push('Paid before ' + hhmm(cut) + ' on a business day, so the money reaches the fund the same day.'); }
+      else { realised = nextBiz(o.day, cfg); why.push(isBiz(o.day, cfg) ? 'Paid after ' + hhmm(cut) + '. The SEBI cut-off is ' + hhmm(liquid ? SEBI.liquid : SEBI.purchase) + ', but the money has to clear the payment and exchange rails first, so it reaches the fund on ' + nice(realised) + '.' : 'Paid on a weekend or market holiday, so the money reaches the fund on ' + nice(realised) + '.'); }
+      if (ex && o.exception === 'late_realisation') { realised = nextBiz(realised, cfg); out.stuck = 'late_realisation'; }
+    }
+    if (liquid) { out.navDate = addDays(realised, -1); why.push('Liquid and overnight funds use the NAV of the day before the money arrives: ' + nice(out.navDate) + '.'); }
+    else { out.navDate = realised; why.push('Units are bought at the NAV of the day the money reaches the fund: ' + nice(out.navDate) + '.'); }
+    out.visibleDate = addBiz(realised, cfg.visibleLag, cfg);
+    if (ex && o.exception === 'rta_reject') { out.stuck = 'rta_reject'; out.visibleDate = null; }
+    out.realised = realised; out.why = why; return out;
+  }
+
+  // What an investor typically assumes (an assumption in itself; it is what "where are my units" tickets usually reveal).
+  function naive(o, cfg) {
+    cfg = cfg || cfgOf();
+    var T = isBiz(o.day, cfg) && o.minute < 900 ? o.day : nextBiz(o.day, cfg);
+    if (o.type === 'redeem') return { navDate: T, payoutDate: nextBiz(T, cfg) };
+    if (o.type === 'sip') return { navDate: o.day, visibleDate: nextBiz(o.day, cfg) };
+    return { navDate: T, visibleDate: nextBiz(T, cfg) };
+  }
+  function message(o, p) {
+    if (p.blocked) return 'We can’t place this yet. ' + p.fix;
+    if (o.type === 'redeem') return 'You’ll get ' + nice(p.navDate) + '’s NAV. Money in your bank by ' + nice(p.payoutDate) + '.';
+    return 'You’ll get ' + nice(p.navDate) + '’s NAV. Units in your portfolio by ' + nice(p.visibleDate) + '.';
+  }
+
+  // ---------- replay ----------
+  var TICKET = { kycRefund: 0.6, exception: 0.4, navLater: 0.06, visibleLater: 0.03, payoutLater: 0.08, none: 0.004, deflectExpect: 0.7, deflectProactive: 0.4, kycFixAsk: 0.15 };
+  function combine(ps) { var q = 1; ps.forEach(function (p) { q *= 1 - p; }); return 1 - q; }
+  function replay(D, cfg, t) {
+    cfg = cfg || cfgOf({ holidays: D.holidays }); t = Object.assign({}, TICKET, t || {});
+    var rows = D.orders.map(function (o) {
+      var pr = promise(o, cfg, false), ac = promise(o, cfg, true), nv = naive(o, cfg);
+      var r = { o: o, promise: pr, actual: ac, naive: nv, drivers: {} };
+      if (pr.blocked) {
+        r.blocked = true; r.base = t.kycRefund; r.withPromise = t.kycFixAsk; r.drivers.kyc = true; return r;
+      }
+      r.navDiff = ac.navDate !== nv.navDate; r.navLater = ac.navDate > nv.navDate; r.navEarlier = ac.navDate < nv.navDate;
+      r.visibleLater = o.type !== 'redeem' && ac.visibleDate && nv.visibleDate && ac.visibleDate > nv.visibleDate;
+      r.payoutLater = o.type === 'redeem' && ac.payoutDate && ac.payoutDate > nv.payoutDate;
+      r.exception = !!ac.stuck;
+      var expect = [], ps = [];
+      if (r.navLater) { expect.push(t.navLater); r.drivers.navLater = true; }
+      if (r.visibleLater) { expect.push(t.visibleLater); r.drivers.visibleLater = true; }
+      if (r.payoutLater) { expect.push(t.payoutLater); r.drivers.payoutLater = true; }
+      var exc = r.exception ? t.exception : 0; if (r.exception) r.drivers.exception = true;
+      r.base = combine(expect.concat([exc, t.none]));
+      r.withPromise = combine(expect.map(function (p) { return p * (1 - t.deflectExpect); }).concat([exc * (1 - t.deflectProactive), t.none]));
+      return r;
+    });
+    var s = { orders: rows.length, blocked: 0, navDiff: 0, navLater: 0, navEarlier: 0, visibleLater: 0, payoutLater: 0, exceptions: 0, base: 0, withPromise: 0, byDriver: {}, byType: {} };
+    rows.forEach(function (r) {
+      s.base += r.base; s.withPromise += r.withPromise;
+      if (r.blocked) { s.blocked++; } else {
+        if (r.navDiff) s.navDiff++; if (r.navLater) s.navLater++; if (r.navEarlier) s.navEarlier++; if (r.visibleLater) s.visibleLater++; if (r.payoutLater) s.payoutLater++; if (r.exception) s.exceptions++;
+      }
+      var ty = s.byType[r.o.type] = s.byType[r.o.type] || { n: 0, navDiff: 0 }; ty.n++; if (r.navDiff) ty.navDiff++;
+      Object.keys(r.drivers).forEach(function (k) { var b = s.byDriver[k] = s.byDriver[k] || { orders: 0, base: 0, withPromise: 0 }; b.orders++; b.base += r.base; b.withPromise += r.withPromise; });
+    });
+    s.surprised = rows.filter(function (r) { return !r.blocked && (r.navLater || r.visibleLater || r.payoutLater); }).length;
+    return { rows: rows, summary: s };
+  }
+
+  // Orders past their promise, routed to whoever can fix them, the morning after the promised date.
+  var OWNERS = {
+    late_realisation: { owner: 'Payments ops', fix: 'Chase the aggregator/bank settlement; tell the investor the new NAV date before they ask.' },
+    rta_reject: { owner: 'MF ops with the RTA', fix: 'Pull the RTA reject reason (name, PAN or bank mismatch); refund or fix and re-submit; tell the investor what to correct.' },
+    payout_bounce: { owner: 'MF ops with the RTA', fix: 'Bank account rejected the credit; ask the investor to update the bank on the folio; the fund re-pays.' },
+    kyc_onhold: { owner: 'Investor (in-app fix)', fix: 'Blocked at checkout now. Send them to KYC re-verification instead of taking money that will bounce.' },
+    kyc_registered_new_amc: { owner: 'Investor (in-app fix)', fix: 'Blocked at checkout now. Offer Aadhaar validation or a fund house they already hold.' }
+  };
+  function triage(rep) {
+    var q = {};
+    rep.rows.forEach(function (r) {
+      var cause = r.blocked ? r.promise.reason : r.actual.stuck; if (!cause) return;
+      var b = q[cause] = q[cause] || { cause: cause, owner: OWNERS[cause].owner, fix: OWNERS[cause].fix, orders: 0, amount: 0, preventable: !!r.blocked };
+      b.orders++; b.amount += r.o.amount;
+    });
+    return Object.keys(q).map(function (k) { return q[k]; }).sort(function (a, b) { return b.orders - a.orders; });
+  }
+
+  // ---------- SIPs: the third strike ----------
+  var SIPRISK = { low: 0.03, medium: 0.15, high: 0.40, tech: 0.01 };
+  var POLICY = { capGuard: true, expiryReauth: 0.6, remindLift: 0.3, skipUptake: 0.25 };
+  function sipFail(s, pol) {
+    var cause, p;
+    if (s.next > s.cap) { cause = 'cap'; p = pol && pol.capGuard ? 0 : 1; }
+    else if (s.mandateExpiresBeforeNext) { cause = 'expiry'; p = pol ? 1 - pol.expiryReauth : 1; }
+    else {
+      cause = 'balance';
+      var bal = SIPRISK[s.balanceRisk]; if (pol && s.balanceRisk !== 'low') bal *= 1 - pol.remindLift;
+      p = 1 - (1 - bal) * (1 - SIPRISK.tech);
+    }
+    var skipped = pol && s.strikes === 2 && s.balanceRisk === 'high' ? pol.skipUptake : 0;   // a pause is not a failure
+    return { cause: cause, p: p * (1 - skipped), skipped: skipped };
+  }
+  function sipBook(sips, pol) {
+    var out = { sips: sips.length, failures: 0, cancellations: 0, uninvested: 0, atTwo: 0, certainAtTwo: 0, byCause: {} };
+    sips.forEach(function (s) {
+      var f = sipFail(s, pol);
+      out.failures += f.p; out.uninvested += f.p * s.next;
+      if (s.strikes === 2) { out.atTwo++; out.cancellations += f.p; if (!pol && (s.next > s.cap || s.mandateExpiresBeforeNext)) out.certainAtTwo++; }
+      var b = out.byCause[f.cause] = out.byCause[f.cause] || { sips: 0, failures: 0, cancellations: 0 };
+      b.sips++; b.failures += f.p; if (s.strikes === 2) b.cancellations += f.p;
+    });
+    return out;
+  }
+
+  return { SEBI: SEBI, DEFAULTS: DEFAULTS, TICKET: TICKET, POLICY: POLICY, SIPRISK: SIPRISK, OWNERS: OWNERS, cfgOf: cfgOf,
+    addDays: addDays, isBiz: isBiz, nextBiz: nextBiz, addBiz: addBiz, hhmm: hhmm, nice: nice,
+    kycGate: kycGate, promise: promise, naive: naive, message: message, replay: replay, triage: triage, sipFail: sipFail, sipBook: sipBook };
+})();
+
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+  function n0(x) { return Math.round(x).toLocaleString('en-IN'); }
+  function inr(x) { return x >= 1e7 ? '₹' + (x / 1e7).toFixed(2) + ' cr' : x >= 1e5 ? '₹' + (x / 1e5).toFixed(1) + ' lakh' : '₹' + n0(x); }
+
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('pe-theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    $('theme').onclick = function () {
+      var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark'; root.setAttribute('data-theme', next);
+      try { localStorage.setItem('pe-theme', next); } catch (e) {}
+    };
+  })();
+
+  var D = MF.build();
+  function cfg() {
+    return PE.cfgOf({ holidays: D.holidays, platformCutoff: { purchase: +$('cutP').value, liquid: +$('cutL').value, redeem: +$('cutR').value }, nachLag: +$('nach').value });
+  }
+  function tix() { return { deflectExpect: +$('defE').value, deflectProactive: +$('defP').value, navLater: +$('tNav').value }; }
+  function pol() { return { capGuard: true, expiryReauth: +$('pExp').value, remindLift: +$('pRem').value, skipUptake: +$('pSkip').value }; }
+
+  // ---------- 1 · the promise engine ----------
+  function syncPay() {
+    var ty = $('fType').value, opts = ty === 'sip' ? ['nach', 'autopay'] : ty === 'purchase' ? ['upi', 'netbanking'] : [];
+    Array.prototype.forEach.call($('fPay').options, function (o) { o.disabled = opts.indexOf(o.value) < 0; });
+    if (opts.length && opts.indexOf($('fPay').value) < 0) $('fPay').value = opts[0];
+    $('fPay').disabled = !opts.length; $('fTime').disabled = ty === 'sip';
+  }
+  function renderOrder() {
+    syncPay();
+    var c = cfg(), t = $('fTime').value.split(':'), o = { type: $('fType').value, cat: $('fCat').value, pay: $('fPay').value, day: $('fDay').value || '2026-12-04',
+      minute: $('fType').value === 'sip' ? 420 : (+t[0]) * 60 + (+t[1] || 0), kyc: $('fKyc').value, newAmc: $('fNew').checked };
+    var p = PE.promise(o, c), nv = PE.naive(o, c);
+    if (p.blocked) {
+      $('receipt').className = 'receipt blocked';
+      $('receipt').innerHTML = '<span class="pill p-late">Stopped before payment</span><div class="big">' + esc(PE.message(o, p)) + '</div><p class="small" style="margin:0">Without this check the investor pays, the fund house rejects the order and the money comes back days later.</p>';
+      $('why').innerHTML = p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join(''); $('naiveNote').textContent = ''; return;
+    }
+    $('receipt').className = 'receipt';
+    var rows = '<div class="row"><span>NAV date</span><b>' + PE.nice(p.navDate) + '</b></div>' +
+      (o.type === 'redeem' ? '<div class="row"><span>Money in your bank by</span><b>' + PE.nice(p.payoutDate) + '</b></div>' : '<div class="row"><span>Money reaches the fund</span><b>' + PE.nice(p.realised) + '</b></div><div class="row"><span>Units in your portfolio by</span><b>' + PE.nice(p.visibleDate) + '</b></div>');
+    var steps = o.type === 'redeem' ? [['Order', o.day], ['NAV', p.navDate], ['Money', p.payoutDate]] : [['Paid', o.day], ['At fund', p.realised], ['NAV', p.navDate], ['Units', p.visibleDate]];
+    $('receipt').innerHTML = '<span class="pill p-ok">What the investor sees at checkout</span><div class="big">' + esc(PE.message(o, p)) + '</div>' + rows +
+      '<div class="timeline">' + steps.map(function (s, i) { return '<div class="tl on"><b>' + PE.nice(s[1]) + '</b>' + s[0] + '</div>'; }).join('') + '</div>';
+    $('why').innerHTML = p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('');
+    var key = o.type === 'redeem' ? 'payoutDate' : 'navDate', a = p[key], b = nv[key];
+    var what = o.type === 'redeem' ? 'money' : 'NAV';
+    $('naiveNote').innerHTML = a === b ? 'Matches what most investors would assume.' : a > b ? '<span class="late">Later than an investor would assume</span> (' + what + ' on ' + PE.nice(b) + '). Without this line, that gap becomes a support ticket.' : '<span class="early">Earlier than an investor would assume</span> (' + what + ' on ' + PE.nice(b) + '), which is the liquid-fund rule working in their favour.';
+  }
+
+  // ---------- 2–4 · replay ----------
+  var LABEL = { navLater: 'NAV date later than assumed', visibleLater: 'Units show later than assumed', payoutLater: 'Redemption money later than assumed', exception: 'Exception after payment (late settlement, RTA reject, payout bounce)', kyc: 'KYC rejection after payment, then a refund' };
+  var CAUSE = { late_realisation: 'Money settled a day late', rta_reject: 'Rejected at the registrar', payout_bounce: 'Redemption credit bounced', kyc_onhold: 'KYC on hold', kyc_registered_new_amc: 'Registered KYC, new fund house' };
+  function renderReplay() {
+    var R = PE.replay(D, cfg(), tix()), s = R.summary, live = s.orders - s.blocked;
+    $('s1').textContent = pct(s.surprised / live);
+    $('s1s').textContent = 'of ' + n0(live) + ' sample orders land later than the investor would assume (NAV, units or money)';
+    $('s2').innerHTML = n0(s.base) + ' → <span class="good">' + n0(s.withPromise) + '</span>';
+    $('s2s').textContent = 'expected order-status tickets over five weeks, without and with a clear promise (assumed rates, change them below)';
+    $('s3').textContent = n0(s.blocked);
+    $('s3s').textContent = 'orders stopped before payment because KYC would have bounced them, instead of refunded days later';
+
+    $('gapH').textContent = n0(s.surprised) + ' of ' + n0(live) + ' orders land later than investors assume';
+    $('gapP').textContent = 'Most of the gap comes from two rules investors don’t see: a platform cut-off that is earlier than SEBI’s 3 PM, and NACH SIPs that buy at the NAV of the day the money arrives, not the SIP date. ' + n0(s.navEarlier) + ' liquid and overnight orders go the other way and get an earlier NAV than assumed.';
+    var types = { purchase: 'Lumpsum purchases', sip: 'SIP instalments', redeem: 'Redemptions' }, byT = {};
+    R.rows.forEach(function (r) { if (r.blocked) return; var b = byT[r.o.type] = byT[r.o.type] || { n: 0, navLater: 0, navEarlier: 0, other: 0 }; b.n++; if (r.navLater) b.navLater++; if (r.navEarlier) b.navEarlier++; if (r.visibleLater || r.payoutLater) b.other++; });
+    $('gapT').innerHTML = '<tr><th>Order type</th><th>Orders</th><th>NAV later than assumed</th><th>NAV earlier</th><th>Units or money later</th></tr>' + Object.keys(types).map(function (k) {
+      var b = byT[k] || { n: 0, navLater: 0, navEarlier: 0, other: 0 };
+      return '<tr><td>' + types[k] + '</td><td class="n">' + n0(b.n) + '</td><td class="n late">' + n0(b.navLater) + ' (' + pct(b.navLater / b.n) + ')</td><td class="n early">' + n0(b.navEarlier) + '</td><td class="n">' + n0(b.other) + ' (' + pct(b.other / b.n) + ')</td></tr>';
+    }).join('');
+
+    var drv = Object.keys(s.byDriver).map(function (k) { return [k, s.byDriver[k]]; }).sort(function (a, b) { return b[1].base - a[1].base; }), mx = drv.length ? drv[0][1].base : 1;
+    $('drvT').innerHTML = '<tr><th>What drives the ticket</th><th>Orders</th><th>Tickets today</th><th>With promise</th></tr>' + drv.map(function (d) {
+      return '<tr><td>' + LABEL[d[0]] + '<div class="bar" style="margin-top:6px"><i style="width:' + (100 * d[1].base / mx) + '%"></i></div><div class="bar" style="margin-top:3px"><i class="b2" style="width:' + (100 * d[1].withPromise / mx) + '%"></i></div></td><td class="n">' + n0(d[1].orders) + '</td><td class="n">' + n0(d[1].base) + '</td><td class="n good">' + n0(d[1].withPromise) + '</td></tr>';
+    }).join('');
+    $('tickSum').innerHTML = 'Expected tickets: <b>' + n0(s.base) + '</b> today vs <b class="good">' + n0(s.withPromise) + '</b> with a promise on every order, a <b>' + pct(1 - s.withPromise / s.base) + '</b> drop. That is ' + (1000 * s.base / s.orders).toFixed(1) + ' vs ' + (1000 * s.withPromise / s.orders).toFixed(1) + ' per 1,000 orders.';
+
+    var q = PE.triage(R);
+    $('qT').innerHTML = '<tr><th>Cause</th><th>Orders</th><th>Money involved</th><th>Owner</th><th>Playbook</th></tr>' + q.map(function (b) {
+      return '<tr><td>' + esc(CAUSE[b.cause]) + (b.preventable ? ' <span class="pill p-ok">prevented at checkout</span>' : '') + '</td><td class="n">' + n0(b.orders) + '</td><td class="n">' + inr(b.amount) + '</td><td>' + esc(b.owner) + '</td><td class="small">' + esc(b.fix) + '</td></tr>';
+    }).join('');
+  }
+
+  // ---------- 5 · SIPs ----------
+  var SCAUSE = { balance: 'Low balance on debit day', cap: 'Step-up above the mandate limit', expiry: 'Mandate expires before the debit' };
+  function renderSip() {
+    var b = PE.sipBook(D.sips, null), p = PE.sipBook(D.sips, pol());
+    $('s4').innerHTML = b.cancellations.toFixed(0) + ' → <span class="good">' + p.cancellations.toFixed(0) + '</span>';
+    $('s4s').textContent = 'SIPs expected to hit the third strike and be cancelled next month, out of ' + n0(b.sips) + ' (without and with the rescue plan)';
+    $('sipH').textContent = b.atTwo + ' SIPs are one failure from cancellation. ' + b.certainAtTwo + ' of them will fail for certain.';
+    $('sipT').innerHTML = '<tr><th>Why the next instalment fails</th><th>SIPs</th><th>Expected failures</th><th>With rescue</th></tr>' + ['cap', 'expiry', 'balance'].map(function (k) {
+      var x = b.byCause[k] || { sips: 0, failures: 0 }, y = p.byCause[k] || { failures: 0 };
+      return '<tr><td>' + SCAUSE[k] + (k !== 'balance' ? ' <span class="pill p-warn">visible in advance</span>' : '') + '</td><td class="n">' + n0(x.sips) + '</td><td class="n late">' + x.failures.toFixed(0) + '</td><td class="n good">' + y.failures.toFixed(0) + '</td></tr>';
+    }).join('') + '<tr><td><b>Total</b></td><td class="n">' + n0(b.sips) + '</td><td class="n late"><b>' + b.failures.toFixed(0) + '</b></td><td class="n good"><b>' + p.failures.toFixed(0) + '</b></td></tr>';
+    $('sipSum').innerHTML = 'Money left uninvested next month: <b>' + inr(b.uninvested) + '</b> today vs <b class="good">' + inr(p.uninvested) + '</b> with the plan. Expected cancellations: <b>' + b.cancellations.toFixed(1) + '</b> vs <b class="good">' + p.cancellations.toFixed(1) + '</b>.';
+  }
+
+  function labels() {
+    $('vCutP').textContent = PE.hhmm(+$('cutP').value); $('vCutL').textContent = PE.hhmm(+$('cutL').value); $('vCutR').textContent = PE.hhmm(+$('cutR').value); $('vNach').textContent = $('nach').value;
+    $('vDefE').textContent = pct(+$('defE').value); $('vDefP').textContent = pct(+$('defP').value); $('vNav').textContent = pct(+$('tNav').value);
+    $('vExp').textContent = pct(+$('pExp').value); $('vRem').textContent = pct(+$('pRem').value); $('vSkip').textContent = pct(+$('pSkip').value);
+  }
+  function all() { labels(); renderOrder(); renderReplay(); renderSip(); }
+  ['fType', 'fCat', 'fPay', 'fDay', 'fTime', 'fKyc', 'fNew'].forEach(function (id) { $(id).addEventListener('input', function () { renderOrder(); }); $(id).addEventListener('change', function () { renderOrder(); }); });
+  ['cutP', 'cutL', 'cutR', 'nach', 'defE', 'defP', 'tNav'].forEach(function (id) { $(id).addEventListener('input', function () { labels(); renderOrder(); renderReplay(); }); });
+  ['pExp', 'pRem', 'pSkip'].forEach(function (id) { $(id).addEventListener('input', function () { labels(); renderSip(); }); });
+  all();
+})();
+
+</script>
+
+</body></html>
