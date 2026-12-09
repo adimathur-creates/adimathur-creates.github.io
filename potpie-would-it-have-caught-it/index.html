@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Would Potpie have caught it? A change-impact backtest on a customer’s own incident history, plus the enterprise pilot playbook. Independent work by Aditya Mathur on a synthetic codebase.">
+</head><body>
+<title>Would It Have Caught It</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F6F6F2; --panel:#FFFFFF; --ink:#141A2E; --muted:#5A6172; --rule:#E1E1DA; --soft:#EEEEE8;
+  --acc:#B4531A; --acc-soft:#F8E6D8; --late:#B4441C; --late-soft:#F8E4DA; --early:#1F6F5C; --early-soft:#DDF0E9; --warn:#8F6200; --warn-soft:#F6ECD3;
+  --f-display:"Source Serif 4",Georgia,serif; --f-body:"Inter","Segoe UI",Helvetica,Arial,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1320; --panel:#161B2A; --ink:#E9EBF1; --muted:#9BA2B3; --rule:#272D3D; --soft:#1C2232;
+  --acc:#F0A06A; --acc-soft:#3A2416; --late:#F2946E; --late-soft:#3A1F15; --early:#6FD0B2; --early-soft:#123128; --warn:#E5B95A; --warn-soft:#30260F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1320; --panel:#161B2A; --ink:#E9EBF1; --muted:#9BA2B3; --rule:#272D3D; --soft:#1C2232;
+  --acc:#F0A06A; --acc-soft:#3A2416; --late:#F2946E; --late-soft:#3A1F15; --early:#6FD0B2; --early-soft:#123128; --warn:#E5B95A; --warn-soft:#30260F; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:15.5px/1.6 var(--f-body);margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+@media (max-width:600px){.wrap{padding:20px 16px 60px}}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,50px);letter-spacing:-.01em}
+h2{font-size:clamp(23px,3.4vw,31px)}
+h3{font-size:18.5px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--acc)}
+.kicker{font:600 12px/1.4 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.dek{font-size:18px;color:var(--muted);max-width:68ch}
+section{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.grid{display:grid;gap:14px}
+.grid>*,.form>*{min-width:0}
+select,input{min-width:0;max-width:100%}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media (max-width:640px){.g2{grid-template-columns:1fr}}
+.stat .v{font:700 30px/1.1 var(--f-display);display:block;margin-bottom:4px}
+.stat .s{color:var(--muted);font-size:13.5px}
+.late{color:var(--late)} .good{color:var(--early)} .early{color:var(--early)} .warn{color:var(--warn)} .muted{color:var(--muted)} .small{font-size:13.5px}
+.mono{font-family:var(--f-mono);font-size:13px}
+.pill{display:inline-block;font:600 11.5px/1 var(--f-body);padding:5px 8px;border-radius:99px;white-space:nowrap}
+.p-late{background:var(--late-soft);color:var(--late)} .p-ok{background:var(--early-soft);color:var(--early)} .p-early{background:var(--early-soft);color:var(--early)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-mute{background:var(--soft);color:var(--muted)}
+.btn{font:600 13.5px/1 var(--f-body);padding:10px 13px;border-radius:9px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+select,input{font:14px var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:9px;padding:9px 10px;width:100%}
+input[type=range]{padding:0;accent-color:var(--acc)}
+input[type=checkbox]{width:auto}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:500}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.form{grid-template-columns:1fr 1fr}}
+.receipt{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px;position:relative}
+.receipt .big{font:700 24px/1.25 var(--f-display);margin:6px 0 14px}
+.receipt .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--rule);font-size:14.5px}
+.receipt .row b{font-family:var(--f-mono);font-weight:500;font-size:14px}
+.blocked{border-color:var(--late);background:var(--late-soft)}
+ol.why{margin:8px 0 0;padding-left:20px} ol.why li{margin:5px 0;font-size:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:var(--soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--f-mono);font-size:13.5px;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--soft);position:relative;min-width:80px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--late)}
+.bar i.b2{background:var(--acc)}
+.callout{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0}
+ul.tight{margin:0;padding-left:18px} ul.tight li{margin:5px 0}
+.sl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.sl input{grid-column:1/-1}
+.sl b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.toggle{position:fixed;top:12px;right:12px;z-index:5}
+.foot{margin-top:60px;padding-top:24px;border-top:1px solid var(--rule)}
+.timeline{display:flex;gap:0;margin:14px 0 4px;overflow-x:auto}
+.tl{flex:1;min-width:92px;border-top:3px solid var(--rule);padding-top:8px;font-size:12.5px;color:var(--muted)}
+.tl.on{border-color:var(--acc);color:var(--ink)}
+.tl b{display:block;font-family:var(--f-mono);font-weight:500;font-size:12.5px;color:var(--ink)}
+.path{font-family:var(--f-mono);font-size:12.5px;line-height:1.7}
+.path .e{color:var(--muted)} .path .n{color:var(--ink);background:var(--soft);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.path .t-data,.path .t-event,.path .t-config{color:var(--early)} .path .t-ticket,.path .t-history{color:var(--acc)}
+.mrow{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+@media (max-width:640px){.mrow{grid-template-columns:1fr}}
+.week{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:14px}
+.week b{color:var(--acc)}
+</style>
+
+<div class="wrap">
+<button class="btn toggle" id="theme" aria-label="Toggle dark mode">◐</button>
+<header>
+  <div class="kicker">For Potpie AI · Generalist (Founder’s Office) · independent work by Aditya Mathur on a synthetic codebase</div>
+  <h1>Would Potpie have caught it?</h1>
+  <p class="dek">The fastest way to turn an enterprise pilot into a contract is to replay the customer’s own history. For every past change that broke production: would the tool have flagged what broke, and how much noise would reviewers have waded through? I built that backtest on a fictional 12-service payments platform, then wrote the pilot playbook around it.</p>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card stat"><span class="v good" id="s1"></span><span class="s" id="s1s"></span></div>
+    <div class="card stat"><span class="v late" id="s2"></span><span class="s" id="s2s"></span></div>
+    <div class="card stat"><span class="v" id="s3"></span><span class="s" id="s3s"></span></div>
+    <div class="card stat"><span class="v" id="s4"></span><span class="s" id="s4s"></span></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">The codebase, PRs and incidents are invented, with the breakages planted so they can be scored. The ranking is my own simple graph walk, a stand-in for the idea of a context graph. It is not Potpie’s product, data or results.</p>
+</header>
+
+<section id="problem">
+  <div class="kicker">The problem</div>
+  <h2>Enterprise pilots stall on one sentence: “show me on our code”</h2>
+  <div class="grid g2">
+    <div>
+      <p>Potpie’s pitch is a five-word question: <i>what breaks if we change this?</i> An engineering leader at a large company has heard “AI that understands your codebase” from ten vendors. A demo on a sample repo doesn’t move them. What moves them is evidence on their own system, in their own terms, before procurement starts.</p>
+      <p>Every customer already holds that evidence: a year of merged PRs and the incidents some of them caused. Replay those PRs, ask the tool what each one could break, and check it against what actually broke. That turns a vague pilot into a number both sides agreed on in advance.</p>
+    </div>
+    <div class="card">
+      <h3>Why this is a founder’s-office problem, not just an ML one</h3>
+      <ul class="tight small">
+        <li><b>It decides the sale.</b> Success criteria written before the pilot are what get a contract signed after it.</li>
+        <li><b>It needs three teams.</b> Sales sets the criteria, a forward-deployed engineer connects the repos and tickets, and ML owns the eval. Someone has to run the whole thing.</li>
+        <li><b>It becomes the customer story.</b> “Would have flagged 8 of our last 10 incidents” is the line product marketing needs.</li>
+        <li><b>It repeats.</b> Every pilot needs the same backtest. Done by hand each time, it is a process the team will outgrow fast.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="backtest">
+  <div class="kicker">1 · The backtest</div>
+  <h2 id="btH"></h2>
+  <p id="btP"></p>
+  <div class="tw"><table id="btT"></table></div>
+  <div class="tw" style="margin-top:14px"><table id="shapeT"></table></div>
+  <p class="small muted" style="margin-top:10px">Each method gets the same review budget: the top <span id="kNote"></span> modules per change (the “same service” baseline flags its whole service). Past incidents are used only if they happened before the change being judged.</p>
+</section>
+
+<section id="budget">
+  <div class="kicker">2 · Recall vs noise</div>
+  <h2>How many modules must a reviewer look at?</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="sl"><span>Review budget: modules flagged per change</span><b id="vK"></b><input type="range" id="K" min="3" max="40" step="1" value="15"></div>
+      <div id="curve"></div>
+    </div>
+    <div class="card small">
+      <h3 style="font-size:15px">Reading this</h3>
+      <p>A tool that flags 60 modules per PR “catches” everything and helps no one. The pilot criterion should name both numbers: how many past incidents it would have caught, and how many modules a reviewer looked at to get there.</p>
+      <p id="budgetNote" style="margin:0"></p>
+    </div>
+  </div>
+</section>
+
+<section id="explorer">
+  <div class="kicker">3 · One incident at a time</div>
+  <h2>The answer an engineer actually wants is the path, not the score</h2>
+  <div class="controls" style="margin-bottom:12px"><select id="incSel" aria-label="Incident"></select></div>
+  <div class="card" id="incCard"></div>
+</section>
+
+<section id="pilot">
+  <div class="kicker">4 · The pilot playbook</div>
+  <h2>Six weeks from signed pilot to a decision</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>The plan</h3>
+      <div class="week"><b>Week 0</b><span>Agree success criteria in writing with the champion and their VP: e.g. “flags at least 7 of our last 10 SEV1–SEV2 incidents within the top 15 modules”, and “root-cause analysis on two live issues in under a day”.</span></div>
+      <div class="week"><b>Week 1</b><span>Security and access: read-only repo access, ticket export, deployment choice (cloud or on-prem). Start the security questionnaire on day one, not week four.</span></div>
+      <div class="week"><b>Week 2</b><span>Index the repos, tickets and incident history. Pick the incident set together, so nobody can say it was cherry-picked.</span></div>
+      <div class="week"><b>Week 3</b><span>Run the backtest. Review every miss with a staff engineer: was it a gap in the graph, a missing source, or an unfair incident?</span></div>
+      <div class="week"><b>Week 4–5</b><span>Live use: change-impact on real PRs and root-cause analysis on real issues. Log time saved against the team’s own baseline.</span></div>
+      <div class="week"><b>Week 6</b><span>Readout to the VP: criteria vs results, misses explained, the price, and the expansion path (teams, repos, agents).</span></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Who has to say yes</h3>
+        <ul class="tight small">
+          <li><b>Champion</b> (engineering manager or staff engineer): wants fewer 2 AM incidents. Needs the backtest and a quick win.</li>
+          <li><b>VP Engineering:</b> wants velocity without risk. Needs the readout and the ROI.</li>
+          <li><b>Security:</b> wants code to stay inside. Needs deployment options, data handling and the questionnaire early.</li>
+          <li><b>Procurement:</b> wants a standard contract. Needs pricing that maps to repos or engineers.</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Where pilots die, and the fix</h3>
+        <ul class="tight small">
+          <li><b>No agreed criteria</b> → week-0 document signed by the VP.</li>
+          <li><b>Security review starts late</b> → questionnaire on day one, in parallel.</li>
+          <li><b>Champion goes quiet</b> → weekly 20-minute check-in with one number on it.</li>
+          <li><b>Misses look like failure</b> → review every miss openly; most are a missing source, which is fixable.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roi">
+  <div class="kicker">5 · The money</div>
+  <h2>What the VP will ask: is it worth it?</h2>
+  <div class="grid g2">
+    <div class="card"><div class="calc" id="calc" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div></div>
+    <div class="card" id="calcOut"></div>
+  </div>
+  <p class="small muted" style="margin-top:10px">Every input is an assumption the customer replaces with their own numbers in week 0. Potpie has said one customer with over 40 million lines of code cut root-cause analysis for production issues from nearly a week to about 30 minutes; the defaults here are deliberately more modest.</p>
+</section>
+
+<section id="first30">
+  <div class="kicker">6 · If I joined</div>
+  <h2>My first 30 days in the founder’s office</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Get an enterprise project moving</h3><p class="small" style="margin:0">Take one live pilot end to end with the forward-deployed engineer: criteria document, security tracker, weekly number, readout. Turn what I learn into the template every pilot uses.</p></div>
+    <div class="card"><h3>Fix a process we’ve outgrown</h3><p class="small" style="margin:0">Make the backtest a repeatable step instead of a one-off script: the inputs it needs from a customer, the report it produces, and who owns each part between sales, FDE and ML.</p></div>
+    <div class="card"><h3>Shape a product initiative</h3><p class="small" style="margin:0">Collect every pilot miss into one list by cause (missing source, graph gap, unfair incident). That list is the roadmap input the founders need, and the raw material for customer stories.</p></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="kicker">Limits</div>
+  <h2>What this is not</h2>
+  <ul class="tight">
+    <li>The codebase is synthetic and small (166 modules, 45 incidents in the held-out year). Real systems are far bigger and messier.</li>
+    <li>My ranking is a weighted graph walk with weights I chose. It is a stand-in to show the method, not Potpie’s graph or retrieval.</li>
+    <li>Adding tickets and past incidents lost one deep call-chain incident that the simpler method caught, because new links crowded it out of the top 15. Real pilots will have trade-offs like this, and the review of misses is where they surface.</li>
+    <li>Planted incidents follow known paths; real incidents are noisier, and some aren’t caused by a single PR at all. Choosing the incident set with the customer matters more than any number here.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <div class="grid g2">
+    <div>
+      <h3>About me</h3>
+      <p class="small">I’m Aditya Mathur, in Bengaluru. At EnKash I owned requirements for a payment gateway from early build to merchant rollout and traced recurring merchant integration failures to one root cause. At Stripe I worked AML cases at a 0% error rate while our caseload tripled, and shipped an internal tool 100+ colleagues adopted with no mandate. I like loosely defined problems, and I build to think: I made this page, its tests and the playbook with Claude Code.</p>
+    </div>
+    <div>
+      <h3>Links</h3>
+      <p class="small"><a href="resume.pdf">Resume (PDF)</a> · <a href="https://www.linkedin.com/in/adityaamathur">LinkedIn</a> · <a href="mailto:adityamathur2004@gmail.com">adityamathur2004@gmail.com</a> · <a href="https://adimathur-creates.github.io/">More work</a></p>
+      <p class="small muted">Plain JavaScript, no backend. 26 automated tests cover the synthetic system, the time-split backtest, the explaining paths and the ROI model.</p>
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+// SYS: a fictional, years-old payments platform: services, modules, the code calls between them, and the couplings that
+// are not in the call graph (shared tables, config keys, events, and links that exist only in old tickets). Plus two years
+// of pull requests and the incidents some of them caused. Everything is invented; ground truth is planted so it can be scored.
+var SYS = (function () {
+  'use strict';
+  function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function pick(r, a) { return a[Math.floor(r() * a.length)]; }
+  function wpick(r, items) { var x = r(), acc = 0; for (var i = 0; i < items.length; i++) { acc += items[i][1]; if (x < acc) return items[i][0]; } return items[items.length - 1][0]; }
+
+  var SERVICES = ['checkout', 'payments', 'ledger', 'settlement', 'recon', 'refunds', 'risk', 'merchant', 'notify', 'reporting', 'auth', 'legacy-batch'];
+  var KINDS = ['api', 'lib', 'job', 'consumer', 'model'];
+  var TABLES = ['txn', 'settlement_line', 'merchant_fee', 'refund', 'ledger_entry', 'payout', 'risk_score', 'webhook_log', 'fx_rate', 'recon_break'];
+  var CONFIG = ['ROUNDING_MODE', 'SETTLEMENT_CUTOFF', 'FEE_TABLE_V', 'RETRY_LIMIT', 'TZ_OFFSET', 'CURRENCY_SCALE', 'BATCH_WINDOW'];
+  var EVENTS = ['payment.captured', 'refund.created', 'settlement.closed', 'merchant.updated', 'payout.failed', 'risk.flagged'];
+  var NOUNS = ['amount', 'fee', 'cutoff', 'retry', 'status', 'currency', 'batch', 'window', 'mapper', 'validator', 'client', 'writer', 'reader', 'scheduler', 'parser'];
+
+  function build(seed) {
+    var r = rng(seed || 11), modules = [], edges = [], id = 0;
+    SERVICES.forEach(function (svc) {
+      var n = svc === 'legacy-batch' ? 18 : 12 + Math.floor(r() * 6);
+      for (var i = 0; i < n; i++) {
+        var kind = svc === 'legacy-batch' ? wpick(r, [['job', 0.6], ['lib', 0.3], ['model', 0.1]]) : wpick(r, [['api', 0.22], ['lib', 0.38], ['job', 0.12], ['consumer', 0.14], ['model', 0.14]]);
+        var name = svc + '/' + kind + '_' + pick(r, NOUNS) + '_' + i;
+        modules.push({ id: id, name: name, svc: svc, kind: kind, tests: r() < (svc === 'legacy-batch' ? 0.35 : 0.8) ? ['test_' + name.replace(/\W/g, '_')] : [] });
+        id++;
+      }
+    });
+    var bySvc = {}; modules.forEach(function (m) { (bySvc[m.svc] = bySvc[m.svc] || []).push(m); });
+    function add(a, b, type, label) { if (a === b) return; edges.push({ a: a, b: b, type: type, label: label }); }
+    // code calls: mostly inside a service, some across
+    modules.forEach(function (m) {
+      var k = 1 + Math.floor(r() * 3);
+      for (var i = 0; i < k; i++) { var t = r() < 0.7 ? pick(r, bySvc[m.svc]) : pick(r, modules); add(m.id, t.id, 'call', 'calls'); }
+    });
+    // shared tables: writers and readers in different services (a writer change breaks readers)
+    TABLES.forEach(function (tb) {
+      var writers = [pick(r, modules), pick(r, modules)], readers = [];
+      for (var i = 0; i < 4 + Math.floor(r() * 4); i++) readers.push(pick(r, modules));
+      writers.forEach(function (w) { readers.forEach(function (rd) { add(w.id, rd.id, 'data', 'writes ' + tb + ' read by'); }); });
+    });
+    CONFIG.forEach(function (c) {
+      var users = []; for (var i = 0; i < 3 + Math.floor(r() * 3); i++) users.push(pick(r, modules));
+      for (var a = 0; a < users.length; a++) for (var b = 0; b < users.length; b++) if (a !== b) add(users[a].id, users[b].id, 'config', 'shares ' + c + ' with');
+    });
+    EVENTS.forEach(function (ev) {
+      var pub = pick(r, modules), subs = []; for (var i = 0; i < 2 + Math.floor(r() * 3); i++) subs.push(pick(r, modules));
+      subs.forEach(function (s) { add(pub.id, s.id, 'event', 'publishes ' + ev + ' to'); });
+    });
+    // couplings that exist nowhere in code: written down only in old tickets and design docs
+    var tribal = [];
+    for (var i = 0; i < 26; i++) { var a = pick(r, modules), b = pick(r, bySvc['legacy-batch'].concat(bySvc.recon, bySvc.reporting)); if (a.id !== b.id) { tribal.push({ a: a.id, b: b.id, ref: 'ENG-' + (900 + i) }); add(a.id, b.id, 'ticket', 'noted in ENG-' + (900 + i) + ' as breaking'); } }
+
+    // adjacency per type for planting incident paths
+    var out = {}; edges.forEach(function (e) { ((out[e.a] = out[e.a] || {})[e.type] = out[e.a][e.type] || []).push(e.b); });
+    function walk(start, types, hops) {
+      var cur = start, path = [start];
+      for (var h = 0; h < hops; h++) { var opts = []; types.forEach(function (t) { ((out[cur] || {})[t] || []).forEach(function (b) { if (path.indexOf(b) < 0) opts.push(b); }); }); if (!opts.length) return null; cur = pick(r, opts); path.push(cur); }
+      return path;
+    }
+    // two years of PRs, weekly-ish; ~10% cause an incident through a planted path
+    var prs = [], incidents = [], day0 = Date.UTC(2024, 11, 2);
+    var SHAPES = [['call1', 0.22], ['call3', 0.18], ['data', 0.24], ['event', 0.12], ['config', 0.10], ['ticket', 0.14]];
+    for (var p = 0; p < 900; p++) {
+      var when = new Date(day0 + Math.floor(p * 730 / 900) * 864e5).toISOString().slice(0, 10), changed = pick(r, modules), pr = { id: 'PR-' + (4000 + p), date: when, changed: changed.id };
+      prs.push(pr);
+      if (r() < 0.10) {
+        var shape = wpick(r, SHAPES), path = null, tries = 0;
+        while (!path && tries++ < 25) {
+          var c = tries > 1 ? pick(r, modules) : changed;
+          if (shape === 'call1') path = walk(c.id, ['call'], 1);
+          else if (shape === 'call3') path = walk(c.id, ['call'], 2 + Math.floor(r() * 2));
+          else if (shape === 'data') { var x = walk(c.id, ['call'], r() < 0.5 ? 0 : 1); path = x && (function () { var y = walk(x[x.length - 1], ['data'], 1); return y && x.concat(y.slice(1)); })(); }
+          else if (shape === 'event') path = walk(c.id, ['event'], 1);
+          else if (shape === 'config') path = walk(c.id, ['config'], 1);
+          else { var tr = pick(r, tribal); path = [tr.a, tr.b]; }
+          if (path) { pr.changed = path[0]; }
+        }
+        if (path) incidents.push({ id: 'INC-' + (100 + incidents.length), pr: pr.id, date: when, changed: path[0], broke: path[path.length - 1], path: path, shape: shape, sev: wpick(r, [['SEV1', 0.15], ['SEV2', 0.45], ['SEV3', 0.4]]) });
+      }
+    }
+    return { services: SERVICES, modules: modules, edges: edges, prs: prs, incidents: incidents, tribal: tribal, split: '2025-12-01' };
+  }
+  return { build: build };
+})();
+
+
+// BR: blast radius and backtest. Pure functions. For a change, rank which modules it could break, with the path that
+// explains why, under five methods from "same service" to "code + data + config + events + tickets + past incidents".
+// Then replay a customer's own incident history: would each method have flagged what actually broke, and at what noise?
+var BR = (function () {
+  'use strict';
+  var WEIGHT = { call: 1, data: 0.9, event: 0.85, config: 0.7, ticket: 0.8, history: 1.2 };
+  var METHODS = [
+    { id: 'owners', name: 'Same service (CODEOWNERS)', types: null, note: 'What a reviewer does by default: look inside the service that changed.' },
+    { id: 'grep', name: 'Direct references (search)', types: ['call'], depth: 1, note: 'Search for who calls the changed code, one hop.' },
+    { id: 'code', name: 'Call graph, 3 hops', types: ['call'], depth: 3, note: 'A code-only dependency graph.' },
+    { id: 'system', name: '+ tables, config, events', types: ['call', 'data', 'config', 'event'], depth: 3, note: 'Adds couplings that never appear as a function call.' },
+    { id: 'context', name: '+ tickets and past incidents', types: ['call', 'data', 'config', 'event', 'ticket', 'history'], depth: 3, note: 'Adds what the team wrote down and what broke before.' }
+  ];
+  var UNDIRECTED = { call: 1, config: 1 };
+
+  function index(S, asOf) {
+    var adj = {};
+    function link(a, b, type, label) { (adj[a] = adj[a] || []).push({ to: b, type: type, label: label }); }
+    S.edges.forEach(function (e) { link(e.a, e.b, e.type, e.label); if (UNDIRECTED[e.type]) link(e.b, e.a, e.type, e.type === 'call' ? 'is called by' : e.label); });
+    // history: past incidents teach "changing X broke Y" — only those before the date being evaluated
+    S.incidents.forEach(function (inc) { if (!asOf || inc.date < asOf) link(inc.changed, inc.broke, 'history', 'broke after a change in ' + inc.id + ' (' + inc.date + ')'); });
+    return adj;
+  }
+
+  // Ranked blast radius with the best explaining path for each module.
+  function blast(S, changed, method, opts) {
+    opts = opts || {};
+    var m = typeof method === 'string' ? METHODS.filter(function (x) { return x.id === method; })[0] : method;
+    if (m.id === 'owners') {
+      var svc = S.modules[changed].svc;
+      return S.modules.filter(function (x) { return x.svc === svc && x.id !== changed; }).map(function (x) { return { id: x.id, score: 1, path: [{ id: changed }, { id: x.id, type: 'owner', label: 'same service as' }] }; });
+    }
+    var adj = opts.adj || index(S, opts.asOf), allow = {}; m.types.forEach(function (t) { allow[t] = 1; });
+    var best = {}, frontier = [{ id: changed, score: 1, path: [{ id: changed }] }];
+    for (var d = 0; d < m.depth; d++) {
+      var next = [];
+      frontier.forEach(function (f) {
+        (adj[f.id] || []).forEach(function (e) {
+          if (!allow[e.type] || e.to === changed) return;
+          var sc = f.score * WEIGHT[e.type] * (d === 0 ? 1 : 0.55);
+          var cur = best[e.to];
+          if (cur) { cur.score += sc * 0.25; if (sc > cur.top) { cur.top = sc; cur.path = f.path.concat([{ id: e.to, type: e.type, label: e.label }]); } return; }
+          best[e.to] = { id: e.to, score: sc, top: sc, path: f.path.concat([{ id: e.to, type: e.type, label: e.label }]) };
+          next.push({ id: e.to, score: sc, path: best[e.to].path });
+        });
+      });
+      frontier = next;
+    }
+    return Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return b.score - a.score || a.id - b.id; });
+  }
+  function flagged(S, changed, method, K, opts) { var list = blast(S, changed, method, opts); return method === 'owners' || (method.id === 'owners') ? list : list.slice(0, K); }
+
+  // Backtest: incidents on or after the split date, each evaluated with only the history known before it happened.
+  function backtest(S, K, opts) {
+    K = K || 15; opts = opts || {};
+    var evals = S.incidents.filter(function (i) { return i.date >= S.split; });
+    var res = METHODS.map(function (m) {
+      var hit = 0, size = 0, tests = 0, testable = 0, rank = [], byShape = {}, rows = [];
+      evals.forEach(function (inc) {
+        var adj = m.id === 'context' ? index(S, inc.date) : opts.staticAdj || (opts.staticAdj = index(S, '0000'));
+        var list = flagged(S, inc.changed, m.id, K, { adj: adj }), ids = list.map(function (x) { return x.id; }), at = ids.indexOf(inc.broke);
+        var ok = at >= 0; if (ok) { hit++; rank.push(at + 1); }
+        size += list.length;
+        var bt = S.modules[inc.broke].tests; if (bt.length) { testable++; if (ok) tests++; }
+        var b = byShape[inc.shape] = byShape[inc.shape] || { n: 0, hit: 0 }; b.n++; if (ok) b.hit++;
+        rows.push({ inc: inc, hit: ok, rank: ok ? at + 1 : null, path: ok ? list[at].path : null, size: list.length });
+      });
+      return { id: m.id, name: m.name, note: m.note, n: evals.length, recall: evals.length ? hit / evals.length : 0, meanFlagged: evals.length ? size / evals.length : 0,
+        testRecall: testable ? tests / testable : 0, medianRank: rank.length ? rank.sort(function (a, b) { return a - b; })[Math.floor(rank.length / 2)] : null, byShape: byShape, rows: rows };
+    });
+    return { K: K, incidents: evals.length, methods: res };
+  }
+  // Recall at different review budgets, for the noise trade-off.
+  function curve(S, methodId, Ks) {
+    return Ks.map(function (K) { var b = backtest(S, K).methods.filter(function (m) { return m.id === methodId; })[0]; return { K: K, recall: b.recall }; });
+  }
+  function describe(S, path) {
+    return path.map(function (p, i) { var mod = S.modules[p.id]; return i === 0 ? mod.name : p.label + ' ' + mod.name; }).join(' → ');
+  }
+
+  // Pilot economics (all inputs are assumptions on the page).
+  function roi(p) {
+    var rcaHoursSaved = p.incidentsPerMonth * (p.rcaHoursBefore - p.rcaHoursAfter) * p.engineersPerIncident;
+    var caught = p.incidentsPerMonth * p.recall * p.preventShare;
+    var value = rcaHoursSaved * p.costPerHour + caught * p.costPerIncident;
+    return { rcaHoursSaved: rcaHoursSaved, incidentsAvoided: caught, monthlyValue: value, annualValue: value * 12, paybackMonths: p.annualPrice / (value || 1) };
+  }
+
+  return { METHODS: METHODS, WEIGHT: WEIGHT, index: index, blast: blast, flagged: flagged, backtest: backtest, curve: curve, describe: describe, roi: roi };
+})();
+
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+  function n0(x) { return Math.round(x).toLocaleString('en-US'); }
+
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('br-theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    $('theme').onclick = function () {
+      var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark'; root.setAttribute('data-theme', next);
+      try { localStorage.setItem('br-theme', next); } catch (e) {}
+    };
+  })();
+
+  var S = SYS.build(), SHAPE = { call1: 'Direct caller', call3: 'Deep call chain', data: 'Shared table', event: 'Event subscriber', config: 'Shared config key', ticket: 'Only in an old ticket' };
+  var B, M;
+  function run(K) { B = BR.backtest(S, K); M = {}; B.methods.forEach(function (m) { M[m.id] = m; }); }
+
+  function pathHtml(path) {
+    return '<div class="path">' + path.map(function (p, i) {
+      var mod = S.modules[p.id];
+      return (i ? ' <span class="e t-' + p.type + '">→ ' + esc(p.label) + '</span> ' : '') + '<span class="n">' + esc(mod.name) + '</span>';
+    }).join('') + '</div>';
+  }
+
+  function renderTop() {
+    var K = B.K;
+    $('s1').textContent = pct(M.context.recall) + ' vs ' + pct(M.owners.recall);
+    $('s1s').textContent = 'of ' + B.incidents + ' held-out incidents flagged in advance: full context vs a same-service review';
+    $('s2').textContent = pct(M.code.recall);
+    $('s2s').textContent = 'caught by a code-only call graph. Tables, config, events and tickets carry the rest';
+    $('s3').textContent = K;
+    $('s3s').textContent = 'modules a reviewer looks at per change, the same budget for every method';
+    var tk = M.context.byShape.ticket || { hit: 0, n: 0 };
+    $('s4').textContent = tk.hit + ' of ' + tk.n;
+    $('s4s').textContent = 'incidents whose only link was written in an old ticket, caught once tickets are indexed';
+
+    $('btH').textContent = 'Over a held-out year, full context flags ' + pct(M.context.recall) + ' of incidents before they happen; a code graph alone flags ' + pct(M.code.recall);
+    $('btP').textContent = 'The first year of history (' + S.incidents.filter(function (i) { return i.date < S.split; }).length + ' incidents) is only used as “past incidents”. The score comes from the ' + B.incidents + ' incidents after ' + S.split + ', each judged with only what was known the day it happened.';
+    $('kNote').textContent = K;
+    $('btT').innerHTML = '<tr><th>Method</th><th>Incidents flagged</th><th>Modules per change</th><th>Breaking module’s tests suggested</th><th>Median rank of the break</th></tr>' + B.methods.map(function (m) {
+      return '<tr><td><b>' + esc(m.name) + '</b><div class="small muted">' + esc(m.note) + '</div></td><td class="n ' + (m.id === 'context' ? 'good' : '') + '">' + pct(m.recall) + '</td><td class="n">' + m.meanFlagged.toFixed(1) + '</td><td class="n">' + pct(m.testRecall) + '</td><td class="n">' + (m.medianRank || '–') + '</td></tr>';
+    }).join('');
+    var shapes = Object.keys(SHAPE);
+    $('shapeT').innerHTML = '<tr><th>How the break travelled</th>' + B.methods.map(function (m) { return '<th>' + ({ owners: 'Service', grep: 'Search', code: 'Call graph', system: '+ data, config, events', context: '+ tickets, history' })[m.id] + '</th>'; }).join('') + '</tr>' + shapes.map(function (s) {
+      return '<tr><td>' + SHAPE[s] + '</td>' + B.methods.map(function (m) { var b = m.byShape[s] || { hit: 0, n: 0 }; return '<td class="n ' + (b.n && b.hit === b.n ? 'good' : b.hit === 0 && b.n ? 'late' : '') + '">' + b.hit + '/' + b.n + '</td>'; }).join('') + '</tr>';
+    }).join('');
+  }
+
+  var curveCache = null;
+  function renderCurve(K) {
+    if (!curveCache) {
+      var Ks = [3, 5, 8, 10, 15, 20, 25, 30, 40]; curveCache = {};
+      ['owners', 'grep', 'code', 'system', 'context'].forEach(function (id) { curveCache[id] = BR.curve(S, id, Ks); });
+    }
+    var w = 460, h = 220, pad = 34, Ks = curveCache.context.map(function (p) { return p.K; });
+    var x = function (k) { return pad + (k - 3) / (40 - 3) * (w - pad - 10); }, y = function (r) { return h - pad - r * (h - pad - 10); };
+    var col = { grep: 'var(--muted)', code: 'var(--early)', system: '#8a6bd1', context: 'var(--acc)' };
+    var lines = ['grep', 'code', 'system', 'context'].map(function (id) {
+      return '<polyline fill="none" stroke="' + col[id] + '" stroke-width="2.5" points="' + curveCache[id].map(function (p) { return x(p.K) + ',' + y(p.recall); }).join(' ') + '"/>';
+    }).join('');
+    var grid = [0, 0.25, 0.5, 0.75, 1].map(function (r) { return '<line x1="' + pad + '" x2="' + (w - 10) + '" y1="' + y(r) + '" y2="' + y(r) + '" stroke="var(--rule)"/><text x="4" y="' + (y(r) + 4) + '" font-size="11" fill="var(--muted)">' + pct(r) + '</text>'; }).join('');
+    var mark = '<line x1="' + x(K) + '" x2="' + x(K) + '" y1="10" y2="' + (h - pad) + '" stroke="var(--ink)" stroke-dasharray="4 3"/>';
+    var xt = [5, 10, 15, 20, 30, 40].map(function (k) { return '<text x="' + x(k) + '" y="' + (h - 12) + '" font-size="11" fill="var(--muted)" text-anchor="middle">' + k + '</text>'; }).join('');
+    $('curve').innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="Recall by review budget for four methods">' + grid + lines + mark + xt + '</svg>' +
+      '<div class="small" style="display:flex;gap:14px;flex-wrap:wrap">' + [['context', '+ tickets and past incidents'], ['system', '+ tables, config, events'], ['code', 'Call graph'], ['grep', 'Direct references']].map(function (l) { return '<span><span style="display:inline-block;width:12px;height:3px;background:' + col[l[0]] + ';vertical-align:middle;margin-right:5px"></span>' + l[1] + '</span>'; }).join('') + '</div>';
+    $('budgetNote').innerHTML = 'At a budget of <b>' + K + '</b> modules per change, full context flags <b>' + pct(M.context.recall) + '</b> of incidents and the code graph <b>' + pct(M.code.recall) + '</b>. A same-service review looks at <b>' + M.owners.meanFlagged.toFixed(0) + '</b> modules and flags <b>' + pct(M.owners.recall) + '</b>.';
+  }
+
+  function renderIncidents() {
+    var rows = M.context.rows;
+    $('incSel').innerHTML = rows.map(function (r, i) { return '<option value="' + i + '">' + r.inc.id + ' · ' + r.inc.date + ' · ' + r.inc.sev + ' · ' + SHAPE[r.inc.shape] + '</option>'; }).join('');
+    var firstTicket = rows.findIndex(function (r) { return r.inc.shape === 'ticket' && r.hit; });
+    $('incSel').value = String(firstTicket >= 0 ? firstTicket : 0);
+    showInc();
+  }
+  function showInc() {
+    var i = +$('incSel').value, inc = M.context.rows[i].inc;
+    var head = '<p style="margin:0 0 6px"><b>' + inc.id + '</b> (' + inc.sev + '), caused by <span class="mono">' + inc.pr + '</span>, which changed <span class="mono">' + esc(S.modules[inc.changed].name) + '</span>. What broke: <span class="mono">' + esc(S.modules[inc.broke].name) + '</span>.</p>' +
+      '<p class="small muted">What actually happened:</p>' + pathHtml(inc.path.map(function (id, k) { if (!k) return { id: id }; var e = S.edges.filter(function (x) { return (x.a === inc.path[k - 1] && x.b === id) || (x.type === 'call' && x.b === inc.path[k - 1] && x.a === id); })[0]; return { id: id, type: e ? e.type : 'call', label: e ? e.label : 'calls' }; }));
+    var body = B.methods.map(function (m) {
+      var r = m.rows[i];
+      return '<div class="mrow"><div><b class="small">' + esc(m.name) + '</b><br>' + (r.hit ? '<span class="pill p-ok">flagged at #' + r.rank + ' of ' + r.size + '</span>' : '<span class="pill p-late">missed (' + r.size + ' flagged)</span>') + '</div><div>' + (r.hit ? pathHtml(r.path) : '<span class="small muted">' + (m.id === 'owners' ? 'The break was in another service.' : 'No path to the broken module within the budget using ' + (m.id === 'grep' || m.id === 'code' ? 'code calls only.' : 'these sources.')) + '</span>') + '</div></div>';
+    }).join('');
+    $('incCard').innerHTML = head + '<div style="margin-top:12px">' + body + '</div>';
+  }
+
+  var INPUTS = [['incidentsPerMonth', 'Production incidents per month', 10, 1], ['rcaHoursBefore', 'Hours to root cause today (per engineer)', 16, 1], ['rcaHoursAfter', 'Hours to root cause with context', 6, 1],
+    ['engineersPerIncident', 'Engineers per investigation', 2, 1], ['costPerHour', 'Loaded engineer cost, $ per hour', 60, 5], ['preventShare', 'Flagged risks that are fixed before merge', 0.1, 0.05],
+    ['costPerIncident', 'Cost of one SEV1–SEV2 incident, $', 10000, 1000], ['annualPrice', 'Annual contract, $', 100000, 5000]];
+  function renderRoi() {
+    var p = {}; INPUTS.forEach(function (i) { p[i[0]] = Math.max(0, parseFloat($('in_' + i[0]).value) || 0); }); p.recall = M.context.recall;
+    var r = BR.roi(p);
+    function g(a, b, cls) { return '<div class="gate" style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--rule);font-size:14px"><span>' + a + '</span><span class="mono ' + (cls || '') + '">' + b + '</span></div>'; }
+    $('calcOut').innerHTML = '<h3 style="font-size:15px">Per month</h3>' + g('Engineer hours back from faster root cause', n0(r.rcaHoursSaved) + ' h') + g('Incidents avoided (recall from the backtest × fixed before merge)', r.incidentsAvoided.toFixed(1)) +
+      g('Value per month', '$' + n0(r.monthlyValue), 'good') + g('Value per year', '$' + n0(r.annualValue), 'good') + g('Payback on the contract', r.paybackMonths.toFixed(1) + ' months') +
+      '<p class="small muted" style="margin-top:10px">Uses the backtest’s ' + pct(M.context.recall) + ' recall. Change the budget in section 2 and this updates.</p>';
+  }
+
+  $('calc').innerHTML = INPUTS.map(function (i) { return '<label class="f">' + i[1] + '<input type="number" id="in_' + i[0] + '" value="' + i[2] + '" step="' + i[3] + '" min="0"></label>'; }).join('');
+  Array.prototype.forEach.call($('calc').querySelectorAll('input'), function (el) { el.oninput = renderRoi; });
+  function all() { var K = +$('K').value; $('vK').textContent = K; run(K); renderTop(); renderCurve(K); renderIncidents(); renderRoi(); }
+  $('K').addEventListener('input', all);
+  $('incSel').addEventListener('change', showInc);
+  all();
+})();
+
+</script>
+
+</body></html>
