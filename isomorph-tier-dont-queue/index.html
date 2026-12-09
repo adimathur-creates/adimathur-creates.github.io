@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tier, don't queue: approving employee-built apps</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f2;--panel:#fff;--ink:#17191c;--muted:#626870;--line:#e2e3df;--accent:#2b4fd8;--ok:#16794a;--ok-bg:#e5f4ec;--mid:#8a5a00;--mid-bg:#fbf0d9;--hi:#b3261e;--hi-bg:#fbe7e5;--warn:#8a5a00;--warn-bg:#fbefd9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+.label{background:var(--warn-bg);color:var(--warn);border:1px solid #f0d9ad;border-radius:8px;padding:10px 14px;font-size:14px;font-weight:600}
+h1{font:600 34px/1.2 "Source Serif 4",Georgia,serif;margin:22px 0 8px}
+.sub{color:var(--muted);margin:0 0 20px}
+h2{font:600 22px/1.3 "Source Serif 4",Georgia,serif;margin:40px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h2 span{color:var(--accent);margin-right:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f0f1ee}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:14px;margin:6px 0}
+select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;width:100%}
+.tier{font-weight:700;border-radius:6px;padding:4px 10px;display:inline-block}
+.t0,.t1{background:var(--ok-bg);color:var(--ok)}.t2{background:var(--mid-bg);color:var(--mid)}.t3{background:var(--hi-bg);color:var(--hi)}
+.small{font-size:13px;color:var(--muted)}
+ul{padding-left:20px}
+.pill{display:inline-block;background:#eef1fd;color:var(--accent);border-radius:999px;padding:2px 10px;font-size:13px;margin:2px 4px 2px 0}
+footer{margin-top:48px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<div class="label">Built with Claude by Aditya Mathur for the Isomorph Founding PM application. The sample apps, numbers and outcomes below are fictional and simulated. Nothing here uses Isomorph's product or customer data.</div>
+
+<h1>Tier, don't queue</h1>
+<p class="sub">How an IT team can approve the apps its employees build with AI in minutes instead of weeks, without approving blind.</p>
+
+<div class="card">
+<b>The problem in one line.</b> A finance manager builds a vendor-payment tool in an afternoon, then waits two weeks for IT to look at it. So the next builder skips IT. Every app either gets stuck in a queue or goes live where nobody can see it.
+<br><br>
+<b>The bet.</b> Most employee-built apps are low risk, and IT can tell which ones from facts the platform already knows: what data the app reads, what it can change, who uses it, and where it sends data. Score those facts, approve the safe ones instantly with guardrails, and spend human review only where it matters.
+</div>
+
+<h2><span>1</span>Who is in the loop</h2>
+<table>
+<tr><th>Person</th><th>What they want</th><th>What breaks today</th></tr>
+<tr><td>Builder (ops, finance, support)</td><td>App live today, used by their team</td><td>No idea what IT needs, so they wait or go around IT</td></tr>
+<tr><td>IT / security admin</td><td>Know what exists, what it touches, and be able to stop it</td><td>Reviews every app by hand with no context, so the queue grows</td></tr>
+<tr><td>App users</td><td>The tool works and their data is safe</td><td>Apps break when the builder changes teams or a key expires</td></tr>
+</table>
+
+<h2><span>2</span>The tiering rules</h2>
+<p>Each app gets points from five facts. These come from the app's manifest and its connections, not from a form the builder fills in, so they can't be talked down.</p>
+<table>
+<tr><th>Fact</th><th>0 points</th><th>1 point</th><th>2 points</th><th>3 points</th></tr>
+<tr><td>Data it reads</td><td>Public / none</td><td>Internal (wiki, schedules)</td><td>Confidential (contracts, revenue)</td><td>Restricted (customer PII, salaries, bank details)</td></tr>
+<tr><td>What it can change</td><td>Read only</td><td>Writes to its own store</td><td>Writes to a shared tool (Sheets, Jira)</td><td>Writes to a system of record or moves money</td></tr>
+<tr><td>Who uses it</td><td>Just the builder</td><td>One team</td><td>Whole company</td><td>People outside the company</td></tr>
+<tr><td>Data leaving the cloud</td><td>None</td><td>Approved model provider only</td><td>Other known third party</td><td>Unknown endpoint</td></tr>
+<tr><td>Credentials</td><td>User's own sign-in</td><td>Scoped service account</td><td>Shared admin key</td><td>Key pasted in code</td></tr>
+</table>
+<p><b>Hard stops override the score.</b> Any app that moves money, writes to a system of record, or holds a key in code is Tier 3 no matter its total. A low total must never hide one dangerous fact. This is the same rule I followed in AML reviews: one strong red flag outweighs many clean signals.</p>
+<table>
+<tr><th>Tier</th><th>Score</th><th>What happens</th></tr>
+<tr><td><span class="tier t0">Tier 0</span></td><td>0–2</td><td>Live instantly. Logged, visible in the admin view.</td></tr>
+<tr><td><span class="tier t1">Tier 1</span></td><td>3–5</td><td>Live instantly with guardrails: company sign-in, audit log, auto-expire if unused for 60 days.</td></tr>
+<tr><td><span class="tier t2">Tier 2</span></td><td>6–8</td><td>One-click approval by IT. The review card is pre-filled, so it takes minutes, not a meeting.</td></tr>
+<tr><td><span class="tier t3">Tier 3</span></td><td>9+ or any hard stop</td><td>Full security review. The builder sees exactly what to change to drop a tier.</td></tr>
+</table>
+
+<h2><span>3</span>Try it</h2>
+<div class="grid">
+<div class="card">
+<label>Start from a sample app (fictional)
+<select id="sample">
+<option value="perks">Staff perks catalogue</option>
+<option value="shift">Support shift swap board</option>
+<option value="recon">Finance reconciliation checker</option>
+<option value="vendor">Vendor payment approver</option>
+<option value="portal">Customer support portal</option>
+</select></label>
+<label>Data it reads <select id="data"><option value="0">Public / none</option><option value="1">Internal</option><option value="2">Confidential</option><option value="3">Restricted</option></select></label>
+<label>What it can change <select id="write"><option value="0">Read only</option><option value="1">Own store</option><option value="2">Shared tool</option><option value="3">System of record / money</option></select></label>
+<label>Who uses it <select id="aud"><option value="0">Just the builder</option><option value="1">One team</option><option value="2">Whole company</option><option value="3">External people</option></select></label>
+<label>Data leaving the cloud <select id="egress"><option value="0">None</option><option value="1">Approved model provider</option><option value="2">Other known third party</option><option value="3">Unknown endpoint</option></select></label>
+<label>Credentials <select id="cred"><option value="0">User's own sign-in</option><option value="1">Scoped service account</option><option value="2">Shared admin key</option><option value="3">Key in code</option></select></label>
+</div>
+<div class="card" id="out"></div>
+</div>
+
+<h2><span>4</span>What it does to the queue (simulation)</h2>
+<p>A simulated month for a fictional 2,000-person company where employees ship 200 new apps. The split across tiers is my assumption, set to match the kinds of apps early customers are reported to build (internal tools, perks, reconciliations, portals). Review times are assumptions too.</p>
+<table>
+<tr><th></th><th>Review everything by hand</th><th>Tiered</th></tr>
+<tr><td>Apps needing a human</td><td>200</td><td>58 (Tier 2: 40, Tier 3: 18)</td></tr>
+<tr><td>Admin hours per month (2h per manual review, 10 min per Tier 2, 3h per Tier 3)</td><td>400</td><td>~61</td></tr>
+<tr><td>Typical wait for a low-risk app</td><td>Days, behind the queue</td><td>Zero</td></tr>
+</table>
+<p class="small">All figures simulated. The point is the shape: review effort moves to the ~30% of apps that carry real risk.</p>
+
+<h2><span>5</span>How I'd know it works</h2>
+<ul>
+<li><b>North star:</b> share of new apps live within one day, with IT able to see 100% of them.</li>
+<li><b>Builder side:</b> median time from first deploy to live, by tier; builders who ship a second app.</li>
+<li><b>Guardrail (the one that matters):</b> apps auto-approved at Tier 0–1 that are later found to touch restricted data or get revoked. If this rises above near zero, tighten the rules before anything else.</li>
+<li><b>Admin side:</b> minutes per Tier 2 review; how often admins override the tier (high override rate means the rules are wrong).</li>
+</ul>
+
+<h2><span>6</span>What I'd say no to in v1</h2>
+<ul>
+<li><b>A questionnaire for builders.</b> Self-reported risk gets gamed and slows the fast path. Read facts from the app instead.</li>
+<li><b>Custom rules per customer on day one.</b> Ship sensible defaults, let admins move the tier thresholds only. Full policy authoring comes after 10 customers show what they actually change.</li>
+<li><b>Blocking at Tier 1.</b> If low-risk apps ever wait, builders go back around IT and the whole thing fails.</li>
+</ul>
+
+<h2><span>7</span>Turning hand work into product</h2>
+<p>Early on, someone on the team probably reviews each customer's apps by hand. I'd log every manual decision against these five facts. After a few hundred, the rules can be checked against what humans actually decided, and the cases where they disagree become the next rule or the next product feature.</p>
+
+<h2><span>8</span>Open questions I can't answer from outside</h2>
+<ul>
+<li>Can the platform reliably detect what data an app reads from its connections alone, or does it need runtime signals?</li>
+<li>Do IT leaders in Indian enterprises want to set policy, or do they want Isomorph to bring a default they can sign off on?</li>
+<li>Where does a builder's app go when they leave the company? Ownership transfer may be its own tier trigger.</li>
+</ul>
+
+<footer>Aditya Mathur · adityamathur2004@gmail.com · Simulated example, built with Claude.</footer>
+</main>
+<script>
+const samples={
+ perks:{name:"Staff perks catalogue",v:[1,0,2,0,0]},
+ shift:{name:"Support shift swap board",v:[1,2,1,0,1]},
+ recon:{name:"Finance reconciliation checker",v:[2,1,1,1,1]},
+ vendor:{name:"Vendor payment approver",v:[3,3,1,1,2]},
+ portal:{name:"Customer support portal",v:[3,2,3,1,1]}
+};
+const ids=["data","write","aud","egress","cred"];
+const fixes={data:"Read a narrower dataset (drop restricted fields)",write:"Write to a draft sheet and have a person push to the system of record",aud:"Limit access to one team first",egress:"Route model calls through the approved provider only",cred:"Switch to the user's own sign-in or a scoped service account"};
+function render(){
+ const v=ids.map(i=>+document.getElementById(i).value);
+ const score=v.reduce((a,b)=>a+b,0);
+ const stops=[];
+ if(v[1]===3)stops.push("writes to a system of record or moves money");
+ if(v[4]===3)stops.push("has a key in code");
+ if(v[3]===3)stops.push("sends data to an unknown endpoint");
+ let t=score<=2?0:score<=5?1:score<=8?2:3; if(stops.length)t=3;
+ const act=["Live now. Logged in the admin view.","Live now with company sign-in, audit log and 60-day auto-expiry.","Waiting on one-click IT approval. Review card pre-filled.","Needs full security review."][t];
+ const top=ids.map((k,i)=>[k,v[i]]).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ let html=`<div class="small">Score ${score} of 15</div><p><span class="tier t${t}">Tier ${t}</span></p>`;
+ if(stops.length)html+=`<p><b>Hard stop:</b> ${stops.join("; ")}.</p>`;
+ html+=`<p><b>Builder sees:</b> ${act}</p>`;
+ if(t>=2&&top.length)html+=`<p><b>To drop a tier:</b></p><ul>${top.map(x=>`<li>${fixes[x[0]]}</li>`).join("")}</ul>`;
+ html+=`<p><b>IT sees:</b> ${["data","write","aud","egress","cred"].map((k,i)=>`<span class="pill">${k}: ${v[i]}</span>`).join("")}</p>`;
+ document.getElementById("out").innerHTML=html;
+}
+function load(){const s=samples[document.getElementById("sample").value];ids.forEach((k,i)=>document.getElementById(k).value=s.v[i]);render();}
+document.getElementById("sample").onchange=load;ids.forEach(k=>document.getElementById(k).onchange=render);load();
+</script>
+</body>
+</html>
