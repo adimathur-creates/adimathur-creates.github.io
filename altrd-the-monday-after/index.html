@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Monday after the workshop: a complete AI training and adoption kit for a fictional client, from discovery to a per-person adoption tracker. Independent work by Aditya Mathur for ALTRD.">
+</head><body>
+<title>The Monday After</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F6F6F2; --panel:#FFFFFF; --ink:#141A2E; --muted:#5A6172; --rule:#E1E1DA; --soft:#EEEEE8;
+  --acc:#5B3FA3; --acc-soft:#ECE7F7; --late:#B4441C; --late-soft:#F8E4DA; --early:#1F6F5C; --early-soft:#DDF0E9; --warn:#8F6200; --warn-soft:#F6ECD3;
+  --f-display:"Source Serif 4",Georgia,serif; --f-body:"Inter","Segoe UI",Helvetica,Arial,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1320; --panel:#161B2A; --ink:#E9EBF1; --muted:#9BA2B3; --rule:#272D3D; --soft:#1C2232;
+  --acc:#B59CF2; --acc-soft:#221B35; --late:#F2946E; --late-soft:#3A1F15; --early:#6FD0B2; --early-soft:#123128; --warn:#E5B95A; --warn-soft:#30260F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1320; --panel:#161B2A; --ink:#E9EBF1; --muted:#9BA2B3; --rule:#272D3D; --soft:#1C2232;
+  --acc:#B59CF2; --acc-soft:#221B35; --late:#F2946E; --late-soft:#3A1F15; --early:#6FD0B2; --early-soft:#123128; --warn:#E5B95A; --warn-soft:#30260F; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:15.5px/1.6 var(--f-body);margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+@media (max-width:600px){.wrap{padding:20px 16px 60px}}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,50px);letter-spacing:-.01em}
+h2{font-size:clamp(23px,3.4vw,31px)}
+h3{font-size:18.5px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--acc)}
+.kicker{font:600 12px/1.4 var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.dek{font-size:18px;color:var(--muted);max-width:68ch}
+section{margin-top:56px;padding-top:28px;border-top:1px solid var(--rule)}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.grid{display:grid;gap:14px}
+.grid>*,.form>*{min-width:0}
+select,input{min-width:0;max-width:100%}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}}
+@media (max-width:640px){.g2{grid-template-columns:1fr}}
+.stat .v{font:700 30px/1.1 var(--f-display);display:block;margin-bottom:4px}
+.stat .s{color:var(--muted);font-size:13.5px}
+.late{color:var(--late)} .good{color:var(--early)} .early{color:var(--early)} .warn{color:var(--warn)} .muted{color:var(--muted)} .small{font-size:13.5px}
+.mono{font-family:var(--f-mono);font-size:13px}
+.pill{display:inline-block;font:600 11.5px/1 var(--f-body);padding:5px 8px;border-radius:99px;white-space:nowrap}
+.p-late{background:var(--late-soft);color:var(--late)} .p-ok{background:var(--early-soft);color:var(--early)} .p-early{background:var(--early-soft);color:var(--early)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-mute{background:var(--soft);color:var(--muted)}
+.btn{font:600 13.5px/1 var(--f-body);padding:10px 13px;border-radius:9px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+select,input{font:14px var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:9px;padding:9px 10px;width:100%}
+input[type=range]{padding:0;accent-color:var(--acc)}
+input[type=checkbox]{width:auto}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:500}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.form{grid-template-columns:1fr 1fr}}
+.receipt{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px;position:relative}
+.receipt .big{font:700 24px/1.25 var(--f-display);margin:6px 0 14px}
+.receipt .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--rule);font-size:14.5px}
+.receipt .row b{font-family:var(--f-mono);font-weight:500;font-size:14px}
+.blocked{border-color:var(--late);background:var(--late-soft)}
+ol.why{margin:8px 0 0;padding-left:20px} ol.why li{margin:5px 0;font-size:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:var(--soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--f-mono);font-size:13.5px;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--soft);position:relative;min-width:80px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--late)}
+.bar i.b2{background:var(--acc)}
+.callout{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:14px 0}
+ul.tight{margin:0;padding-left:18px} ul.tight li{margin:5px 0}
+.sl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.sl input{grid-column:1/-1}
+.sl b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.toggle{position:fixed;top:12px;right:12px;z-index:5}
+.foot{margin-top:60px;padding-top:24px;border-top:1px solid var(--rule)}
+.timeline{display:flex;gap:0;margin:14px 0 4px;overflow-x:auto}
+.tl{flex:1;min-width:92px;border-top:3px solid var(--rule);padding-top:8px;font-size:12.5px;color:var(--muted)}
+.tl.on{border-color:var(--acc);color:var(--ink)}
+.tl b{display:block;font-family:var(--f-mono);font-weight:500;font-size:12.5px;color:var(--ink)}
+.path{font-family:var(--f-mono);font-size:12.5px;line-height:1.7}
+.path .e{color:var(--muted)} .path .n{color:var(--ink);background:var(--soft);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.path .t-data,.path .t-event,.path .t-config{color:var(--early)} .path .t-ticket,.path .t-history{color:var(--acc)}
+.mrow{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+@media (max-width:640px){.mrow{grid-template-columns:1fr}}
+.week{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:14px}
+.week b{color:var(--acc)}
+.stagebar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.stagebar i{display:block;height:100%}
+.st0{background:#C9CCD3}.st1{background:#E6B566}.st2{background:#8FB8E8}.st3{background:#3E8E6E}.st4{background:var(--acc)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend span i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.prompt{font-family:var(--f-mono);font-size:12.5px;background:var(--soft);border-radius:8px;padding:10px 12px;white-space:pre-wrap;margin:6px 0 0}
+details{border-top:1px solid var(--rule);padding:10px 0} details summary{cursor:pointer;font-weight:600}
+</style>
+
+<div class="wrap">
+<button class="btn toggle" id="theme" aria-label="Toggle dark mode">◐</button>
+<header>
+  <div class="kicker">For ALTRD · B2B AI Trainer &amp; Adoption Specialist · independent work by Aditya Mathur</div>
+  <h1>The Monday after the workshop</h1>
+  <p class="dek">A leadership AI session is easy to judge on the day: the room is full and the demos land. The real test is six weeks later, when nobody is watching. This is a complete kit for one fictional client, from the discovery call to the session to the adoption tracker that tells the client who is actually using what they learned.</p>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card stat"><span class="v late" id="s1"></span><span class="s" id="s1s"></span></div>
+    <div class="card stat"><span class="v" id="s2"></span><span class="s" id="s2s"></span></div>
+    <div class="card stat"><span class="v" id="s3"></span><span class="s" id="s3s"></span></div>
+    <div class="card stat"><span class="v good" id="s4"></span><span class="s" id="s4s"></span></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">Saanjh Apparel is a made-up ethnic-wear retailer. Its people, sales data and six weeks of usage logs are invented to show the method. Nothing here describes a real ALTRD client.</p>
+</header>
+
+<section id="problem">
+  <div class="kicker">The problem</div>
+  <h2>Usage peaks the week after training, then quietly falls</h2>
+  <div class="grid g2">
+    <div>
+      <p>Leaders leave a good session excited. Two weeks later the inbox wins, and the prompts they practised sit unused. If nobody defined what “adopted” means, the client can’t tell whether the training worked, and the trainer can’t tell who needs help.</p>
+      <p>So adoption needs the same care as the session itself: an agreed definition before the day, a way to see who is where, one specific nudge per person, and a short readout the sponsor can forward to the CEO.</p>
+    </div>
+    <div class="card">
+      <h3>What this kit covers, mapped to the role</h3>
+      <ul class="tight small">
+        <li><b>Pre-training discovery:</b> the call guide and what it produced for six teams (section 1).</li>
+        <li><b>Training material:</b> the session flow, demo data, exercises and prompt library (sections 2–4).</li>
+        <li><b>Demo readiness:</b> a dry-run checklist of what breaks live (section 3).</li>
+        <li><b>Post-training adoption:</b> nudges chosen per person, with an owner (section 5).</li>
+        <li><b>Adoption tracking:</b> a ladder, team and person views, and a client readout (sections 5–6).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="discovery">
+  <div class="kicker">1 · Pre-training discovery</div>
+  <h2>Thirty minutes per team, before a single slide exists</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>The call guide</h3>
+      <ol class="small" style="padding-left:18px;margin:0">
+        <li>Walk me through last Monday. Where did the time go?</li>
+        <li>Which report or document do you produce every week or month? Who reads it?</li>
+        <li>Where does that data live: Excel, an ERP export, email, WhatsApp?</li>
+        <li>Which AI tools are you allowed to use? On a company account or a personal one?</li>
+        <li>What have you already tried with AI, and where did it let you down?</li>
+        <li>What can’t leave the building? (customer data, salaries, unreleased numbers)</li>
+        <li>If one task got 50% faster next month, which would you pick?</li>
+      </ol>
+      <p class="small muted" style="margin:10px 0 0">Question 4 decides the tools on the day. Question 6 decides what dummy data has to stand in for. Question 7 becomes each team’s exercise.</p>
+    </div>
+    <div class="tw"><table id="discT"></table></div>
+  </div>
+</section>
+
+<section id="session">
+  <div class="kicker">2 · The session</div>
+  <h2>Three hours, one rule: every exercise uses work they do this month</h2>
+  <div class="tw"><table>
+    <tr><th>Time</th><th>Block</th><th>What happens</th><th>Material</th></tr>
+    <tr><td class="n">0:00</td><td><b>The point</b></td><td>One live before/after: a store manager’s rambling voice note becomes a clean visit report in 40 seconds.</td><td class="small">Deck slides 1–4</td></tr>
+    <tr><td class="n">0:15</td><td><b>Which tool for what</b></td><td>The four tools on one slide, by task, with where each falls short (section 4).</td><td class="small">Tool-fit handout</td></tr>
+    <tr><td class="n">0:35</td><td><b>Live demo on their data</b></td><td>Upload the dummy sell-through sheet; ask which store is overstocked; then check the number by hand, in the room.</td><td class="small">Demo dataset, dry-run done</td></tr>
+    <tr><td class="n">1:00</td><td><b>Team exercise 1</b></td><td>Each team runs its own top use case from discovery, with the starter prompt.</td><td class="small">Exercise sheets by team</td></tr>
+    <tr><td class="n">1:40</td><td><b>Break</b></td><td>Trainers walk tables and fix stuck prompts.</td><td class="small">—</td></tr>
+    <tr><td class="n">1:55</td><td><b>When AI is wrong</b></td><td>A planted error: the model invents a total. How to catch it, and what never to paste into a tool.</td><td class="small">Safety one-pager</td></tr>
+    <tr><td class="n">2:20</td><td><b>Team exercise 2</b></td><td>Turn exercise 1 into a repeatable prompt saved to the team’s library.</td><td class="small">Prompt library template</td></tr>
+    <tr><td class="n">2:45</td><td><b>Commitments</b></td><td>Each person writes the one task they will do with AI this week. That becomes week 1 of tracking.</td><td class="small">Commitment card</td></tr>
+  </table></div>
+</section>
+
+<section id="demo">
+  <div class="kicker">3 · Demo readiness</div>
+  <h2>Realistic dummy data, with something planted for the room to find</h2>
+  <div class="grid g2">
+    <div>
+      <p>The sell-through sheet has 30 rows, six stores by five categories, in the shape a merchandising team actually exports. Two things are planted: <b>Kolkata lehengas with about 24 weeks of stock cover</b>, and <b>Hyderabad kurta sets selling far above every other store</b>. If the tool finds both, the room believes it. If it misses one, that is the lesson on checking.</p>
+      <div class="tw"><table id="demoT"></table></div>
+      <p style="margin-top:10px"><button class="btn" id="dlDemo">Download the demo sheet (.csv)</button></p>
+    </div>
+    <div class="card">
+      <h3>Dry-run checklist (the night before, on the client’s Wi-Fi if possible)</h3>
+      <ul class="tight small">
+        <li>Log in on the exact account type participants will use: company SSO, not my personal login.</li>
+        <li>Upload the demo file in every tool being shown; note any upload or size limits.</li>
+        <li>Run every demo prompt three times; models don’t give the same answer twice. Keep the best output as a screenshot backup.</li>
+        <li>Check every number the model gives against the sheet. Decide in advance how to handle it if it’s wrong live.</li>
+        <li>Hotspot ready; offline copies of the deck and outputs.</li>
+        <li>Exercise sheets printed per team, with starter prompts and a blank for their own version.</li>
+        <li>Two prompts that fail on purpose, to teach recovery.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="kicker">4 · Which tool for which task</div>
+  <h2>The handout every leader asks for: “so which one should I use?”</h2>
+  <div class="tw"><table>
+    <tr><th>Task</th><th>Reach for</th><th>Why</th><th>Where it falls short</th></tr>
+    <tr><td>Drafting inside Outlook, Word, Excel, Teams</td><td><b>Microsoft Copilot</b></td><td>Works where the files and email already are, on company data.</td><td>Only as good as how files are organised; Excel answers still need checking.</td></tr>
+    <tr><td>Drafting inside Gmail, Docs, Sheets</td><td><b>Gemini in Workspace</b></td><td>Same idea for Google-run companies; summarises threads and docs in place.</td><td>Weaker on long, careful writing; same need to verify numbers.</td></tr>
+    <tr><td>Long documents, careful writing, board notes</td><td><b>Claude</b></td><td>Strong on long inputs and structured, measured writing; Projects keep context for a team.</td><td>No access to company files unless connected; can still invent figures.</td></tr>
+    <tr><td>Quick analysis of a sheet, images, custom assistants</td><td><b>ChatGPT</b></td><td>Runs analysis on uploaded files and builds charts; custom GPTs for repeat tasks.</td><td>Confident tone hides errors; never paste confidential data into a personal account.</td></tr>
+  </table></div>
+  <h3 style="margin-top:22px">Starter prompts from the library</h3>
+  <div id="prompts"></div>
+</section>
+
+<section id="adoption">
+  <div class="kicker">5 · Adoption tracking</div>
+  <h2 id="adH"></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="font-size:15px">The adoption ladder (agreed with the client before the session)</h3>
+      <ul class="tight small">
+        <li><b>Tried:</b> used an AI tool at least once after the session.</li>
+        <li><b>Repeating:</b> used it on real work in two or more weeks.</li>
+        <li><b>Embedded:</b> two or more real-work uses a week, two weeks running, and one use case logged.</li>
+        <li><b>Champion:</b> embedded, and shared a workflow others picked up.</li>
+      </ul>
+      <p class="small muted" style="margin:10px 0 0">Where the data comes from: the tool’s admin usage report (ChatGPT Enterprise, Copilot and Gemini admins all give one), a two-question Friday pulse, and the use-case log. No screen tracking.</p>
+      <div class="sl" style="margin-top:14px"><span>Week after the session</span><b id="vW"></b><input type="range" id="W" min="0" max="5" step="1" value="5"></div>
+      <div class="stagebar" id="allBar"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="card"><div id="curve"></div><div class="sl" style="margin-top:10px"><span>How much of the habit a well-targeted nudge restores each week (assumption)</span><b id="vLift"></b><input type="range" id="lift" min="0" max="0.9" step="0.05" value="0.5"></div><p class="small" id="simNote" style="margin:0"></p></div>
+  </div>
+  <div class="tw" style="margin-top:14px"><table id="teamT"></table></div>
+  <h3 style="margin-top:22px">This week’s nudges, one per person who needs one</h3>
+  <div class="controls" style="margin-bottom:10px"><select id="teamSel" aria-label="Team" style="max-width:260px"></select></div>
+  <div class="tw"><table id="nudgeT"></table></div>
+</section>
+
+<section id="report">
+  <div class="kicker">6 · The client readout</div>
+  <h2>Five lines the sponsor can forward to the CEO</h2>
+  <div class="card"><ol id="readout" style="margin:0;padding-left:20px"></ol></div>
+  <p class="small muted" style="margin-top:10px">Sent every Friday for six weeks, then monthly. The same five lines go to the ALTRD team, so the next session for this client starts where adoption is weakest.</p>
+</section>
+
+<section id="limits">
+  <div class="kicker">Limits</div>
+  <h2>What this is not</h2>
+  <ul class="tight">
+    <li>The client, its people, its data and the usage logs are invented. Real adoption is messier: people use personal accounts, admin reports lag, and pulse surveys get ignored.</li>
+    <li>The effect of nudges is an assumption shown as a slider, not a measured result.</li>
+    <li>The tool-fit table reflects how these tools are commonly used today and will date; I would refresh it before each programme.</li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <div class="grid g2">
+    <div>
+      <h3>About me</h3>
+      <p class="small">I’m Aditya Mathur, in Bengaluru. At Stripe I built an internal knowledge hub after interviewing 10+ analysts and grew it to 100+ users across three management layers with no mandate, and designed a 90-day onboarding programme for new analysts. At EnKash I owned payment-product requirements and replaced WhatsApp-led issue handling with a tracked support portal. I use Claude and Claude Code every day; I built this kit with them.</p>
+    </div>
+    <div>
+      <h3>Links</h3>
+      <p class="small"><a href="resume.pdf">Resume (PDF)</a> · <a href="https://www.linkedin.com/in/adityaamathur">LinkedIn</a> · <a href="mailto:adityamathur2004@gmail.com">adityamathur2004@gmail.com</a> · <a href="https://adimathur-creates.github.io/">More work</a></p>
+      <p class="small muted">Plain JavaScript, no backend. 25 automated tests cover the adoption ladder, risk flags, nudges, the follow-up model, the readout and the demo data.</p>
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+// AD: a fictional client for a leadership AI workshop: Saanjh Apparel, an ethnic-wear retailer with 48 participants across
+// six teams, plus six weeks of what they did with AI after the session. All people, numbers and logs are invented.
+var AD = (function () {
+  'use strict';
+  function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  var TEAMS = [
+    { id: 'merch', name: 'Merchandising', n: 9, pull: 0.62, useCase: 'Sell-through summary by SKU and store' },
+    { id: 'retail', name: 'Retail operations', n: 10, pull: 0.48, useCase: 'Store visit report from voice notes' },
+    { id: 'mkt', name: 'Marketing', n: 7, pull: 0.74, useCase: 'Festive campaign brief and copy variants' },
+    { id: 'fin', name: 'Finance', n: 8, pull: 0.44, useCase: 'Monthly variance commentary draft' },
+    { id: 'hr', name: 'HR', n: 6, pull: 0.55, useCase: 'Job descriptions and interview kits' },
+    { id: 'lead', name: 'CXO office', n: 8, pull: 0.40, useCase: 'Board-note first draft from MIS' }
+  ];
+  var FIRST = ['Aarav', 'Diya', 'Kabir', 'Meera', 'Rohan', 'Ananya', 'Ishaan', 'Kavya', 'Vihaan', 'Saanvi', 'Arjun', 'Nisha', 'Dev', 'Tara', 'Neel', 'Riya', 'Aditi', 'Kunal', 'Pooja', 'Siddharth', 'Zoya', 'Varun', 'Leela', 'Harsh'];
+  var LAST = ['Shah', 'Iyer', 'Menon', 'Gupta', 'Rao', 'Kapoor', 'Desai', 'Nair', 'Bose', 'Malhotra', 'Pillai', 'Sethi'];
+
+  function build(seed) {
+    var r = rng(seed || 5), people = [], id = 0;
+    TEAMS.forEach(function (t) {
+      for (var i = 0; i < t.n; i++) {
+        var senior = t.id === 'lead' || r() < 0.25;
+        // propensity: how likely this person is to use AI on real work in a given week, before decay
+        var p0 = Math.min(0.95, Math.max(0.05, t.pull + (r() - 0.5) * 0.5 - (senior ? 0.08 : 0)));
+        var decay = 0.80 + r() * 0.17;   // weekly retention of that habit without any follow-up
+        var weeks = [];
+        for (var w = 0; w < 6; w++) {
+          var p = p0 * Math.pow(decay, w);
+          var uses = 0; for (var k = 0; k < 8; k++) if (r() < p * 0.7) uses++;
+          var real = 0; for (var j = 0; j < uses; j++) if (r() < 0.45 + p0 * 0.4) real++;
+          weeks.push({ uses: uses, real: real, logged: real > 0 && r() < 0.35 + p0 * 0.3 ? 1 : 0, pulse: r() < 0.7 ? Math.max(1, Math.min(5, Math.round(1 + p * 5 + (r() - 0.5)))) : null });
+        }
+        people.push({ id: 'P' + (++id), name: FIRST[Math.floor(r() * FIRST.length)] + ' ' + LAST[Math.floor(r() * LAST.length)], team: t.id, senior: senior, p0: p0, decay: decay, weeks: weeks, shared: weeks.reduce(function (a, x) { return a + x.logged; }, 0) >= 3 && r() < 0.6 });
+      }
+    });
+    return { client: 'Saanjh Apparel (fictional)', teams: TEAMS, people: people, weeks: 6 };
+  }
+
+  // Dummy data for the live demo: small, realistic, and planted with things the room should notice.
+  function demoData(seed) {
+    var r = rng(seed || 9), stores = ['Bengaluru Indiranagar', 'Pune FC Road', 'Kolkata Park Street', 'Jaipur MI Road', 'Hyderabad Banjara Hills', 'Ahmedabad CG Road'];
+    var cats = ['Sherwani', 'Kurta set', 'Lehenga', 'Indo-western', 'Accessories'], rows = [];
+    stores.forEach(function (s, si) {
+      cats.forEach(function (c, ci) {
+        var units = Math.round(40 + r() * 160), price = [24000, 4200, 31000, 9800, 1800][ci];
+        var stock = Math.round(units * (0.6 + r() * 1.8));
+        if (si === 2 && ci === 2) stock = units * 6;          // planted: Kolkata lehengas overstocked before the season ends
+        if (si === 4 && ci === 1) units = Math.round(units * 2.4); // planted: Hyderabad kurta sets selling far above the rest
+        rows.push({ store: s, category: c, units_sold: units, avg_price_inr: price, revenue_inr: units * price, closing_stock: stock, weeks_of_cover: +(stock / (units / 4)).toFixed(1) });
+      });
+    });
+    return rows;
+  }
+  return { build: build, demoData: demoData, TEAMS: TEAMS };
+})();
+
+
+// AE: the adoption engine. Pure functions. Defines adoption as a ladder, places each participant on it week by week,
+// finds who is slipping, chooses one nudge per person, sizes what follow-up changes, and writes the client readout.
+var AE = (function () {
+  'use strict';
+  var STAGES = ['Not started', 'Tried', 'Repeating', 'Embedded', 'Champion'];
+  // The client agrees these definitions before the session (assumptions shown on the page).
+  var DEF = { embeddedRealPerWeek: 2, embeddedWeeks: 2, championShares: true };
+
+  function stage(p, uptoWeek, def) {
+    def = def || DEF; var w = p.weeks.slice(0, uptoWeek + 1);
+    var any = w.some(function (x) { return x.uses > 0; }); if (!any) return 0;
+    var activeWeeks = w.filter(function (x) { return x.real > 0; }).length; if (activeWeeks < 2) return 1;
+    var lastN = w.slice(-def.embeddedWeeks), logged = w.some(function (x) { return x.logged; });
+    var embedded = lastN.length === def.embeddedWeeks && lastN.every(function (x) { return x.real >= def.embeddedRealPerWeek; }) && logged;
+    if (!embedded) return 2;
+    return def.championShares && p.shared ? 4 : 3;
+  }
+  function activeIn(p, w) { return p.weeks[w].real > 0; }
+
+  // Slipping: was using real work early, has gone quiet; or tried once and stopped.
+  function risk(p, w) {
+    if (w < 1) return null;
+    var early = p.weeks.slice(0, Math.min(2, w)).some(function (x) { return x.real > 0; }), now = p.weeks[w].real === 0 && (w === 0 || p.weeks[w - 1].real === 0);
+    if (early && now) return 'went quiet';
+    var st = stage(p, w); if (st === 1 && w >= 2) return 'tried once';
+    if (st === 0 && w >= 1) return 'never started';
+    return null;
+  }
+
+  var NUDGES = {
+    'never started': { what: '15-minute desk-side session on one task from their own week, done together', owner: 'ALTRD trainer' },
+    'tried once': { what: 'Send the one prompt from the library that matches their team’s top use case, with their own file', owner: 'ALTRD trainer' },
+    'went quiet': { what: 'Manager asks in the team meeting: “what did you use AI for this week?”', owner: 'Team head' },
+    repeating: { what: '“Use case of the week” from a peer in the same function, with the exact prompt', owner: 'ALTRD trainer' },
+    embedded: { what: 'Ask them to log the time saved and share one workflow in the team channel', owner: 'Participant' },
+    champion: { what: 'Invite them to demo their workflow at the next leadership huddle', owner: 'Client sponsor' }
+  };
+  function nudgeFor(p, w) {
+    var rk = risk(p, w); if (rk) return Object.assign({ key: rk }, NUDGES[rk]);
+    var st = stage(p, w); var k = st === 2 ? 'repeating' : st === 3 ? 'embedded' : st === 4 ? 'champion' : 'tried once';
+    return Object.assign({ key: k }, NUDGES[k]);
+  }
+
+  // Team view for a given week.
+  function teams(D, w, def) {
+    return D.teams.map(function (t) {
+      var ps = D.people.filter(function (p) { return p.team === t.id; }), dist = [0, 0, 0, 0, 0];
+      ps.forEach(function (p) { dist[stage(p, w, def)]++; });
+      var active = ps.filter(function (p) { return activeIn(p, w); }).length, curve = [];
+      for (var k = 0; k < D.weeks; k++) curve.push(ps.filter(function (p) { return activeIn(p, k); }).length / ps.length);
+      var pulse = ps.map(function (p) { return p.weeks[w].pulse; }).filter(function (x) { return x !== null; });
+      return { id: t.id, name: t.name, n: ps.length, active: active, activeShare: active / ps.length, dist: dist, embeddedShare: (dist[3] + dist[4]) / ps.length, curve: curve,
+        atRisk: ps.filter(function (p) { return risk(p, w); }).length, pulse: pulse.length ? pulse.reduce(function (a, b) { return a + b; }, 0) / pulse.length : null, useCase: t.useCase };
+    });
+  }
+  function overall(D, w, def) {
+    var curve = []; for (var k = 0; k < D.weeks; k++) curve.push(D.people.filter(function (p) { return activeIn(p, k); }).length / D.people.length);
+    var dist = [0, 0, 0, 0, 0]; D.people.forEach(function (p) { dist[stage(p, w, def)]++; });
+    return { n: D.people.length, curve: curve, dist: dist, embeddedShare: (dist[3] + dist[4]) / D.people.length, atRisk: D.people.filter(function (p) { return risk(p, w); }).length };
+  }
+
+  // What follow-up changes. Expected weekly active share with and without nudges from week `from`.
+  // lift: how much of the habit a well-targeted nudge restores each week (an assumption).
+  function simulate(D, opts) {
+    opts = Object.assign({ from: 1, lift: 0.5, managerBoost: 0.15 }, opts || {});
+    var base = [], nudged = [];
+    for (var w = 0; w < D.weeks; w++) {
+      var b = 0, n = 0;
+      D.people.forEach(function (p) {
+        var pb = p.p0 * Math.pow(p.decay, w);
+        var pn = pb;
+        if (w >= opts.from) {
+          var keep = Math.pow(p.decay + (1 - p.decay) * opts.lift, w - opts.from + 1) * Math.pow(p.decay, opts.from);
+          pn = Math.min(0.97, p.p0 * keep * (1 + (p.senior ? opts.managerBoost : 0)));
+        }
+        // chance of at least one real-task use in a week, from the generator's model
+        var real = function (pp) { var perUse = pp * 0.7 * (0.45 + p.p0 * 0.4); return 1 - Math.pow(1 - perUse, 8); };
+        b += real(pb); n += real(pn);
+      });
+      base.push(b / D.people.length); nudged.push(n / D.people.length);
+    }
+    return { base: base, nudged: nudged };
+  }
+
+  function readout(D, w) {
+    var o = overall(D, w), T = teams(D, w).sort(function (a, b) { return b.embeddedShare - a.embeddedShare; });
+    var best = T[0], worst = T[T.length - 1];
+    var champs = D.people.filter(function (p) { return stage(p, w) === 4; }).map(function (p) { return p.name + ' (' + D.teams.filter(function (t) { return t.id === p.team; })[0].name + ')'; });
+    return [
+      'Week ' + (w + 1) + ' after the session: ' + Math.round(o.curve[w] * 100) + '% of ' + o.n + ' participants used AI on real work this week (week 1: ' + Math.round(o.curve[0] * 100) + '%).',
+      Math.round(o.embeddedShare * 100) + '% have it embedded: at least two real-work uses a week for two weeks running, and one use case logged.',
+      best.name + ' leads (' + Math.round(best.embeddedShare * 100) + '% embedded). ' + worst.name + ' trails (' + Math.round(worst.embeddedShare * 100) + '%); next step is a desk-side session on their top use case: ' + worst.useCase + '.',
+      o.atRisk + ' people are slipping; each has one named nudge and an owner this week.',
+      champs.length ? 'Champions to showcase: ' + champs.slice(0, 4).join(', ') + (champs.length > 4 ? ' and ' + (champs.length - 4) + ' more' : '') + '.' : 'No champions yet; ask the top Embedded users to share one workflow.'
+    ];
+  }
+  function toCSV(rows) { var cols = Object.keys(rows[0]); return [cols.join(',')].concat(rows.map(function (r) { return cols.map(function (c) { var v = String(r[c]); return /,/.test(v) ? '"' + v + '"' : v; }).join(','); })).join('\n'); }
+
+  return { STAGES: STAGES, DEF: DEF, NUDGES: NUDGES, stage: stage, risk: risk, nudgeFor: nudgeFor, teams: teams, overall: overall, simulate: simulate, readout: readout, toCSV: toCSV };
+})();
+
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('ad-theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    $('theme').onclick = function () {
+      var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = dark ? 'light' : 'dark'; root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ad-theme', next); } catch (e) {}
+    };
+  })();
+
+  var D = AD.build(), DEMO = AD.demoData(), teamName = {}; D.teams.forEach(function (t) { teamName[t.id] = t.name; });
+
+  // discovery output
+  var DISC = {
+    merch: ['Weekly sell-through review by SKU and store', 'ERP export to Excel', 'Overstock spotted too late'],
+    retail: ['Store visit reports, typed up at night', 'WhatsApp voice notes, photos', 'Two hours of typing per visit day'],
+    mkt: ['Festive campaign briefs and copy variants', 'Docs, past campaign decks', 'Agency briefs take a week'],
+    fin: ['Monthly variance commentary for MIS', 'Excel MIS, ERP', 'Numbers can’t go into personal accounts'],
+    hr: ['Job descriptions, interview kits, policy FAQs', 'Docs, HRMS', 'Salary data is off limits'],
+    lead: ['Board notes and investor updates', 'MIS pack, analyst notes', 'Little time to practise; needs it to just work']
+  };
+  $('discT').innerHTML = '<tr><th>Team</th><th>Top task to speed up</th><th>Where the data lives</th><th>Constraint heard</th></tr>' + D.teams.map(function (t) { var d = DISC[t.id]; return '<tr><td><b>' + t.name + '</b></td><td class="small">' + d[0] + '</td><td class="small">' + d[1] + '</td><td class="small">' + d[2] + '</td></tr>'; }).join('');
+
+  // demo data
+  function inr(x) { return '₹' + (x / 1e5).toFixed(1) + 'L'; }
+  $('demoT').innerHTML = '<tr><th>Store</th><th>Category</th><th>Units</th><th>Revenue</th><th>Weeks of cover</th></tr>' + DEMO.slice(0, 30).filter(function (r, i) { return i % 3 === 0 || r.weeks_of_cover > 20 || (r.store.indexOf('Hyderabad') === 0 && r.category === 'Kurta set'); }).slice(0, 8).map(function (r) {
+    var hot = r.weeks_of_cover > 20 || (r.store.indexOf('Hyderabad') === 0 && r.category === 'Kurta set');
+    return '<tr' + (hot ? ' style="background:var(--acc-soft)"' : '') + '><td class="small">' + r.store + '</td><td class="small">' + r.category + '</td><td class="n">' + r.units_sold + '</td><td class="n">' + inr(r.revenue_inr) + '</td><td class="n">' + r.weeks_of_cover + '</td></tr>';
+  }).join('') + '<tr><td colspan="5" class="small muted">8 of 30 rows shown; planted rows highlighted.</td></tr>';
+  $('dlDemo').onclick = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([AE.toCSV(DEMO)], { type: 'text/csv' })); a.download = 'saanjh-sell-through-demo.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 300); };
+
+  // prompt library
+  var PROMPTS = [
+    ['Merchandising', 'Copilot in Excel or ChatGPT', 'Here is last week’s sell-through by store and category. List the three store–category pairs with the most weeks of stock cover and the three selling fastest. Show the numbers you used for each, so I can check them against the sheet.'],
+    ['Retail operations', 'ChatGPT or Gemini on mobile', 'I’ll paste a voice-note transcript from a store visit. Turn it into a visit report with four headings: footfall and conversion, stock issues, staff, actions with owners and dates. Don’t add anything I didn’t say; mark anything unclear as [check].'],
+    ['Finance', 'Copilot (company account only)', 'Using the variance table I’ve attached, draft the commentary for the monthly MIS: one line per line item over 5% variance, the reason if the table gives one, and “reason needed” if it doesn’t. Do not round the numbers.'],
+    ['CXO office', 'Claude', 'Here are this quarter’s MIS pack and last quarter’s board note. Draft this quarter’s board note in the same structure and tone, about 600 words. List separately every figure you used and where in the MIS it came from.']
+  ];
+  $('prompts').innerHTML = '<div class="grid g2">' + PROMPTS.map(function (p) { return '<div class="card"><div class="small"><b>' + p[0] + '</b> · <span class="muted">' + p[1] + '</span></div><div class="prompt">' + esc(p[2]) + '</div></div>'; }).join('') + '</div>';
+
+  // adoption
+  var COL = ['st0', 'st1', 'st2', 'st3', 'st4'];
+  $('legend').innerHTML = AE.STAGES.map(function (s, i) { return '<span><i class="' + COL[i] + '"></i>' + s + '</span>'; }).join('');
+  function bar(dist, n) { return dist.map(function (c, i) { return c ? '<i class="' + COL[i] + '" style="width:' + (100 * c / n) + '%" title="' + AE.STAGES[i] + ': ' + c + '"></i>' : ''; }).join(''); }
+  $('teamSel').innerHTML = '<option value="all">All teams</option>' + D.teams.map(function (t) { return '<option value="' + t.id + '">' + t.name + '</option>'; }).join('');
+
+  function curveSvg(sim, actual, w0) {
+    var W = 460, H = 200, pad = 32, x = function (i) { return pad + i * (W - pad - 12) / 5; }, y = function (v) { return H - 26 - v * (H - 40); };
+    function line(arr, col, dash) { return '<polyline fill="none" stroke="' + col + '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' points="' + arr.map(function (v, i) { return x(i) + ',' + y(v); }).join(' ') + '"/>'; }
+    var grid = [0, 0.5, 1].map(function (v) { return '<line x1="' + pad + '" x2="' + (W - 12) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--rule)"/><text x="2" y="' + (y(v) + 4) + '" font-size="11" fill="var(--muted)">' + pct(v) + '</text>'; }).join('');
+    var xt = [0, 1, 2, 3, 4, 5].map(function (i) { return '<text x="' + x(i) + '" y="' + (H - 6) + '" font-size="11" fill="var(--muted)" text-anchor="middle">W' + (i + 1) + '</text>'; }).join('');
+    var mk = '<line x1="' + x(w0) + '" x2="' + x(w0) + '" y1="8" y2="' + (H - 26) + '" stroke="var(--ink)" stroke-dasharray="3 3"/>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Share of participants using AI on real work each week">' + grid + line(actual, 'var(--late)') + line(sim.base, 'var(--muted)', true) + line(sim.nudged, 'var(--acc)') + mk + xt + '</svg>' +
+      '<div class="legend"><span><i style="background:var(--late)"></i>Observed (sample logs)</span><span><i style="background:var(--muted)"></i>Expected, no follow-up</span><span><i style="background:var(--acc)"></i>Expected, with nudges</span></div>';
+  }
+
+  function render() {
+    var w = +$('W').value, lift = +$('lift').value; $('vW').textContent = 'Week ' + (w + 1); $('vLift').textContent = pct(lift);
+    var o = AE.overall(D, w), T = AE.teams(D, w), sim = AE.simulate(D, { lift: lift }), o5 = AE.overall(D, 5);
+    $('s1').textContent = pct(o5.curve[0]) + ' → ' + pct(o5.curve[5]);
+    $('s1s').textContent = 'of participants using AI on real work, week 1 vs week 6, with no follow-up';
+    $('s2').textContent = pct(o5.embeddedShare);
+    $('s2s').textContent = 'have it embedded by week 6: two or more real-work uses a week, two weeks running, one use case logged';
+    $('s3').textContent = AE.overall(D, 5).atRisk;
+    $('s3s').textContent = 'people slipping in week 6, each with one named nudge and an owner';
+    $('s4').textContent = '+' + Math.round((sim.nudged[5] - sim.base[5]) * 100) + ' pts';
+    $('s4s').textContent = 'more people still active in week 6 if follow-up starts in week 2 (an assumption you can change)';
+    $('adH').textContent = 'By week ' + (w + 1) + ', ' + pct(o.curve[w]) + ' are using AI on real work, and ' + pct(o.embeddedShare) + ' have it embedded';
+    $('allBar').innerHTML = bar(o.dist, o.n);
+    $('curve').innerHTML = curveSvg(sim, o.curve, w);
+    $('simNote').innerHTML = 'Week 6: <b>' + pct(sim.base[5]) + '</b> expected active without follow-up vs <b class="good">' + pct(sim.nudged[5]) + '</b> with weekly nudges from week 2.';
+    $('teamT').innerHTML = '<tr><th>Team</th><th>Active this week</th><th>Stage mix</th><th>Embedded</th><th>Slipping</th><th>Pulse (1–5)</th></tr>' + T.map(function (t) {
+      return '<tr><td><b>' + t.name + '</b><div class="small muted">' + esc(t.useCase) + '</div></td><td class="n">' + t.active + '/' + t.n + '</td><td style="min-width:160px"><div class="stagebar">' + bar(t.dist, t.n) + '</div></td><td class="n">' + pct(t.embeddedShare) + '</td><td class="n ' + (t.atRisk ? 'late' : '') + '">' + t.atRisk + '</td><td class="n">' + (t.pulse ? t.pulse.toFixed(1) : '–') + '</td></tr>';
+    }).join('');
+    var sel = $('teamSel').value, ppl = D.people.filter(function (p) { return sel === 'all' || p.team === sel; });
+    var rows = ppl.map(function (p) { return { p: p, st: AE.stage(p, w), rk: AE.risk(p, w), n: AE.nudgeFor(p, w) }; }).sort(function (a, b) { return (b.rk ? 1 : 0) - (a.rk ? 1 : 0) || a.st - b.st; });
+    $('nudgeT').innerHTML = '<tr><th>Person</th><th>Team</th><th>Stage</th><th>Signal</th><th>Nudge this week</th><th>Owner</th></tr>' + rows.slice(0, sel === 'all' ? 18 : 20).map(function (r) {
+      return '<tr><td>' + esc(r.p.name) + (r.p.senior ? ' <span class="pill p-mute">senior</span>' : '') + '</td><td class="small">' + teamName[r.p.team] + '</td><td><span class="pill ' + (r.st >= 3 ? 'p-ok' : r.st === 2 ? 'p-early' : 'p-warn') + '">' + AE.STAGES[r.st] + '</span></td><td class="small ' + (r.rk ? 'late' : 'muted') + '">' + (r.rk || '—') + '</td><td class="small">' + esc(r.n.what) + '</td><td class="small">' + esc(r.n.owner) + '</td></tr>';
+    }).join('') + (sel === 'all' && rows.length > 18 ? '<tr><td colspan="6" class="small muted">Showing 18 of ' + rows.length + '. Pick a team to see everyone in it.</td></tr>' : '');
+    $('readout').innerHTML = AE.readout(D, w).map(function (l) { return '<li style="margin:6px 0">' + esc(l) + '</li>'; }).join('');
+  }
+  ['W', 'lift', 'teamSel'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  render();
+})();
+
+</script>
+
+</body></html>
