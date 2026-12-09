@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The maturity moment: Stable Bonds repeat investment</title>
+<style>
+body{font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:32px 20px;color:#1d2433;background:#fbfaf7}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:21px;margin:40px 0 8px;border-top:1px solid #e3e0d8;padding-top:24px}
+.tag{display:inline-block;background:#fff3d6;color:#7a5200;font-size:13px;padding:3px 10px;border-radius:12px;margin:4px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}th,td{border-bottom:1px solid #e3e0d8;padding:8px;text-align:left}th{background:#f1eee6}
+.box{background:#fff;border:1px solid #e3e0d8;border-radius:8px;padding:14px 18px;margin:12px 0}
+.big{font-size:26px;font-weight:700}.row{display:flex;gap:12px;flex-wrap:wrap}.row .box{flex:1;min-width:180px}
+small,.muted{color:#5d6475}code{background:#f1eee6;padding:1px 5px;border-radius:4px}
+</style></head><body>
+<h1>The maturity moment</h1>
+<div class="muted">Getting Stable Bonds users to reinvest when a short bond pays out, without pushing them into riskier bonds</div>
+<div class="tag">Aditya Mathur · built with Claude · all numbers below are from a simulation on fictional data, not Stable Money data</div>
+
+<h2>1. Why this problem</h2>
+<ul>
+<li>Stable Bonds leans on short bonds (roughly 2 to 6 months). That means money comes back to the user every few months.</li>
+<li>Each payout is a fork: the user reinvests, or the money goes back to a bank account and may not return.</li>
+<li>Most bond buyers start as FD users. Public interviews put it at about 23% of FD customers who have also bought bonds. So the bond base is young, and the first payout is when a habit forms or breaks.</li>
+<li>So for this team, repeat investment is mostly decided on one screen, on one day: payout day.</li>
+</ul>
+<p><b>Problem statement:</b> Users whose first bond matures often don't reinvest within 7 days, and the ones who do sometimes pick a bond riskier than the one they held, because the highest yield sits at the top of the list.</p>
+
+<h2>2. What exists today (from the public app flow)</h2>
+<ul>
+<li>Payout lands in the user's bank account. Reinvesting means opening the app, browsing, and buying again.</li>
+<li>Nothing ties the new pick to the risk level of the bond that just matured.</li>
+<li>Since Oct 2026, SEBI wants a colour-coded Credit Risk-o-Meter shown on platforms and ads. That makes "same or lower risk band" something we can check in the product, not just say.</li>
+</ul>
+
+<h2>3. The change I'd test</h2>
+<div class="box">
+<b>T-7 days before maturity:</b> one notification and an in-app card: "Your ₹25,000 bond pays out on 14 Jan. Here are 3 bonds in the same risk band, similar tenor."<br>
+<b>Rules for the 3 picks:</b> same or lower Risk-o-Meter band as the matured bond · tenor within ±2 months · yield shown with the risk band next to it, never alone · no "assured" wording.<br>
+<b>One tap to reinvest</b> on payout day, with the payout amount pre-filled. User can still browse everything.<br>
+<b>Not in scope:</b> auto-reinvest by default. Money moving without a fresh yes is a compliance and trust problem.
+</div>
+
+<h2>4. Experiment design</h2>
+<table>
+<tr><th>Item</th><th>Choice</th></tr>
+<tr><td>Unit</td><td>User with a bond maturing in the test window, 50/50 split</td></tr>
+<tr><td>Primary metric</td><td>Reinvested within 7 days of payout (any bond)</td></tr>
+<tr><td>Guardrail 1</td><td>Share of reinvestments into a higher risk band than the matured bond. Must not go up.</td></tr>
+<tr><td>Guardrail 2</td><td>Notification opt-outs and complaints</td></tr>
+<tr><td>Secondary</td><td>₹ kept on platform; FD bookings (to check we're not just moving money from FDs)</td></tr>
+<tr><td>Segments, decided before launch</td><td>First bond after FDs · repeat bond buyer · bond-only user</td></tr>
+</table>
+
+<h2>5. Simulated result (fictional, 20,000 maturities)</h2>
+<div class="row">
+<div class="box"><div class="muted">Reinvest within 7 days</div><div class="big">30.8% → 35.8%</div><small>control → nudge</small></div>
+<div class="box"><div class="muted">Reinvested into a riskier band</div><div class="big">18.5% → 6.0%</div><small>of those who reinvested</small></div>
+<div class="box"><div class="muted">₹ kept on platform</div><div class="big">₹13.8 Cr → ₹16.6 Cr</div><small>on similar payout totals</small></div>
+</div>
+<table>
+<tr><th>Segment</th><th>Control</th><th>Nudge</th><th>Read</th></tr>
+<tr><td>First bond after FDs</td><td>21.5%</td><td>28.8%</td><td>Clear lift. Scale here first.</td></tr>
+<tr><td>Repeat bond buyer</td><td>46.1%</td><td>49.6%</td><td>Small lift. They already come back.</td></tr>
+<tr><td>Bond-only user</td><td>34.5%</td><td>34.5%</td><td>No lift. Don't spend notifications here.</td></tr>
+</table>
+<p><b>Decision I'd take on these numbers:</b> ship to FD-first bond users, keep a holdout, and re-test bond-only users with a different hook (e.g. a ladder of maturities) instead of the same nudge.</p>
+
+<h2>6. What would change my mind</h2>
+<ul>
+<li>FD bookings fall in the nudge group: we're moving money, not growing it.</li>
+<li>Risk drift drops only because fewer people reinvest at all: check the count, not just the share.</li>
+<li>Lift fades after the first payout: the nudge works once, it doesn't build a habit.</li>
+<li>Partner bond inventory can't supply 3 same-band picks on most days: then the feature is an inventory problem first.</li>
+</ul>
+
+<h2>7. Business case, roughly</h2>
+<ul>
+<li>Reinvesting money that's already on the platform costs almost nothing compared to finding a new investor.</li>
+<li>Reported margin is around 0.6% on AUM, so keeping payouts invested matters more than one-off bookings.</li>
+<li>I don't have Stable's CAC or payout volumes, so I haven't put a rupee figure on it.</li>
+</ul>
+
+<p class="muted" style="margin-top:40px">Simulation code: <code>sim.py</code>, output: <code>results.json</code> in this folder. Fictional data, fixed seed. Built with Claude. Not affiliated with Stable Money.</p>
+</body></html>

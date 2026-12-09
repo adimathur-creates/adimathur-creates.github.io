@@ -1,0 +1,66 @@
+{
+ "fd_first_bond": {
+  "control": {
+   "n": 5500,
+   "reinvest": 21.5,
+   "risk_drift_of_reinvested": 18.3,
+   "money_kept_cr": 5.31,
+   "money_out_cr": 25.1
+  },
+  "treat": {
+   "n": 5602,
+   "reinvest": 28.8,
+   "risk_drift_of_reinvested": 5.7,
+   "money_kept_cr": 7.38,
+   "money_out_cr": 25.49
+  }
+ },
+ "bond_repeat": {
+  "control": {
+   "n": 2968,
+   "reinvest": 46.1,
+   "risk_drift_of_reinvested": 18.7,
+   "money_kept_cr": 6.14,
+   "money_out_cr": 13.4
+  },
+  "treat": {
+   "n": 2973,
+   "reinvest": 49.6,
+   "risk_drift_of_reinvested": 6.4,
+   "money_kept_cr": 6.71,
+   "money_out_cr": 13.77
+  }
+ },
+ "bond_only": {
+  "control": {
+   "n": 1445,
+   "reinvest": 34.5,
+   "risk_drift_of_reinvested": 18.3,
+   "money_kept_cr": 2.38,
+   "money_out_cr": 6.73
+  },
+  "treat": {
+   "n": 1512,
+   "reinvest": 34.5,
+   "risk_drift_of_reinvested": 5.6,
+   "money_kept_cr": 2.47,
+   "money_out_cr": 6.99
+  }
+ },
+ "all": {
+  "control": {
+   "n": 9913,
+   "reinvest": 30.8,
+   "risk_drift_of_reinvested": 18.5,
+   "money_kept_cr": 13.84,
+   "money_out_cr": 45.23
+  },
+  "treat": {
+   "n": 10087,
+   "reinvest": 35.8,
+   "risk_drift_of_reinvested": 6.0,
+   "money_kept_cr": 16.56,
+   "money_out_cr": 46.25
+  }
+ }
+}
