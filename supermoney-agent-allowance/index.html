@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An allowance, not a blank cheque: AI agents paying through your UPI app · Aditya Mathur</title>
+<meta name="description" content="A product spec and clickable prototype for super.money: how a UPI app should let people hand AI agents a spending allowance, decide each agent payment with plain rules, and keep the user in control.">
+<style>
+:root{--ink:#17191d;--muted:#5b6270;--line:#e3e6ea;--bg:#fafaf8;--brand:#5b3fd6;--ok:#1f8a4c;--ask:#b26b00;--bad:#c0392b;--soft:#f1edff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.56}
+a{color:var(--brand)}
+.wrap{max-width:1060px;margin:0 auto;padding:32px 20px 60px}
+.k{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:33px;line-height:1.2;margin:8px 0 10px}
+.lede{font-size:18px;max-width:780px}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin-top:14px}
+.hero{display:grid;grid-template-columns:370px 1fr;gap:34px;margin-top:28px;align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:1fr}}
+.phone{background:#111;border-radius:36px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.screen{background:#fff;border-radius:26px;min-height:660px;padding:16px 14px;overflow:hidden}
+.top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.t{font-size:19px;font-weight:700;margin:4px 0 2px}.s{font-size:12.5px;color:var(--muted)}
+.box{border:1px solid var(--line);border-radius:14px;padding:11px;margin:10px 0}
+.meter{height:8px;background:var(--line);border-radius:8px;margin:6px 0}.meter>div{height:8px;border-radius:8px;background:var(--brand)}
+.rules{font-size:12.5px;margin:6px 0 0;padding-left:16px}
+.req{border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:7px 0;font-size:13px}
+.req b{font-size:13.5px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600;margin-right:4px}
+.auto{background:#e6f4ec;color:var(--ok)}.askt{background:#fff3e0;color:var(--ask)}.blk{background:#fde8e6;color:var(--bad)}
+.why{font-size:12px;color:var(--muted);margin-top:3px}
+.btns{margin-top:6px}
+button{font:inherit;cursor:pointer}
+.b{border:0;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:600;margin-right:6px}
+.b.pri{background:var(--brand);color:#fff}.b.sec{background:#fff;border:1px solid var(--line)}.b.danger{background:#fff;border:1px solid var(--bad);color:var(--bad)}
+.big{display:block;width:100%;padding:11px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:600;margin-top:8px}
+.big.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.feed{max-height:440px;overflow:auto}
+.side .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px}
+.side h3{margin:0 0 6px;font-size:16px}.side p{margin:0 0 10px}
+section{margin-top:44px}h2{font-size:23px;margin:0 0 10px}h2 .n{color:var(--brand);margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;margin:10px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f2f2f5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.c2{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.c2 b{display:block;margin-bottom:4px}
+.call{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="k">Product spec and prototype · written for super.money's product team</div>
+<h1>An allowance, not a blank cheque: letting AI agents pay through your UPI app</h1>
+<p class="lede">UPI is getting ready for AI agents that pay on your behalf. The rails are being built by NPCI and payment gateways. What nobody has built well yet is the part the user actually sees: one place in their UPI app to give each agent an allowance, see every payment it makes and why, and stop it in one tap. This page argues super.money should own that screen, and shows how it would decide each agent payment with plain, explainable rules.</p>
+<p class="note">Independent work by Aditya Mathur, December 2026. Not affiliated with super.money or Flipkart. Agent names, merchants and amounts in the prototype are illustrative. Facts about UPI and super.money are linked to their sources; everything else is my proposal.</p>
+
+<div class="hero">
+  <div class="phone"><div class="screen" id="app"></div></div>
+  <div class="side">
+    <div class="card"><h3>Try it</h3>
+      <p>You have given a grocery and food agent a <b>₹3,000 monthly allowance</b>, reserved on your superCard. Press <b>"Agent tries to pay"</b> to send the next request. Each one is decided by the rules on screen: paid automatically, sent to you to approve, or blocked.</p>
+      <p>Approve or decline the ones it asks about, then try <b>Pause agent</b>.</p></div>
+    <div class="card"><h3>The idea in one line</h3>
+      <p>The AI agent decides <b>what</b> to buy. The UPI app decides, with fixed rules the user set, <b>whether money moves</b>. No model ever approves a payment.</p></div>
+    <div class="card"><h3>Why super.money</h3>
+      <p>Reserve Pay can lock part of a credit card limit or credit line for future UPI payments. super.money already offers a secured RuPay credit card on UPI with Utkarsh Small Finance Bank, so every agent allowance can sit on a super.money credit line. Agent commerce becomes a reason to open and use superCard.</p></div>
+  </div>
+</div>
+
+<section><h2><span class="n">1</span>Where UPI is today</h2>
+<table>
+<tr><th>What exists</th><th>Source</th></tr>
+<tr><td><b>UPI Reserve Pay</b> lets a user lock part of a credit card limit or credit line for future UPI use. Built on it, a user can approve one spending limit for a merchant and then make several purchases without entering a PIN each time.</td><td><a href="https://inc42.com/buzz/npci-piloting-agentic-ai-based-payments-with-upi/">Inc42</a>, <a href="https://razorpay.com/newsroom/razorpay-npci-launch-agentic-payments-on-claude-powering-zomato-swiggy-zepto-at-the-india-ai-impact-summit/">Razorpay</a></td></tr>
+<tr><td><b>UPI Circle</b> lets a primary user authorise family members or other trusted people to pay on their behalf.</td><td><a href="https://inc42.com/buzz/npci-to-launch-agentic-payments-on-upi-report/">Inc42</a></td></tr>
+<tr><td><b>Pilots are live:</b> Razorpay and NPCI brought agentic payments to ChatGPT (October 2025) and Claude (February 2026), with Zomato, Swiggy and Zepto.</td><td><a href="https://www.businesstoday.in/amp/technology/news/story/razorpay-npci-launch-agentic-payments-on-anthropics-claude-zomato-swiggy-zepto-go-live-517307-2026-02-20">Business Today</a></td></tr>
+<tr><td><b>A national framework is coming:</b> NPCI's reported Unified Agent Protocol would let agents make small payments within user-set limits, with rule-based instructions, audit trails and identity checks. Its final shape, limits and liability rules are not public yet.</td><td><a href="https://www.deccanchronicle.com/amp/technology/india-preparing-framework-to-let-ai-agents-make-small-upi-payments-without-approval-1983986">Reuters via Deccan Chronicle</a>, <a href="https://www.freepressjournal.in/tech/india-may-soon-let-ai-agents-make-upi-payments-without-manual-approval-each-time">Free Press Journal</a></td></tr>
+<tr><td><b>super.money</b> serves around 10 million active users; about 80% of its revenue comes from personal loans and 10% from credit cards, with 60% to 70% of transactions from users under 30.</td><td><a href="https://techcrunch.com/2025/10/29/flipkarts-super-money-teams-up-with-kotak-bank-to-make-indias-free-upi-payments-pay">TechCrunch</a></td></tr>
+</table>
+</section>
+
+<section><h2><span class="n">2</span>The problem</h2>
+<div class="call"><b>Problem statement.</b> When people let AI agents pay through UPI, the likely harm is not one big fraud. It is many small payments the user did not expect, from money they reserved and forgot about: a duplicate order, a price that changed after they said yes, a payment at 1am, a payee that is not the merchant the agent named. Each agent will come with its own settings inside its own app. The user's money sits in one place, their UPI app, and today that app shows them a list of debits, not who is spending on their behalf and why.</div>
+<p><b>Who feels it:</b> users under 30 who adopt AI assistants first, which is also super.money's core base. <b>Why it matters to super.money:</b> the app that makes delegating feel safe becomes the default funding source for agent payments, and with Reserve Pay that funding source can be a super.money credit line.</p>
+</section>
+
+<section><h2><span class="n">3</span>How a payment is decided: eight rules, in order</h2>
+<p>Every request from an agent carries: which agent, which merchant and payee, amount, what the agent said it would cost when the user asked, and time. The app checks these rules top to bottom. The first rule that fires decides.</p>
+<table>
+<tr><th>#</th><th>Rule</th><th>Outcome</th><th>Why</th></tr>
+<tr><td>1</td><td>Agent is paused or revoked</td><td><span class="tag blk">Block</span></td><td>One tap must stop everything, instantly.</td></tr>
+<tr><td>2</td><td>Payee UPI ID is not one of the verified IDs of the merchant the agent named</td><td><span class="tag blk">Block</span></td><td>The most dangerous case: money going somewhere the user never chose.</td></tr>
+<tr><td>3</td><td>Merchant category not in the allowance (e.g. electronics on a grocery allowance)</td><td><span class="tag blk">Block</span></td><td>The allowance is for a purpose, not just an amount.</td></tr>
+<tr><td>4</td><td>Same merchant, same amount within 10 minutes</td><td><span class="tag askt">Ask</span></td><td>Likely duplicate. Agents retry; users rarely mean to order twice.</td></tr>
+<tr><td>5</td><td>Amount is more than 10% above what the agent quoted when the user agreed</td><td><span class="tag askt">Ask</span></td><td>"Yes" was given to a price. A new price needs a new yes.</td></tr>
+<tr><td>6</td><td>Above the per-order limit</td><td><span class="tag askt">Ask</span></td><td>Big orders should never be a surprise.</td></tr>
+<tr><td>7</td><td>Inside quiet hours (11pm to 7am)</td><td><span class="tag askt">Ask</span></td><td>Unusual time is a cheap, strong warning sign.</td></tr>
+<tr><td>8</td><td>Would exceed what is left of the monthly allowance</td><td><span class="tag askt">Ask</span></td><td>Offer a top-up rather than failing silently.</td></tr>
+<tr><td></td><td>None of the above</td><td><span class="tag auto">Auto-pay</span></td><td>The whole point: small, expected payments go through without a PIN.</td></tr>
+</table>
+<p><b>Every outcome shows its reason in plain words</b>, on the request and in the payment history. "Paid automatically: within your ₹600 per-order limit for groceries" is what earns trust; a silent debit loses it.</p>
+</section>
+
+<section><h2><span class="n">4</span>What AI does here, and what it does not</h2>
+<div class="grid">
+<div class="c2"><b>The agent (outside super.money)</b>Understands the request, finds the items, builds the cart, quotes a price, asks the user to confirm.</div>
+<div class="c2"><b>super.money's rules</b>Decide whether money moves, using only the limits the user set and facts about the request. Same input, same answer, every time.</div>
+<div class="c2"><b>A person</b>Approves every "Ask". Can pause or revoke any agent in one tap, and dispute any payment from the history.</div>
+<div class="c2"><b>Where AI could help later</b>Explaining a payment history in plain language ("your grocery agent spent ₹2,140 this month, 3 orders"), and suggesting a sensible allowance from past spending. Never approving payments.</div>
+</div>
+</section>
+
+<section><h2><span class="n">5</span>Measuring it</h2>
+<table>
+<tr><th>Type</th><th>Metric</th></tr>
+<tr><td>Primary</td><td>Agent payments completed without a dispute or reversal, per user with an active allowance, per month</td></tr>
+<tr><td>Adoption</td><td>Share of super.money users who set up at least one agent allowance; share of allowances funded by superCard or a credit line</td></tr>
+<tr><td>Quality of the rules</td><td>Share of "Ask" requests the user declines (too low means the rules ask too often; too high means agents misbehave)</td></tr>
+<tr><td>Guardrails</td><td>Disputes per 1,000 agent payments; allowances revoked within 7 days of set-up; support tickets mentioning an agent payment</td></tr>
+</table>
+<p><b>First test.</b> Offer allowances to users who already pay grocery and food merchants through super.money. Half see the rules exactly as above; half see a version with no quiet hours and a looser 25% price-change rule. If the looser version gets more completed payments with no rise in disputes or revokes, the default rules are too cautious. The decision rule is written before the test starts.</p>
+</section>
+
+<section><h2><span class="n">6</span>What I would ship first, and what I would not</h2>
+<div class="grid">
+<div class="c2"><b>Version 1 (in scope)</b>One "Agents" tab that lists every connected agent. Monthly allowance, per-order limit and allowed categories per agent. The eight rules above. Every payment shows its reason. Pause and revoke in one tap. Funded by superCard or a bank account.</div>
+<div class="c2"><b>Not in version 1</b>AI-suggested limits. Agents paying people (P2P) instead of merchants. Unsecured credit lines as a funding source. Letting agents change their own limits. Each one adds risk before we know how people use the basic version.</div>
+</div>
+</section>
+<section><h2><span class="n">7</span>Open questions I would want answered first</h2>
+<ul>
+<li><b>Liability.</b> If an agent buys the wrong thing within its allowance, who refunds the user: the agent, the merchant, the bank or the UPI app? NPCI has said a liability framework is planned but has not published it.</li>
+<li><b>Where the controls live.</b> Agents will offer their own limits. The user needs one place that shows all of them. Whether the protocol lets a UPI app see and change limits set elsewhere decides how much of this design is possible.</li>
+<li><b>Credit risk.</b> An allowance on a secured superCard is low risk. On an unsecured credit line it changes the lending decision and needs its own limits.</li>
+</ul>
+</section>
+
+<footer>Aditya Mathur · Bengaluru · adityamathur2004@gmail.com · <a href="https://linkedin.com/in/adityaamathur">linkedin.com/in/adityaamathur</a> · <a href="https://adimathur-creates.github.io">adimathur-creates.github.io</a><br>
+Independent proposal. Not affiliated with super.money, Flipkart or NPCI. Product and company names belong to their owners.</footer>
+</div>
+
+<script>
+const S={limitOrder:600,allowance:3000,used:1180,quietFrom:23,quietTo:7,cats:["Groceries","Food"],paused:false,
+ merchants:{"Zepto":"zepto@axis","Swiggy":"swiggy@icici","Blinkit":"blinkit@hdfc","GadgetHub":"gadgethub@ybl"},history:[],i:0};
+// requests the agent will send, in order
+const R=[
+ {m:"Zepto",payee:"zepto@axis",cat:"Groceries",amt:412,quote:412,time:"19:40",h:19,item:"Weekly groceries"},
+ {m:"Zepto",payee:"zepto@axis",cat:"Groceries",amt:412,quote:412,time:"19:46",h:19,item:"Weekly groceries (again)",dupOf:0},
+ {m:"Swiggy",payee:"swiggy@icici",cat:"Food",amt:780,quote:760,time:"20:30",h:20,item:"Dinner for two"},
+ {m:"GadgetHub",payee:"gadgethub@ybl",cat:"Electronics",amt:2499,quote:2499,time:"21:05",h:21,item:"Wireless earbuds"},
+ {m:"Blinkit",payee:"blinkit@hdfc",cat:"Groceries",amt:540,quote:415,time:"21:20",h:21,item:"Fruit and milk"},
+ {m:"Zepto",payee:"zepto@axis",cat:"Groceries",amt:310,quote:310,time:"01:10",h:1,item:"Late-night snacks"},
+ {m:"Swiggy",payee:"rkfoods88@okaxis",cat:"Food",amt:450,quote:450,time:"13:15",h:13,item:"Lunch"},
+ {m:"Blinkit",payee:"blinkit@hdfc",cat:"Groceries",amt:286,quote:286,time:"18:00",h:18,item:"Detergent"}
+];
+const rupee=n=>"₹"+n.toLocaleString("en-IN");
+function left(){return S.allowance-S.used}
+function decide(r){
+ if(S.paused) return ["blk","Blocked","Agent is paused. Nothing goes through until you resume it."];
+ if(S.merchants[r.m]!==r.payee) return ["blk","Blocked","Payee "+r.payee+" does not belong to "+r.m+". Money would go somewhere you never chose."];
+ if(!S.cats.includes(r.cat)) return ["blk","Blocked",r.cat+" is not in this allowance (only "+S.cats.join(" and ")+")."];
+ if(r.dupOf!==undefined && S.history.some(h=>h.idx===r.dupOf && h.paid)) return ["ask","Ask you","Same merchant, same amount 6 minutes ago. Looks like a duplicate."];
+ if(r.amt>r.quote*1.10) return ["ask","Ask you","Price is "+rupee(r.amt)+", but the agent told you "+rupee(r.quote)+" when you said yes."];
+ if(r.amt>S.limitOrder) return ["ask","Ask you","Above your "+rupee(S.limitOrder)+" per-order limit."];
+ if(r.h>=S.quietFrom||r.h<S.quietTo) return ["ask","Ask you","It's "+r.time+", inside your quiet hours (11pm to 7am)."];
+ if(r.amt>left()) return ["ask","Ask you","Only "+rupee(left())+" left of this month's allowance. Top up or approve once?"];
+ return ["auto","Paid automatically","Within your "+rupee(S.limitOrder)+" per-order limit for "+r.cat.toLowerCase()+"."];
+}
+function send(){
+ if(S.i>=R.length) return;
+ const r=R[S.i], d=decide(r), h={idx:S.i,r,kind:d[0],label:d[1],why:d[2],paid:false,open:d[0]==="ask"};
+ if(d[0]==="auto"){h.paid=true;S.used+=r.amt}
+ S.history.unshift(h);S.i++;render();
+}
+function act(idx,yes){
+ const h=S.history.find(x=>x.idx===idx); if(!h||!h.open) return;
+ h.open=false;
+ if(yes){h.paid=true;h.label="You approved";if(h.r.amt>left()){const up=Math.ceil((h.r.amt-left())/500)*500;S.allowance+=up;h.why+=" You topped up the allowance by "+rupee(up)+"."};S.used+=h.r.amt}
+ else{h.label="You declined"}
+ render();
+}
+function render(){
+ const pct=Math.min(100,S.used/S.allowance*100);
+ const pending=S.history.filter(h=>h.open).length;
+ document.getElementById("app").innerHTML=
+ '<div class="top"><span>super.money</span><span>Agents</span></div>'+
+ '<div class="t">Grocery and food agent</div><div class="s">Connected through your AI assistant · '+(S.paused?'<b style="color:#c0392b">Paused</b>':'<b style="color:#1f8a4c">Active</b>')+'</div>'+
+ '<div class="box"><div style="display:flex;justify-content:space-between;font-size:13px"><b>This month</b><span>'+rupee(S.used)+' of '+rupee(S.allowance)+'</span></div><div class="meter"><div style="width:'+pct+'%"></div></div>'+
+ '<div class="s">Reserved on superCard · '+rupee(left())+' left</div>'+
+ '<ul class="rules"><li>Up to '+rupee(S.limitOrder)+' per order</li><li>Groceries and food only</li><li>Ask me between 11pm and 7am</li><li>Ask me if the price changes by more than 10%</li></ul></div>'+
+ (S.i<R.length?'<button class="big" id="go">Agent tries to pay ('+(S.i+1)+' of '+R.length+')</button>':'<button class="big" onclick="location.reload()">All 8 sent. Start again</button>')+
+ '<button class="big ghost" id="pz">'+(S.paused?'Resume agent':'Pause agent')+'</button>'+
+ (pending?'<div class="s" style="margin-top:8px"><b>'+pending+' waiting for you</b></div>':'')+
+ '<div class="feed">'+S.history.map(h=>{
+   const cls=h.kind==="auto"?"auto":h.kind==="ask"?"askt":"blk";
+   let lab=h.label; let tcls=cls;
+   if(h.label==="You approved"){tcls="auto"} if(h.label==="You declined"){tcls="blk"}
+   return '<div class="req"><span class="tag '+tcls+'">'+lab+'</span><b>'+rupee(h.r.amt)+'</b> · '+h.r.m+' · '+h.r.time+'<div class="why">'+h.r.item+'. '+h.why+'</div>'+
+   (h.open?'<div class="btns"><button class="b pri" data-a="'+h.idx+'">Approve</button><button class="b sec" data-d="'+h.idx+'">Decline</button></div>':'')+'</div>'}).join("")+'</div>';
+ const go=document.getElementById("go"); if(go) go.onclick=send;
+ document.getElementById("pz").onclick=()=>{S.paused=!S.paused;render()};
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(+b.dataset.a,true));
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>act(+b.dataset.d,false));
+}
+render();
+</script>
+</body>
+</html>
