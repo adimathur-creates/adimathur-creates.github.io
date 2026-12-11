@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sixty-minute window: a draft roadmap on scam interception in Indian payments</title>
+<meta name="description" content="A draft investment roadmap on where the next Indian fintech-security company gets built, if RBI's proposed one-hour hold on transfers lands. By Aditya Mathur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1a17; --soft:#5a564e; --line:#e4ded2; --paper:#fbf9f4; --accent:#9a3412; --tint:#f3ede1; --green:#2f5d3a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6}
+  .wrap{max-width:740px;margin:0 auto;padding:56px 22px 96px}
+  .kicker{font-family:"Inter Tight",system-ui,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+  h1{font-family:"Inter Tight",system-ui,sans-serif;font-weight:700;font-size:44px;line-height:1.08;letter-spacing:-.02em;margin:0 0 16px}
+  .dek{font-size:21px;color:var(--soft);margin:0 0 22px}
+  .byline{font-family:"Inter Tight",system-ui,sans-serif;font-size:14px;color:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:40px}
+  .byline a{color:var(--ink)}
+  h2{font-family:"Inter Tight",system-ui,sans-serif;font-size:25px;letter-spacing:-.01em;line-height:1.25;margin:52px 0 14px}
+  h2 .n{color:var(--accent);margin-right:8px}
+  h3{font-family:"Inter Tight",system-ui,sans-serif;font-size:19px;margin:30px 0 8px}
+  p{margin:0 0 16px}
+  ul,ol{margin:0 0 18px;padding-left:22px}
+  li{margin:0 0 9px}
+  a{color:var(--accent);text-underline-offset:2px}
+  strong{font-weight:600}
+  .short{background:var(--tint);border-left:3px solid var(--accent);padding:20px 22px 6px;margin:0 0 8px}
+  .short li{margin-bottom:11px}
+  .nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 22px}
+  .num{background:#fff;border:1px solid var(--line);padding:16px 16px 14px}
+  .num .big{font-family:"Inter Tight",system-ui,sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .num .lab{font-family:"Inter Tight",system-ui,sans-serif;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.4}
+  table{width:100%;border-collapse:collapse;font-family:"Inter Tight",system-ui,sans-serif;font-size:14.5px;line-height:1.45;margin:14px 0 8px;background:#fff}
+  th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+  th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);font-weight:600;background:var(--tint)}
+  td.read{color:var(--ink);font-weight:500}
+  tr.open td{background:#f6efe2}
+  .tablewrap{overflow-x:auto;margin:0 -2px}
+  .note{font-family:"Inter Tight",system-ui,sans-serif;font-size:14px;color:var(--soft)}
+  .bet{border:1px solid var(--line);background:#fff;padding:20px 22px 8px;margin:18px 0}
+  .bet h3{margin-top:0}
+  .tag{display:inline-block;font-family:"Inter Tight",system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;margin-right:6px;border:1px solid currentColor}
+  .tag.yes{color:var(--green)} .tag.no{color:var(--accent)}
+  .sources{font-family:"Inter Tight",system-ui,sans-serif;font-size:14px;line-height:1.5}
+  .sources li{margin-bottom:7px}
+  .about{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;font-family:"Inter Tight",system-ui,sans-serif;font-size:15.5px;line-height:1.55;color:var(--soft)}
+  .about strong{color:var(--ink)}
+  @media (max-width:600px){
+    body{font-size:17.5px}
+    h1{font-size:33px}
+    .dek{font-size:19px}
+    .nums{grid-template-columns:1fr}
+    .wrap{padding-top:36px}
+  }
+  @media print{body{background:#fff}.wrap{padding:0}a{color:var(--ink)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<p class="kicker">Draft roadmap &middot; Fintech &times; Cybersecurity &middot; India</p>
+<h1>The sixty-minute window</h1>
+<p class="dek">If RBI makes banks hold risky transfers for an hour, someone has to decide what happens inside that hour. I think that is where the next Indian fintech-security company gets built.</p>
+<div class="byline">Aditya Mathur &middot; December 2026 &middot; Built from public sources as of 11 Dec 2026. My views only. &middot; <a href="https://linkedin.com/in/adityaamathur">LinkedIn</a></div>
+
+<h2><span class="n">01</span>The short version</h2>
+<div class="short">
+<ul>
+  <li>Most of the money Indians lose to fraud now leaves through payments the customer approved, because someone talked them into it.</li>
+  <li>That loss mostly does not show up in a bank's own fraud numbers. So banks have had little budget reason to fight it.</li>
+  <li>Regulation is changing that. In April 2026, RBI proposed a one-hour hold on transfers above &#8377;10,000. If any version of it lands, every bank gets a window for each risky payment and no system to use it.</li>
+  <li>I would look for companies that turn that hour into a decision: which held payments matter, who to call, what to ask, and when to release.</li>
+  <li>I would avoid new identity and KYC APIs, and anyone selling shared fraud data to banks. The first is crowded. The second is being built by the regulator and given away free.</li>
+</ul>
+</div>
+
+<h2><span class="n">02</span>Two sets of numbers that do not agree</h2>
+<div class="nums">
+  <div class="num"><div class="big">&#8377;29 cr</div><div class="lab">Card and digital payment fraud reported by banks in FY26, across 293 cases. It was &#8377;517 cr in FY25. (RBI Annual Report)</div></div>
+  <div class="num"><div class="big">~&#8377;19,800 cr</div><div class="lab">What citizens reported losing to fraud in calendar 2025, across about 21.8 lakh complaints. About 77% came from investment scams. (I4C / NCRP)</div></div>
+</div>
+<p>Both numbers are true. They measure different things.</p>
+<p>Under RBI's fraud risk directions of July 2024, banks report a payment fraud only when it was committed on the bank. When a customer is coached into sending money to a scammer, the customer carries the loss. It is a police complaint, not a line in the bank's fraud register.</p>
+<p><strong>Why this matters for investing:</strong> the buyer does not feel the pain on its own P&amp;L. The UK shows what changes that. There, banks have had to reimburse push-payment scam victims (up to &pound;415,000) since October 2024, so they pay to stop scams. RBI's April paper did not propose anything similar. So in India, demand will come from rules, not from the CFO. That tells me what to back: products that help a bank meet a specific rule, priced against the operations hours they save.</p>
+
+<h2><span class="n">03</span>The shared-data layer is becoming public infrastructure</h2>
+<ul>
+  <li><strong>MuleHunter.AI</strong> (Reserve Bank Innovation Hub): an AI model that flags mule accounts. It was live in 26 banks by March 2026 and is given to banks free for now.</li>
+  <li><strong>IDPIC</strong> (India Digital Payment Intelligence Corporation): real-time fraud intelligence shared across banks. It was running as a pilot with eight banks in September 2026.</li>
+  <li><strong>I4C Suspect Registry</strong> and DoT's <strong>Mobile Number Revocation List</strong>: shared lists of bad identifiers that banks are told to check.</li>
+</ul>
+<p>A startup selling a consortium risk score to Indian banks is now competing with a free government product. The opening is in what a bank does with these signals once it has them.</p>
+
+<h2><span class="n">04</span>The proposal that creates a new job</h2>
+<p>RBI's discussion paper of 9 April 2026, <em>Exploring safeguards in digital payments to curb frauds</em>, put four ideas out for comment. Comments closed on 8 May 2026. I could not find final directions as of December 2026, so treat this as a proposal.</p>
+<ul>
+  <li><strong>One-hour lag</strong> at the payer's bank for push payments above &#8377;10,000 by individuals, sole proprietors and partnerships. The payer can cancel during the hour. Merchant and recurring payments are exempt, and trusted payees can be whitelisted.</li>
+  <li><strong>Trusted person</strong> as a second approver for customers aged 70+ and persons with disabilities, for payments above &#8377;50,000.</li>
+  <li><strong>Credit cap</strong> of about &#8377;25 lakh a year on accounts without extra review. Anything above is held as "shadow credit" and sent back after 30 days if not verified. This one targets mule accounts.</li>
+  <li><strong>Kill switch</strong> so a customer can turn off all digital payments at once.</li>
+</ul>
+<p>Press coverage of the paper says payments above &#8377;10,000 are about 45% of push-payment fraud cases by number and 98.5% by value. So the threshold catches almost all the money while leaving most small payments alone.</p>
+<h3>What a bank would have to do in that hour</h3>
+<ol>
+  <li>Sort the held payments. Most are fine. A bank cannot call everyone.</li>
+  <li>Reach the right customers fast, in their language, while the money is still on hold.</li>
+  <li>Ask the questions that break a scam script. Investment scams are about 77% of reported losses, so: who told you about this investment, and have you ever withdrawn money from it? For digital-arrest scams: is someone on another call with you right now?</li>
+  <li>Record why each payment was released or stopped, for audit and for complaints.</li>
+  <li>Run the trusted-person approvals and the shadow-credit checks on the receiving side.</li>
+</ol>
+<p>None of this is mainly a model problem. It is a workflow and customer-contact problem. Large private banks may build it themselves. Small finance banks, co-operative banks and mid-size lenders mostly will not.</p>
+
+<h2><span class="n">05</span>Market map</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Layer</th><th>Who is there</th><th>Signal</th><th>My read</th></tr></thead>
+<tbody>
+<tr><td>Shared fraud intelligence</td><td>MuleHunter.AI, IDPIC, I4C Suspect Registry</td><td>Public, free or near-free</td><td class="read">Do not fund against it. Build on top of it.</td></tr>
+<tr><td>Identity, onboarding, risk decisions</td><td>IDfy, Bureau, Signzy, HyperVerge, Karza (Perfios)</td><td>IDfy raised $23M at a $256M valuation (Jun 2026). Bureau raised a $30M Series B.</td><td class="read">Crowded and late-stage. Hard entry for an early fund.</td></tr>
+<tr><td>Device and app integrity</td><td>Protectt.ai, Sign3</td><td>Protectt.ai: $8.7M Series A led by Bessemer. Sign3: $1.5M.</td><td class="read">Already covered in BVP's portfolio.</td></tr>
+<tr><td>Alternative-data fraud scoring</td><td>Data Sutram</td><td>$9M Series A (B Capital, Lightspeed)</td><td class="read">Useful, but at risk as public signals improve.</td></tr>
+<tr><td>Investigation and compliance agents</td><td>OnFinance, InsightAI, Zango, Consint.AI (insurance claims); Genpact as the services incumbent</td><td>Pre-seed to Series A. OnFinance: $4.2M from Peak XV's Surge.</td><td class="read">Open, but many teams use the same "AI agent" pitch. Winners will be the ones that plug into a bank's existing case tool.</td></tr>
+<tr class="open"><td><strong>Intervention inside the hold window</strong></td><td>I could not find an Indian company built mainly for this</td><td>Depends on RBI's final rule</td><td class="read">The gap, if the lag lands.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">This is a first pass from public sources. A real version needs 30 to 40 more companies and founder conversations to check each read.</p>
+
+<h2><span class="n">06</span>Where I would look first</h2>
+
+<div class="bet">
+<h3><span class="tag yes">Bet 1</span>An interception layer for mid-size lenders</h3>
+<p>A product that takes the bank's held-payment queue and does three things: ranks each payment using the bank's own data plus MuleHunter and IDPIC flags, calls the riskiest customers within minutes in Indian languages, and writes a decision log an auditor can read.</p>
+<ul>
+  <li><strong>First customers:</strong> small finance banks and co-operative banks that cannot build this in-house.</li>
+  <li><strong>Pricing:</strong> per held payment reviewed, so revenue grows with the bank's volume.</li>
+  <li><strong>Why now:</strong> the rule, plus Indian-language voice AI that is finally good and cheap enough. I have built a Hindi-English voice agent that triages fraud reports, so I know a small team can build the calling part today. The hard part is the decision logic and bank integration.</li>
+</ul>
+</div>
+
+<div class="bet">
+<h3><span class="tag yes">Bet 2</span>Agents that work mule and AML alerts</h3>
+<p>MuleHunter and IDPIC will send banks more flags, not fewer. Someone still has to work each one. At Stripe I worked AML cases. An internal knowledge tool I built there saved about 15 minutes per case. Time saved per case is the number a bank's operations head will pay for.</p>
+<ul>
+  <li><strong>What wins:</strong> plugs into the bank's existing case manager, and writes a case summary a compliance officer would sign off on before a suspicious transaction report goes to FIU-IND.</li>
+  <li><strong>What to check:</strong> accuracy against the bank's past decisions, not demo quality.</li>
+</ul>
+</div>
+
+<div class="bet">
+<h3><span class="tag no">Avoid</span>Three things I would pass on</h3>
+<ul>
+  <li>Another KYC or identity API. Too many good players already, and prices keep falling.</li>
+  <li>Consortium fraud-data networks sold to banks. The regulator is building this for free.</li>
+  <li>Consumer scam-protection apps. Customers pay little and the apps are costly to distribute.</li>
+</ul>
+</div>
+
+<h2><span class="n">07</span>What would prove me wrong</h2>
+<ul>
+  <li><strong>RBI drops or waters down the hour.</strong> With exemptions and whitelists, held payments could become rare. The market for Bet 1 shrinks with it.</li>
+  <li><strong>IDPIC grows into workflow tools,</strong> not just shared signals.</li>
+  <li><strong>Banks buy from their core-banking vendor</strong> instead of a startup. This is the most likely failure, especially for co-operative banks.</li>
+  <li><strong>Sales cycles.</strong> Public sector banks can take a year or more to buy. A startup can run out of money waiting.</li>
+  <li><strong>No liability shift.</strong> Without a UK-style reimbursement rule, banks may do the minimum the rule asks and pay little for it.</li>
+</ul>
+
+<h2><span class="n">08</span>What I would ask a founder in this space</h2>
+<ol>
+  <li>Of the payments you would hold, what share do you release without contacting anyone? What does a wrong hold cost the bank?</li>
+  <li>How many minutes to reach a customer, and in how many languages?</li>
+  <li>What do you do when the customer insists, and a scammer is coaching them on another line?</li>
+  <li>Who signs the contract: fraud, compliance or operations? Who renews it?</li>
+  <li>How do you use MuleHunter and IDPIC outputs instead of rebuilding them?</li>
+  <li>Has your audit trail been through an RBI inspection yet?</li>
+  <li>How do you sell to a co-operative bank that runs on a vendor's core system?</li>
+</ol>
+
+<h2><span class="n">09</span>How I would finish this roadmap</h2>
+<ul>
+  <li>Extend the map to 40+ companies, including the core-banking vendors.</li>
+  <li>Speak to fraud and operations heads at 10 banks, weighted toward small finance and co-operative banks.</li>
+  <li>Build a simple model of the hold queue: payments held per day, share needing a call, cost per call, and cost of a wrong hold.</li>
+  <li>Track RBI's final directions, and NPCI's response, as the go or no-go for Bet 1.</li>
+</ul>
+
+<h2><span class="n">10</span>Sources</h2>
+<ol class="sources">
+  <li><a href="https://rbi.org.in/scripts/PublicationsView.aspx?id=23810">RBI, Discussion Paper: Exploring safeguards in digital payments to curb frauds (9 Apr 2026)</a></li>
+  <li><a href="https://www.outlookmoney.com/banking/fraud-cases-fall-but-amount-involved-climbs-to-rs-48021-crore-in-fy26-says-rbi-annual-report">Outlook Money on RBI Annual Report 2025-26 fraud data (May 2026)</a></li>
+  <li><a href="https://rbi.org.in/scripts/PublicationsView.aspx?id=23648">RBI Annual Report fraud tables and reporting note on the July 2024 directions</a></li>
+  <li><a href="https://the420.in/?p=119582">I4C / NCRP fraud losses for 2025 (via The420)</a></li>
+  <li><a href="https://www.fastbull.com/brokersview/news/indians-lost-over-%E2%82%B9198-billion-to-financial-fraud-in-2025-i4c-ncrp-data-show-319040">Breakdown of 2025 losses by scam type (I4C / NCRP)</a></li>
+  <li><a href="https://taxguru.in/rbi/ai-tool-launched-to-detect-mule-accounts-used-in-cyber-fraud.html">Lok Sabha reply on MuleHunter.AI in 26 banks (Mar 2026)</a></li>
+  <li><a href="https://www.business-standard.com/industry/banking/15-more-banks-to-adopt-rbi-s-mulehunter-fraud-detection-tool-by-october-125080101845_1.html">Business Standard: MuleHunter given free to banks</a></li>
+  <li><a href="https://www.freepressjournal.in/business/rbi-speeds-up-idpic-rollout-to-combat-digital-payment-frauds-pilot-running-with-8-banks">Free Press Journal: IDPIC pilot with eight banks (Sep 2026)</a></li>
+  <li><a href="https://thelogicalindian.com/rbi-proposes-one-hour-delay-on-digital-payments-over-rs-10000-to-fight-fraud-surge/">The Logical Indian: share of push-payment fraud above &#8377;10,000</a></li>
+  <li><a href="https://www.malaymail.com/news/money/2024/03/12/britains-banks-given-more-time-to-check-payments-for-scams/122896">UK reimbursement rule for push-payment fraud (Reuters via Malay Mail)</a></li>
+  <li><a href="https://www.biometricupdate.com/202606/indian-identity-verification-firm-idfy-raises-23m-at-256m-valuation">IDfy funding (Jun 2026)</a> &middot; <a href="https://entrackr.com/snippets/fraud-prevention-platform-bureau-raises-30-mn-in-series-b-round-8451021">Bureau Series B</a> &middot; <a href="https://www.bvp.com/news/securing-our-mobile-future-with-protectt-ai">Protectt.ai Series A</a> &middot; <a href="https://www.indianstartuptimes.com/investment/sign3-raises-1-5-million-to-strengthen-ai-led-fraud-intelligence-for-financial-institutions/">Sign3</a> &middot; <a href="https://www.siliconindia.com/startup/startup-funding/data-sutram-raises-9-million-to-expand-ai-fraud-detection-globally-nwid-49480.html">Data Sutram</a> &middot; <a href="https://inc42.com/buzz/bfsi-focussed-ai-startup-onfinance-raises-4-2-mn">OnFinance</a> &middot; <a href="https://news.ventureintelligence.com/private-equity/anti-money-laundering-tech-co.-insightai-raises-rs.1.1-cr-led-by-pedalstart">InsightAI</a> &middot; <a href="https://inc42.com/startups/can-zango-crack-india-compliance-conundrum-with-ai">Zango</a> &middot; <a href="https://industrialfront.com/consint-ai-raises-%E2%82%B922-cr-to-fight-financial-fraud/">Consint.AI</a></li>
+</ol>
+
+<div class="about">
+<strong>About me.</strong> I worked in AML and financial-crime operations at Stripe India (US market), then in product for payment acquiring at EnKash. I have built Hindi-English voice agents for fraud triage and payment recovery. I studied economics at Christ University, Bengaluru, where my research on Indian bank performance won best paper at a national conference. This page is a first draft and some reads will be wrong. I would like to find out which ones.<br><br><strong>Related work.</strong> <a href="/google-pay-slow-scam/">The Slow Scam</a> (catching investment scams before the big transfer) &middot; <a href="/modus-mule-ring-copilot/">Freeze with proof</a> (a mule-ring case copilot for bank AML teams) &middot; <a href="/cred-who-is-the-landlord/">Who is the landlord?</a> (fraud signals for credit-card rent payments)
+</div>
+
+</main>
+</body>
+</html>
