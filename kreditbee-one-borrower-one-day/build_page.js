@@ -145,7 +145,7 @@ ul li{margin-bottom:6px}
 <tr><td>Right-party conversations</td><td>${n(M.separate.conversations.mean)}</td><td>${n(M.shared.conversations.mean)}</td></tr>
 <tr><td>Borrowers who paid</td><td>${n(M.separate.paid.mean)} (range ${n(M.separate.paid.lo)} to ${n(M.separate.paid.hi)})</td><td><b>${n(M.shared.paid.mean)}</b> (range ${n(M.shared.paid.lo)} to ${n(M.shared.paid.hi)})</td></tr>
 </table>
-<p><b>The honest finding:</b> a gate that only says no costs collections. With deferred calls simply dropped, payments fall ${pct(S.cap_only.arms.separate.paid.mean, S.cap_only.arms.shared.paid.mean)}. What wins it back is using what the borrower said: a call blocked by "don't call me at the office" is moved to when the office day ends, a time the separate channels, each with fixed slots, never try. That is where the gain comes from, not from calling less.</p>
+<p><b>The honest finding:</b> a gate that only says no costs collections. With deferred calls simply dropped, payments fall ${pct(S.cap_only.arms.separate.paid.mean, S.cap_only.arms.shared.paid.mean).replace('-', '')}. What wins it back is using what the borrower said: a call blocked by "don't call me at the office" is moved to when the office day ends, a time the separate channels, each with fixed slots, never try. That is where the gain comes from, not from calling less.</p>
 <table><tr><th>Sensitivity check</th><th>Paid (separate → shared)</th><th>Calls</th><th>Dues told to someone else</th></tr>${sensRows}</table>
 <ul>
 <li>The result holds when people answer as often in their bad window as outside it, so it does not rest on that assumption.</li>
