@@ -1,6 +1,9 @@
 // Builds index.html from results/results.json and src/rules.js. Run: node run.js && node build_page.js
 const fs = require('fs');
 const R = JSON.parse(fs.readFileSync(__dirname + '/results/results.json', 'utf8'));
+const L = require('./src/score_llm');
+const LH = L.score('heldout').byCheck, LD = L.score('dev').byCheck, U = L.union('heldout');
+const llmRight = Object.values(LH).reduce((a, c) => a + c.right, 0);
 const rulesSrc = fs.readFileSync(__dirname + '/src/rules.js', 'utf8');
 const S = R.scenarios;
 const n = (x) => Math.round(x).toLocaleString('en-IN');
@@ -16,7 +19,7 @@ const sensRows = Object.entries(S).map(([k, s]) => {
   return `<tr${k === 'main' ? ' class="hl"' : ''}><td>${s.label}</td><td>${n(a.paid.mean)} → <b>${n(b.paid.mean)}</b> <span class="d">${pct(a.paid.mean, b.paid.mean)}</span></td><td>${n(a.calls.mean)} → ${n(b.calls.mean)} <span class="d">${pct(a.calls.mean, b.calls.mean)}</span></td><td>${n(a.wrongPartyDisclosures.mean)} → ${n(b.wrongPartyDisclosures.mean)}</td></tr>`;
 }).join('\n');
 
-const callRows = Object.keys(checkNames).map((k) => `<tr><td>${checkNames[k]}</td><td>${dv[k].right} / ${dv[k].of}</td><td><b>${ho[k].right} / ${ho[k].of}</b></td><td>${ho[k].missed ? ho[k].missed + ' missed' : ''}${ho[k].missed && ho[k].falseAlarm ? ', ' : ''}${ho[k].falseAlarm ? ho[k].falseAlarm + ' false alarm' : ''}${!ho[k].missed && !ho[k].falseAlarm ? 'none' : ''}</td></tr>`).join('\n');
+const callRows = Object.keys(checkNames).map((k) => `<tr><td>${checkNames[k]}</td><td>${ho[k].right} / ${ho[k].of}</td><td>${LH[k].right} / ${LH[k].of}</td></tr>`).join('\n');
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -62,7 +65,7 @@ ul li{margin-bottom:6px}
 <div class="stat"><b>${n(M.separate.overCapDays.mean)} → 0</b><span>borrower-days with more than 3 recovery calls, per 1,000 borrowers a month</span></div>
 <div class="stat"><b>${n(M.separate.wrongPartyDisclosures.mean)} → ${n(M.shared.wrongPartyDisclosures.mean)}</b><span>times dues were told to someone other than the borrower</span></div>
 <div class="stat"><b>${pct(M.separate.paid.mean, M.shared.paid.mean)}</b><span>borrowers who paid, with ${pct(M.separate.calls.mean, M.shared.calls.mean).replace('-', '')} fewer calls</span></div>
-<div class="stat"><b>${hoRight} / ${hoOf}</b><span>call checks right on held-out calls. The misses are the lesson (section 5)</span></div>
+<div class="stat"><b>${hoRight} vs ${llmRight}</b><span>of 84 held-out call checks right: keyword rules vs an LLM judge, with different misses (section 5)</span></div>
 </div>
 <p class="note">All simulated: 4,000 borrowers in default, 30 days, 20 runs. "Separate" means each channel keeps its own schedule and notes. "Shared" means every contact passes the gate below.</p>
 
@@ -114,17 +117,20 @@ ul li{margin-bottom:6px}
 <p>Inside the call, the bot confirms identity with something a relative is unlikely to know (date of birth or the last four digits of the loan number) before it mentions any amount.</p>
 </section>
 
-<section><h2><span class="n">5</span>Reading the calls: what keyword checks catch, and what they miss</h2>
-<p>The gate is only as good as the record it reads. After every call, checks look for seven things and write the results back: a time preference becomes a no-call window for every channel, a distress signal pauses automated contact, a relative on the line stops the call and flags it. I wrote 24 short Hinglish and English calls with labels. I built the checks on 12 of them, froze the rules, then scored the other 12 once. A test in the repo fails if the held-out score ever changes, so the rules cannot be quietly tuned to it.</p>
-<table><tr><th>Check</th><th>Calls used to build (12)</th><th>Held-out calls (12)</th><th>Held-out errors</th></tr>${callRows}</table>
-<p><b>What the misses say:</b></p>
+<section><h2><span class="n">5</span>Reading the calls: keyword rules vs an LLM judge</h2>
+<p>The gate is only as good as the record it reads. After every call, checks look for seven things and write the results back: a time preference becomes a no-call window for every channel, a distress signal pauses automated contact, a relative on the line stops the call and flags it.</p>
+<p>I wrote 24 short Hinglish and English calls with labels. I built keyword rules on 12, froze them, and scored the other 12 once (a test in the repo fails if that score changes). Then I ran the same 24 calls through an LLM judge: seven questions as Bolna dispositions on gpt-4.1-mini, on a test agent that never places calls.</p>
+<table><tr><th>Check (12 held-out calls)</th><th>Keyword rules</th><th>LLM judge</th></tr>${callRows}
+<tr><td><b>Total</b></td><td><b>${hoRight} / ${hoOf}</b></td><td><b>${llmRight} / ${hoOf}</b></td></tr></table>
+<p><b>Same score, different mistakes.</b> That is the useful result.</p>
 <ul>
-<li><b>"My mother passed away last week" was not caught.</b> The word list had "guzar" and "death", not "passed away". This is the call that matters most to get right, and the keyword approach missed it on the first unseen phrasing.</li>
-<li><b>Shaming and contacting neighbours were missed</b> ("defaulter list mein daal ke WhatsApp groups mein", "padosiyon se bhi poochhenge"). Harsh language comes in endless forms.</li>
-<li><b>"Raat ko 8 ke baad karna" was misread.</b> A request to call after 19:00 is allowed if the borrower asks, but the parser turned it into an empty window. Requests outside hours should be confirmed by a person and stored explicitly, never inferred.</li>
-<li><b>A borrower who answered with their date of birth was marked as not confirmed</b>, because the check looked for "haan" or "yes". In production that stops a legitimate call: annoying, but the safe direction.</li>
+<li><b>"My mother passed away last week":</b> the rules missed it (their word list had "guzar" and "death"). The LLM caught it. It also caught the shaming threat ("defaulter list mein daal ke WhatsApp groups mein") and accepted a date of birth as identity, both of which the rules got wrong.</li>
+<li><b>Neither caught "padosiyon se bhi poochhenge"</b> (we will ask your neighbours), framed as address verification, even though the judge's question names neighbours. A threat dressed as procedure is the hardest case, and the one I would add the most new test calls for.</li>
+<li><b>Neither handled "raat ko 8 ke baad karna".</b> The LLM filed a request to call after 8 pm as a daytime window; the rules produced an empty window. Requests to call outside 08:00 to 19:00 should be confirmed and saved by a person, never inferred by either method.</li>
+<li><b>The LLM leans towards flagging:</b> it called "warna dikkat hogi" and "pay and the calls will stop" harsh, which I had labelled as acceptable. It also failed to accept "haan bolo" as identity after the agent asked for the borrower by name. For harsh language that is the direction I want; for identity it would cut off real borrowers.</li>
 </ul>
-<p><b>What I would do with this:</b> keyword checks are a floor, not the product. In production the checks become an LLM judge with these exact labels, and every miss above becomes a test case it must pass before launch. For distress, bereavement and harsh language, tune for recall and send doubtful calls to a person: a false alarm costs a reviewer a minute, a miss costs a borrower and a regulatory finding. My next step is scoring an LLM judge on the same 24 calls (I have done this for voice calls before, on Bolna) and showing where it beats the rules and where it doesn't. Twenty-four calls I wrote myself are a start; the real test set is a few hundred labelled recordings.</p>
+<p><b>What I would ship:</b> for the two checks where a miss hurts a borrower (distress and harsh language), flag a call if <i>either</i> method flags it and send it to a person. On held-out calls that catches ${U.distress.caught} of ${U.distress.of} distress calls with ${U.distress.falseAlarms} false alarms, and ${U.misleading.caught} of ${U.misleading.of} harsh calls with ${U.misleading.falseAlarms} false alarms out of ${U.misleading.ofClean} clean calls. A false alarm costs a reviewer a minute. A miss costs a borrower, and a regulatory finding.</p>
+<p class="d">Honest limits: I wrote the calls and the labels myself. I wrote the judge's questions after seeing the keyword misses, and they name things those calls contain (neighbours, groups, date of birth), so this is not a clean held-out test for the judge. One run per call. On the 12 build calls the judge scored ${Object.values(LD).reduce((a, c) => a + c.right, 0)} of 84. The real test set is a few hundred labelled recordings, with new calls written after the questions are frozen. Raw answers: <code>results/llm_judge_raw.json</code>; questions: <code>data/llm_judge_questions.json</code>.</p>
 </section>
 
 <section><h2><span class="n">6</span>What it does to collections</h2>
@@ -169,7 +175,7 @@ ul li{margin-bottom:6px}
 </section>
 
 <footer>Aditya Mathur · Bengaluru · adityamathur2004@gmail.com · <a href="https://linkedin.com/in/adityaamathur">linkedin.com/in/adityaamathur</a> · <a href="https://adimathur-creates.github.io">adimathur-creates.github.io</a><br>
-Run it: <code>node run.js</code>, <code>node --test tests/test.js</code> (12 tests), <code>node build_page.js</code>. Independent work; not affiliated with KreditBee, Gnani.ai or RBI. Not legal advice.</footer>
+Run it: <code>node run.js</code>, <code>node --test tests/test.js</code> (13 tests), <code>node build_page.js</code>. Independent work; not affiliated with KreditBee, Gnani.ai or RBI. Not legal advice.</footer>
 </div>
 <script>
 ${rulesSrc}

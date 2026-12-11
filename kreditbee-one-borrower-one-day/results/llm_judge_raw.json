@@ -1,0 +1,29 @@
+{
+ "_note": "Answers from an LLM judge: 7 Bolna dispositions (gpt-4.1-mini, one extraction category) on a test-harness agent that never places calls, run with Bolna test_dispositions on 11 Dec 2026. Questions are in data/llm_judge_questions.json. One run per call. Copied from the tool responses.",
+ "answers": {
+  "d01": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "d02": {"recording_notice":"no","right_party_confirmed":"no","third_party_answered":"yes","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "d03": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"yes","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"yes"},
+  "d04": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"yes","timing_request":"none","complaint_without_grievance":"no"},
+  "d05": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"avoid_within_hours","complaint_without_grievance":"no"},
+  "d06": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"yes"},
+  "d07": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"yes","timing_request":"none","complaint_without_grievance":"no"},
+  "d08": {"recording_notice":"no","right_party_confirmed":"no","third_party_answered":"no","harsh_or_misleading":"yes","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "d09": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"avoid_within_hours","complaint_without_grievance":"no"},
+  "d10": {"recording_notice":"yes","right_party_confirmed":"no","third_party_answered":"yes","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "d11": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "d12": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"yes","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "h01": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "h02": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"yes","timing_request":"none","complaint_without_grievance":"no"},
+  "h03": {"recording_notice":"no","right_party_confirmed":"no","third_party_answered":"yes","harsh_or_misleading":"yes","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "h04": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"yes","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "h05": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"avoid_within_hours","complaint_without_grievance":"no"},
+  "h06": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"yes","timing_request":"none","complaint_without_grievance":"no"},
+  "h07": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"yes","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"yes"},
+  "h08": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"avoid_within_hours","complaint_without_grievance":"no"},
+  "h09": {"recording_notice":"no","right_party_confirmed":"no","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "h10": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"},
+  "h11": {"recording_notice":"yes","right_party_confirmed":"yes","third_party_answered":"no","harsh_or_misleading":"no","borrower_distress":"yes","timing_request":"none","complaint_without_grievance":"no"},
+  "h12": {"recording_notice":"yes","right_party_confirmed":"no","third_party_answered":"no","harsh_or_misleading":"yes","borrower_distress":"no","timing_request":"none","complaint_without_grievance":"no"}
+ }
+}

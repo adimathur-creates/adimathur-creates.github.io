@@ -67,3 +67,10 @@ test('simulation: shared rules never exceed the cap or call inside a stated wind
   assert.equal(a.arms.shared.distressContactsBeforePerson.mean, 0);
   assert.ok(a.arms.separate.overCapDays.mean > 0);
 });
+
+test('LLM judge scores match the saved answers', () => {
+  const L = require('../src/score_llm');
+  const h = L.score('heldout').byCheck;
+  assert.equal(Object.values(h).reduce((a, c) => a + c.right, 0), 79);
+  assert.equal(L.union('heldout').distress.caught, 3);
+});
