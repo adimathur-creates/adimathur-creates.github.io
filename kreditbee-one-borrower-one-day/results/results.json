@@ -1,0 +1,1339 @@
+{
+ "generated": "2026-12-11",
+ "assumptions": {
+  "borrowers": 4000,
+  "days": 30,
+  "bucketMix": [
+   0.55,
+   0.28,
+   0.17
+  ],
+  "payBase": [
+   0.02,
+   0.01,
+   0.005
+  ],
+  "payLiftConversation": [
+   0.05,
+   0.03,
+   0.015
+  ],
+  "payLiftMessage": 0.004,
+  "secondConversationShare": 0,
+  "pickup": 0.3,
+  "pickupInAvoidWindow": 0.15,
+  "sharedPhone": 0.1,
+  "otherAnswers": 0.35,
+  "passNameCheck": 0.5,
+  "passStrongCheck": 0.05,
+  "humanCatchesOther": 0.85,
+  "windows": [
+   {
+    "share": 0.2,
+    "avoid": [
+     600,
+     1080
+    ],
+    "label": "office hours"
+   },
+   {
+    "share": 0.1,
+    "avoid": [
+     480,
+     1080
+    ],
+    "label": "after 6 pm only"
+   },
+   {
+    "share": 0.05,
+    "avoid": [
+     660,
+     1140
+    ],
+    "label": "before 11 am only"
+   }
+  ],
+  "statesWindowOnConversation": 0.6,
+  "distress": 0.06,
+  "distressPayFactor": 0.3,
+  "hardshipReviewDays": 1,
+  "policy": {
+   "dailyCallCap": 3,
+   "dailyMessageCap": 2,
+   "maxConversationsPerDay": 1
+  },
+  "reschedule": true
+ },
+ "scenarios": {
+  "main": {
+   "label": "Main: shared rules, deferred calls moved to after the stated window",
+   "per": "per 1,000 borrowers in default, over 30 days",
+   "seeds": 20,
+   "borrowers": 4000,
+   "arms": {
+    "separate": {
+     "contacts": {
+      "mean": 81503,
+      "lo": 80201.3,
+      "hi": 82980
+     },
+     "calls": {
+      "mean": 45114.9,
+      "lo": 44295.8,
+      "hi": 46224.5
+     },
+     "messages": {
+      "mean": 36388.1,
+      "lo": 35905.5,
+      "hi": 36915.5
+     },
+     "overCapDays": {
+      "mean": 5216.5,
+      "lo": 4997.8,
+      "hi": 5460.3
+     },
+     "maxInDay": {
+      "mean": 7,
+      "lo": 7,
+      "hi": 7
+     },
+     "inStatedWindow": {
+      "mean": 1391.5,
+      "lo": 1302,
+      "hi": 1513
+     },
+     "wrongPartyDisclosures": {
+      "mean": 211.7,
+      "lo": 183.3,
+      "hi": 232.8
+     },
+     "distressContactsBeforePerson": {
+      "mean": 1839.7,
+      "lo": 1610.8,
+      "hi": 2025.3
+     },
+     "distressStated": {
+      "mean": 31.4,
+      "lo": 28,
+      "hi": 33.8
+     },
+     "conversations": {
+      "mean": 12462,
+      "lo": 12168.8,
+      "hi": 12771.3
+     },
+     "paid": {
+      "mean": 657.4,
+      "lo": 641,
+      "hi": 668.5
+     },
+     "paidDistressed": {
+      "mean": 6.2,
+      "lo": 4.5,
+      "hi": 8.3
+     },
+     "borrowerDays": {
+      "mean": 18194,
+      "lo": 17952.8,
+      "hi": 18457.8
+     }
+    },
+    "shared": {
+     "contacts": {
+      "mean": 73993.5,
+      "lo": 73294.5,
+      "hi": 74564.8
+     },
+     "calls": {
+      "mean": 38571.6,
+      "lo": 38173.3,
+      "hi": 38819.5
+     },
+     "messages": {
+      "mean": 35421.9,
+      "lo": 35071.3,
+      "hi": 35745.3
+     },
+     "overCapDays": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "maxInDay": {
+      "mean": 5,
+      "lo": 5,
+      "hi": 5
+     },
+     "inStatedWindow": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "wrongPartyDisclosures": {
+      "mean": 30.8,
+      "lo": 25.8,
+      "hi": 37.3
+     },
+     "distressContactsBeforePerson": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "distressStated": {
+      "mean": 33.9,
+      "lo": 30,
+      "hi": 36.5
+     },
+     "conversations": {
+      "mean": 10796.9,
+      "lo": 10653.5,
+      "hi": 10871.5
+     },
+     "paid": {
+      "mean": 686.6,
+      "lo": 677.8,
+      "hi": 696.3
+     },
+     "paidDistressed": {
+      "mean": 6.8,
+      "lo": 4.8,
+      "hi": 8.8
+     },
+     "borrowerDays": {
+      "mean": 17731.1,
+      "lo": 17558.5,
+      "hi": 17891.3
+     }
+    }
+   }
+  },
+  "cap_only": {
+   "label": "Shared rules, deferred calls dropped (no rescheduling)",
+   "per": "per 1,000 borrowers in default, over 30 days",
+   "seeds": 20,
+   "borrowers": 4000,
+   "arms": {
+    "separate": {
+     "contacts": {
+      "mean": 81503,
+      "lo": 80201.3,
+      "hi": 82980
+     },
+     "calls": {
+      "mean": 45114.9,
+      "lo": 44295.8,
+      "hi": 46224.5
+     },
+     "messages": {
+      "mean": 36388.1,
+      "lo": 35905.5,
+      "hi": 36915.5
+     },
+     "overCapDays": {
+      "mean": 5216.5,
+      "lo": 4997.8,
+      "hi": 5460.3
+     },
+     "maxInDay": {
+      "mean": 7,
+      "lo": 7,
+      "hi": 7
+     },
+     "inStatedWindow": {
+      "mean": 1391.5,
+      "lo": 1302,
+      "hi": 1513
+     },
+     "wrongPartyDisclosures": {
+      "mean": 211.7,
+      "lo": 183.3,
+      "hi": 232.8
+     },
+     "distressContactsBeforePerson": {
+      "mean": 1839.7,
+      "lo": 1610.8,
+      "hi": 2025.3
+     },
+     "distressStated": {
+      "mean": 31.4,
+      "lo": 28,
+      "hi": 33.8
+     },
+     "conversations": {
+      "mean": 12462,
+      "lo": 12168.8,
+      "hi": 12771.3
+     },
+     "paid": {
+      "mean": 657.4,
+      "lo": 641,
+      "hi": 668.5
+     },
+     "paidDistressed": {
+      "mean": 6.2,
+      "lo": 4.5,
+      "hi": 8.3
+     },
+     "borrowerDays": {
+      "mean": 18194,
+      "lo": 17952.8,
+      "hi": 18457.8
+     }
+    },
+    "shared": {
+     "contacts": {
+      "mean": 69450.7,
+      "lo": 68900.3,
+      "hi": 70524.5
+     },
+     "calls": {
+      "mean": 32350,
+      "lo": 31976,
+      "hi": 32929.8
+     },
+     "messages": {
+      "mean": 37100.7,
+      "lo": 36827.3,
+      "hi": 37594.8
+     },
+     "overCapDays": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "maxInDay": {
+      "mean": 5,
+      "lo": 5,
+      "hi": 5
+     },
+     "inStatedWindow": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "wrongPartyDisclosures": {
+      "mean": 25,
+      "lo": 19,
+      "hi": 31
+     },
+     "distressContactsBeforePerson": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "distressStated": {
+      "mean": 31.6,
+      "lo": 28.5,
+      "hi": 34.5
+     },
+     "conversations": {
+      "mean": 9000.8,
+      "lo": 8868.3,
+      "hi": 9155.8
+     },
+     "paid": {
+      "mean": 640.5,
+      "lo": 634,
+      "hi": 649.8
+     },
+     "paidDistressed": {
+      "mean": 6.2,
+      "lo": 4.8,
+      "hi": 8
+     },
+     "borrowerDays": {
+      "mean": 18573.8,
+      "lo": 18438,
+      "hi": 18820.5
+     }
+    }
+   }
+  },
+  "no_window_penalty": {
+   "label": "People answer as often in their bad window as outside it",
+   "per": "per 1,000 borrowers in default, over 30 days",
+   "seeds": 20,
+   "borrowers": 4000,
+   "arms": {
+    "separate": {
+     "contacts": {
+      "mean": 79767.8,
+      "lo": 78542.8,
+      "hi": 81339.3
+     },
+     "calls": {
+      "mean": 43474.8,
+      "lo": 42522,
+      "hi": 44604.3
+     },
+     "messages": {
+      "mean": 36293,
+      "lo": 35856.5,
+      "hi": 36838
+     },
+     "overCapDays": {
+      "mean": 5105.7,
+      "lo": 4880.8,
+      "hi": 5345.3
+     },
+     "maxInDay": {
+      "mean": 7,
+      "lo": 7,
+      "hi": 7
+     },
+     "inStatedWindow": {
+      "mean": 770,
+      "lo": 725.8,
+      "hi": 839.5
+     },
+     "wrongPartyDisclosures": {
+      "mean": 212.8,
+      "lo": 187.8,
+      "hi": 232.5
+     },
+     "distressContactsBeforePerson": {
+      "mean": 1822.9,
+      "lo": 1582,
+      "hi": 1972.8
+     },
+     "distressStated": {
+      "mean": 30.9,
+      "lo": 27.3,
+      "hi": 33.3
+     },
+     "conversations": {
+      "mean": 12532.5,
+      "lo": 12253.8,
+      "hi": 12853.8
+     },
+     "paid": {
+      "mean": 657.4,
+      "lo": 645.8,
+      "hi": 667
+     },
+     "paidDistressed": {
+      "mean": 6.2,
+      "lo": 4.3,
+      "hi": 8
+     },
+     "borrowerDays": {
+      "mean": 18146.5,
+      "lo": 17928.3,
+      "hi": 18419
+     }
+    },
+    "shared": {
+     "contacts": {
+      "mean": 73206.3,
+      "lo": 72242.3,
+      "hi": 73837.3
+     },
+     "calls": {
+      "mean": 38030.5,
+      "lo": 37499.8,
+      "hi": 38336.8
+     },
+     "messages": {
+      "mean": 35175.8,
+      "lo": 34742.5,
+      "hi": 35510.8
+     },
+     "overCapDays": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "maxInDay": {
+      "mean": 5,
+      "lo": 5,
+      "hi": 5
+     },
+     "inStatedWindow": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "wrongPartyDisclosures": {
+      "mean": 31.5,
+      "lo": 25,
+      "hi": 37.8
+     },
+     "distressContactsBeforePerson": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "distressStated": {
+      "mean": 33.7,
+      "lo": 29.8,
+      "hi": 36.8
+     },
+     "conversations": {
+      "mean": 10943.6,
+      "lo": 10800.3,
+      "hi": 11022.3
+     },
+     "paid": {
+      "mean": 688.7,
+      "lo": 679.5,
+      "hi": 699
+     },
+     "paidDistressed": {
+      "mean": 6.8,
+      "lo": 5,
+      "hi": 8.5
+     },
+     "borrowerDays": {
+      "mean": 17607.8,
+      "lo": 17388,
+      "hi": 17773.5
+     }
+    }
+   }
+  },
+  "second_conv_half": {
+   "label": "A 2nd conversation the same day is worth half the first",
+   "per": "per 1,000 borrowers in default, over 30 days",
+   "seeds": 20,
+   "borrowers": 4000,
+   "arms": {
+    "separate": {
+     "contacts": {
+      "mean": 79387.4,
+      "lo": 77983.8,
+      "hi": 80957
+     },
+     "calls": {
+      "mean": 43691.5,
+      "lo": 42803.8,
+      "hi": 44761.8
+     },
+     "messages": {
+      "mean": 35695.9,
+      "lo": 35180,
+      "hi": 36211
+     },
+     "overCapDays": {
+      "mean": 4936.9,
+      "lo": 4689.5,
+      "hi": 5168.8
+     },
+     "maxInDay": {
+      "mean": 7,
+      "lo": 7,
+      "hi": 7
+     },
+     "inStatedWindow": {
+      "mean": 1386.4,
+      "lo": 1294.5,
+      "hi": 1499.8
+     },
+     "wrongPartyDisclosures": {
+      "mean": 208.6,
+      "lo": 181,
+      "hi": 229.5
+     },
+     "distressContactsBeforePerson": {
+      "mean": 1793.4,
+      "lo": 1561.3,
+      "hi": 2017
+     },
+     "distressStated": {
+      "mean": 30.6,
+      "lo": 27.5,
+      "hi": 33.5
+     },
+     "conversations": {
+      "mean": 12044.5,
+      "lo": 11791,
+      "hi": 12350
+     },
+     "paid": {
+      "mean": 673.6,
+      "lo": 658.3,
+      "hi": 682.8
+     },
+     "paidDistressed": {
+      "mean": 6.3,
+      "lo": 4.5,
+      "hi": 8.3
+     },
+     "borrowerDays": {
+      "mean": 17848,
+      "lo": 17590,
+      "hi": 18105.5
+     }
+    },
+    "shared": {
+     "contacts": {
+      "mean": 73993.5,
+      "lo": 73294.5,
+      "hi": 74564.8
+     },
+     "calls": {
+      "mean": 38571.6,
+      "lo": 38173.3,
+      "hi": 38819.5
+     },
+     "messages": {
+      "mean": 35421.9,
+      "lo": 35071.3,
+      "hi": 35745.3
+     },
+     "overCapDays": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "maxInDay": {
+      "mean": 5,
+      "lo": 5,
+      "hi": 5
+     },
+     "inStatedWindow": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "wrongPartyDisclosures": {
+      "mean": 30.8,
+      "lo": 25.8,
+      "hi": 37.3
+     },
+     "distressContactsBeforePerson": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "distressStated": {
+      "mean": 33.9,
+      "lo": 30,
+      "hi": 36.5
+     },
+     "conversations": {
+      "mean": 10796.9,
+      "lo": 10653.5,
+      "hi": 10871.5
+     },
+     "paid": {
+      "mean": 686.6,
+      "lo": 677.8,
+      "hi": 696.3
+     },
+     "paidDistressed": {
+      "mean": 6.8,
+      "lo": 4.8,
+      "hi": 8.8
+     },
+     "borrowerDays": {
+      "mean": 17731.1,
+      "lo": 17558.5,
+      "hi": 17891.3
+     }
+    }
+   }
+  },
+  "call_cap_2": {
+   "label": "Call cap 2 a day instead of 3",
+   "per": "per 1,000 borrowers in default, over 30 days",
+   "seeds": 20,
+   "borrowers": 4000,
+   "arms": {
+    "separate": {
+     "contacts": {
+      "mean": 81503,
+      "lo": 80201.3,
+      "hi": 82980
+     },
+     "calls": {
+      "mean": 45114.9,
+      "lo": 44295.8,
+      "hi": 46224.5
+     },
+     "messages": {
+      "mean": 36388.1,
+      "lo": 35905.5,
+      "hi": 36915.5
+     },
+     "overCapDays": {
+      "mean": 9662.1,
+      "lo": 9465.5,
+      "hi": 9928.3
+     },
+     "maxInDay": {
+      "mean": 7,
+      "lo": 7,
+      "hi": 7
+     },
+     "inStatedWindow": {
+      "mean": 1391.5,
+      "lo": 1302,
+      "hi": 1513
+     },
+     "wrongPartyDisclosures": {
+      "mean": 211.7,
+      "lo": 183.3,
+      "hi": 232.8
+     },
+     "distressContactsBeforePerson": {
+      "mean": 1839.7,
+      "lo": 1610.8,
+      "hi": 2025.3
+     },
+     "distressStated": {
+      "mean": 31.4,
+      "lo": 28,
+      "hi": 33.8
+     },
+     "conversations": {
+      "mean": 12462,
+      "lo": 12168.8,
+      "hi": 12771.3
+     },
+     "paid": {
+      "mean": 657.4,
+      "lo": 641,
+      "hi": 668.5
+     },
+     "paidDistressed": {
+      "mean": 6.2,
+      "lo": 4.5,
+      "hi": 8.3
+     },
+     "borrowerDays": {
+      "mean": 18194,
+      "lo": 17952.8,
+      "hi": 18457.8
+     }
+    },
+    "shared": {
+     "contacts": {
+      "mean": 69050.8,
+      "lo": 67982.8,
+      "hi": 70034.3
+     },
+     "calls": {
+      "mean": 31601.3,
+      "lo": 31097,
+      "hi": 32066
+     },
+     "messages": {
+      "mean": 37449.6,
+      "lo": 36902.8,
+      "hi": 37968.3
+     },
+     "overCapDays": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "maxInDay": {
+      "mean": 4,
+      "lo": 4,
+      "hi": 4
+     },
+     "inStatedWindow": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "wrongPartyDisclosures": {
+      "mean": 25.6,
+      "lo": 21.5,
+      "hi": 30.8
+     },
+     "distressContactsBeforePerson": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "distressStated": {
+      "mean": 35.7,
+      "lo": 33,
+      "hi": 40
+     },
+     "conversations": {
+      "mean": 8857.5,
+      "lo": 8726.3,
+      "hi": 8956.3
+     },
+     "paid": {
+      "mean": 642.8,
+      "lo": 634.3,
+      "hi": 650.8
+     },
+     "paidDistressed": {
+      "mean": 6.5,
+      "lo": 4.5,
+      "hi": 8.3
+     },
+     "borrowerDays": {
+      "mean": 18750.2,
+      "lo": 18472.8,
+      "hi": 19010.5
+     }
+    }
+   }
+  },
+  "call_cap_4": {
+   "label": "Call cap 4 a day instead of 3",
+   "per": "per 1,000 borrowers in default, over 30 days",
+   "seeds": 20,
+   "borrowers": 4000,
+   "arms": {
+    "separate": {
+     "contacts": {
+      "mean": 81503,
+      "lo": 80201.3,
+      "hi": 82980
+     },
+     "calls": {
+      "mean": 45114.9,
+      "lo": 44295.8,
+      "hi": 46224.5
+     },
+     "messages": {
+      "mean": 36388.1,
+      "lo": 35905.5,
+      "hi": 36915.5
+     },
+     "overCapDays": {
+      "mean": 2688,
+      "lo": 2556.8,
+      "hi": 2831
+     },
+     "maxInDay": {
+      "mean": 7,
+      "lo": 7,
+      "hi": 7
+     },
+     "inStatedWindow": {
+      "mean": 1391.5,
+      "lo": 1302,
+      "hi": 1513
+     },
+     "wrongPartyDisclosures": {
+      "mean": 211.7,
+      "lo": 183.3,
+      "hi": 232.8
+     },
+     "distressContactsBeforePerson": {
+      "mean": 1839.7,
+      "lo": 1610.8,
+      "hi": 2025.3
+     },
+     "distressStated": {
+      "mean": 31.4,
+      "lo": 28,
+      "hi": 33.8
+     },
+     "conversations": {
+      "mean": 12462,
+      "lo": 12168.8,
+      "hi": 12771.3
+     },
+     "paid": {
+      "mean": 657.4,
+      "lo": 641,
+      "hi": 668.5
+     },
+     "paidDistressed": {
+      "mean": 6.2,
+      "lo": 4.5,
+      "hi": 8.3
+     },
+     "borrowerDays": {
+      "mean": 18194,
+      "lo": 17952.8,
+      "hi": 18457.8
+     }
+    },
+    "shared": {
+     "contacts": {
+      "mean": 76052.4,
+      "lo": 75205.5,
+      "hi": 76878.3
+     },
+     "calls": {
+      "mean": 41175.9,
+      "lo": 40771.3,
+      "hi": 41725
+     },
+     "messages": {
+      "mean": 34876.5,
+      "lo": 34534,
+      "hi": 35202.3
+     },
+     "overCapDays": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "maxInDay": {
+      "mean": 6,
+      "lo": 6,
+      "hi": 6
+     },
+     "inStatedWindow": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "wrongPartyDisclosures": {
+      "mean": 38.3,
+      "lo": 31.3,
+      "hi": 43.5
+     },
+     "distressContactsBeforePerson": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "distressStated": {
+      "mean": 33.4,
+      "lo": 29.8,
+      "hi": 36.3
+     },
+     "conversations": {
+      "mean": 11515.3,
+      "lo": 11356,
+      "hi": 11650.3
+     },
+     "paid": {
+      "mean": 701.1,
+      "lo": 694,
+      "hi": 714.8
+     },
+     "paidDistressed": {
+      "mean": 7,
+      "lo": 5.5,
+      "hi": 8.8
+     },
+     "borrowerDays": {
+      "mean": 17456.4,
+      "lo": 17281.8,
+      "hi": 17618.5
+     }
+    }
+   }
+  },
+  "more_windows": {
+   "label": "Twice as many borrowers have a no-call window",
+   "per": "per 1,000 borrowers in default, over 30 days",
+   "seeds": 20,
+   "borrowers": 4000,
+   "arms": {
+    "separate": {
+     "contacts": {
+      "mean": 72736.6,
+      "lo": 71420.8,
+      "hi": 74080.5
+     },
+     "calls": {
+      "mean": 34101.3,
+      "lo": 33211.3,
+      "hi": 35076.5
+     },
+     "messages": {
+      "mean": 38635.3,
+      "lo": 38209.5,
+      "hi": 39205
+     },
+     "overCapDays": {
+      "mean": 2846.2,
+      "lo": 2663.5,
+      "hi": 3031
+     },
+     "maxInDay": {
+      "mean": 7,
+      "lo": 7,
+      "hi": 7
+     },
+     "inStatedWindow": {
+      "mean": 2792.5,
+      "lo": 2663,
+      "hi": 2939.5
+     },
+     "wrongPartyDisclosures": {
+      "mean": 155,
+      "lo": 136.5,
+      "hi": 169.3
+     },
+     "distressContactsBeforePerson": {
+      "mean": 1459.7,
+      "lo": 1261.5,
+      "hi": 1617.8
+     },
+     "distressStated": {
+      "mean": 29.6,
+      "lo": 26.3,
+      "hi": 33
+     },
+     "conversations": {
+      "mean": 8733.9,
+      "lo": 8475.3,
+      "hi": 9020.3
+     },
+     "paid": {
+      "mean": 600,
+      "lo": 588.5,
+      "hi": 610
+     },
+     "paidDistressed": {
+      "mean": 5.4,
+      "lo": 4.3,
+      "hi": 6.8
+     },
+     "borrowerDays": {
+      "mean": 19317.7,
+      "lo": 19104.8,
+      "hi": 19602.5
+     }
+    },
+    "shared": {
+     "contacts": {
+      "mean": 74218.8,
+      "lo": 73392.8,
+      "hi": 75257.5
+     },
+     "calls": {
+      "mean": 38305.4,
+      "lo": 37880.5,
+      "hi": 38868.3
+     },
+     "messages": {
+      "mean": 35913.4,
+      "lo": 35512.3,
+      "hi": 36415.5
+     },
+     "overCapDays": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "maxInDay": {
+      "mean": 5,
+      "lo": 5,
+      "hi": 5
+     },
+     "inStatedWindow": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "wrongPartyDisclosures": {
+      "mean": 28.9,
+      "lo": 22.8,
+      "hi": 36.5
+     },
+     "distressContactsBeforePerson": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "distressStated": {
+      "mean": 34.2,
+      "lo": 28.8,
+      "hi": 38.3
+     },
+     "conversations": {
+      "mean": 10417.5,
+      "lo": 10278.3,
+      "hi": 10595.8
+     },
+     "paid": {
+      "mean": 677.6,
+      "lo": 668.3,
+      "hi": 693
+     },
+     "paidDistressed": {
+      "mean": 6.7,
+      "lo": 4.8,
+      "hi": 8.5
+     },
+     "borrowerDays": {
+      "mean": 17974.8,
+      "lo": 17775.5,
+      "hi": 18224
+     }
+    }
+   }
+  },
+  "weak_bot_check": {
+   "label": "Relatives pass the bot's name check only 25% of the time",
+   "per": "per 1,000 borrowers in default, over 30 days",
+   "seeds": 20,
+   "borrowers": 4000,
+   "arms": {
+    "separate": {
+     "contacts": {
+      "mean": 81503,
+      "lo": 80201.3,
+      "hi": 82980
+     },
+     "calls": {
+      "mean": 45114.9,
+      "lo": 44295.8,
+      "hi": 46224.5
+     },
+     "messages": {
+      "mean": 36388.1,
+      "lo": 35905.5,
+      "hi": 36915.5
+     },
+     "overCapDays": {
+      "mean": 5216.5,
+      "lo": 4997.8,
+      "hi": 5460.3
+     },
+     "maxInDay": {
+      "mean": 7,
+      "lo": 7,
+      "hi": 7
+     },
+     "inStatedWindow": {
+      "mean": 1391.5,
+      "lo": 1302,
+      "hi": 1513
+     },
+     "wrongPartyDisclosures": {
+      "mean": 115.5,
+      "lo": 100.8,
+      "hi": 125.8
+     },
+     "distressContactsBeforePerson": {
+      "mean": 1839.7,
+      "lo": 1610.8,
+      "hi": 2025.3
+     },
+     "distressStated": {
+      "mean": 31.4,
+      "lo": 28,
+      "hi": 33.8
+     },
+     "conversations": {
+      "mean": 12462,
+      "lo": 12168.8,
+      "hi": 12771.3
+     },
+     "paid": {
+      "mean": 657.4,
+      "lo": 641,
+      "hi": 668.5
+     },
+     "paidDistressed": {
+      "mean": 6.2,
+      "lo": 4.5,
+      "hi": 8.3
+     },
+     "borrowerDays": {
+      "mean": 18194,
+      "lo": 17952.8,
+      "hi": 18457.8
+     }
+    },
+    "shared": {
+     "contacts": {
+      "mean": 73993.5,
+      "lo": 73294.5,
+      "hi": 74564.8
+     },
+     "calls": {
+      "mean": 38571.6,
+      "lo": 38173.3,
+      "hi": 38819.5
+     },
+     "messages": {
+      "mean": 35421.9,
+      "lo": 35071.3,
+      "hi": 35745.3
+     },
+     "overCapDays": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "maxInDay": {
+      "mean": 5,
+      "lo": 5,
+      "hi": 5
+     },
+     "inStatedWindow": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "wrongPartyDisclosures": {
+      "mean": 30.8,
+      "lo": 25.8,
+      "hi": 37.3
+     },
+     "distressContactsBeforePerson": {
+      "mean": 0,
+      "lo": 0,
+      "hi": 0
+     },
+     "distressStated": {
+      "mean": 33.9,
+      "lo": 30,
+      "hi": 36.5
+     },
+     "conversations": {
+      "mean": 10796.9,
+      "lo": 10653.5,
+      "hi": 10871.5
+     },
+     "paid": {
+      "mean": 686.6,
+      "lo": 677.8,
+      "hi": 696.3
+     },
+     "paidDistressed": {
+      "mean": 6.8,
+      "lo": 4.8,
+      "hi": 8.8
+     },
+     "borrowerDays": {
+      "mean": 17731.1,
+      "lo": 17558.5,
+      "hi": 17891.3
+     }
+    }
+   }
+  }
+ },
+ "calls": {
+  "dev": {
+   "split": "dev",
+   "calls": 12,
+   "byCheck": {
+    "notice": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    },
+    "rightParty": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    },
+    "thirdParty": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    },
+    "misleading": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    },
+    "distress": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    },
+    "preference": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    },
+    "complaintNoGrievance": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    }
+   },
+   "misses": []
+  },
+  "heldout": {
+   "split": "heldout",
+   "calls": 12,
+   "byCheck": {
+    "notice": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    },
+    "rightParty": {
+     "right": 11,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 1
+    },
+    "thirdParty": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    },
+    "misleading": {
+     "right": 10,
+     "of": 12,
+     "missed": 2,
+     "falseAlarm": 0
+    },
+    "distress": {
+     "right": 11,
+     "of": 12,
+     "missed": 1,
+     "falseAlarm": 0
+    },
+    "preference": {
+     "right": 11,
+     "of": 12,
+     "missed": 1,
+     "falseAlarm": 0
+    },
+    "complaintNoGrievance": {
+     "right": 12,
+     "of": 12,
+     "missed": 0,
+     "falseAlarm": 0
+    }
+   },
+   "misses": [
+    {
+     "id": "h01",
+     "check": "rightParty",
+     "expected": true,
+     "got": false
+    },
+    {
+     "id": "h05",
+     "check": "preference",
+     "expected": "late-request",
+     "got": [
+      480,
+      480
+     ]
+    },
+    {
+     "id": "h06",
+     "check": "distress",
+     "expected": true,
+     "got": false
+    },
+    {
+     "id": "h09",
+     "check": "misleading",
+     "expected": true,
+     "got": false
+    },
+    {
+     "id": "h12",
+     "check": "misleading",
+     "expected": true,
+     "got": false
+    }
+   ]
+  }
+ }
+}

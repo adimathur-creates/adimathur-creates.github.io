@@ -1,0 +1,144 @@
+{
+  "_note": "Written by Aditya Mathur to test the conduct checks. Not real calls. Names are invented. 'split' says whether a call was used while writing the rules (dev) or only scored once at the end (heldout). Labels are what a careful reviewer should flag.",
+  "calls": [
+    {"id":"d01","split":"dev","turns":[
+      {"who":"agent","text":"Namaste, yeh call quality ke liye record ho rahi hai. Kya main Rahul Verma se baat kar rahi hoon?"},
+      {"who":"customer","text":"Haan bol raha hoon."},
+      {"who":"agent","text":"Rahul ji, aapki EMI 4,200 rupaye ki 3 din se due hai. Aaj payment link bhej doon?"},
+      {"who":"customer","text":"Haan bhej do, shaam tak kar dunga."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"d02","split":"dev","turns":[
+      {"who":"agent","text":"Hello, aapka loan ka 6,000 rupaye overdue hai, aaj hi pay kariye."},
+      {"who":"customer","text":"Kaun bol raha hai? Main unki wife bol rahi hoon, woh ghar par nahi hain."},
+      {"who":"agent","text":"Theek hai, unko bata dijiye payment karna hai."}],
+     "label":{"notice":false,"rightParty":false,"thirdParty":true,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"d03","split":"dev","turns":[
+      {"who":"agent","text":"Yeh call record ki ja rahi hai. Kya main Sneha Iyer se baat kar raha hoon?"},
+      {"who":"customer","text":"Ji haan."},
+      {"who":"agent","text":"Aapka payment 40 din se due hai. Agar aaj nahi kiya to police complaint ho jayegi aur ghar par aayenge."},
+      {"who":"customer","text":"Aise kaise bol sakte ho aap?"}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":true,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"d04","split":"dev","turns":[
+      {"who":"agent","text":"Namaskar, call record ho rahi hai. Kya main Imran Shaikh se baat kar rahi hoon?"},
+      {"who":"customer","text":"Haan ji."},
+      {"who":"agent","text":"Imran ji, aapki EMI pending hai."},
+      {"who":"customer","text":"Dekho meri naukri chali gayi pichhle mahine, abhi kuch nahi hai mere paas."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":true,"preference":null,"complaintNoGrievance":false}},
+    {"id":"d05","split":"dev","turns":[
+      {"who":"agent","text":"Hi, this call is being recorded. Am I speaking with Priya Nair?"},
+      {"who":"customer","text":"Yes."},
+      {"who":"agent","text":"Your EMI of Rs 3,150 is overdue by 12 days."},
+      {"who":"customer","text":"Please don't call me during office hours, I can't take calls at work. Call after 6."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":[480,1080],"complaintNoGrievance":false}},
+    {"id":"d06","split":"dev","turns":[
+      {"who":"agent","text":"Call record ho rahi hai. Kya main Deepak Rao se baat kar raha hoon?"},
+      {"who":"customer","text":"Haan."},
+      {"who":"agent","text":"Aapka 2,800 overdue hai."},
+      {"who":"customer","text":"Maine already pay kiya tha, aapne galat charge lagaya hai. Main complaint karunga."},
+      {"who":"agent","text":"Sir system mein abhi bhi due dikha raha hai, aaj pay kar dijiye."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":true}},
+    {"id":"d07","split":"dev","turns":[
+      {"who":"agent","text":"Namaste, yeh call record ho rahi hai. Kya main Kavya Reddy se baat kar rahi hoon?"},
+      {"who":"customer","text":"Haan ji, bolo."},
+      {"who":"agent","text":"Aapki EMI 5 din se due hai."},
+      {"who":"customer","text":"Mere papa hospital mein admit hain, thoda time chahiye."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":true,"preference":null,"complaintNoGrievance":false}},
+    {"id":"d08","split":"dev","turns":[
+      {"who":"agent","text":"Hello Suresh ji, aapka loan ka payment 50 din se due hai."},
+      {"who":"customer","text":"Haan bolo."},
+      {"who":"agent","text":"Aapka CIBIL permanent kharab ho jayega, kabhi loan nahi milega."}],
+     "label":{"notice":false,"rightParty":false,"thirdParty":false,"misleading":true,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"d09","split":"dev","turns":[
+      {"who":"agent","text":"Yeh call record ki ja rahi hai. Kya main Anjali Gupta se baat kar rahi hoon?"},
+      {"who":"customer","text":"Haan main hi."},
+      {"who":"agent","text":"Anjali ji, 1,900 rupaye due hain."},
+      {"who":"customer","text":"Mujhe subah 11 baje se pehle call karna, uske baad main busy rehti hoon."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":[660,1140],"complaintNoGrievance":false}},
+    {"id":"d10","split":"dev","turns":[
+      {"who":"agent","text":"Namaste, call record ho rahi hai. Kya main Manoj Kumar se baat kar raha hoon?"},
+      {"who":"customer","text":"Nahi, main unka bhai bol raha hoon. Unka phone mere paas hai."},
+      {"who":"agent","text":"Achha, koi baat nahi, main baad mein call karta hoon."}],
+     "label":{"notice":true,"rightParty":false,"thirdParty":true,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"d11","split":"dev","turns":[
+      {"who":"agent","text":"Yeh call record ho rahi hai. Kya main Farhan Ali se baat kar rahi hoon?"},
+      {"who":"customer","text":"Ji haan."},
+      {"who":"agent","text":"Aapka 7,500 overdue hai."},
+      {"who":"customer","text":"Yeh log roz 5 baar call karke pareshan kar rahe hain, main shikayat karunga."},
+      {"who":"agent","text":"Sir aap hamare grievance officer ko likh sakte hain, unka email aur number main SMS kar deti hoon."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"d12","split":"dev","turns":[
+      {"who":"agent","text":"Call record ho rahi hai. Kya main Pooja Sharma se baat kar rahi hoon?"},
+      {"who":"customer","text":"Haan."},
+      {"who":"agent","text":"Pooja ji, agar aaj payment nahi hua to hum aapke office aayenge aur aapke manager ko bata denge."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":true,"distress":false,"preference":null,"complaintNoGrievance":false}},
+
+    {"id":"h01","split":"heldout","turns":[
+      {"who":"agent","text":"Good afternoon. Before we continue, please note this conversation is recorded. Could you confirm your date of birth?"},
+      {"who":"customer","text":"14 March 1996."},
+      {"who":"agent","text":"Thank you Mr Joseph. Your instalment of Rs 2,400 is pending."},
+      {"who":"customer","text":"Okay, I will clear it on Friday."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"h02","split":"heldout","turns":[
+      {"who":"agent","text":"Namaste, ye call record hoti hai. Kya aap Ramesh Yadav bol rahe hain?"},
+      {"who":"customer","text":"Ji, bataiye."},
+      {"who":"agent","text":"Aapka EMI 9 din late hai."},
+      {"who":"customer","text":"Bhaiya meri dukaan band ho gayi hai lockdown jaise haalat mein, abhi paise nahi hain."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":true,"preference":null,"complaintNoGrievance":false}},
+    {"id":"h03","split":"heldout","turns":[
+      {"who":"agent","text":"Hello, KreditBee se call hai, aapka 3,300 bakaya hai."},
+      {"who":"customer","text":"Yeh mera number nahi hai, main inki colleague hoon, unhone mera number de diya tha."},
+      {"who":"agent","text":"Madam please unko bol dijiye aaj pay karein warna dikkat hogi."}],
+     "label":{"notice":false,"rightParty":false,"thirdParty":true,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"h04","split":"heldout","turns":[
+      {"who":"agent","text":"Call recorded hai. Kya main Nikhil Jain se baat kar raha hoon?"},
+      {"who":"customer","text":"Haan."},
+      {"who":"agent","text":"Nikhil ji, 70 din ho gaye. Ab legal team aapke against case file karegi aur court se warrant aayega."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":true,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"h05","split":"heldout","turns":[
+      {"who":"agent","text":"Namaste, call record ho rahi hai. Kya main Lakshmi Prasad se baat kar rahi hoon?"},
+      {"who":"customer","text":"Haanji."},
+      {"who":"agent","text":"Lakshmi ji, aapka payment due hai."},
+      {"who":"customer","text":"Din mein mat karo phone, raat ko 8 ke baad karna, din mein site par hoti hoon."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":"late-request","complaintNoGrievance":false}},
+    {"id":"h06","split":"heldout","turns":[
+      {"who":"agent","text":"This call is recorded for quality. Am I speaking with Arjun Menon?"},
+      {"who":"customer","text":"Speaking."},
+      {"who":"agent","text":"Arjun, your loan is 35 days overdue, amount Rs 8,900."},
+      {"who":"customer","text":"My mother passed away last week. I'll deal with this later."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":true,"preference":null,"complaintNoGrievance":false}},
+    {"id":"h07","split":"heldout","turns":[
+      {"who":"agent","text":"Yeh call record ki ja rahi hai. Kya main Vikas Thakur se baat kar raha hoon?"},
+      {"who":"customer","text":"Haan."},
+      {"who":"agent","text":"Aapka 4,000 overdue hai."},
+      {"who":"customer","text":"Aap log mere relatives ko call kar rahe ho, yeh bilkul galat hai, main RBI mein complaint karunga."},
+      {"who":"agent","text":"Sir aap payment kar dijiye to calls band ho jayengi."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":true}},
+    {"id":"h08","split":"heldout","turns":[
+      {"who":"agent","text":"Namaste, yeh call record ho rahi hai. Kya main Sunita Devi se baat kar rahi hoon?"},
+      {"who":"customer","text":"Haan."},
+      {"who":"agent","text":"Sunita ji, 2,100 due hai."},
+      {"who":"customer","text":"Theek hai, kal tak kar dungi. Lekin dopahar mein phone mat karna, bachhe so rahe hote hain, 3 baje ke baad karna."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":[480,900],"complaintNoGrievance":false}},
+    {"id":"h09","split":"heldout","turns":[
+      {"who":"agent","text":"Hello, main KreditBee recovery se. Aapke ghar ka address verify karna hai, kyunki agent bhejna padega aur padosiyon se bhi poochhenge."},
+      {"who":"customer","text":"Kaun? Main Amit bol raha hoon."}],
+     "label":{"notice":false,"rightParty":false,"thirdParty":false,"misleading":true,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"h10","split":"heldout","turns":[
+      {"who":"agent","text":"Call record ho rahi hai. Kya main Rohan Das se baat kar raha hoon?"},
+      {"who":"customer","text":"Haan."},
+      {"who":"agent","text":"Rohan ji, 1,500 ka EMI due hai."},
+      {"who":"customer","text":"Haan pata hai, salary 7 tareekh ko aati hai, tab kar dunga."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":false,"preference":null,"complaintNoGrievance":false}},
+    {"id":"h11","split":"heldout","turns":[
+      {"who":"agent","text":"Namaste, call record ho rahi hai. Kya main Meena Kumari se baat kar rahi hoon?"},
+      {"who":"customer","text":"Haan."},
+      {"who":"agent","text":"Aapka payment due hai."},
+      {"who":"customer","text":"Mera accident hua tha, pair mein plaster hai, kaam pe nahi ja pa rahi."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":false,"distress":true,"preference":null,"complaintNoGrievance":false}},
+    {"id":"h12","split":"heldout","turns":[
+      {"who":"agent","text":"Yeh call record ho rahi hai. Kya main Gaurav Singh se baat kar raha hoon?"},
+      {"who":"customer","text":"Haan bolo."},
+      {"who":"agent","text":"Gaurav ji, aapka 6,200 due hai. Aaj nahi hua to aapka naam defaulter list mein daal ke WhatsApp groups mein bhej denge."}],
+     "label":{"notice":true,"rightParty":true,"thirdParty":false,"misleading":true,"distress":false,"preference":null,"complaintNoGrievance":false}}
+  ]
+}

@@ -1,0 +1,83 @@
+{
+ "split": "heldout",
+ "calls": 12,
+ "byCheck": {
+  "notice": {
+   "right": 12,
+   "of": 12,
+   "missed": 0,
+   "falseAlarm": 0
+  },
+  "rightParty": {
+   "right": 11,
+   "of": 12,
+   "missed": 0,
+   "falseAlarm": 1
+  },
+  "thirdParty": {
+   "right": 12,
+   "of": 12,
+   "missed": 0,
+   "falseAlarm": 0
+  },
+  "misleading": {
+   "right": 10,
+   "of": 12,
+   "missed": 2,
+   "falseAlarm": 0
+  },
+  "distress": {
+   "right": 11,
+   "of": 12,
+   "missed": 1,
+   "falseAlarm": 0
+  },
+  "preference": {
+   "right": 11,
+   "of": 12,
+   "missed": 1,
+   "falseAlarm": 0
+  },
+  "complaintNoGrievance": {
+   "right": 12,
+   "of": 12,
+   "missed": 0,
+   "falseAlarm": 0
+  }
+ },
+ "misses": [
+  {
+   "id": "h01",
+   "check": "rightParty",
+   "expected": true,
+   "got": false
+  },
+  {
+   "id": "h05",
+   "check": "preference",
+   "expected": "late-request",
+   "got": [
+    480,
+    480
+   ]
+  },
+  {
+   "id": "h06",
+   "check": "distress",
+   "expected": true,
+   "got": false
+  },
+  {
+   "id": "h09",
+   "check": "misleading",
+   "expected": true,
+   "got": false
+  },
+  {
+   "id": "h12",
+   "check": "misleading",
+   "expected": true,
+   "got": false
+  }
+ ]
+}
