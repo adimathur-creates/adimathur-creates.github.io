@@ -1,0 +1,1708 @@
+{
+ "conf": {
+  "CLEAN -> MATCHED": 3885,
+  "LATE -> MATCHED_LATE": 155,
+  "DUPLICATE -> OVERPAID_DUPLICATE": 81,
+  "SHORT_BASE -> SHORT_BASE": 37,
+  "CANCELLED -> REVERSED": 80,
+  "SHORT_RATE -> SHORT_RATE_OLD_CARD": 631,
+  "TYPO -> PROBABLE_MATCH": 47,
+  "WRONG_CODE -> MISSING_FROM_STATEMENT": 22,
+  "UNPAID -> UNPAID_NO_ADVICE": 1060
+ },
+ "right": 5998,
+ "total": 5998,
+ "right2": 5934,
+ "total2": 5934,
+ "wrong2": {},
+ "byStatus": {
+  "MATCHED": {
+   "lines": 3885,
+   "gap": 14.030000000000001
+  },
+  "MATCHED_LATE": {
+   "lines": 155,
+   "gap": 0
+  },
+  "OVERPAID_DUPLICATE": {
+   "lines": 81,
+   "gap": -202361.05000000002
+  },
+  "SHORT_BASE": {
+   "lines": 37,
+   "gap": 11815.65
+  },
+  "REVERSED": {
+   "lines": 80,
+   "gap": 139609.12999999998
+  },
+  "SHORT_RATE_OLD_CARD": {
+   "lines": 631,
+   "gap": 190180.91999999993
+  },
+  "PROBABLE_MATCH": {
+   "lines": 47,
+   "gap": 0
+  },
+  "MISSING_FROM_STATEMENT": {
+   "lines": 22,
+   "gap": 52067.38999999999
+  },
+  "UNPAID_NO_ADVICE": {
+   "lines": 1060,
+   "gap": 2523390.1699999976
+  }
+ },
+ "perIns": {
+  "A": {
+   "billed": 4890709,
+   "owed": 42006,
+   "ours": 91992,
+   "overpaid": 117689
+  },
+  "B": {
+   "billed": 4214061,
+   "owed": 200242,
+   "ours": 29091,
+   "overpaid": 44844
+  },
+  "C": {
+   "billed": 3689371,
+   "owed": 2523390,
+   "ours": 30342,
+   "overpaid": 39828
+  }
+ },
+ "hours": {
+  "manual": 149.95,
+  "exceptions": 34.2,
+  "perLine": 267,
+  "perBatch": 15,
+  "lines": 5998,
+  "MIN_MANUAL": 1.5,
+  "MIN_EXC": 6,
+  "MIN_BATCH": 30
+ },
+ "watch": {
+  "first": {
+   "A": {},
+   "B": {
+    "S2": {
+     "date": "2025-08-21",
+     "openInv": 1,
+     "openRs": 37986
+    }
+   },
+   "C": {
+    "S3": {
+     "date": "2025-05-08",
+     "openInv": 1,
+     "openRs": 246100
+    },
+    "S1": {
+     "date": "2025-05-22",
+     "openInv": 1,
+     "openRs": 246100
+    }
+   }
+  },
+  "asis": {
+   "C": {
+    "date": "2025-08-28",
+    "openInv": 4,
+    "openRs": 918563
+   }
+  },
+  "avgBill": {
+   "A": 326047.2793333333,
+   "B": 280937.4006666666,
+   "C": 245958.0433333333
+  },
+  "timeline": {
+   "A": [
+    {
+     "date": "2024-12-05",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2024-12-12",
+     "openInv": 1,
+     "openRs": 6975
+    },
+    {
+     "date": "2024-12-19",
+     "openInv": 1,
+     "openRs": 6975
+    },
+    {
+     "date": "2024-12-26",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-02",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-09",
+     "openInv": 1,
+     "openRs": 1927
+    },
+    {
+     "date": "2025-01-16",
+     "openInv": 1,
+     "openRs": 1927
+    },
+    {
+     "date": "2025-01-23",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-30",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-02-06",
+     "openInv": 1,
+     "openRs": 11161
+    },
+    {
+     "date": "2025-02-13",
+     "openInv": 1,
+     "openRs": 11161
+    },
+    {
+     "date": "2025-02-20",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-02-27",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-06",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-13",
+     "openInv": 1,
+     "openRs": 11318
+    },
+    {
+     "date": "2025-03-20",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-27",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-04-03",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-04-10",
+     "openInv": 1,
+     "openRs": 12788
+    },
+    {
+     "date": "2025-04-17",
+     "openInv": 1,
+     "openRs": 12788
+    },
+    {
+     "date": "2025-04-24",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-05-01",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-05-08",
+     "openInv": 1,
+     "openRs": 18842
+    },
+    {
+     "date": "2025-05-15",
+     "openInv": 1,
+     "openRs": 18842
+    },
+    {
+     "date": "2025-05-22",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-05-29",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-06-05",
+     "openInv": 1,
+     "openRs": 11849
+    },
+    {
+     "date": "2025-06-12",
+     "openInv": 1,
+     "openRs": 11849
+    },
+    {
+     "date": "2025-06-19",
+     "openInv": 1,
+     "openRs": 11849
+    },
+    {
+     "date": "2025-06-26",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-07-03",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-07-10",
+     "openInv": 1,
+     "openRs": 15106
+    },
+    {
+     "date": "2025-07-17",
+     "openInv": 1,
+     "openRs": 15106
+    },
+    {
+     "date": "2025-07-24",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-07-31",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-08-07",
+     "openInv": 1,
+     "openRs": 10058
+    },
+    {
+     "date": "2025-08-14",
+     "openInv": 1,
+     "openRs": 10058
+    },
+    {
+     "date": "2025-08-21",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-08-28",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-09-04",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-09-11",
+     "openInv": 1,
+     "openRs": 34782
+    },
+    {
+     "date": "2025-09-18",
+     "openInv": 1,
+     "openRs": 34782
+    },
+    {
+     "date": "2025-09-25",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-10-02",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-10-09",
+     "openInv": 1,
+     "openRs": 14420
+    },
+    {
+     "date": "2025-10-16",
+     "openInv": 1,
+     "openRs": 14420
+    },
+    {
+     "date": "2025-10-23",
+     "openInv": 1,
+     "openRs": 5777
+    },
+    {
+     "date": "2025-10-30",
+     "openInv": 1,
+     "openRs": 5777
+    },
+    {
+     "date": "2025-11-06",
+     "openInv": 2,
+     "openRs": 23800
+    },
+    {
+     "date": "2025-11-13",
+     "openInv": 2,
+     "openRs": 23800
+    },
+    {
+     "date": "2025-11-20",
+     "openInv": 2,
+     "openRs": 10606
+    },
+    {
+     "date": "2025-11-27",
+     "openInv": 2,
+     "openRs": 10606
+    },
+    {
+     "date": "2025-12-04",
+     "openInv": 2,
+     "openRs": 10606
+    },
+    {
+     "date": "2025-12-11",
+     "openInv": 3,
+     "openRs": 38985
+    },
+    {
+     "date": "2025-12-18",
+     "openInv": 3,
+     "openRs": 38985
+    },
+    {
+     "date": "2025-12-25",
+     "openInv": 3,
+     "openRs": 22831
+    },
+    {
+     "date": "2026-01-01",
+     "openInv": 3,
+     "openRs": 22831
+    },
+    {
+     "date": "2026-01-08",
+     "openInv": 4,
+     "openRs": 44172
+    },
+    {
+     "date": "2026-01-15",
+     "openInv": 4,
+     "openRs": 44172
+    },
+    {
+     "date": "2026-01-22",
+     "openInv": 4,
+     "openRs": 34267
+    },
+    {
+     "date": "2026-01-29",
+     "openInv": 4,
+     "openRs": 34267
+    }
+   ],
+   "B": [
+    {
+     "date": "2024-12-05",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2024-12-12",
+     "openInv": 1,
+     "openRs": 12741
+    },
+    {
+     "date": "2024-12-19",
+     "openInv": 1,
+     "openRs": 12741
+    },
+    {
+     "date": "2024-12-26",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-02",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-09",
+     "openInv": 1,
+     "openRs": 9242
+    },
+    {
+     "date": "2025-01-16",
+     "openInv": 1,
+     "openRs": 9242
+    },
+    {
+     "date": "2025-01-23",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-30",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-02-06",
+     "openInv": 1,
+     "openRs": 2877
+    },
+    {
+     "date": "2025-02-13",
+     "openInv": 1,
+     "openRs": 2877
+    },
+    {
+     "date": "2025-02-20",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-02-27",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-06",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-13",
+     "openInv": 1,
+     "openRs": 13688
+    },
+    {
+     "date": "2025-03-20",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-27",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-04-03",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-04-10",
+     "openInv": 1,
+     "openRs": 7801
+    },
+    {
+     "date": "2025-04-17",
+     "openInv": 1,
+     "openRs": 7801
+    },
+    {
+     "date": "2025-04-24",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-05-01",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-05-08",
+     "openInv": 1,
+     "openRs": 2922
+    },
+    {
+     "date": "2025-05-15",
+     "openInv": 1,
+     "openRs": 2922
+    },
+    {
+     "date": "2025-05-22",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-05-29",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-06-05",
+     "openInv": 1,
+     "openRs": 11320
+    },
+    {
+     "date": "2025-06-12",
+     "openInv": 1,
+     "openRs": 11320
+    },
+    {
+     "date": "2025-06-19",
+     "openInv": 1,
+     "openRs": 11320
+    },
+    {
+     "date": "2025-06-26",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-07-03",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-07-10",
+     "openInv": 1,
+     "openRs": 13786
+    },
+    {
+     "date": "2025-07-17",
+     "openInv": 1,
+     "openRs": 13786
+    },
+    {
+     "date": "2025-07-24",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-07-31",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-08-07",
+     "openInv": 1,
+     "openRs": 37986
+    },
+    {
+     "date": "2025-08-14",
+     "openInv": 1,
+     "openRs": 37986
+    },
+    {
+     "date": "2025-08-21",
+     "openInv": 1,
+     "openRs": 37986
+    },
+    {
+     "date": "2025-08-28",
+     "openInv": 1,
+     "openRs": 37986
+    },
+    {
+     "date": "2025-09-04",
+     "openInv": 1,
+     "openRs": 37986
+    },
+    {
+     "date": "2025-09-11",
+     "openInv": 2,
+     "openRs": 72790
+    },
+    {
+     "date": "2025-09-18",
+     "openInv": 2,
+     "openRs": 72790
+    },
+    {
+     "date": "2025-09-25",
+     "openInv": 2,
+     "openRs": 72790
+    },
+    {
+     "date": "2025-10-02",
+     "openInv": 2,
+     "openRs": 72790
+    },
+    {
+     "date": "2025-10-09",
+     "openInv": 3,
+     "openRs": 111341
+    },
+    {
+     "date": "2025-10-16",
+     "openInv": 3,
+     "openRs": 111341
+    },
+    {
+     "date": "2025-10-23",
+     "openInv": 3,
+     "openRs": 111341
+    },
+    {
+     "date": "2025-10-30",
+     "openInv": 3,
+     "openRs": 111341
+    },
+    {
+     "date": "2025-11-06",
+     "openInv": 4,
+     "openRs": 151669
+    },
+    {
+     "date": "2025-11-13",
+     "openInv": 4,
+     "openRs": 151669
+    },
+    {
+     "date": "2025-11-20",
+     "openInv": 4,
+     "openRs": 151669
+    },
+    {
+     "date": "2025-11-27",
+     "openInv": 4,
+     "openRs": 151669
+    },
+    {
+     "date": "2025-12-04",
+     "openInv": 4,
+     "openRs": 151669
+    },
+    {
+     "date": "2025-12-11",
+     "openInv": 5,
+     "openRs": 190181
+    },
+    {
+     "date": "2025-12-18",
+     "openInv": 5,
+     "openRs": 190181
+    },
+    {
+     "date": "2025-12-25",
+     "openInv": 5,
+     "openRs": 190181
+    },
+    {
+     "date": "2026-01-01",
+     "openInv": 5,
+     "openRs": 190181
+    },
+    {
+     "date": "2026-01-08",
+     "openInv": 6,
+     "openRs": 206854
+    },
+    {
+     "date": "2026-01-15",
+     "openInv": 6,
+     "openRs": 206854
+    },
+    {
+     "date": "2026-01-22",
+     "openInv": 6,
+     "openRs": 192470
+    },
+    {
+     "date": "2026-01-29",
+     "openInv": 6,
+     "openRs": 192470
+    }
+   ],
+   "C": [
+    {
+     "date": "2024-12-05",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2024-12-12",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2024-12-19",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2024-12-26",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-02",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-09",
+     "openInv": 1,
+     "openRs": 3075
+    },
+    {
+     "date": "2025-01-16",
+     "openInv": 1,
+     "openRs": 3075
+    },
+    {
+     "date": "2025-01-23",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-01-30",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-02-06",
+     "openInv": 1,
+     "openRs": 18747
+    },
+    {
+     "date": "2025-02-13",
+     "openInv": 1,
+     "openRs": 18747
+    },
+    {
+     "date": "2025-02-20",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-02-27",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-06",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-13",
+     "openInv": 1,
+     "openRs": 2121
+    },
+    {
+     "date": "2025-03-20",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-03-27",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-04-03",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-04-10",
+     "openInv": 1,
+     "openRs": 3437
+    },
+    {
+     "date": "2025-04-17",
+     "openInv": 1,
+     "openRs": 3437
+    },
+    {
+     "date": "2025-04-24",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-05-01",
+     "openInv": 0,
+     "openRs": 0
+    },
+    {
+     "date": "2025-05-08",
+     "openInv": 1,
+     "openRs": 246100
+    },
+    {
+     "date": "2025-05-15",
+     "openInv": 1,
+     "openRs": 246100
+    },
+    {
+     "date": "2025-05-22",
+     "openInv": 1,
+     "openRs": 246100
+    },
+    {
+     "date": "2025-05-29",
+     "openInv": 1,
+     "openRs": 246100
+    },
+    {
+     "date": "2025-06-05",
+     "openInv": 2,
+     "openRs": 452606
+    },
+    {
+     "date": "2025-06-12",
+     "openInv": 2,
+     "openRs": 452606
+    },
+    {
+     "date": "2025-06-19",
+     "openInv": 2,
+     "openRs": 452606
+    },
+    {
+     "date": "2025-06-26",
+     "openInv": 2,
+     "openRs": 452606
+    },
+    {
+     "date": "2025-07-03",
+     "openInv": 2,
+     "openRs": 452606
+    },
+    {
+     "date": "2025-07-10",
+     "openInv": 3,
+     "openRs": 672291
+    },
+    {
+     "date": "2025-07-17",
+     "openInv": 3,
+     "openRs": 672291
+    },
+    {
+     "date": "2025-07-24",
+     "openInv": 3,
+     "openRs": 672291
+    },
+    {
+     "date": "2025-07-31",
+     "openInv": 3,
+     "openRs": 672291
+    },
+    {
+     "date": "2025-08-07",
+     "openInv": 4,
+     "openRs": 918563
+    },
+    {
+     "date": "2025-08-14",
+     "openInv": 4,
+     "openRs": 918563
+    },
+    {
+     "date": "2025-08-21",
+     "openInv": 4,
+     "openRs": 918563
+    },
+    {
+     "date": "2025-08-28",
+     "openInv": 4,
+     "openRs": 918563
+    },
+    {
+     "date": "2025-09-04",
+     "openInv": 4,
+     "openRs": 918563
+    },
+    {
+     "date": "2025-09-11",
+     "openInv": 5,
+     "openRs": 1159541
+    },
+    {
+     "date": "2025-09-18",
+     "openInv": 5,
+     "openRs": 1159541
+    },
+    {
+     "date": "2025-09-25",
+     "openInv": 5,
+     "openRs": 1159541
+    },
+    {
+     "date": "2025-10-02",
+     "openInv": 5,
+     "openRs": 1159541
+    },
+    {
+     "date": "2025-10-09",
+     "openInv": 6,
+     "openRs": 1429089
+    },
+    {
+     "date": "2025-10-16",
+     "openInv": 6,
+     "openRs": 1429089
+    },
+    {
+     "date": "2025-10-23",
+     "openInv": 6,
+     "openRs": 1429089
+    },
+    {
+     "date": "2025-10-30",
+     "openInv": 6,
+     "openRs": 1429089
+    },
+    {
+     "date": "2025-11-06",
+     "openInv": 7,
+     "openRs": 1711729
+    },
+    {
+     "date": "2025-11-13",
+     "openInv": 7,
+     "openRs": 1711729
+    },
+    {
+     "date": "2025-11-20",
+     "openInv": 7,
+     "openRs": 1711729
+    },
+    {
+     "date": "2025-11-27",
+     "openInv": 7,
+     "openRs": 1711729
+    },
+    {
+     "date": "2025-12-04",
+     "openInv": 7,
+     "openRs": 1711729
+    },
+    {
+     "date": "2025-12-11",
+     "openInv": 8,
+     "openRs": 1969123
+    },
+    {
+     "date": "2025-12-18",
+     "openInv": 8,
+     "openRs": 1969123
+    },
+    {
+     "date": "2025-12-25",
+     "openInv": 8,
+     "openRs": 1969123
+    },
+    {
+     "date": "2026-01-01",
+     "openInv": 8,
+     "openRs": 1969123
+    },
+    {
+     "date": "2026-01-08",
+     "openInv": 9,
+     "openRs": 2229970
+    },
+    {
+     "date": "2026-01-15",
+     "openInv": 9,
+     "openRs": 2229970
+    },
+    {
+     "date": "2026-01-22",
+     "openInv": 9,
+     "openRs": 2229970
+    },
+    {
+     "date": "2026-01-29",
+     "openInv": 9,
+     "openRs": 2229970
+    }
+   ]
+  },
+  "RULES": {
+   "S1": "An invoice is 15 days past due and the insurer has sent no remittance advice for its month.",
+   "S2": "Short-pay that no cancellation, endorsement or duplicate explains is above 2% of billed brokerage for two months of advice in a row.",
+   "S3": "Past-due brokerage from one insurer exceeds one month of its average billing.",
+   "ASIS": "One insurer's past-due brokerage passes three months of its average billing, looked at once a month."
+  }
+ },
+ "sample": [
+  {
+   "id": "A000030",
+   "policyNo": "3001-51569431-G",
+   "insurer": "A",
+   "month": "2024-10",
+   "lob": "HEALTH",
+   "expected": 6141.78,
+   "received": 12283.56,
+   "gap": -6141.78,
+   "status": "OVERPAID_DUPLICATE",
+   "rule": "R2 same line paid more than once",
+   "evidence": "2 identical payments"
+  },
+  {
+   "id": "A000048",
+   "policyNo": "3001-90624503-G",
+   "insurer": "A",
+   "month": "2024-10",
+   "lob": "4W",
+   "expected": 2999.65,
+   "received": 1993.25,
+   "gap": 1006.4,
+   "status": "SHORT_BASE",
+   "rule": "R5 insurer premium lower than ours",
+   "evidence": "insurer premium ₹15,827 vs ours ₹21,747"
+  },
+  {
+   "id": "A000079",
+   "policyNo": "3001-30523714-G",
+   "insurer": "A",
+   "month": "2024-10",
+   "lob": "HEALTH",
+   "expected": 3524.4,
+   "received": 0,
+   "gap": 3524.4,
+   "status": "REVERSED",
+   "rule": "R1 reversal nets the payment to zero",
+   "evidence": "reversed in 2024-11"
+  },
+  {
+   "id": "B003582",
+   "policyNo": "4112-55108042-G",
+   "insurer": "B",
+   "month": "2025-06",
+   "lob": "2W",
+   "expected": 166.4,
+   "received": 145.6,
+   "gap": 20.8,
+   "status": "SHORT_RATE_OLD_CARD",
+   "rule": "R4 paid amount = base × previous rate card",
+   "evidence": "paid 14.0% (card from 2024-10); due 16.0% (card from 2025-06)"
+  },
+  {
+   "id": "A000061",
+   "policyNo": "3001-76103978-G",
+   "insurer": "A",
+   "month": "2024-10",
+   "lob": "2W",
+   "expected": 176.85,
+   "received": 176.85,
+   "gap": 0,
+   "status": "PROBABLE_MATCH",
+   "rule": "R7 one unclaimed line with same date and premium",
+   "evidence": "insurer wrote 3001-76103979-G"
+  },
+  {
+   "id": "A001717",
+   "policyNo": "3001-86937490-G",
+   "insurer": "A",
+   "month": "2025-08",
+   "lob": "HEALTH",
+   "expected": 2166.3,
+   "received": 0,
+   "gap": 2166.3,
+   "status": "MISSING_FROM_STATEMENT",
+   "rule": "R8 insurer sent advice for the month but skipped this policy",
+   "evidence": ""
+  },
+  {
+   "id": "C004939",
+   "policyNo": "2208-56455581-G",
+   "insurer": "C",
+   "month": "2025-03",
+   "lob": "2W",
+   "expected": 183.3,
+   "received": 0,
+   "gap": 183.3,
+   "status": "UNPAID_NO_ADVICE",
+   "rule": "R9 no advice from the insurer for the month",
+   "evidence": ""
+  }
+ ],
+ "invoiceView": [
+  {
+   "id": "INV-A-001",
+   "insurer": "A",
+   "month": "2024-10",
+   "brokerage": 259171.11,
+   "gst": 46650.8,
+   "total": 305821.91,
+   "date": "2024-11-05",
+   "due": "2024-12-05",
+   "lines": 153,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-002",
+   "insurer": "A",
+   "month": "2024-11",
+   "brokerage": 252941.95,
+   "gst": 45529.55,
+   "total": 298471.5,
+   "date": "2024-12-05",
+   "due": "2025-01-04",
+   "lines": 139,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-003",
+   "insurer": "A",
+   "month": "2024-12",
+   "brokerage": 293794.79,
+   "gst": 52883.06,
+   "total": 346677.85,
+   "date": "2025-01-05",
+   "due": "2025-02-04",
+   "lines": 163,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-004",
+   "insurer": "A",
+   "month": "2025-01",
+   "brokerage": 236791.32,
+   "gst": 42622.44,
+   "total": 279413.76,
+   "date": "2025-02-05",
+   "due": "2025-03-07",
+   "lines": 146,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-005",
+   "insurer": "A",
+   "month": "2025-02",
+   "brokerage": 349164.88,
+   "gst": 62849.68,
+   "total": 412014.56,
+   "date": "2025-03-05",
+   "due": "2025-04-04",
+   "lines": 173,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-006",
+   "insurer": "A",
+   "month": "2025-03",
+   "brokerage": 279788.69,
+   "gst": 50361.96,
+   "total": 330150.65,
+   "date": "2025-04-05",
+   "due": "2025-05-05",
+   "lines": 164,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-007",
+   "insurer": "A",
+   "month": "2025-04",
+   "brokerage": 358602.52,
+   "gst": 64548.45,
+   "total": 423150.97,
+   "date": "2025-05-05",
+   "due": "2025-06-04",
+   "lines": 170,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-008",
+   "insurer": "A",
+   "month": "2025-05",
+   "brokerage": 364496.08,
+   "gst": 65609.29,
+   "total": 430105.37,
+   "date": "2025-06-05",
+   "due": "2025-07-05",
+   "lines": 186,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-009",
+   "insurer": "A",
+   "month": "2025-06",
+   "brokerage": 347093.83,
+   "gst": 62476.89,
+   "total": 409570.72,
+   "date": "2025-07-05",
+   "due": "2025-08-04",
+   "lines": 180,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-010",
+   "insurer": "A",
+   "month": "2025-07",
+   "brokerage": 336402.26,
+   "gst": 60552.41,
+   "total": 396954.67,
+   "date": "2025-08-05",
+   "due": "2025-09-04",
+   "lines": 168,
+   "owed": 0
+  },
+  {
+   "id": "INV-A-011",
+   "insurer": "A",
+   "month": "2025-08",
+   "brokerage": 325760.49,
+   "gst": 58636.89,
+   "total": 384397.38,
+   "date": "2025-09-05",
+   "due": "2025-10-05",
+   "lines": 170,
+   "owed": 5777
+  },
+  {
+   "id": "INV-A-012",
+   "insurer": "A",
+   "month": "2025-09",
+   "brokerage": 353989.59,
+   "gst": 63718.13,
+   "total": 417707.72,
+   "date": "2025-10-05",
+   "due": "2025-11-04",
+   "lines": 179,
+   "owed": 4830
+  },
+  {
+   "id": "INV-A-013",
+   "insurer": "A",
+   "month": "2025-10",
+   "brokerage": 371491.96,
+   "gst": 66868.55,
+   "total": 438360.51,
+   "date": "2025-11-05",
+   "due": "2025-12-05",
+   "lines": 194,
+   "owed": 12224
+  },
+  {
+   "id": "INV-A-014",
+   "insurer": "A",
+   "month": "2025-11",
+   "brokerage": 414905.97,
+   "gst": 74683.07,
+   "total": 489589.04,
+   "date": "2025-12-05",
+   "due": "2026-01-04",
+   "lines": 198,
+   "owed": 11436
+  },
+  {
+   "id": "INV-A-015",
+   "insurer": "A",
+   "month": "2025-12",
+   "brokerage": 346313.75,
+   "gst": 62336.48,
+   "total": 408650.23,
+   "date": "2026-01-05",
+   "due": "2026-02-04",
+   "lines": 208,
+   "owed": 7739
+  },
+  {
+   "id": "INV-B-016",
+   "insurer": "B",
+   "month": "2024-10",
+   "brokerage": 261101.15,
+   "gst": 46998.21,
+   "total": 308099.36,
+   "date": "2024-11-05",
+   "due": "2024-12-05",
+   "lines": 116,
+   "owed": 0
+  },
+  {
+   "id": "INV-B-017",
+   "insurer": "B",
+   "month": "2024-11",
+   "brokerage": 246204.56,
+   "gst": 44316.82,
+   "total": 290521.38,
+   "date": "2024-12-05",
+   "due": "2025-01-04",
+   "lines": 121,
+   "owed": 0
+  },
+  {
+   "id": "INV-B-018",
+   "insurer": "B",
+   "month": "2024-12",
+   "brokerage": 262782.77,
+   "gst": 47300.9,
+   "total": 310083.67,
+   "date": "2025-01-05",
+   "due": "2025-02-04",
+   "lines": 123,
+   "owed": 0
+  },
+  {
+   "id": "INV-B-019",
+   "insurer": "B",
+   "month": "2025-01",
+   "brokerage": 253522.93,
+   "gst": 45634.13,
+   "total": 299157.06,
+   "date": "2025-02-05",
+   "due": "2025-03-07",
+   "lines": 113,
+   "owed": 0
+  },
+  {
+   "id": "INV-B-020",
+   "insurer": "B",
+   "month": "2025-02",
+   "brokerage": 234528.12,
+   "gst": 42215.06,
+   "total": 276743.18,
+   "date": "2025-03-05",
+   "due": "2025-04-04",
+   "lines": 129,
+   "owed": 0
+  },
+  {
+   "id": "INV-B-021",
+   "insurer": "B",
+   "month": "2025-03",
+   "brokerage": 269174.53,
+   "gst": 48451.42,
+   "total": 317625.95,
+   "date": "2025-04-05",
+   "due": "2025-05-05",
+   "lines": 131,
+   "owed": 0
+  },
+  {
+   "id": "INV-B-022",
+   "insurer": "B",
+   "month": "2025-04",
+   "brokerage": 295131.56,
+   "gst": 53123.68,
+   "total": 348255.24,
+   "date": "2025-05-05",
+   "due": "2025-06-04",
+   "lines": 129,
+   "owed": 0
+  },
+  {
+   "id": "INV-B-023",
+   "insurer": "B",
+   "month": "2025-05",
+   "brokerage": 243232.41,
+   "gst": 43781.83,
+   "total": 287014.24,
+   "date": "2025-06-05",
+   "due": "2025-07-05",
+   "lines": 128,
+   "owed": 0
+  },
+  {
+   "id": "INV-B-024",
+   "insurer": "B",
+   "month": "2025-06",
+   "brokerage": 317231.38,
+   "gst": 57101.65,
+   "total": 374333.03,
+   "date": "2025-07-05",
+   "due": "2025-08-04",
+   "lines": 138,
+   "owed": 37986
+  },
+  {
+   "id": "INV-B-025",
+   "insurer": "B",
+   "month": "2025-07",
+   "brokerage": 272828.27,
+   "gst": 49109.09,
+   "total": 321937.36,
+   "date": "2025-08-05",
+   "due": "2025-09-04",
+   "lines": 118,
+   "owed": 34804
+  },
+  {
+   "id": "INV-B-026",
+   "insurer": "B",
+   "month": "2025-08",
+   "brokerage": 310259.48,
+   "gst": 55846.71,
+   "total": 366106.19,
+   "date": "2025-09-05",
+   "due": "2025-10-05",
+   "lines": 121,
+   "owed": 38551
+  },
+  {
+   "id": "INV-B-027",
+   "insurer": "B",
+   "month": "2025-09",
+   "brokerage": 314618.58,
+   "gst": 56631.34,
+   "total": 371249.92,
+   "date": "2025-10-05",
+   "due": "2025-11-04",
+   "lines": 128,
+   "owed": 40328
+  },
+  {
+   "id": "INV-B-028",
+   "insurer": "B",
+   "month": "2025-10",
+   "brokerage": 318363.46,
+   "gst": 57305.42,
+   "total": 375668.88,
+   "date": "2025-11-05",
+   "due": "2025-12-05",
+   "lines": 126,
+   "owed": 38512
+  },
+  {
+   "id": "INV-B-029",
+   "insurer": "B",
+   "month": "2025-11",
+   "brokerage": 287854.82,
+   "gst": 51813.87,
+   "total": 339668.69,
+   "date": "2025-12-05",
+   "due": "2026-01-04",
+   "lines": 128,
+   "owed": 2289
+  },
+  {
+   "id": "INV-B-030",
+   "insurer": "B",
+   "month": "2025-12",
+   "brokerage": 327226.99,
+   "gst": 58900.86,
+   "total": 386127.85,
+   "date": "2026-01-05",
+   "due": "2026-02-04",
+   "lines": 127,
+   "owed": 7772
+  },
+  {
+   "id": "INV-C-031",
+   "insurer": "C",
+   "month": "2024-10",
+   "brokerage": 252865.5,
+   "gst": 45515.79,
+   "total": 298381.29,
+   "date": "2024-11-05",
+   "due": "2024-12-05",
+   "lines": 96,
+   "owed": 0
+  },
+  {
+   "id": "INV-C-032",
+   "insurer": "C",
+   "month": "2024-11",
+   "brokerage": 202085.78,
+   "gst": 36375.44,
+   "total": 238461.22,
+   "date": "2024-12-05",
+   "due": "2025-01-04",
+   "lines": 87,
+   "owed": 0
+  },
+  {
+   "id": "INV-C-033",
+   "insurer": "C",
+   "month": "2024-12",
+   "brokerage": 202230.74,
+   "gst": 36401.53,
+   "total": 238632.27,
+   "date": "2025-01-05",
+   "due": "2025-02-04",
+   "lines": 88,
+   "owed": 0
+  },
+  {
+   "id": "INV-C-034",
+   "insurer": "C",
+   "month": "2025-01",
+   "brokerage": 241676.83,
+   "gst": 43501.83,
+   "total": 285178.66,
+   "date": "2025-02-05",
+   "due": "2025-03-07",
+   "lines": 105,
+   "owed": 0
+  },
+  {
+   "id": "INV-C-035",
+   "insurer": "C",
+   "month": "2025-02",
+   "brokerage": 267121.63,
+   "gst": 48081.89,
+   "total": 315203.52,
+   "date": "2025-03-05",
+   "due": "2025-04-04",
+   "lines": 95,
+   "owed": 0
+  },
+  {
+   "id": "INV-C-036",
+   "insurer": "C",
+   "month": "2025-03",
+   "brokerage": 246100.25,
+   "gst": 44298.05,
+   "total": 290398.3,
+   "date": "2025-04-05",
+   "due": "2025-05-05",
+   "lines": 101,
+   "owed": 246100
+  },
+  {
+   "id": "INV-C-037",
+   "insurer": "C",
+   "month": "2025-04",
+   "brokerage": 206505.97,
+   "gst": 37171.07,
+   "total": 243677.04,
+   "date": "2025-05-05",
+   "due": "2025-06-04",
+   "lines": 93,
+   "owed": 206506
+  },
+  {
+   "id": "INV-C-038",
+   "insurer": "C",
+   "month": "2025-05",
+   "brokerage": 219684.52,
+   "gst": 39543.21,
+   "total": 259227.73,
+   "date": "2025-06-05",
+   "due": "2025-07-05",
+   "lines": 100,
+   "owed": 219685
+  },
+  {
+   "id": "INV-C-039",
+   "insurer": "C",
+   "month": "2025-06",
+   "brokerage": 246272.67,
+   "gst": 44329.08,
+   "total": 290601.75,
+   "date": "2025-07-05",
+   "due": "2025-08-04",
+   "lines": 102,
+   "owed": 246273
+  },
+  {
+   "id": "INV-C-040",
+   "insurer": "C",
+   "month": "2025-07",
+   "brokerage": 240977.7,
+   "gst": 43375.99,
+   "total": 284353.69,
+   "date": "2025-08-05",
+   "due": "2025-09-04",
+   "lines": 108,
+   "owed": 240978
+  },
+  {
+   "id": "INV-C-041",
+   "insurer": "C",
+   "month": "2025-08",
+   "brokerage": 269547.69,
+   "gst": 48518.58,
+   "total": 318066.27,
+   "date": "2025-09-05",
+   "due": "2025-10-05",
+   "lines": 103,
+   "owed": 269548
+  },
+  {
+   "id": "INV-C-042",
+   "insurer": "C",
+   "month": "2025-09",
+   "brokerage": 282640.57,
+   "gst": 50875.3,
+   "total": 333515.87,
+   "date": "2025-10-05",
+   "due": "2025-11-04",
+   "lines": 102,
+   "owed": 282641
+  },
+  {
+   "id": "INV-C-043",
+   "insurer": "C",
+   "month": "2025-10",
+   "brokerage": 257394.06,
+   "gst": 46330.93,
+   "total": 303724.99,
+   "date": "2025-11-05",
+   "due": "2025-12-05",
+   "lines": 114,
+   "owed": 257394
+  },
+  {
+   "id": "INV-C-044",
+   "insurer": "C",
+   "month": "2025-11",
+   "brokerage": 260846.75,
+   "gst": 46952.42,
+   "total": 307799.16,
+   "date": "2025-12-05",
+   "due": "2026-01-04",
+   "lines": 117,
+   "owed": 260847
+  },
+  {
+   "id": "INV-C-045",
+   "insurer": "C",
+   "month": "2025-12",
+   "brokerage": 293419.99,
+   "gst": 52815.6,
+   "total": 346235.59,
+   "date": "2026-01-05",
+   "due": "2026-02-04",
+   "lines": 120,
+   "owed": 293420
+  }
+ ],
+ "params": {
+  "GST": 0.18,
+  "TDS": 0.1,
+  "DUE_DAYS": 30
+ },
+ "months": [
+  "2024-10",
+  "2024-11",
+  "2024-12",
+  "2025-01",
+  "2025-02",
+  "2025-03",
+  "2025-04",
+  "2025-05",
+  "2025-06",
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12"
+ ]
+}
