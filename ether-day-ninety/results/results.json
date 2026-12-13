@@ -1,0 +1,444 @@
+{
+ "runs": 300,
+ "assumptions": {
+  "days": 90,
+  "teamHours": 600,
+  "rupeesPerHour": 450,
+  "securityReviewDays": 14,
+  "sharedLift": 0.3,
+  "baselineLift": 0.12,
+  "baselineAtPublish": false
+ },
+ "base": {
+  "open": {
+   "builders": 579.3133333333332,
+   "published": 579.3133333333332,
+   "alive": 133.63999999999996,
+   "deadShare": 0.7693072831886659,
+   "usersServed": 1394.4900000000007,
+   "trueValue": 2789108.2890708637,
+   "provable": 825015.576426525,
+   "provableShare": 0.2976959000543137,
+   "top10Share": 0.5539822353199325,
+   "connectionsRequested": 8.710000000000003,
+   "connectionsLive": 3.9999999999999845,
+   "blockedApps": 139.91333333333336
+  },
+  "prove3": {
+   "builders": 303.97666666666674,
+   "published": 303.97666666666674,
+   "alive": 106.81999999999992,
+   "deadShare": 0.6484821095326875,
+   "usersServed": 1339.693333333333,
+   "trueValue": 2777019.245290956,
+   "provable": 1850362.8655958222,
+   "provableShare": 0.6655639257820383,
+   "top10Share": 0.572942572460384,
+   "connectionsRequested": 8.226666666666661,
+   "connectionsLive": 3.9999999999999845,
+   "blockedApps": 36.826666666666675
+  },
+  "templates": {
+   "builders": 309.26,
+   "published": 314.26000000000016,
+   "alive": 72.48333333333335,
+   "deadShare": 0.7692441890434657,
+   "usersServed": 1056.9833333333336,
+   "trueValue": 1664114.861159645,
+   "provable": 553300.4707227866,
+   "provableShare": 0.3319734672948387,
+   "top10Share": 0.6664867376671856,
+   "connectionsRequested": 8.423333333333328,
+   "connectionsLive": 3.6233333333333166,
+   "blockedApps": 89.80333333333336
+  }
+ },
+ "baselineAtPublish": {
+  "open": {
+   "builders": 579.3133333333332,
+   "published": 579.3133333333332,
+   "alive": 163.18666666666658,
+   "deadShare": 0.7183285697816517,
+   "usersServed": 1619.99,
+   "trueValue": 3227056.0925470004,
+   "provable": 2579628.26702909,
+   "provableShare": 0.797179406521515,
+   "top10Share": 0.529427988483819,
+   "connectionsRequested": 8.710000000000003,
+   "connectionsLive": 3.9999999999999845,
+   "blockedApps": 139.91333333333336
+  },
+  "prove3": {
+   "builders": 303.97666666666674,
+   "published": 303.97666666666674,
+   "alive": 120.90666666666668,
+   "deadShare": 0.6021334394271524,
+   "usersServed": 1475.6233333333337,
+   "trueValue": 3032447.6729275263,
+   "provable": 2894359.872697835,
+   "provableShare": 0.9567611523756994,
+   "top10Share": 0.5611853052774503,
+   "connectionsRequested": 8.226666666666661,
+   "connectionsLive": 3.9999999999999845,
+   "blockedApps": 36.826666666666675
+  },
+  "templates": {
+   "builders": 309.26,
+   "published": 314.26000000000016,
+   "alive": 87.87333333333326,
+   "deadShare": 0.7202824308354795,
+   "usersServed": 1181.470000000001,
+   "trueValue": 1897210.9547821,
+   "provable": 1457652.812605954,
+   "provableShare": 0.7631715638230587,
+   "top10Share": 0.6362405247594929,
+   "connectionsRequested": 8.423333333333328,
+   "connectionsLive": 3.6233333333333166,
+   "blockedApps": 89.80333333333336
+  }
+ },
+ "reviewSweep": [
+  {
+   "days": 7,
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 168.38666666666674,
+    "deadShare": 0.7093245437907141,
+    "usersServed": 1809.3300000000002,
+    "trueValue": 3621318.7878943784,
+    "provable": 1012553.7222754667,
+    "provableShare": 0.2818763662923561,
+    "top10Share": 0.520520363281395,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 8.61,
+    "blockedApps": 0.10999999999999993
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 112.66000000000004,
+    "deadShare": 0.6292988798990209,
+    "usersServed": 1426.82,
+    "trueValue": 2927600.1569286077,
+    "provable": 1929915.3157697627,
+    "provableShare": 0.6594486798603509,
+    "top10Share": 0.5676921805539055,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 5.99999999999996,
+    "blockedApps": 15.763333333333328
+   }
+  },
+  {
+   "days": 10,
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 151.58000000000007,
+    "deadShare": 0.738294194779355,
+    "usersServed": 1608.2933333333335,
+    "trueValue": 3216630.380353718,
+    "provable": 919333.902944308,
+    "provableShare": 0.2885407056628224,
+    "top10Share": 0.5343275949478027,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 5.99999999999996,
+    "blockedApps": 68.84333333333332
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 110.04666666666667,
+    "deadShare": 0.6378909171269828,
+    "usersServed": 1384.4566666666658,
+    "trueValue": 2852615.6499324464,
+    "provable": 1895836.7276664015,
+    "provableShare": 0.6639562202195666,
+    "top10Share": 0.5691453426017404,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 4.999999999999988,
+    "blockedApps": 25.17666666666667
+   }
+  },
+  {
+   "days": 14,
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 133.63999999999996,
+    "deadShare": 0.7693072831886659,
+    "usersServed": 1394.4900000000007,
+    "trueValue": 2789108.2890708637,
+    "provable": 825015.576426525,
+    "provableShare": 0.2976959000543137,
+    "top10Share": 0.5539822353199325,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 139.91333333333336
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 106.81999999999992,
+    "deadShare": 0.6484821095326875,
+    "usersServed": 1339.693333333333,
+    "trueValue": 2777019.245290956,
+    "provable": 1850362.8655958222,
+    "provableShare": 0.6655639257820383,
+    "top10Share": 0.572942572460384,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 36.826666666666675
+   }
+  },
+  {
+   "days": 21,
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 124.7133333333334,
+    "deadShare": 0.7847138818225792,
+    "usersServed": 1287.116666666668,
+    "trueValue": 2584408.3272413975,
+    "provable": 763187.9133246099,
+    "provableShare": 0.2970895183188598,
+    "top10Share": 0.5658166384677615,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 2.99999999999998,
+    "blockedApps": 176.78000000000006
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 103.71000000000008,
+    "deadShare": 0.6587263289333735,
+    "usersServed": 1308.7900000000002,
+    "trueValue": 2723534.272903631,
+    "provable": 1823876.1573465113,
+    "provableShare": 0.6689607992472191,
+    "top10Share": 0.5787078758889139,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 2.99999999999998,
+    "blockedApps": 48.04666666666664
+   }
+  },
+  {
+   "days": 28,
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 115.13333333333333,
+    "deadShare": 0.8012225817338294,
+    "usersServed": 1161.2733333333326,
+    "trueValue": 2322896.032132056,
+    "provable": 703620.901402819,
+    "provableShare": 0.3037667076913149,
+    "top10Share": 0.5771766764786916,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 1.9999999999999922,
+    "blockedApps": 214.35000000000014
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 96.17333333333339,
+    "deadShare": 0.6835224399613882,
+    "usersServed": 1207.3133333333342,
+    "trueValue": 2498395.088600159,
+    "provable": 1679303.8314467603,
+    "provableShare": 0.6720560931136172,
+    "top10Share": 0.5905968282582448,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 1.9999999999999922,
+    "blockedApps": 73.74000000000001
+   }
+  }
+ ],
+ "sensitivity": [
+  {
+   "label": "Team apps survive no better than personal ones",
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 90.42999999999994,
+    "deadShare": 0.8438921602043583,
+    "usersServed": 596.5766666666669,
+    "trueValue": 1172272.4625793512,
+    "provable": 409855.0977378509,
+    "provableShare": 0.34441633509966385,
+    "top10Share": 0.6267464345244681,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 139.91333333333336
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 71.04999999999995,
+    "deadShare": 0.766205263834329,
+    "usersServed": 675.0333333333332,
+    "trueValue": 1383641.127610786,
+    "provable": 992875.110308794,
+    "provableShare": 0.7199192320449904,
+    "top10Share": 0.6562018444600217,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 36.826666666666675
+   }
+  },
+  {
+   "label": "Before-number adds nothing to survival",
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 119.36666666666673,
+    "deadShare": 0.793945542665503,
+    "usersServed": 1293.9533333333331,
+    "trueValue": 2592542.6369570857,
+    "provable": 628449.924312747,
+    "provableShare": 0.24001512093745278,
+    "top10Share": 0.5712119478093167,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 139.91333333333336
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 88.60333333333325,
+    "deadShare": 0.7084350127604612,
+    "usersServed": 1166.8966666666672,
+    "trueValue": 2414455.5719014504,
+    "provable": 1487799.192206317,
+    "provableShare": 0.6153321824293533,
+    "top10Share": 0.597358436694474,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 36.826666666666675
+   }
+  },
+  {
+   "label": "Half the deployment hours (300)",
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 126.81333333333333,
+    "deadShare": 0.7810911738724707,
+    "usersServed": 1321.0499999999995,
+    "trueValue": 2637284.794330129,
+    "provable": 795135.3562820639,
+    "provableShare": 0.3030368685268957,
+    "top10Share": 0.5641740462717945,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 139.91333333333336
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 101.26666666666662,
+    "deadShare": 0.6667803290829759,
+    "usersServed": 1270.2500000000014,
+    "trueValue": 2633960.104608606,
+    "provable": 1780746.0661763968,
+    "provableShare": 0.6747565058437985,
+    "top10Share": 0.5807615387034567,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 36.826666666666675
+   }
+  },
+  {
+   "label": "Double the deployment hours (1,200)",
+   "open": {
+    "builders": 579.3133333333332,
+    "published": 579.3133333333332,
+    "alive": 147.22666666666663,
+    "deadShare": 0.7458433702177915,
+    "usersServed": 1552.1099999999988,
+    "trueValue": 3101668.443740753,
+    "provable": 907104.6416139537,
+    "provableShare": 0.2938746822629052,
+    "top10Share": 0.5362985699252014,
+    "connectionsRequested": 8.710000000000003,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 139.91333333333336
+   },
+   "prove3": {
+    "builders": 303.97666666666674,
+    "published": 303.97666666666674,
+    "alive": 121.03333333333335,
+    "deadShare": 0.6016703922157486,
+    "usersServed": 1538.3266666666675,
+    "trueValue": 3164768.937706149,
+    "provable": 2052339.1596568557,
+    "provableShare": 0.6462071159896857,
+    "top10Share": 0.5569223397699147,
+    "connectionsRequested": 8.226666666666661,
+    "connectionsLive": 3.9999999999999845,
+    "blockedApps": 36.826666666666675
+   }
+  }
+ ],
+ "perRun": {
+  "prove3BeatsOpenProvable": 276,
+  "prove3BeatsOpenTrue": 149
+ },
+ "triage": [
+  {
+   "id": "collections",
+   "name": "Collections",
+   "score": 27.2
+  },
+  {
+   "id": "creditops",
+   "name": "Credit operations",
+   "score": 19.1
+  },
+  {
+   "id": "support",
+   "name": "Customer support",
+   "score": 18.1
+  },
+  {
+   "id": "sales",
+   "name": "Branch sales",
+   "score": 11.6
+  },
+  {
+   "id": "finance",
+   "name": "Finance and treasury",
+   "score": 5.9
+  },
+  {
+   "id": "risk",
+   "name": "Risk and compliance",
+   "score": 4.3
+  },
+  {
+   "id": "tech",
+   "name": "Technology",
+   "score": 4
+  },
+  {
+   "id": "admin",
+   "name": "Procurement and admin",
+   "score": 3.4
+  },
+  {
+   "id": "hr",
+   "name": "People",
+   "score": 2.4
+  }
+ ],
+ "cases": {
+  "total": 9,
+  "nonEngineerBuilders": 7,
+  "withBeforeNumber": 6,
+  "reachOnly": [
+   "Blinkit store manager hiring",
+   "Treasury management",
+   "Account management portfolio app"
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 90 at a new Ether customer: what the sponsor renews on · Aditya Mathur</title>
+<meta name="description" content="What I would own on Ether's deployment team: the first 90 days at a new enterprise customer. A simulation of three rollout plans for an illustrative 6,000-person lender, a reading of Ether's nine published wins, a week-0 checklist, a value statement and three product asks.">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#15151f;--ink-soft:#3b414b;--muted:#5b6170;--line:#e4e3de;--accent:#2b4fd8;--accent-soft:#eaeefc;--tag:#f0efea;--good:#1f6b45;--good-soft:#e5f3eb;--bad:#a5332a;--bad-soft:#fbeae8;--warn:#8a5a10;--warn-soft:#fbf1df;--s2:#9aa0ab;--grid:#ebeae6;--drift:#f6e3c7}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--surface:#171a1f;--ink:#e9ebee;--ink-soft:#c3c8d0;--muted:#9aa1ad;--line:#2a2e36;--accent:#8ea6ff;--accent-soft:#1a2140;--tag:#1f232a;--good:#6fd09c;--good-soft:#142a1e;--bad:#f09186;--bad-soft:#2d1816;--warn:#f0b86e;--warn-soft:#2a2214;--s2:#5d6470;--grid:#24272d;--drift:#3a2e1c}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a.src{font-size:12px;white-space:nowrap}.wrap{max-width:1000px;margin:0 auto;padding:44px 18px 80px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 14px;max-width:840px}.byline{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:18px 0 0}
+h2{font-size:24px;line-height:1.2;margin:56px 0 10px;letter-spacing:-.01em}h2 .n{color:var(--muted);font-weight:500;margin-right:8px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+.own{background:var(--accent-soft);border-radius:14px;padding:20px 22px;margin:28px 0 0}.own h2{margin:0 0 8px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tldr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0 0}.tldr h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 14px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--tag)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.top td{background:var(--accent-soft)}.tablewrap{overflow-x:auto}.note{font-size:13px;color:var(--muted)}
+.callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0}.callout.warn{background:var(--warn-soft)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h3{margin-top:0}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:12px;font-family:inherit}.chart .lab{fill:var(--ink);font-size:13px;font-weight:600}.chart .val{fill:var(--ink);font-size:12px}
+figure{margin:14px 0 18px}figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;max-width:280px;line-height:1.4;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft);margin:6px 0 0 4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.stmt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}.stmt .row{display:grid;grid-template-columns:1.3fr 1fr 1.4fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.stmt .row:last-child{border-bottom:0}.stmt b.big{font-size:20px}
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.week div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}.week b{display:block;margin-bottom:4px}
+code{font-size:13px;background:var(--tag);padding:1px 5px;border-radius:4px}.sources li{font-size:13.5px}
+@media (max-width:760px){.stats,.week{grid-template-columns:1fr 1fr}.grid2,.grid3{grid-template-columns:1fr}.stmt .row{grid-template-columns:1fr}}
+</style>
+
+</head><body><div class="wrap">
+
+<p class="kicker">Deployment · Ether by Eternal · Independent work</p>
+<h1>Day 90 at a new Ether customer</h1>
+<p class="lede">The guided trial is over. Some apps are live, a lot of people have built something. What does the sponsor renew on? A plan for spending the first 90 days of deployment hours, tested on an illustrative 6,000-person lender.</p>
+<div class="byline"><span>Aditya Mathur</span><span>December 2026</span><span>Simulation in Node, 300 runs per scenario, 10 tests</span><span>Ether's own published numbers</span></div>
+<p class="disclaimer">Not affiliated with Eternal or Ether, and no customer data. Facts about Ether come from its launch post and press coverage, linked at the end. The lender is invented. Every rate in the model is my assumption, listed in section 4 and in <code>src/model.js</code>. Read the numbers as trade-offs, not forecasts.</p>
+
+<section class="own"><h2>What I would own</h2>
+<p style="margin:0 0 8px"><b>The first 90 days at one new customer, measured by the number its sponsor renews on.</b> Ether's engineers connect identity and core tools so the first teams are live in hours, then drive adoption through hackathons, learning sessions and workshops <a class="src" href="https://www.ether.dev/blogs/introducing-ether/">[source]</a>. The part I would own is what happens between those two steps:</p>
+<ul style="margin:0"><li><b>Which teams go first,</b> picked by how much repetitive work they do and whether they already count it.</li>
+<li><b>Which system connections get cleared first,</b> because the customer's security review is a queue and it decides more than the rollout plan does.</li>
+<li><b>A monthly value statement</b> built from before-numbers written down when each app is published, so day 90 has a rupee figure and not only a count of apps.</li></ul></section>
+
+<section class="tldr"><h2>What I found</h2><ul>
+<li><b>On total value, two very different plans tie.</b> Opening Ether to everyone in week 2 and proving three teams first both reach about ₹27.9L a month of time saved by day 90. But only ₹8.3L of the open plan's value has a before-number behind it, against ₹18.5L for prove-three: <b>2.2x the renewal case, from about half the builders</b> (304 vs 579). Prove-three had more provable value in 276 of 300 runs.</li>
+<li><b>The customer's security team decides the plan, not us.</b> Any app that needs customer or credit data waits for its core-system connection. If a new connection clears in a week, opening up early wins on total value (₹36.2L vs ₹29.3L) and blocks no apps. At two weeks it is a tie. At four weeks, 214 apps sit blocked in the open plan. So my first question to a new customer is how long their security team takes to clear one connection.</li>
+<li><b>The biggest lever is a product field, not a deployment plan.</b> If Ether asked for the before-number when an app is published, the open plan's provable value goes from ₹8.3L to ₹25.8L a month, 3.1x. That is more than any rollout choice buys.</li>
+<li><b>Ether's own showcase has the same gap.</b> Of the nine wins in the launch post, the six with a rupee or hours figure all had a number the team already tracked. The other three are described by reach. Value gets written down where someone counted the work before.</li>
+</ul></section>
+
+<div class="stats">
+<div class="stat"><b>2.2x</b><span>provable value a month, prove-three vs open-to-all, same deployment hours</span></div>
+<div class="stat"><b>~2 weeks</b><span>security review time at which the two plans tie on total value</span></div>
+<div class="stat"><b>3.1x</b><span>provable value if Ether asks for the before-number at publish</span></div>
+<div class="stat"><b>6 of 9</b><span>of Ether's own published wins state a before-number</span></div>
+</div>
+
+<h2><span class="n">1</span>What Ether's own nine wins say</h2>
+<p>The launch post lists nine things people at Eternal built <a class="src" href="https://www.ether.dev/blogs/introducing-ether/">[source]</a>. I read them as deployment data: who built it, what the job was, and whether a before-number exists.</p>
+<div class="tablewrap"><table><thead><tr><th>Where</th><th>Who built it</th><th>Before</th><th>Result</th><th>Before-number in the post?</th></tr></thead><tbody><tr><td>Engineering on-call</td><td>Senior engineer</td><td>Hundreds of tickets a day, many needing a data investigation</td><td>~2,500 engineer hours saved</td><td>Yes</td></tr><tr><td>Support call review</td><td>Not named (team of 20 reviewed manually)</td><td>Manual review sampled up to 4% of calls at about Rs 60 a review</td><td>Rs 60 to Rs 0.20 per review</td><td>Yes</td></tr><tr><td>Delivery partner vehicle changes</td><td>Associate, central logistics</td><td>7 to 8 hours to resolve; satisfaction 65%</td><td>Resolution time cut by about two thirds</td><td>Yes</td></tr><tr><td>Finance month-end close</td><td>Deputy manager, finance</td><td>Close ran on external software</td><td>About Rs 1.8 crore a year</td><td>Yes</td></tr><tr><td>District UAE dining inventory</td><td>Program manager</td><td>Bookings lost when offer and package inventory ran out</td><td>Losses down ~37%, about Rs 41.5 lakh a month</td><td>Yes</td></tr><tr><td>Blinkit store manager hiring</td><td>Manager, people team</td><td>Not stated</td><td>80% of store manager hiring</td><td><b>No</b>, described by reach</td></tr><tr><td>Hyperpure poultry pricing, 11 cities</td><td>Category manager</td><td>About 30 minutes a city, five and a half hours a day</td><td>Daily pricing time cut ~93%</td><td>Yes</td></tr><tr><td>Treasury management</td><td>Two people on the treasury team</td><td>Existing treasury software fell short</td><td>Rs 17,000 crore of assets on it</td><td><b>No</b>, described by reach</td></tr><tr><td>Account management portfolio app</td><td>Intern</td><td>Not stated</td><td>1,239 daily users</td><td><b>No</b>, described by reach</td></tr></tbody></table></div>
+<ul>
+<li><b>7 of 9 were built by people who are not engineers,</b> from an intern to a deputy manager in finance. One was a senior engineer, and one builder isn't named. The claim that the people closest to the problem build it holds up in their own examples.</li>
+<li><b>Every one is a job that repeats</b> (daily pricing, every support call, every month-end close) and most were built by someone who does that job every day.</li>
+<li><b>The three without a before-number are the ones a sponsor would struggle to price:</b> Blinkit store manager hiring, Treasury management, Account management portfolio app. "1,239 daily users" is a strong adoption number. It is not yet a value number.</li>
+</ul>
+<p>That gives me the rule for choosing first teams: <b>volume of repetitive work, times the chance its owner already counts it, times team size (square root, so one huge team doesn't swamp everything).</b> Applied to the lender below, it picks collections, credit operations and customer support.</p>
+<div class="grid2"><div class="tablewrap"><table><thead><tr><th>Function (illustrative lender)</th><th class="num">Score</th></tr></thead><tbody><tr class="top"><td>Collections</td><td class="num">27.2</td></tr><tr class="top"><td>Credit operations</td><td class="num">19.1</td></tr><tr class="top"><td>Customer support</td><td class="num">18.1</td></tr><tr><td>Branch sales</td><td class="num">11.6</td></tr><tr><td>Finance and treasury</td><td class="num">5.9</td></tr><tr><td>Risk and compliance</td><td class="num">4.3</td></tr><tr><td>Technology</td><td class="num">4</td></tr><tr><td>Procurement and admin</td><td class="num">3.4</td></tr><tr><td>People</td><td class="num">2.4</td></tr></tbody></table></div>
+<div class="callout"><b>Why not just ask people what they want to build?</b> People build for themselves first: a tracker, a summary, a personal reminder. Those are real wins, but they rarely reach anyone else, and in the model they are the apps that die first. The teams that already run on a weekly number are where a tool becomes the way the team works.</div></div>
+
+<h2><span class="n">2</span>Three plans for the same 600 hours</h2>
+<p>An illustrative 6,000-person Indian consumer lender, nine functions, one core system each (collections system, loan origination, CRM and so on). Ether's deployment team has 600 hours for this customer over 90 days. Three ways to spend them:</p>
+<div class="grid3">
+<div class="card"><h3>Open to all</h3><p>Hackathon for 400 people in week 2, then a learning session every week. Remaining hours go to office hours, spread over every app. Connections get requested as apps need them.</p></div>
+<div class="card"><h3>Prove three, then open</h3><p>Week 0: request the three core connections for the top-scoring functions. Weeks 1 to 6: pair with 30 people there, 10 hours each, one team app each, with a before-number. Week 7: open hackathon, with their apps as the demos.</p></div>
+<div class="card"><h3>Templates first</h3><p>Roll out five ready-made apps (approvals, invoicing, hiring, support, sales pipeline) to the functions they fit, then a hackathon in week 6.</p></div>
+</div>
+
+<div class="tablewrap"><table><thead><tr><th>Plan</th><th class="num">Builders</th><th class="num">Apps</th><th class="num">Still used, day 90</th><th class="num">Blocked</th><th class="num">Value a month</th><th class="num">Provable</th><th class="num">Share</th></tr></thead>
+<tbody><tr><td><b>Open to all</b></td><td class="num">579</td><td class="num">579</td><td class="num">134 (23%)</td><td class="num">140</td><td class="num">₹27.9L</td><td class="num"><b>₹8.3L</b></td><td class="num">30%</td></tr><tr class="top"><td><b>Prove three, then open</b></td><td class="num">304</td><td class="num">304</td><td class="num">107 (35%)</td><td class="num">37</td><td class="num">₹27.8L</td><td class="num"><b>₹18.5L</b></td><td class="num">67%</td></tr><tr><td><b>Templates first</b></td><td class="num">309</td><td class="num">314</td><td class="num">72 (23%)</td><td class="num">90</td><td class="num">₹16.6L</td><td class="num"><b>₹5.5L</b></td><td class="num">33%</td></tr></tbody></table></div>
+<p class="note">Averages of 300 runs. "Blocked" means waiting on a core-system connection at day 76 or later. "Provable" means the app is still used weekly at day 90 and its builder wrote down a before-number. Value is staff time saved at ₹450 an hour. Templates-first comes last only because I assumed a generic app saves less time per user than one built for the job. I have the least confidence in that result.</p>
+
+<h2><span class="n">3</span>Where the answer flips</h2>
+<p>The plan that wins depends mostly on one thing outside our control: how long the customer's security team takes to clear one new core-system connection. Ether lets a connection be set up once and reused by every authorised app <a class="src" href="https://www.ether.dev/blogs/introducing-ether/">[source]</a>, so the queue is per system, not per app. Pale bars are total value, solid bars the provable part.</p>
+<figure class="chart"><svg viewBox="0 0 760 300" role="img" aria-label="Value a month at day 90 by security review speed, for two plans"><line x1="70" x2="740" y1="250" y2="250" stroke="var(--grid)"/><text x="62" y="254" text-anchor="end">₹0L</text><line x1="70" x2="740" y1="192.5" y2="192.5" stroke="var(--grid)"/><text x="62" y="196.5" text-anchor="end">₹10L</text><line x1="70" x2="740" y1="135" y2="135" stroke="var(--grid)"/><text x="62" y="139" text-anchor="end">₹20L</text><line x1="70" x2="740" y1="77.5" y2="77.5" stroke="var(--grid)"/><text x="62" y="81.5" text-anchor="end">₹30L</text><line x1="70" x2="740" y1="20" y2="20" stroke="var(--grid)"/><text x="62" y="24" text-anchor="end">₹40L</text><rect x="109" y="41.77416969607325" width="26" height="208.22583030392676" fill="var(--s2)" opacity=".35"/><rect x="109" y="191.77816096916067" width="26" height="58.221839030839334" fill="var(--s2)"/><text class="val" x="122" y="36.77416969607325" text-anchor="middle">36</text><rect x="139" y="81.66299097660504" width="26" height="168.33700902339496" fill="var(--accent)" opacity=".35"/><rect x="139" y="139.02986934323866" width="26" height="110.97013065676134" fill="var(--accent)"/><text class="val" x="152" y="76.66299097660504" text-anchor="middle">29</text><text x="137" y="268" text-anchor="middle">7 days</text><rect x="243" y="65.04375312966121" width="26" height="184.9562468703388" fill="var(--s2)" opacity=".35"/><rect x="243" y="197.1383005807023" width="26" height="52.86169941929771" fill="var(--s2)"/><text class="val" x="256" y="60.04375312966121" text-anchor="middle">32</text><rect x="273" y="85.97460012888435" width="26" height="164.02539987111567" fill="var(--accent)" opacity=".35"/><rect x="273" y="140.9893881591819" width="26" height="109.01061184081809" fill="var(--accent)"/><text class="val" x="286" y="80.97460012888435" text-anchor="middle">29</text><text x="271" y="268" text-anchor="middle">10 days</text><rect x="377" y="89.62627337842532" width="26" height="160.3737266215747" fill="var(--s2)" opacity=".35"/><rect x="377" y="202.56160435547483" width="26" height="47.43839564452517" fill="var(--s2)"/><text class="val" x="390" y="84.62627337842532" text-anchor="middle">28</text><rect x="407" y="90.32139339577002" width="26" height="159.67860660422997" fill="var(--accent)" opacity=".35"/><rect x="407" y="143.60413522824024" width="26" height="106.39586477175976" fill="var(--accent)"/><text class="val" x="420" y="85.32139339577002" text-anchor="middle">28</text><text x="405" y="268" text-anchor="middle">14 days</text><rect x="511" y="101.39652118361965" width="26" height="148.60347881638035" fill="var(--s2)" opacity=".35"/><rect x="511" y="206.11669498383492" width="26" height="43.88330501616508" fill="var(--s2)"/><text class="val" x="524" y="96.39652118361965" text-anchor="middle">26</text><rect x="541" y="93.3967793080412" width="26" height="156.6032206919588" fill="var(--accent)" opacity=".35"/><rect x="541" y="145.1271209525756" width="26" height="104.87287904742439" fill="var(--accent)"/><text class="val" x="554" y="88.3967793080412" text-anchor="middle">27</text><text x="539" y="268" text-anchor="middle">21 days</text><rect x="645" y="116.43347815240676" width="26" height="133.56652184759324" fill="var(--s2)" opacity=".35"/><rect x="645" y="209.5417981693379" width="26" height="40.45820183066209" fill="var(--s2)"/><text class="val" x="658" y="111.43347815240676" text-anchor="middle">23</text><rect x="675" y="106.34228240549085" width="26" height="143.65771759450917" fill="var(--accent)" opacity=".35"/><rect x="675" y="153.44002969181128" width="26" height="96.55997030818872" fill="var(--accent)"/><text class="val" x="688" y="101.34228240549085" text-anchor="middle">25</text><text x="673" y="268" text-anchor="middle">28 days</text><text x="415" y="292" text-anchor="middle">Time for the customer's security team to clear one new core-system connection</text></svg>
+<div class="legend"><span><i style="background:var(--s2)"></i>Open to all</span><span><i style="background:var(--accent)"></i>Prove three, then open</span><span>Labels: total value, ₹ lakh a month</span></div></figure>
+<ul>
+<li><b>Fast security team (a week or less):</b> open early. More people build, all their connections clear in time, and total value is 1.2x higher. Capture before-numbers some other way.</li>
+<li><b>Two weeks or slower:</b> prove three first. Choosing which connections go first matters more than how many people come to the hackathon. A regulated lender is where I'd expect it to be slow. I haven't checked that, and it's the first thing I would ask.</li>
+<li><b>On provable value, prove-three leads at every review speed I tried.</b></li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>If my assumption is wrong…</th><th class="num">Open: total</th><th class="num">Prove-three: total</th><th class="num">Open: provable</th><th class="num">Prove-three: provable</th></tr></thead><tbody><tr><td>Team apps survive no better than personal ones</td><td class="num">₹11.7L</td><td class="num">₹13.8L</td><td class="num">₹4.1L</td><td class="num">₹9.9L</td></tr><tr><td>Before-number adds nothing to survival</td><td class="num">₹25.9L</td><td class="num">₹24.1L</td><td class="num">₹6.3L</td><td class="num">₹14.9L</td></tr><tr><td>Half the deployment hours (300)</td><td class="num">₹26.4L</td><td class="num">₹26.3L</td><td class="num">₹8.0L</td><td class="num">₹17.8L</td></tr><tr><td>Double the deployment hours (1,200)</td><td class="num">₹31.0L</td><td class="num">₹31.6L</td><td class="num">₹9.1L</td><td class="num">₹20.5L</td></tr></tbody></table></div>
+<p class="note">The provable-value lead survives every case above. The total-value result moves around. If team apps survive no better than personal ones, everything shrinks and prove-three edges ahead. Doubling deployment hours helps both plans about equally.</p>
+
+<h2><span class="n">4</span>Assumptions, in one place</h2>
+<div class="tablewrap"><table><thead><tr><th>Assumption</th><th>Value</th><th>Why</th></tr></thead><tbody>
+<tr><td>Deployment hours for one customer, 90 days</td><td>600</td><td>About two people part-time. Halving or doubling it doesn't change the ranking (section 3).</td></tr>
+<tr><td>Security review per new core-system connection</td><td>14 days, one at a time</td><td>The assumption that matters most, so section 3 sweeps it from 7 to 28 days.</td></tr>
+<tr><td>Extra survival for a team-wide app vs a personal one</td><td>+30 points</td><td>A team app has more users and an owner who needs it. Tested at zero.</td></tr>
+<tr><td>Extra survival when a before-number exists</td><td>+12 points</td><td>Someone is watching whether it works. Tested at zero.</td></tr>
+<tr><td>Chance a builder writes down a before-number</td><td>90% paired, 50% after a demo, about a third alone</td><td>Even teams that already report a number rarely write it down while building on their own.</td></tr>
+<tr><td>Reach of a team app</td><td>Heavy-tailed: most serve a desk, a few a whole function</td><td>Ether's own list has one app used daily by 1,239 account managers, next to tools built for a single team.</td></tr>
+<tr><td>Value of time saved</td><td>₹450 an hour</td><td>Loaded cost of operations staff. It scales every rupee figure equally, so it changes no ranking.</td></tr>
+</tbody></table></div>
+
+<h2><span class="n">5</span>Week 0 at a regulated customer</h2>
+<p>Ether already has the controls a lender's security team will ask about: single sign-on and roles, shared connections, scoped permissions, a full audit trail that exports to security tools, spend limits and a pause switch per app <a class="src" href="https://www.ether.dev/blogs/introducing-ether/">[source]</a>. SOC 2 Type 2 and the ISO certifications are still under way <a class="src" href="https://www.eweek.com/news/eternal-ether-ai-app-builder/">[source]</a>. Week 0 is about using those controls on purpose, not just switching them on.</p>
+<div class="grid2">
+<div class="card"><h3>Before anyone builds</h3><ul>
+<li>Identity provider connected. Who can build is a named list, not everyone on day one.</li>
+<li>The three core connections for the first teams requested on day 0, read-only where possible, each with a named approver on the customer side.</li>
+<li>Approval required on any connection that touches customer or credit data.</li>
+<li>Spend limit per team. One named person on the customer side holds the pause switch.</li>
+<li>Audit export pointed at their security tools before the first app goes live.</li></ul></div>
+<div class="card"><h3>Rules we agree up front</h3><ul>
+<li><b>Anything that replaces a system of record runs in parallel first.</b> Ether's own treasury app is doing exactly this, with live data loaded alongside the old system.</li>
+<li><b>Test permissions with a restricted account</b> before go-live: log in as someone who shouldn't see collections data and confirm they can't.</li>
+<li><b>When a builder leaves,</b> their apps pass to their manager, which Ether supports. We agree who that is per team.</li>
+<li><b>Data residency is decided per model,</b> because an app on the customer's own servers that calls a hosted model still sends data out.</li></ul></div>
+</div>
+
+<h2><span class="n">6</span>The monthly value statement</h2>
+<p>This is what the sponsor gets each month, one line per app that matters. Illustrative numbers, worked out in the open:</p>
+<div class="stmt">
+<div class="row"><span><b>Collections: promise-to-pay follow-up tracker</b><br><span class="note">Before-number written down at publish</span></span><span><b class="big">6 → 2 min</b><br><span class="note">per case, 1,400 cases a week</span></span><span class="note">404 staff hours a month at ₹450 = ₹1.8L. Ether spend ₹38,000. <b>Net ₹1.4L a month.</b> Measured by a 30-case time study before and after.</span></div>
+<div class="row"><span><b>Adoption</b></span><span><b class="big">Used weekly</b><br><span class="note">by the team it was built for</span></span><span class="note">From Ether's usage data, per app and team.</span></div>
+<div class="row"><span><b>Not yet provable</b></span><span><b class="big">Listed, not counted</b></span><span class="note">Apps with users but no before-number. Each gets a one-week time study or stays out of the total.</span></div>
+<div class="row"><span><b>Next month</b></span><span><b class="big">One decision</b></span><span class="note">For example: open the hackathon to branch sales once its connection clears.</span></div>
+</div>
+
+<h2><span class="n">7</span>Three things I'd take back to the product team</h2>
+<ol>
+<li><b>Ask for the before-number at publish.</b> One optional field: how long this took, or what it cost, before. Ether already shows usage and spend per app <a class="src" href="https://www.ether.dev/blogs/introducing-ether/">[source]</a>. With a before-number it can show value per app too. In the model this lifts provable value 3.1x, more than any deployment plan.</li>
+<li><b>Show deployment the connection queue.</b> Time-in-review for every pending connection, per customer. Since review speed decides the plan, it should be a number we watch from day 0, not something we find out in week 5.</li>
+<li><b>Help a personal app become a team app.</b> When an app built for one person picks up five regular users, prompt the builder to name an owner, add a before-number and get a review. That is how the 1,239-user portfolio app happens on purpose instead of by luck.</li>
+</ol>
+
+<h2><span class="n">8</span>What would prove me wrong</h2>
+<ul>
+<li><b>Personal apps often grow into team apps at Eternal.</b> If Ether's own data shows that, opening up early is right and value can be captured later.</li>
+<li><b>Large Indian customers clear connections fast</b> because Ether's controls pass first time. Then the open plan wins on total value, as section 3 shows.</li>
+<li><b>Sponsors renew on adoption, not rupees.</b> If the person who signs cares about how many people built something, I'm optimising the wrong number.</li>
+</ul>
+<p>Eternal ran Ether for nine months across 92 teams, so most of this is already known inside. My first week would be learning which teams reached ten or more builders and why, then re-running this model with real numbers instead of mine.</p>
+
+<h2><span class="n">9</span>How it's built</h2>
+<p><code>src/model.js</code> simulates one 90-day rollout per seed: who builds, whether the app is team-wide, whether a before-number is written down, when its connection clears, and whether it is still used at day 90. <code>run.js</code> averages 300 fixed seeds per scenario into <code>results/results.json</code>, and this page is generated from that file. <code>tests/model.test.js</code> has 10 tests, including that the plan choice flips at 7-day reviews and that the case counts match the launch post. Built with Claude Code.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.ether.dev/blogs/introducing-ether/">Introducing Ether</a>, Team Ether, 2 Dec 2026: the nine internal wins, 3,363 builders across 92 teams, controls, FAQ, guided trials.</li>
+<li><a href="https://www.eweek.com/news/eternal-ether-ai-app-builder/">eWeek</a>: deployment options, certifications under way, advice to test permissions with a restricted account and run old and new systems in parallel.</li>
+<li><a href="https://inc42.com/buzz/eternal-launches-enterprise-ai-platform-ether/">Inc42</a>: 1,100+ integrations, VPC and own-infrastructure deployment, bring-your-own model keys.</li>
+<li><a href="https://magica.com/news/eternal-opens-ether-enterprise-ai-platform">Magica</a>: Ether in the context of Nugget, and which claims are still company-reported.</li>
+</ul>
+<p class="note">Independent work by Aditya Mathur. Not affiliated with Eternal, Zomato or Ether. adityamathur2004@gmail.com · <a href="https://linkedin.com/in/adityaamathur">linkedin.com/in/adityaamathur</a></p>
+</div></body></html>
