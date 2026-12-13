@@ -33,7 +33,7 @@ const html = `<!DOCTYPE html>
 <style>${CSS}</style></head><body><div class="wrap">
 <p class="kicker">Brokerage receivables · reconciliation · written for InsuranceDekho's Founder's Office</p>
 <h1>Catch it at invoice one</h1>
-<p class="lede">On 11 December, Go Digit disclosed that InsuranceDekho's parent had invoked arbitration over ₹204 crore of brokerage on 158 invoices raised between October 2024 and November 2025. Go Digit says nothing is due. I don't know the merits and this page takes no side. The dates raise a process question that any broker billing 52 insurers has to answer: how early do we know that an insurer has stopped paying, or is paying the wrong rate? I built the tool I would want on day one to answer it, and ran it on a made-up book.</p>
+<p class="lede">On 11 December, Go Digit disclosed that InsuranceDekho's parent had invoked arbitration over ₹204 crore of brokerage on 158 invoices raised between October 2024 and November 2025. Go Digit says nothing is due. I don't know the merits, and InsuranceDekho's finance team knows far more than any outsider. A dispute like this is usually about what is owed, not who noticed first, so earlier warning alone would not settle it. What I could test from outside is the layer underneath, for all 52 insurers rather than one: can we show, policy by policy, what each insurer owes and why, do we clear our own mistakes before we claim, and how early does a silent or short-paying insurer show up? I built the tool I would want on day one for that, and ran it on a made-up book.</p>
 <div class="byline"><span>Aditya Mathur</span><span>December 2026</span><span><a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/insurancedekho-invoice-one">Code, tests and claim packs</a></span><span><a href="../insurancedekho-forty-rupees/">Companion: Forty rupees a policy</a></span></div>
 <p class="disclaimer">Independent work, not affiliated with InsuranceDekho or any insurer. There is no real data here: three made-up insurers, 15 months, ${res.total.toLocaleString('en-IN')} policies. Every rate, volume, TDS rate, due date and minute count is my assumption and is shown <span class="assume">like this</span>. Public facts are cited at the end.</p>
 
@@ -52,7 +52,7 @@ const html = `<!DOCTYPE html>
 
 <h2><span class="n">1</span>Why this is a founder's-office problem, not just a finance one</h2>
 <ul>
-<li><b>Brokerage is the business.</b> In FY24, insurance brokerage was ₹726.6 crore of ₹743.6 crore operating revenue. FY25 operating revenue was about ₹1,290 crore. The ₹204 crore claim is roughly 16% of that (my arithmetic).</li>
+<li><b>Brokerage is the business.</b> In FY24, insurance brokerage was ₹726.6 crore of ₹743.6 crore operating revenue. FY25 operating revenue was about ₹1,290 crore, and the largest cost was partner payouts, ₹836.8 crore. If partners are paid before the insurer pays the broker (I don't know whether they are), every short-paid line is cash already spent.</li>
 <li><b>The book just got bigger and messier.</b> After the RenewBuy merger the combined business lists 750+ products from 52 insurers. Two broking businesses mean two intermediary codes and two ledgers to reconcile against the same insurers.</li>
 <li><b>The rules are about to multiply the rates.</b> IRDAI's September paper proposes product-wise caps, lower commission on renewals than first sales, a 10–20% bonus for smaller towns and rural areas, and recovery of commission when mis-selling is proven. Every one of those adds rates an insurer can get wrong, or reversals it can make. An expert committee is due to report by 31 December.</li>
 <li><b>A listing puts receivables under a light.</b> With an IPO planned, ageing brokerage receivables and disputed amounts are numbers investors and auditors will ask about.</li>
@@ -127,7 +127,7 @@ const html = `<!DOCTYPE html>
 <h2>Sources</h2>
 <ul class="sources">
 <li>Inc42, "InsuranceDekho Invokes Arbitration Against Go Digit, Seeks ₹204 Cr In Dues", 12 Dec 2026 (158 invoices, Oct 2024–Nov 2025; Go Digit disputes the claim; 52 insurers, 750+ products after the RenewBuy merger).</li>
-<li>Entrackr / Inc42 on FY24 results (brokerage ₹726.6 crore of ₹743.6 crore operating revenue); Inc42 and MCA-based reports on FY25 (operating revenue about ₹1,290 crore).</li>
+<li>Entrackr / Inc42 on FY24 results (brokerage ₹726.6 crore of ₹743.6 crore operating revenue); Inc42 and MCA-based reports on FY25 (operating revenue about ₹1,290 crore, net loss ₹47.5 crore, partner payouts ₹836.8 crore).</li>
 <li>IRDAI consultation paper, "Recalibrating Economics of Insurance Distribution", 23 Sep 2026, as summarised by Lexology and Monocept (renewal vs first-sale commission, 10–20% bonus for smaller towns and rural areas, recovery of commission on proven mis-selling); Bharatsure and Inc42 on the expert committee due 31 Dec 2026.</li>
 </ul>
 <p class="note">Run it: <code>node test/run.js && node test/edges.js && node src/build_page.js</code></p>
