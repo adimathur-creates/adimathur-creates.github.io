@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One bad delivery: what a quality failure costs a membership business · Aditya Mathur</title>
+<style>
+:root{--ink:#1a1a1a;--mute:#6b665c;--line:#e6e2db;--bg:#fbfaf7;--accent:#0b5d3b;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:56px 24px 96px}
+h1{font:600 40px/1.12 Georgia,"Times New Roman",serif;margin:0 0 10px;letter-spacing:-.5px}
+h2{font:600 21px/1.3 Georgia,serif;margin:44px 0 10px}
+h3{font:600 16px/1.4 inherit;margin:26px 0 6px}
+.kicker{font:600 12px/1.4 inherit;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.sub{font-size:19px;color:#3d3a34;margin:0 0 18px}
+.meta{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 30px}
+p{margin:0 0 14px}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);padding:14px 16px;font-size:14.5px;color:#3d3a34;margin:0 0 26px}
+ul{margin:0 0 16px;padding-left:20px} li{margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 8px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--accent);font-weight:600} .neg{color:#a33}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+pre{background:#fff;border:1px solid var(--line);padding:14px 16px;overflow-x:auto;line-height:1.5}
+.fig{background:#fff;border:1px solid var(--line);padding:12px 6px 4px;margin:16px 0 6px}
+.cap{font-size:12.5px;color:var(--mute);margin:0 0 26px}
+.big{font:600 30px/1.2 Georgia,serif;color:var(--accent)}
+.small{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:13px;color:var(--mute)}
+@media print{body{background:#fff} .wrap{padding:0 8px} .fig,.note,pre{page-break-inside:avoid} h2,h3{page-break-after:avoid} li,tr{page-break-inside:avoid} p{orphans:2;widows:2}}
+
+a{color:var(--accent)}
+</style></head><body><div class="wrap">
+
+<p class="kicker">Member economics · one dark store</p>
+<h1>One bad delivery</h1>
+<p class="sub">What a quality failure costs a member-only quick-commerce business, and what replacing it at the door is actually worth.</p>
+<p class="meta">Aditya Mathur · Bengaluru · December 2026 · Simulation, 6 tests, SQL</p>
+
+<div class="note"><strong>Read this first.</strong> FirstClub has not published a job description for its product roles, so nothing here answers a brief. It is my reading of the problem a premium, member-only grocery has to solve before anything else, and I have kept the public facts current: the $55M Series B at a $255M valuation (Peak XV and Sofina, June 2026), 24 clubhouses across Bengaluru and Hyderabad, around 4,000 SKUs, an AOV above ₹1,200 and more than four orders a member a month. The thing that decides whether that works is simple: a membership only pays for itself if the member stays long enough, and the thing most likely to end a membership early is one delivery that was not as good as the price promised. The demand, basket sizes, failure rates and churn effects below are my assumptions, all listed in section 2. There is no real data anywhere in this page, and no real customer. Read the numbers as shape and direction, then use section 6 to replace my guesses with yours.</div>
+
+<h2>1. What I found</h2>
+<ul>
+<li><strong>One bad delivery in a member's first 90 days costs about ₹996 of twelve-month contribution.</strong> The refund it triggers is ₹150. The refund covers roughly 15% of the damage; the rest is the member ordering less and leaving earlier. A clean member is worth ₹13,325 over a year in this model, one who had a single failure ₹12,329.</li>
+<li><strong>Replacing a failed item at the door, before the member complains, is worth ₹370 per member a year, and only because it changes behaviour.</strong> It costs ₹418 per member against ₹182 for refunds on request, so it is ₹236 more expensive before any benefit. It only turns positive once it removes about <strong>25% of the renewal damage</strong>: −₹193 at 0%, +₹40 at 25%, +₹228 at 40%, +₹370 at 50%, +₹698 at 75%, +₹965 at 100%. At zero relief it is a pure loss. So the question before shipping it is not whether it is good service. It is whether it moves renewal by 25% of the sting.</li>
+<li><strong>Each point of failure rate per order costs about ₹235 per member a year</strong>, which is most of the ₹257 an average order contributes. And <strong>85% of failures come from the 55% of baskets that contain fresh produce</strong>, which are also the baskets that justify the premium: avocados and persimmons, not onions and tomatoes. The answer is not to sell less fresh produce. It is to change what "fresh" promises at the door.</li>
+</ul>
+
+<h2>2. The model</h2>
+<p>One member at a time, month by month, for twelve months: orders, failures, refunds, and a churn hazard that rises with recent failures and decays over about two months. 40,000 members per policy, fixed seed, so every number here reproduces from the file.</p>
+<table>
+<tr><th>Assumption</th><th class="num">Value</th><th>Why this value</th></tr>
+<tr><td>Membership fee</td><td class="num">₹249/month</td><td>My assumption. FirstClub sells membership in variations and has not published pricing, so this is the number to replace first.</td></tr>
+<tr><td>Average order value</td><td class="num">₹1200</td><td>Their own reported number: gross AOV above ₹1,200 in June 2026, about 2.5x the industry average of ₹500-600.</td></tr>
+<tr><td>Gross margin</td><td class="num">26%</td><td>My assumption, blended across fresh, dairy, bakery and packaged. Contribution per order is ₹257 after ₹55 of picker and rider cost. Clubhouse fixed cost is deliberately excluded.</td></tr>
+<tr><td>Orders per member per month</td><td class="num">4.2 ± 1.5</td><td>Their own reported figure: more than four orders a month on average by June 2026.</td></tr>
+<tr><td>Failure rate per order</td><td class="num">9% fresh · 2% packaged</td><td>Wilted produce, damaged pack, wrong item. Fresh is where a premium promise is easiest to break.</td></tr>
+<tr><td>Cost to fix one failure</td><td class="num">₹150 refund · ₹180 at the door</td><td>Item cost plus the replacement trip; proactive is dearer because every failure is replaced, not only the reported ones (55% are reported).</td></tr>
+<tr><td>Renewal damage per failure</td><td class="num">+2.2pp monthly churn</td><td>The parameter the whole page turns on. It is also the one to measure first.</td></tr>
+<tr><td>Order cut after a failure</td><td class="num">−20% next month</td><td>Members do not leave after one bad tomato. They order less, then leave.</td></tr>
+<tr><td>Baseline monthly churn</td><td class="num">3.5%</td><td>No failure, ordinary drift.</td></tr>
+</table>
+<table>
+<tr><th>Policy</th><th class="num">12-month contribution per member</th><th class="num">Months retained</th><th class="num">Failures</th><th class="num">Fix spend</th></tr>
+<tr><td>Refund when the member asks</td><td class="num">₹11,803</td><td class="num">9.36</td><td class="num">2.2</td><td class="num">₹182</td></tr>
+<tr><td>Replace at the door, every failure</td><td class="num">₹12,173</td><td class="num">9.64</td><td class="num">2.32</td><td class="num">₹418</td></tr>
+</table>
+<p class="cap">The proactive policy sees more failures because it counts the ones members never report. Same members, same orders.</p>
+
+<h2>3. What failures cost, by how many there are</h2>
+<div class="fig"><svg viewBox="0 0 640 240" width="100%" role="img" aria-label="Twelve-month contribution per member falls as the per-order failure rate rises">
+<line x1='44' y1='178' x2='596' y2='178' stroke='#e6e2db' stroke-width='1'/><text x='36' y='182' text-anchor='end' font-size='11' fill='#8a8578'>₹5k</text><line x1='44' y1='143' x2='596' y2='143' stroke='#e6e2db' stroke-width='1'/><text x='36' y='147' text-anchor='end' font-size='11' fill='#8a8578'>₹6k</text><line x1='44' y1='108' x2='596' y2='108' stroke='#e6e2db' stroke-width='1'/><text x='36' y='112' text-anchor='end' font-size='11' fill='#8a8578'>₹7k</text><line x1='44' y1='72' x2='596' y2='72' stroke='#e6e2db' stroke-width='1'/><text x='36' y='76' text-anchor='end' font-size='11' fill='#8a8578'>₹8k</text><polyline points="44.0,-112.5 112.4,-87.2 183.2,-63.4 251.6,-41.2 320.0,-21.8 388.4,-4.1 459.2,12.1 596.0,37.8" fill="none" stroke="#0b5d3b" stroke-width="2"/><circle cx='44.0' cy='-112.5' r='3' fill='#1a1a1a'/><circle cx='112.4' cy='-87.2' r='3' fill='#1a1a1a'/><circle cx='183.2' cy='-63.4' r='3' fill='#1a1a1a'/><circle cx='251.6' cy='-41.2' r='3' fill='#1a1a1a'/><circle cx='320.0' cy='-21.8' r='3' fill='#1a1a1a'/><circle cx='388.4' cy='-4.1' r='3' fill='#1a1a1a'/><circle cx='459.2' cy='12.1' r='3' fill='#1a1a1a'/><circle cx='596.0' cy='37.8' r='3' fill='#1a1a1a'/><text x='44' y='214' text-anchor='middle' font-size='11' fill='#8a8578'>0%</text><text x='252' y='214' text-anchor='middle' font-size='11' fill='#8a8578'>9%</text><text x='459' y='214' text-anchor='middle' font-size='11' fill='#8a8578'>18%</text><text x='596' y='214' text-anchor='middle' font-size='11' fill='#8a8578'>23%</text>
+<text x="596" y="234" text-anchor="end" font-size="11" fill="#8a8578">failure rate per order</text>
+</svg></div>
+<p class="cap">Twelve-month contribution per member against the share of orders with a quality failure. At 4x my assumed rate the average member still contributes, which is the honest finding: failures do not make a member unprofitable, they make them shorter-lived.</p>
+<table>
+<tr><th class="num">Failure rate per order</th><th class="num">12-month contribution</th><th class="num">Average life</th></tr>
+<tr><td>0.0%</td><td>₹13,227</td><td>9.9 months</td></tr><tr><td>2.9%</td><td>₹12,511</td><td>9.7 months</td></tr><tr><td>5.9%</td><td>₹11,839</td><td>9.4 months</td></tr><tr><td>8.8%</td><td>₹11,210</td><td>9.1 months</td></tr><tr><td>11.7%</td><td>₹10,662</td><td>8.9 months</td></tr><tr><td>14.6%</td><td>₹10,162</td><td>8.7 months</td></tr><tr><td>17.6%</td><td>₹9,702</td><td>8.4 months</td></tr><tr><td>23.4%</td><td>₹8,976</td><td>8.1 months</td></tr>
+</table>
+
+<h2>4. Where the failures come from</h2>
+<p>Per 1,000 orders in this model: 550 baskets with fresh produce, 450 without. The fresh baskets fail 49.5 times, the packaged ones 9.0. That is 85% of all failures from 55% of orders, and those are the baskets a premium member is paying for.</p>
+<p>So the lever is not assortment. It is the promise: ripeness stage chosen at packing rather than at picking, a "cook today / keeps till Friday" label that sets the expectation before the bag arrives, and a substitution rule that says what happens when the good tomato runs out. Each of those is testable against the same failure-rate number.</p>
+
+<h2>5. The decision I would put to the team</h2>
+<p>Ship the door replacement as a test, not a policy, and pick the cohort where the sting is largest: members in their first 90 days. Two arms, 90-day renewal as the metric, cost per order as the guardrail, and a pre-agreed kill rule if renewal moves by less than 25% of the modelled sting.</p>
+<table>
+<tr><th>Design</th><th>Value</th></tr>
+<tr><td>Population</td><td>New members, first 90 days, one city</td></tr>
+<tr><td>Arms</td><td>Door replacement on any detected failure, versus refund on request</td></tr>
+<tr><td>Primary metric</td><td>90-day renewal</td></tr>
+<tr><td>Detect</td><td>+3 points on a 70% base</td></tr>
+<tr><td>Sample</td><td>3,555 members per arm at 80% power, 5% significance</td></tr>
+<tr><td>Secondary</td><td>Orders per member per month, failure rate reported versus detected, cost per order</td></tr>
+<tr><td>Kill rule</td><td>Renewal lift under 2 points at full sample, or cost per order up more than the margin it protects</td></tr>
+</table>
+<p class="small">If 3,555 per arm is more than one city can supply in a quarter, the honest move is to run it on the cohort with the highest failure rate first, where the same lift needs fewer members.</p>
+
+<h2>6. What I would query in week one</h2>
+<pre>-- 1. failure rate per order, by basket type and by week
+select date_trunc('week', o.delivered_at) as week,
+       count(*) filter (where o.has_fresh) as fresh_orders,
+       count(*) filter (where o.has_fresh and q.failure_type is not null)::numeric
+         / nullif(count(*) filter (where o.has_fresh), 0) as fresh_failure_rate,
+       count(*) filter (where not o.has_fresh and q.failure_type is not null)::numeric
+         / nullif(count(*) filter (where not o.has_fresh), 0) as packed_failure_rate
+from orders o
+left join quality_events q on q.order_id = o.id
+where o.delivered_at >= now() - interval '90 days'
+group by 1 order by 1;
+
+-- 2. renewal, split by whether the member had a failure in their first 90 days
+select (count(*) filter (where f.failures > 0))::numeric / count(*) as members_with_failure,
+       avg(case when f.failures > 0 then r.renewed::int end) as renewal_with_failure,
+       avg(case when f.failures = 0 then r.renewed::int end) as renewal_without_failure
+from members m
+join lateral (
+  select count(*) as failures from quality_events q
+  join orders o on o.id = q.order_id
+  where o.member_id = m.id and o.delivered_at < m.joined_at + interval '90 days'
+) f on true
+join lateral (
+  select (renewed_at is not null) as renewed from membership_renewals
+  where member_id = m.id order by due_at limit 1
+) r on true
+where m.joined_at < now() - interval '180 days';
+
+-- 3. what a failure does to the next 30 days of ordering
+select case when q.id is null then 'no failure' else 'failure' end as bucket,
+       avg(orders_next_30d) as avg_orders
+from orders o
+left join quality_events q on q.order_id = o.id
+join lateral (
+  select count(*) as orders_next_30d from orders n
+  where n.member_id = o.member_id
+    and n.delivered_at between o.delivered_at + interval '1 day' and o.delivered_at + interval '31 days'
+) nx on true
+where o.delivered_at >= now() - interval '120 days'
+group by 1;</pre>
+<p class="small">Query 2 is the one that decides whether this whole page is worth anything: if renewal does not move with a first-90-day failure, the 40% rule above is moot and the right answer is to fix quality for its own sake and spend the money elsewhere.</p>
+
+<h2>7. What would prove me wrong</h2>
+<ul>
+<li><strong>Members do not blame the app for a bad tomato.</strong> If renewal in query 2 is flat across failure and no-failure members, the churn sting is near zero and door replacement is a cost with no return.</li>
+<li><strong>Failures cluster in a few members.</strong> If most failures sit with 2% of members, a per-member intervention beats a per-order policy, and the maths changes shape entirely.</li>
+<li><strong>The premium is bought on selection, not freshness.</strong> If members renew for the imported and D2C lines and treat fresh produce as a convenience, the failure mix matters far less than section 4 claims.</li>
+</ul>
+
+<h2>Sources</h2>
+<p class="small">Public facts about the company: <a href="https://techcrunch.com/2026/06/03/firstclub-doubles-valuation-to-255m-in-nine-months-on-quality-first-grocery-bet/">TechCrunch, 3 Jun 2026</a> ($55M Series B, $255M valuation, 21 Bengaluru and 3 Hyderabad clubhouses, ~4,000 SKUs, quality checks and lab tests on staples, more than four orders a month, ~₹1,200 an order, 170,000 households, ~$50M annualised GMV); <a href="https://m.economictimes.com/tech/funding/firstclub-raises-55-million-from-peak-xv-sofina-valuation-doubles-to-255-million/amp_articleshow/131485475.cms">ET, 4 Jun 2026</a> (24 clubhouses, ₹1,200 gross AOV, 85% of high-demand Bengaluru pin codes); <a href="https://www.thehindubusinessline.com/companies/firstclub-eyes-50-clubhouses-in-six-months-expands-beyond-bengaluru-after-fresh-funding/article71090034.ece">The Hindu BusinessLine, 11 Jun 2026</a> (50 clubhouses in six months, ~70% of users returning after a first purchase, measured expansion over density); <a href="https://techcrunch.com/2025/09/03/firstclub-bucks-indias-speed-obsession-quickly-triples-valuation-to-120m-with-premium-approach/">TechCrunch, 3 Sep 2025</a> (₹1,050 AOV and 60% repeat rate at the Series A); <a href="https://www.businessoffood.in/firstclub-raises-23-million-series-a-hits-120-million-valuation-in-three-months/">Business of Food, 5 Sep 2025</a> (₹199 minimum order, 60% of SKUs exclusive, 70% female customers); <a href="https://www.moneycontrol.com/news/business/startup/firstclub-quick-commerce-startup-for-top-10-indians-raises-8-million-from-accel-others-12888022.html">Moneycontrol, 12 Dec 2024</a> (target household and the 20-30% premium); <a href="https://inc42.com/buzz/exclusive-firstclub-eyes-100-mn-round-doubles-valuation-to-500-mn-plus-naver-to-join/">Inc42, 8 Dec 2026</a> (reported, not confirmed: a further ~$100M at a $500M+ valuation).</p>
+<footer>Independent work, not affiliated with FirstClub. No real data was used or accessed. Model, tests and queries: <span class="small">model.py, tests/test_model.py, queries in section 6</span>.</footer>
+</div></body></html>
