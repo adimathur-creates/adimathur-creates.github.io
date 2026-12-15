@@ -1,0 +1,14 @@
+/* Contact Sheet tokens, from the design system's tokens.json. Lightbox is the default, Safelight is the dark theme. */
+@font-face { font-family: Archivo; src: url(fonts/Archivo-Variable-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --lightbox: light-dark(#eef1ef, #141c1b); --sheet: light-dark(#ffffff, #1d2826);
+  --film: light-dark(#183230, #e4ebe8); --film-muted: light-dark(#4c5e5a, #9fb0ac); --line: light-dark(#b7c3bf, #34433f);
+  --pencil: light-dark(#c8301c, #ff6e52); --on-pencil: light-dark(#ffffff, #183230);
+  --wax: light-dark(#f6d64a, #e9c73a); --on-wax: #183230; --focus: var(--film);
+  --font-sans: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+  --radius-0: 0; --radius-sm: 2px; --radius-md: 4px; --border-frame: 1px; --border-control: 1.5px; --border-pencil: 3px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
