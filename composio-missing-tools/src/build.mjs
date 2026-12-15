@@ -1,0 +1,11 @@
+// Builds index.html. Every count on the page comes from the results files.
+import { readFileSync, writeFileSync, existsSync } from "node:fs"; const u = p => new URL("../" + p, import.meta.url), J = p => JSON.parse(readFileSync(u(p)));
+const r = J("results/replay.json"), names = J("results/docs-names.json"), f = n => n.toLocaleString("en-GB"), d = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+const nice = s => s.replace(/_/g, " ").replace(/\bmcp\b/, "MCP").replace(/\bapi\b/, "API").replace(/^tiktok/, "TikTok").replace(/\b[a-z]/g, c => c.toUpperCase());
+const holds = r.events.filter(e => e.verdict === "HOLD").sort((a, b) => b.gone.length - a.gone.length).map(e => [nice(e.slug), d(e.date), e.before, e.gone.length]);
+const v = { NAMES: names.length, FROM: d(r.from), TO: d(r.to), VERSIONS: f(r.versionChanges), SHIPPCT: (100 * (1 - r.losing / r.versionChanges)).toFixed(1), NOTICE: r.notice, HOLD: r.hold, SNAPS: r.snapshots, T0: f(r.start.tools), T1: f(r.end.tools), LOST: f(r.toolsLost) };
+let h = readFileSync(u("src/page.html"), "utf8").replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in v)) throw Error(k); return v[k]; }).replace("/*HOLDS*/[]", JSON.stringify(holds));
+if (existsSync(u("results/live.json"))) { const a = J("results/live.json"), day = d(a.ranAt.slice(0, 10)); const say = a.answer.startsWith("SILENT") ? `confirmed on ${day}. I put a misspelt tool name in a block list. The API accepted it, gave no error, and the real tool still ran.` : a.answer.startsWith("REFUSED") ? `settled on ${day}. The API refuses an unknown name, so this example fails with an error. It's broken, not dangerous.` : null;
+  if (!say) throw Error("The live result is inconclusive. Look at results/live.json before publishing."); h = h.replace("<strong>What I haven't confirmed:</strong>", "<strong>What the API does:</strong>").replace(/<span id="live">[\s\S]*?<\/span>/, `<span id="live">${say}</span>`); }
+if (process.argv.includes("--public")) h = h.replace("<!--CODE-->", '<p>The <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/composio-missing-tools">code, data and full results</a> are public.</p>'); else h = h.replace("<!--CODE-->", "");
+writeFileSync(u("index.html"), h); console.log("built", v);

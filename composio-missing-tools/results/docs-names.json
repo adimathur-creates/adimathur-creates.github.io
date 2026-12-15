@@ -1,0 +1,135 @@
+[
+ {
+  "name": "GITHUB_CREATE_COMMIT",
+  "places": [
+   "docs/migration-guide/new-sdk.mdx:143",
+   "docs/migration-guide/new-sdk.mdx:161",
+   "docs/migration-guide/new-sdk.mdx:179",
+   "docs/migration-guide/new-sdk.mdx:188"
+  ]
+ },
+ {
+  "name": "GITHUB_CREATE_PULL_REQUEST",
+  "places": [
+   "docs/tools-direct/fetching-tools.mdx:234",
+   "docs/tools-direct/fetching-tools.mdx:239",
+   "docs/tools-direct/fetching-tools.mdx:251",
+   "docs/tools-direct/fetching-tools.mdx:256",
+   "docs/tools-direct/fetching-tools.mdx:270",
+   "docs/tools-direct/fetching-tools.mdx:275",
+   "docs/tools-direct/fetching-tools.mdx:282"
+  ]
+ },
+ {
+  "name": "GITHUB_DELETE_BRANCH",
+  "places": [
+   "docs/sessions/tool-access.mdx:349 (block list)",
+   "docs/sessions/tool-access.mdx:362 (block list)",
+   "docs/sessions/tool-access.mdx:379 (block list)",
+   "docs/sessions/tool-access.mdx:393 (block list)"
+  ]
+ },
+ {
+  "name": "GITHUB_DELETE_REPO",
+  "places": [
+   "docs/sessions/tool-access.mdx:349 (block list)",
+   "docs/sessions/tool-access.mdx:362 (block list)",
+   "docs/sessions/tool-access.mdx:379 (block list)",
+   "docs/sessions/tool-access.mdx:393 (block list)"
+  ]
+ },
+ {
+  "name": "GITHUB_GET_ISSUE",
+  "places": [
+   "docs/sessions/tool-access.mdx:226 (allow list)",
+   "docs/sessions/tool-access.mdx:239 (allow list)",
+   "docs/sessions/tool-access.mdx:256 (allow list)",
+   "docs/sessions/tool-access.mdx:270 (allow list)",
+   "docs/sessions/tool-access.mdx:288",
+   "docs/sessions/tool-access.mdx:299",
+   "docs/sessions/tool-access.mdx:314",
+   "docs/sessions/tool-access.mdx:329 (allow list)"
+  ]
+ },
+ {
+  "name": "GITHUB_LIST_ISSUES",
+  "places": [
+   "docs/sessions-vs-direct-execution.mdx:205",
+   "docs/sessions-vs-direct-execution.mdx:240",
+   "docs/sessions-vs-direct-execution.mdx:274",
+   "docs/sessions-vs-direct-execution.mdx:294"
+  ]
+ },
+ {
+  "name": "GITHUB_STAR_REPO",
+  "places": [
+   "docs/providers/custom-providers/python.mdx:132",
+   "docs/providers/custom-providers/python.mdx:192"
+  ]
+ },
+ {
+  "name": "GMAIL_SEARCH_EMAILS",
+  "places": [
+   "docs/single-toolkit-mcp.mdx:449 (allow list)",
+   "docs/single-toolkit-mcp.mdx:458 (allow list)",
+   "docs/single-toolkit-mcp.mdx:471 (allow list)",
+   "docs/single-toolkit-mcp.mdx:480 (allow list)"
+  ]
+ },
+ {
+  "name": "GOOGLECALENDAR_LIST_EVENTS",
+  "places": [
+   "docs/auth-configuration/custom-auth-params.mdx:45",
+   "docs/auth-configuration/custom-auth-params.mdx:77",
+   "docs/auth-configuration/custom-auth-params.mdx:98",
+   "docs/auth-configuration/custom-auth-params.mdx:120"
+  ]
+ },
+ {
+  "name": "HUBSPOT_LIST_CONTACTS_PAGE",
+  "places": [
+   "toolkits/faq/hubspot.md:118"
+  ]
+ },
+ {
+  "name": "LINEAR_ISSUE_ASSIGNED",
+  "places": [
+   "examples/imessage-agent.mdx:152",
+   "examples/imessage-agent.mdx:187"
+  ]
+ },
+ {
+  "name": "NOTION_CREATE_PAGE",
+  "places": [
+   "docs/apps-and-toolkits/composio-built-vs-provider-mcp.mdx:19",
+   "docs/apps-and-toolkits/provider-mcps.mdx:23"
+  ]
+ },
+ {
+  "name": "NOTION_GET_DATABASE_ITEMS",
+  "places": [
+   "docs/auth-configuration/custom-auth-params.mdx:196",
+   "docs/auth-configuration/custom-auth-params.mdx:240",
+   "docs/auth-configuration/custom-auth-params.mdx:278"
+  ]
+ },
+ {
+  "name": "SLACK_DELETE_MESSAGE",
+  "places": [
+   "docs/sessions/tool-access.mdx:347 (block list)",
+   "docs/sessions/tool-access.mdx:360 (block list)",
+   "docs/sessions/tool-access.mdx:377 (block list)",
+   "docs/sessions/tool-access.mdx:392 (block list)"
+  ]
+ },
+ {
+  "name": "SLACK_LIST_CHANNELS",
+  "places": [
+   "docs/sessions/updating-sessions.mdx:92 (allow list)",
+   "docs/sessions/updating-sessions.mdx:99 (allow list)",
+   "docs/sessions/updating-sessions.mdx:112 (allow list)",
+   "docs/sessions/updating-sessions.mdx:121 (allow list)",
+   "docs/sessions/updating-sessions.mdx:131 (allow list)"
+  ]
+ }
+]

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tools that went missing</title>
+<meta name="claude:search" content="A product case study on Composio's public toolkit catalogue: tools that vanish between versions, a docs example that blocks tools that do not exist, and a small release gate replayed on five months of history. White and mint page with a step chart and a ranked list of held releases.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0c);--ink:light-dark(#0b0b0b,#f3f5f3);--soft:light-dark(#555b57,#a9b1ac);--line:light-dark(#d9ddda,#2e332f);--mint:#b8f5d0;--on:#0b0b0b;--bad:light-dark(#c3261b,#ff7a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.6vw,50px);margin:0 0 18px;text-wrap:balance}h2{font-size:clamp(25px,3vw,34px);margin:0 0 14px;text-wrap:balance}h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(34px,5vw,68px) max(5vw,18px)}.in{max-width:1160px;margin:auto}.two{display:grid;gap:clamp(24px,4vw,56px)}
+.s{color:var(--soft);font-size:15px}code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>#top{display:grid}#top>div{padding:clamp(30px,5vw,64px) max(5vw,18px)}#say{background:var(--mint);color:var(--on)}#say p{font-size:18px}#by{font-size:15px;margin:22px 0 0}#top svg{display:block;width:100%;height:310px}
+@media(min-width:860px){#top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#top>div{padding:clamp(34px,4vw,64px)}#pic{align-self:center}}</style>
+<header id="top"><div id="say">
+<h1>278 TikTok Ads tools arrived, vanished for nine days, then came back</h1>
+<p>Composio's TikTok Ads toolkit grew from 142 tools to 418 on 18 September. The 22 September version put it back to 142. The 1 October version restored 272 of the 278 that went. I found this in the catalogue history in Composio's public repo.</p>
+<p>An agent can't call a tool it can't see, so a failure alert may never fire. This page is about catching the loss before release.</p>
+<p id="by">Aditya Mathur, for the APM, Integrations role. Independent work from public data only.</p>
+</div><div id="pic"><h3>Tools in the latest TikTok Ads version</h3><svg id="chart" role="img" aria-label="Step chart. 142 tools until 18 September, 418 until 22 September, 142 until the 1 October version, then 403 and later 404."></svg>
+<p class="s">Compare the file yourself: <a href="https://github.com/ComposioHQ/composio/blob/5840b2d6/docs/public/data/toolkits.json">21 Sep</a>, <a href="https://github.com/ComposioHQ/composio/blob/009ba84a/docs/public/data/toolkits.json">22 Sep</a>, <a href="https://github.com/ComposioHQ/composio/blob/f6f6a5fd/docs/public/data/toolkits.json">2 Oct</a>. It may have been a planned rollback. From outside, I can't tell. That's the point of asking.</p></div></header>
+
+<style>#names{border-top:1px solid var(--line)}.pair{border-top:1px solid var(--line);padding:12px 0}.pair:last-child{border-bottom:1px solid var(--line)}.pair s{color:var(--bad);text-decoration-thickness:1px}.pair code{display:block}</style>
+<section class="band" id="names"><div class="in two"><div>
+<h2>The docs show how to block three tools that don't exist</h2>
+<p>The <a href="https://docs.composio.dev/docs/sessions/tool-access">tool access page</a> has an example for keeping an agent away from dangerous actions. It says "All GitHub tools except destructive ones". None of the three names in its block lists is in the 14 December catalogue.</p>
+<p>Fixing the names isn't enough. Composio's own test data from 24 November marks at least 69 GitHub tools as destructive, and the example lists two. The safer example is the one further down the same page, which blocks by the <code>destructiveHint</code> tag.</p>
+<p><strong>What I haven't confirmed:</strong> <span id="live">whether the API rejects an unknown name or accepts it and blocks nothing. The docs don't say. I wrote a test that settles it on Hacker News, which needs no account. It hasn't been run yet.</span></p>
+</div><div><h3>In the example, and in the catalogue</h3>
+<div class="pair"><code><s>GITHUB_DELETE_REPO</s></code><code>GITHUB_DELETE_A_REPOSITORY</code></div>
+<div class="pair"><code><s>GITHUB_DELETE_BRANCH</s></code><code>GITHUB_DELETE_A_REFERENCE</code></div>
+<div class="pair"><code><s>SLACK_DELETE_MESSAGE</s></code><code>SLACK_DELETES_A_MESSAGE_FROM_A_CHAT</code></div>
+<p class="s" style="margin-top:14px">My checker found 15 names like this across the docs. Most are harmless sample code. These three sit in a safety rule, so I'd fix them first.</p></div></div></section>
+
+<style>#gate{background:var(--mint);color:var(--on)}#gate a{color:var(--on)}.rules{display:grid;gap:18px;margin:26px 0 0;padding:0;list-style:none}.rules li{border-top:2px solid var(--on);padding-top:12px}.rules b{font:700 24px "Space Grotesk",Inter,sans-serif;display:block}@media(min-width:760px){.rules{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}</style>
+<section class="band" id="gate"><div class="in"><h2>One check before a version goes out: did it take anything away?</h2>
+<p>I built it and ran it over every version change I could see from 15 July to 14 December. It compares the old tool list with the new one and gives one of three answers.</p>
+<ul class="rules"><li><b>Ship</b>Nothing was lost. 98.9% of 4,136 version changes.</li>
+<li><b>Notice</b>A few names changed or went. Ship it, and publish the old name beside the new one. 20 releases.</li>
+<li><b>Hold</b>Ten or more tools gone, or a tenth of the toolkit, with no clear new name. A person decides. 25 releases.</li></ul></div></section>
+
+<style>#list{list-style:none;margin:18px 0 0;padding:0}#list li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em;gap:14px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:15px}#list i{display:block;height:14px;background:var(--line)}#list u{display:block;height:14px;background:var(--bad)}#list span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){#list li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}#list i{grid-column:1/-1;grid-row:2}}details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}</style>
+<section class="band"><div class="in"><h2>It would have paused 25 releases, about one a week</h2>
+<p>That's small enough for one person to look at each one. The red part is the share of the toolkit that went. Where the name ends in MCP, the tools usually come from the app's own server, so Composio can't restore them. It can still tell customers.</p>
+<p>Only two of the 25 later got tools back: TikTok Ads and Granola. The others may well have been deliberate. That's why a hold asks a person and doesn't block the release on its own.</p>
+<ol id="list"></ol><details><summary>Show the other held releases</summary><ol id="list2" style="list-style:none;margin:0;padding:0"></ol></details>
+<p class="s" style="margin-top:20px">Moving the limits to 5 tools or 5% gives 28 holds. Moving them to 20 tools or 20% gives 15. Neon is a false alarm worth knowing about: it had 110 tools before and after, so its 19 "gone" tools are probably renames my matcher was too strict to pair. I'd rather it asked than guessed.</p></div></section>
+
+<style>#rest{border-top:1px solid var(--line)}dl{margin:0}dt{font-weight:600;border-top:1px solid var(--line);padding-top:12px}dd{margin:2px 0 14px;max-width:60ch}</style>
+<section class="band" id="rest"><div class="in two"><div><h2>My first 30 days with it</h2><dl>
+<dt>Week 1</dt><dd>Run it silently on new versions. Sit with whoever owns TikTok Ads and find out what happened on 22 September.</dd>
+<dt>Week 2</dt><dd>Correct the block-list example. Add the name check to the docs build, so a dead name fails there.</dd>
+<dt>Week 3</dt><dd>Turn on Hold for toolkits Composio builds. That would have meant about 15 of the 25. Provider MCP toolkits get Notice only.</dd>
+<dt>Week 4</dt><dd>Review every hold. If more than half were waved through without a change, the limits are wrong and I loosen them, or switch it off.</dd></dl>
+<p>The number I'd report next to live toolkits: <strong>tools lost without a notice</strong>. Target: zero. This should take a few hours a week. The rest of the month goes on getting apps live.</p></div>
+<div><h2>A gap I'd close myself: Razorpay refunds</h2>
+<p>The Razorpay toolkit can list refunds but can't create one. Razorpay's <a href="https://github.com/razorpay/razorpay-mcp-server#available-tools">own hosted server</a> also leaves refund creation out, though its self-hosted version has it. So this is a decision, not a bug.</p>
+<p>I'd add it, behind Composio's approval step, and send Razorpay's refund idempotency key so a retry can't refund twice. The key belongs to the approval, not the amount. Two real ₹500 refunds on one payment must both go through.</p>
+<p>I worked on refunds, webhooks and settlement as an APM on EnKash's acquiring team, so this is the toolkit I'd want to be tested on.</p></div></div></section>
+
+<section class="band" style="background:light-dark(#0b0b0b,#191c1a);color:#f3f5f3"><div class="in two"><div><h2>What I can't see from outside</h2>
+<p>Why each tool went, how many customers used it, or whether Composio already has a check like this. Composio has a toolkit changelog API that needs a key, so some of these losses may have been announced there.</p>
+<p>Tools can also drop off the list and still run, and older pinned versions keep working. The people affected are those on the latest version, which is what sessions use.</p></div>
+<div><h2>Check my work</h2><p>66 saved copies of the catalogue, 15 July to 14 December. Releases between two copies are missed, so these counts are a floor. Over that time the catalogue grew from 44,602 tools to 135,720. Losing 656 names along the way is rare. It just shouldn't be silent.</p>
+<p>The <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/composio-missing-tools">code, data and full results</a> are public.</p><p>15 automated tests, including one that replays the 22 September release. Built with AI help. I'm responsible for every claim here.</p>
+<p>For the launch side of the job, see <a href="https://adimathur-creates.github.io/composio-supply-desk/">Supply Desk</a>, which turns an app's API spec into a launch brief.</p>
+<p>adityamathur2004@gmail.com</p></div></div></section>
+
+<script>{
+const H=[["TikTok Ads","22 September",418,278],["Polar","3 November",181,47],["Cashfree Payments MCP","10 September",66,28],["Atlassian MCP","26 October",41,27],["Box MCP","10 September",44,23],["Photon MCP","14 December",126,23],["Neon","26 October",110,19],["Twitch","16 September",149,18],["API Ninjas","26 October",129,18],["TikTok Ads","2 October",142,14],["Rippling","2 December",275,11],["Ploid","16 November",42,6],["Canva MCP","2 December",33,6],["Parsera","12 August",13,4],["TikTok","3 August",10,3],["Exa","29 October",20,3],["Granola MCP","25 July",6,2],["Tisane","19 August",13,2],["World News API","19 August",7,2],["Apify MCP","10 September",8,2],["Stripe MCP","10 September",12,2],["Acculynx","9 December",8,2],["Dice MCP","8 September",2,1],["Deepwiki MCP","29 September",3,1],["Linkhut","20 October",5,1]], row=h=>`<li><span>${h[0]}<br><small style="color:var(--soft)">${h[1]}</small></span><i><u style="width:${h[3]/h[2]*100}%"></u></i><span>${h[3]} of ${h[2]} gone</span></li>`;
+list.innerHTML=H.slice(0,10).map(row).join('');list2.innerHTML=H.slice(10).map(row).join('');
+const st=document.createElement('style');st.textContent='#list2 li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8.5em;gap:14px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:15px}#list2 i{display:block;height:14px;background:var(--line)}#list2 u{display:block;height:14px;background:var(--bad)}#list2 span:last-child{text-align:right}@media(max-width:600px){#list2 li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}#list2 i{grid-column:1/-1;grid-row:2}}';document.head.append(st);
+const P=[[0,142],[2,418],[6,142],[15,403],[30,403]],svg=chart;
+const draw=()=>{const w=svg.clientWidth,h=310,x=d=>6+d/30*(w-12),y=v=>h-34-v/450*(h-70);let d=`M${x(0)} ${y(142)}`;for(const[a,b]of P.slice(1))d+=`H${x(a)}V${y(b)}`;
+const t=(X,Y,s,a='start',b=0)=>`<text x="${X}" y="${Y}" text-anchor="${a}" font-size="${b?22:14}" font-weight="${b?700:400}" fill="var(--ink)" font-family="${b?'Space Grotesk':'Inter'},sans-serif">${s}</text>`;
+svg.innerHTML=`<rect x="${x(6)}" y="${y(418)}" width="${x(15)-x(6)}" height="${y(142)-y(418)}" fill="var(--mint)"/><line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="3.5"/>`+t(x(4),y(418)-10,'418','middle',1)+t(x(10.5),y(142)+28,'142','middle',1)+t(x(22.5),y(403)-10,'403','middle',1)+t(x(10.5),y(285),'278 gone','middle').replace('var(--ink)','#0b0b0b')+t(x(6),h-12,'22 Sep','middle')+t(x(15),h-12,'1 Oct','middle')+t(w-4,h-12,'16 Oct','end')};
+draw();const ro=new ResizeObserver(draw);ro.observe(svg);
+}</script></body></html>

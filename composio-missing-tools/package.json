@@ -1,0 +1,1 @@
+{"name":"missing-tools","version":"1.0.0","type":"module","private":true,"scripts":{"test":"node --test test/*.test.mjs","replay":"node src/replay.mjs","live":"node live/unknown-name.mjs"}}
