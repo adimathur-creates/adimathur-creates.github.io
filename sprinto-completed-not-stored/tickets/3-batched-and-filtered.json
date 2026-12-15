@@ -1,0 +1,50 @@
+{
+ "customer": "Meera",
+ "title": "Batching records stopped all of them",
+ "asks": "Your guide said to send many records in one request, so we changed our script. The test with one server worked. The real one with 30 shows “filtered” and nothing came in.",
+ "config": {
+  "hasFilter": true
+ },
+ "sent": [
+  {
+   "at": 0,
+   "raw": "{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true,\"environment\":\"production\"}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-1"
+   }
+  },
+  {
+   "at": 60,
+   "raw": "[{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-009\",\"name\":\"web-prod-9\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-010\",\"name\":\"web-prod-10\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-011\",\"name\":\"web-prod-11\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-012\",\"name\":\"web-prod-12\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-013\",\"name\":\"web-prod-13\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-014\",\"name\":\"web-prod-14\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-015\",\"name\":\"web-prod-15\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-016\",\"name\":\"web-prod-16\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-017\",\"name\":\"web-prod-17\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-018\",\"name\":\"web-prod-18\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-019\",\"name\":\"web-prod-19\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-020\",\"name\":\"web-prod-20\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-021\",\"name\":\"web-prod-21\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-022\",\"name\":\"web-prod-22\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-023\",\"name\":\"web-prod-23\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-024\",\"name\":\"web-prod-24\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-025\",\"name\":\"web-prod-25\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-026\",\"name\":\"web-prod-26\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-027\",\"name\":\"web-prod-27\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-028\",\"name\":\"web-prod-28\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-029\",\"name\":\"web-prod-29\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-030\",\"name\":\"web-prod-30\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-031\",\"name\":\"web-prod-31\",\"disk_encrypted\":true,\"environment\":\"production\"}]",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-2"
+   }
+  }
+ ],
+ "events": [
+  {
+   "eventPk": "evt-1",
+   "at": 0,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-2",
+   "at": 60,
+   "status": "filtered",
+   "run": null
+  }
+ ],
+ "stored": [
+  {
+   "identifier": "srv-001",
+   "name": "web-prod-1",
+   "disk_encrypted": true,
+   "environment": "production"
+  }
+ ]
+}

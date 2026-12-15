@@ -1,0 +1,704 @@
+{
+ "customer": "Priya",
+ "title": "Every event says Completed, most servers are missing",
+ "asks": "Our script sent 40 servers last night. Every call came back 202 and your log says Completed for all of them. I can only see 4. I tried sending a few again and nothing changed.",
+ "config": {},
+ "sent": [
+  {
+   "at": 0,
+   "raw": "{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-1"
+   }
+  },
+  {
+   "at": 1,
+   "raw": "{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-2"
+   }
+  },
+  {
+   "at": 2,
+   "raw": "{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-3"
+   }
+  },
+  {
+   "at": 3,
+   "raw": "{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-4"
+   }
+  },
+  {
+   "at": 4,
+   "raw": "{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-5"
+   }
+  },
+  {
+   "at": 5,
+   "raw": "{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-6"
+   }
+  },
+  {
+   "at": 6,
+   "raw": "{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-7"
+   }
+  },
+  {
+   "at": 7,
+   "raw": "{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-8"
+   }
+  },
+  {
+   "at": 8,
+   "raw": "{\"identifier\":\"srv-009\",\"name\":\"web-prod-9\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-9"
+   }
+  },
+  {
+   "at": 9,
+   "raw": "{\"identifier\":\"srv-010\",\"name\":\"web-prod-10\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-10"
+   }
+  },
+  {
+   "at": 10,
+   "raw": "{\"identifier\":\"srv-011\",\"name\":\"web-prod-11\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-11"
+   }
+  },
+  {
+   "at": 11,
+   "raw": "{\"identifier\":\"srv-012\",\"name\":\"web-prod-12\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-12"
+   }
+  },
+  {
+   "at": 12,
+   "raw": "{\"identifier\":\"srv-013\",\"name\":\"web-prod-13\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-13"
+   }
+  },
+  {
+   "at": 13,
+   "raw": "{\"identifier\":\"srv-014\",\"name\":\"web-prod-14\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-14"
+   }
+  },
+  {
+   "at": 14,
+   "raw": "{\"identifier\":\"srv-015\",\"name\":\"web-prod-15\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-15"
+   }
+  },
+  {
+   "at": 15,
+   "raw": "{\"identifier\":\"srv-016\",\"name\":\"web-prod-16\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-16"
+   }
+  },
+  {
+   "at": 16,
+   "raw": "{\"identifier\":\"srv-017\",\"name\":\"web-prod-17\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-17"
+   }
+  },
+  {
+   "at": 17,
+   "raw": "{\"identifier\":\"srv-018\",\"name\":\"web-prod-18\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-18"
+   }
+  },
+  {
+   "at": 18,
+   "raw": "{\"identifier\":\"srv-019\",\"name\":\"web-prod-19\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-19"
+   }
+  },
+  {
+   "at": 19,
+   "raw": "{\"identifier\":\"srv-020\",\"name\":\"web-prod-20\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-20"
+   }
+  },
+  {
+   "at": 20,
+   "raw": "{\"identifier\":\"srv-021\",\"name\":\"web-prod-21\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-21"
+   }
+  },
+  {
+   "at": 21,
+   "raw": "{\"identifier\":\"srv-022\",\"name\":\"web-prod-22\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-22"
+   }
+  },
+  {
+   "at": 22,
+   "raw": "{\"identifier\":\"srv-023\",\"name\":\"web-prod-23\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-23"
+   }
+  },
+  {
+   "at": 23,
+   "raw": "{\"identifier\":\"srv-024\",\"name\":\"web-prod-24\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-24"
+   }
+  },
+  {
+   "at": 24,
+   "raw": "{\"identifier\":\"srv-025\",\"name\":\"web-prod-25\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-25"
+   }
+  },
+  {
+   "at": 25,
+   "raw": "{\"identifier\":\"srv-026\",\"name\":\"web-prod-26\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-26"
+   }
+  },
+  {
+   "at": 26,
+   "raw": "{\"identifier\":\"srv-027\",\"name\":\"web-prod-27\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-27"
+   }
+  },
+  {
+   "at": 27,
+   "raw": "{\"identifier\":\"srv-028\",\"name\":\"web-prod-28\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-28"
+   }
+  },
+  {
+   "at": 28,
+   "raw": "{\"identifier\":\"srv-029\",\"name\":\"web-prod-29\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-29"
+   }
+  },
+  {
+   "at": 29,
+   "raw": "{\"identifier\":\"srv-030\",\"name\":\"web-prod-30\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-30"
+   }
+  },
+  {
+   "at": 30,
+   "raw": "{\"identifier\":\"srv-031\",\"name\":\"web-prod-31\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-31"
+   }
+  },
+  {
+   "at": 31,
+   "raw": "{\"identifier\":\"srv-032\",\"name\":\"web-prod-32\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-32"
+   }
+  },
+  {
+   "at": 32,
+   "raw": "{\"identifier\":\"srv-033\",\"name\":\"web-prod-33\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-33"
+   }
+  },
+  {
+   "at": 33,
+   "raw": "{\"identifier\":\"srv-034\",\"name\":\"web-prod-34\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-34"
+   }
+  },
+  {
+   "at": 34,
+   "raw": "{\"identifier\":\"srv-035\",\"name\":\"web-prod-35\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-35"
+   }
+  },
+  {
+   "at": 35,
+   "raw": "{\"identifier\":\"srv-036\",\"name\":\"web-prod-36\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-36"
+   }
+  },
+  {
+   "at": 36,
+   "raw": "{\"identifier\":\"srv-037\",\"name\":\"web-prod-37\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-37"
+   }
+  },
+  {
+   "at": 37,
+   "raw": "{\"identifier\":\"srv-038\",\"name\":\"web-prod-38\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-38"
+   }
+  },
+  {
+   "at": 38,
+   "raw": "{\"identifier\":\"srv-039\",\"name\":\"web-prod-39\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-39"
+   }
+  },
+  {
+   "at": 39,
+   "raw": "{\"identifier\":\"srv-040\",\"name\":\"web-prod-40\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-40"
+   }
+  },
+  {
+   "at": 601,
+   "raw": "{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  },
+  {
+   "at": 602,
+   "raw": "{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  },
+  {
+   "at": 603,
+   "raw": "{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  },
+  {
+   "at": 604,
+   "raw": "{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  },
+  {
+   "at": 605,
+   "raw": "{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  },
+  {
+   "at": 606,
+   "raw": "{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  },
+  {
+   "at": 607,
+   "raw": "{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  },
+  {
+   "at": 608,
+   "raw": "{\"identifier\":\"srv-009\",\"name\":\"web-prod-9\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  },
+  {
+   "at": 609,
+   "raw": "{\"identifier\":\"srv-010\",\"name\":\"web-prod-10\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  }
+ ],
+ "events": [
+  {
+   "eventPk": "evt-1",
+   "at": 0,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-2",
+   "at": 1,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-3",
+   "at": 2,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-4",
+   "at": 3,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-5",
+   "at": 4,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-6",
+   "at": 5,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-7",
+   "at": 6,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-8",
+   "at": 7,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-9",
+   "at": 8,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-10",
+   "at": 9,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-11",
+   "at": 10,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-12",
+   "at": 11,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-13",
+   "at": 12,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-14",
+   "at": 13,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-15",
+   "at": 14,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-16",
+   "at": 15,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-17",
+   "at": 16,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-18",
+   "at": 17,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-19",
+   "at": 18,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-20",
+   "at": 19,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-21",
+   "at": 20,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-22",
+   "at": 21,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-23",
+   "at": 22,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-24",
+   "at": 23,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-25",
+   "at": 24,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-26",
+   "at": 25,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-27",
+   "at": 26,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-28",
+   "at": 27,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-29",
+   "at": 28,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-30",
+   "at": 29,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-31",
+   "at": 30,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-32",
+   "at": 31,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-33",
+   "at": 32,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-34",
+   "at": 33,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-35",
+   "at": 34,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-36",
+   "at": 35,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-37",
+   "at": 36,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-38",
+   "at": 37,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-39",
+   "at": 38,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-40",
+   "at": 39,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  }
+ ],
+ "stored": [
+  {
+   "identifier": "srv-001",
+   "name": "web-prod-1",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-011",
+   "name": "web-prod-11",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-021",
+   "name": "web-prod-21",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-031",
+   "name": "web-prod-31",
+   "disk_encrypted": true
+  }
+ ]
+}

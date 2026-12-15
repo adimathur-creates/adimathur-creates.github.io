@@ -1,0 +1,222 @@
+{
+ "customer": "Arjun",
+ "title": "Can we resend last night’s failed events?",
+ "asks": "Five of our events were dropped last night. We’ve saved them. Should we just send them again with new IDs?",
+ "config": {},
+ "sent": [
+  {
+   "at": 0,
+   "raw": "{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-1"
+   }
+  },
+  {
+   "at": 1,
+   "raw": "{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-2"
+   }
+  },
+  {
+   "at": 2,
+   "raw": "{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-3"
+   }
+  },
+  {
+   "at": 3,
+   "raw": "{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-4"
+   }
+  },
+  {
+   "at": 4,
+   "raw": "{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-5"
+   }
+  },
+  {
+   "at": 5,
+   "raw": "{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-6"
+   }
+  },
+  {
+   "at": 600,
+   "raw": "{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":false}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-7"
+   }
+  },
+  {
+   "at": 615,
+   "raw": "{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":false}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-8"
+   }
+  },
+  {
+   "at": 630,
+   "raw": "{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":false}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-9"
+   }
+  },
+  {
+   "at": 645,
+   "raw": "{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":false}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-10"
+   }
+  },
+  {
+   "at": 660,
+   "raw": "{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":false}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-11"
+   }
+  },
+  {
+   "at": 675,
+   "raw": "{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":false}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-12"
+   }
+  }
+ ],
+ "events": [
+  {
+   "eventPk": "evt-1",
+   "at": 0,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-2",
+   "at": 1,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-3",
+   "at": 2,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-4",
+   "at": 3,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-5",
+   "at": 4,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-6",
+   "at": 5,
+   "status": "completed",
+   "run": "Waiting for live progress"
+  },
+  {
+   "eventPk": "evt-7",
+   "at": 600,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-8",
+   "at": 615,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-9",
+   "at": 630,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-10",
+   "at": 645,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-11",
+   "at": 660,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-12",
+   "at": 675,
+   "status": "completed",
+   "run": "Completed"
+  }
+ ],
+ "stored": [
+  {
+   "identifier": "srv-001",
+   "name": "web-prod-1",
+   "disk_encrypted": false
+  },
+  {
+   "identifier": "srv-002",
+   "name": "web-prod-2",
+   "disk_encrypted": false
+  },
+  {
+   "identifier": "srv-003",
+   "name": "web-prod-3",
+   "disk_encrypted": false
+  },
+  {
+   "identifier": "srv-004",
+   "name": "web-prod-4",
+   "disk_encrypted": false
+  },
+  {
+   "identifier": "srv-005",
+   "name": "web-prod-5",
+   "disk_encrypted": false
+  },
+  {
+   "identifier": "srv-006",
+   "name": "web-prod-6",
+   "disk_encrypted": false
+  }
+ ]
+}

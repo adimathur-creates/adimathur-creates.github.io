@@ -1,0 +1,87 @@
+{
+ "customer": "Tom",
+ "title": "Check passes for servers that aren’t encrypted",
+ "asks": "Our auditor picked srv-001 at random. It isn’t encrypted, but Sprinto shows it as encrypted and the check is green. How many others are wrong?",
+ "config": {},
+ "sent": [
+  {
+   "at": 0,
+   "raw": "[{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":\"false\"},{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":\"false\"},{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-009\",\"name\":\"web-prod-9\",\"disk_encrypted\":\"false\"},{\"identifier\":\"srv-010\",\"name\":\"web-prod-10\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-011\",\"name\":\"web-prod-11\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-012\",\"name\":\"web-prod-12\",\"disk_encrypted\":\"true\"}]",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-1"
+   }
+  }
+ ],
+ "events": [
+  {
+   "eventPk": "evt-1",
+   "at": 0,
+   "status": "completed",
+   "run": "Completed"
+  }
+ ],
+ "stored": [
+  {
+   "identifier": "srv-001",
+   "name": "web-prod-1",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-002",
+   "name": "web-prod-2",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-003",
+   "name": "web-prod-3",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-004",
+   "name": "web-prod-4",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-005",
+   "name": "web-prod-5",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-006",
+   "name": "web-prod-6",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-007",
+   "name": "web-prod-7",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-008",
+   "name": "web-prod-8",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-009",
+   "name": "web-prod-9",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-010",
+   "name": "web-prod-10",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-011",
+   "name": "web-prod-11",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-012",
+   "name": "web-prod-12",
+   "disk_encrypted": true
+  }
+ ]
+}

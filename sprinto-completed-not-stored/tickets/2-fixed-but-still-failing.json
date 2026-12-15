@@ -1,0 +1,75 @@
+{
+ "customer": "Daniel",
+ "title": "Encryption is back on, the check still fails",
+ "asks": "srv-002 had encryption turned off by mistake. We turned it back on and our system sent the update, but Sprinto still shows it as failing. Our audit is on Monday.",
+ "config": {},
+ "sent": [
+  {
+   "at": 0,
+   "raw": "{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-1"
+   }
+  },
+  {
+   "at": 60,
+   "raw": "{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-2"
+   }
+  },
+  {
+   "at": 3600,
+   "raw": "{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":false}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-3"
+   }
+  },
+  {
+   "at": 7200,
+   "raw": "{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}",
+   "http": 200,
+   "reply": {
+    "status": "duplicate"
+   }
+  }
+ ],
+ "events": [
+  {
+   "eventPk": "evt-1",
+   "at": 0,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-2",
+   "at": 60,
+   "status": "completed",
+   "run": "Completed"
+  },
+  {
+   "eventPk": "evt-3",
+   "at": 3600,
+   "status": "completed",
+   "run": "Completed"
+  }
+ ],
+ "stored": [
+  {
+   "identifier": "srv-001",
+   "name": "web-prod-1",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-002",
+   "name": "web-prod-2",
+   "disk_encrypted": false
+  }
+ ]
+}

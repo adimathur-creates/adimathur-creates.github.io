@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Completed, not stored: a support investigation of Sprinto's ingestion webhooks</title>
+<meta name="description" content="Why a Sprinto webhook event can say Completed when nothing was saved, how to find the missing records, and what is safe to send again.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15181c;--soft:#59616b;--line:#d9dde2;--bg:#f6f7f8;--card:#fff;--ok:#17714a;--lost:#bf3a21;--dup:#8a6100;--link:#1b4fa8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.025em;margin:0 0 18px;font-weight:700}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:64px 0 12px}h3{font-size:18px;margin:26px 0 6px}
+p,li{max-width:690px}p{margin:0 0 14px}a{color:var(--link)}.who{color:var(--soft);font-size:15px;margin-bottom:26px}
+.lead{font-size:20px;line-height:1.5}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}code{font-size:.87em;background:#e9ecef;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin:22px 0}
+.lane{margin:14px 0}.lane b{font-size:14px;font-weight:600}.lane span.sum{font-size:14px;color:var(--soft);float:right}
+.cells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:5px;clear:both}
+.c{height:30px;border-radius:2px;border:1.5px solid var(--line);background:#fff}
+.c.good{background:var(--ok);border-color:var(--ok)}.c.lost{border-color:var(--lost);background:repeating-linear-gradient(135deg,#fff 0 4px,#f6d8d1 4px 6px)}.c.dup{background:#f0dba8;border-color:var(--dup)}
+.ctl{display:flex;flex-wrap:wrap;gap:18px 28px;margin-bottom:8px;font-size:14px}.ctl label{flex:1 1 220px}.ctl input{width:100%;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}button{font:500 14.5px "IBM Plex Sans",system-ui,sans-serif;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;padding:9px 14px;cursor:pointer}
+button.main,button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:#fff}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7aa7f0;outline-offset:2px}
+.say{margin:16px 0 0;font-size:16px;min-height:52px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:600;font-size:14px;color:var(--soft)}td.n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.bad{color:var(--lost);font-weight:600}.fine{color:var(--ok);font-weight:600}
+.tick{display:grid;grid-template-columns:250px 1fr;gap:22px}.tlist{display:flex;flex-direction:column;gap:6px}.tlist button{text-align:left;font-size:14px;line-height:1.35;border-color:var(--line)}.tlist button[aria-pressed=true]{border-color:var(--ink)}
+blockquote{margin:0 0 14px;padding:2px 0 2px 14px;border-left:3px solid var(--ink);font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{padding:6px 11px;font-size:13.5px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px;margin:0;font-size:13px;line-height:1.55;max-height:460px;overflow:auto}pre.txt{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px}
+.fix{border-top:1px solid var(--line);padding:16px 0 4px}.fix h3{margin-top:0}.fix .now{color:var(--soft)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:700px){.tick{grid-template-columns:1fr}.cells{grid-template-columns:repeat(10,1fr)}.panel{padding:15px}h2{margin-top:48px}}
+</style>
+</head>
+<body><main>
+<h1>Completed, not stored</h1>
+<p class="lead">A customer’s script sends 100 servers to Sprinto, one a second. Every call returns 202. Every event says Completed. If each plan run takes 10 seconds, only 10 servers get saved.</p>
+<p>Sprinto’s docs already list this limit: a webhook’s plan runs once at a time, and events that arrive during a run are dropped, not queued. A fix is on their roadmap. I looked at what support has to handle until then: finding what’s missing, explaining it, and getting it back without making things worse.</p>
+<p class="who">By <a href="https://www.linkedin.com/in/adityaamathur">Aditya Mathur</a>, for the Product Support Engineer role. Independent work from public docs, built with AI help. I don’t have a Sprinto account, so every number here comes from a copy of the documented rules, not from Sprinto itself.</p>
+
+<section aria-labelledby="try"><h2 id="try" style="margin-top:34px">See it happen</h2>
+<div class="panel">
+ <div class="ctl"><label>One request every <b id="gv">1</b> s<input id="gap" type="range" min="1" max="15" value="1"></label><label>Each plan run takes <b id="rv">10</b> s<input id="run" type="range" min="1" max="30" value="10"></label></div>
+ <div class="lane"><b>What the script sees</b><span class="sum" id="s1"></span><div class="cells" id="l1" role="img"></div></div>
+ <div class="lane"><b>What the event log says</b><span class="sum" id="s2"></span><div class="cells" id="l2" role="img"></div></div>
+ <div class="lane"><b>What got saved</b><span class="sum" id="s3"></span><div class="cells" id="l3" role="img"></div></div>
+ <p class="say" id="say" aria-live="polite"></p>
+ <div class="btns"><button class="main" id="b1">Send 20 servers</button><button id="b2">Send the same ones again</button><button id="b3">Send one batch with new IDs</button></div>
+</div></section>
+
+<h2>Four tickets this creates</h2>
+<p>The first is in the docs. The other three come from putting two documented rules side by side.</p>
+<div class="wrap"><table><thead><tr><th>What the customer says</th><th>What’s going on</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><td>“It says Completed but the records aren’t there.”</td><td>The event arrived during another run and was dropped.</td><td>Documented as a known limitation.</td></tr>
+<tr><td>“I sent them again. Still nothing.”</td><td>The dropped event was already recorded, so the same bytes come back as <code>200 duplicate</code>. Most scripts read 200 as success.</td><td>The docs’ advice to “send the records again”, plus their duplicate rule.</td></tr>
+<tr><td>“I fixed it, but the check still fails.”</td><td>Encryption goes on, off, then on. The third message is identical to the first, so it’s skipped and Sprinto keeps the “off”.</td><td>The default duplicate rule compares the whole body to any earlier event.</td></tr>
+<tr><td>“I batched them like you said. Now nothing arrives.”</td><td>A filter such as <code>environment = "production"</code> is true for one record and <b>false for a list of two or more</b>. A test with one record passes, then the real batch is dropped.</td><td>The docs’ batching advice, plus how JSONata compares lists. Tested on JSONata 2.3.3.</td></tr>
+</tbody></table></div>
+
+<h2>Work a ticket</h2>
+<p>Pick a ticket. The tool compares what was sent with what’s saved, then writes the reply, the internal note and the file to resend. When the evidence isn’t enough, it says so and asks for the missing piece. The customers are made up.</p>
+<div class="panel tick"><div class="tlist" id="tlist"></div><div><blockquote id="ask"></blockquote><div class="tabs" role="tablist" id="tabs"></div><pre id="out" tabindex="0"></pre></div></div>
+
+<h2>Why you can’t just replay what was lost</h2>
+<p>Say 90 updates were dropped. Later, 20 servers turn encryption <b>off</b> and those updates do get saved. If you now replay all 90 old ones, 18 of those servers go back to showing encrypted. The check turns green for machines that aren’t encrypted, which is worse than the missing data you started with.</p>
+<div class="wrap"><table><thead><tr><th>What you do after the 100-server push</th><th>Servers saved</th><th>Wrongly shown as encrypted</th></tr></thead><tbody>
+<tr><td>Send the same requests again</td><td class="n bad">__SAME__ of 100</td><td>Not tested, nothing new is saved</td></tr>
+<tr><td>Send them again with new IDs, at the same speed</td><td class="n bad">__NEW__ of 100</td><td>Not tested, most are dropped again</td></tr>
+<tr><td>Replay every lost event slowly, with new IDs</td><td class="n fine">__RA__ of 100</td><td class="n bad">__RAF__ of 20</td></tr>
+<tr><td>Send only the latest value of each record, in one batch</td><td class="n fine">__RL__ of 100</td><td class="n fine">__RLF__ of 20</td></tr>
+</tbody></table></div>
+<p style="margin-top:16px">I also ran __CASES__ random cases mixing speeds, filters, ID settings, values that flip, and customers who already pressed resend. The last method ended with the right data in all of them. Slowly replaying the lost events got only __LOST__ of them right.</p>
+
+<h2>What I’d change in the docs this week</h2>
+<p>None of these need engineering time. Page: <a href="https://docs.sprinto.com/ingestion/webhooks/ingestion-webhooks-technical-guide">Ingestion Webhooks: Technical Guide</a>, read on 16 December 2026.</p>
+<div class="fix"><h3>1. “Send the records again”</h3><p class="now">Now: tells people to resend, without mentioning the duplicate rule.</p><p>Add: “Use a new event ID or change the body. The original was already recorded, so an identical request returns <code>duplicate</code> and won’t run. Send only the latest value of each record.”</p></div>
+<div class="fix"><h3>2. “Send many records in one request”</h3><p class="now">Now: doesn’t mention filters.</p><p>Add: “If your webhook has a filter, test it with at least two records. A filter written for one record is false for a list. This works for both: <code>$count($[environment = "production"]) &gt; 0</code>”. It checks that at least one record matches, so keep lists to one environment.</p></div>
+<div class="fix"><h3>3. “Split the records across several requests”</h3><p class="now">Now: the fix for a 413 error leads straight into the one-run-at-a-time limit.</p><p>Add: “Wait for each plan run to finish before sending the next.”</p></div>
+<div class="fix"><h3>4. Event ID Config</h3><p class="now">Now: optional, and “the defaults work for most senders”.</p><p>Add: “Set it if a value can change and change back, such as encryption on, off, on. Without it, the second ‘on’ is identical to the first and is ignored.”</p></div>
+<div class="fix"><h3>5. Links that go to the editor</h3><p>The “Create and Manage Webhooks” link on this page points to <code>app.gitbook.com</code>, the docs editor, instead of the public page. So do both “Next steps” links on the Webhooks page.</p></div>
+
+<h2>How I checked, and what I don’t know</h2>
+<ul>
+<li><b>Checked:</b> __TESTS__ tests, including 500 random cases, a run over real HTTP, and the filter and true/false claims run on the real JSONata library.</li>
+<li><b>Not checked:</b> anything on a live Sprinto account. The docs also don’t say how long Sprinto remembers an event, so the on, off, on problem could fade after some time.</li>
+<li><b>Assumed:</b> a 10-second plan run. The docs don’t give one. The slider shows other values. If runs take under a second and requests are a second apart, nothing is lost.</li>
+<li><b>My first step on day one:</b> run <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/blob/main/sprinto-completed-not-stored/check-on-a-real-account.sh">this five-request script</a> on a test webhook. It prints what should happen at each step, so it takes about two minutes to find out if I’m wrong.</li>
+</ul>
+<footer>Code and tests: <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/sprinto-completed-not-stored">GitHub</a>. Not affiliated with or endorsed by Sprinto. <a href="../">More of my work</a>.</footer>
+</main>
+<script>
+__CODE__
+const TICKETS = __TICKETS__;
+const $ = (id) => document.getElementById(id);
+let rep, sentLog, clock;
+const N = 20, server = (i) => ({ identifier: 'srv-' + (i + 1), name: 'web-' + (i + 1), disk_encrypted: true });
+function draw(http, log) {
+  const paint = (id, f, label) => { $(id).innerHTML = Array.from({ length: N }, (_, i) => `<div class="c ${f(i)}"></div>`).join(''); $(id).setAttribute('aria-label', label); };
+  const saved = (i) => rep.stored.has('srv-' + (i + 1)); const n = rep.stored.size;
+  paint('l1', (i) => http.cls, http.text); $('s1').textContent = http.text;
+  paint('l2', () => log.cls, log.text); $('s2').textContent = log.text;
+  paint('l3', (i) => (saved(i) ? 'good' : 'lost'), n + ' of 20 saved'); $('s3').textContent = n + ' of 20 saved';
+}
+function first() {
+  const gap = +$('gap').value, run = +$('run').value; $('gv').textContent = gap; $('rv').textContent = run;
+  rep = new Replica({ runSeconds: run }); for (let i = 0; i < N; i++) rep.receive({ raw: JSON.stringify(server(i)), at: i * gap }); clock = 1000;
+  draw({ cls: 'good', text: '20 × 202 accepted' }, { cls: 'good', text: '20 × Completed' });
+  const n = rep.stored.size;
+  $('say').textContent = n === N ? 'Each run finishes before the next request arrives, so everything is saved.' : `The script and the log both look fine. ${N - n} servers were never saved, and nothing says so unless you open each plan run.`;
+}
+$('b1').onclick = first; $('gap').oninput = first; $('run').oninput = first;
+$('b2').onclick = () => { const before = rep.stored.size; for (let i = 0; i < N; i++) rep.receive({ raw: JSON.stringify(server(i)), at: clock + i * +$('gap').value }); clock += 1000;
+  draw({ cls: 'dup', text: '20 × 200 duplicate' }, { cls: '', text: 'No new events listed' }); $('say').textContent = `Sprinto already has these events on record, so it skips all 20. Saved is still ${before}. The script got a 200 each time, so it looks like the resend worked.`; };
+$('b3').onclick = () => { rep.receive({ raw: JSON.stringify(Array.from({ length: N }, (_, i) => ({ ...server(i), _resend: clock }))), at: clock }); clock += 1000;
+  draw({ cls: 'good', text: '1 × 202 accepted' }, { cls: 'good', text: '1 × Completed' }); $('say').textContent = 'One request means one run, so nothing can overlap. The body is new, so it isn’t skipped. All 20 are saved.'; };
+first();
+let cur = 0, tab = 'Reply to customer';
+function show() {
+  const t = TICKETS[cur], d = diagnose(t), p = recovery(t, d);
+  $('tlist').innerHTML = TICKETS.map((x, i) => `<button aria-pressed="${i === cur}" data-i="${i}">${x.title}</button>`).join('');
+  $('ask').textContent = `${t.customer}: “${t.asks}”`;
+  const tabs = ['Reply to customer', 'Internal note', 'File to resend', 'What was sent'];
+  $('tabs').innerHTML = tabs.map((x) => `<button role="tab" aria-selected="${x === tab}" data-t="${x}">${x}</button>`).join('');
+  const pretty = (q, i, label) => `${label} ${i + 1}${Object.keys(q.headers).length ? '  header ' + JSON.stringify(q.headers) : ''}\n${JSON.stringify(JSON.parse(q.raw), null, 1)}`;
+  $('out').className = tab === 'Reply to customer' ? 'txt' : '';
+  $('out').textContent = tab === tabs[0] ? reply(t, d, p) : tab === tabs[1] ? note(t, d, p) : tab === tabs[2]
+    ? ([...p.requests.map((q, i) => pretty(q, i, 'Request')), ...p.afterFix.map((q, i) => pretty(q, i, 'Send only after the setup is fixed. Request'))].join('\n\n') || 'Nothing to send. Sprinto already has the latest value of every record.')
+    : t.sent.map((q) => `${String(q.at).padStart(5)}s  HTTP ${q.http} ${q.reply.status ?? ''} ${q.reply.eventPk ?? ''}  ${q.raw.length > 110 ? q.raw.slice(0, 110) + '…' : q.raw}`).join('\n');
+  $('out').scrollTop = 0;
+}
+$('tlist').onclick = (e) => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; show(); $('tlist').children[cur].focus(); } };
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; show(); } };
+show();
+</script>
+</body></html>

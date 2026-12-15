@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Completed, not stored: a support investigation of Sprinto's ingestion webhooks</title>
+<meta name="description" content="Why a Sprinto webhook event can say Completed when nothing was saved, how to find the missing records, and what is safe to send again.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15181c;--soft:#59616b;--line:#d9dde2;--bg:#f6f7f8;--card:#fff;--ok:#17714a;--lost:#bf3a21;--dup:#8a6100;--link:#1b4fa8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.025em;margin:0 0 18px;font-weight:700}
+h2{font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:64px 0 12px}h3{font-size:18px;margin:26px 0 6px}
+p,li{max-width:690px}p{margin:0 0 14px}a{color:var(--link)}.who{color:var(--soft);font-size:15px;margin-bottom:26px}
+.lead{font-size:20px;line-height:1.5}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}code{font-size:.87em;background:#e9ecef;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin:22px 0}
+.lane{margin:14px 0}.lane b{font-size:14px;font-weight:600}.lane span.sum{font-size:14px;color:var(--soft);float:right}
+.cells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:5px;clear:both}
+.c{height:30px;border-radius:2px;border:1.5px solid var(--line);background:#fff}
+.c.good{background:var(--ok);border-color:var(--ok)}.c.lost{border-color:var(--lost);background:repeating-linear-gradient(135deg,#fff 0 4px,#f6d8d1 4px 6px)}.c.dup{background:#f0dba8;border-color:var(--dup)}
+.ctl{display:flex;flex-wrap:wrap;gap:18px 28px;margin-bottom:8px;font-size:14px}.ctl label{flex:1 1 220px}.ctl input{width:100%;accent-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}button{font:500 14.5px "IBM Plex Sans",system-ui,sans-serif;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;padding:9px 14px;cursor:pointer}
+button.main,button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:#fff}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7aa7f0;outline-offset:2px}
+.say{margin:16px 0 0;font-size:16px;min-height:52px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:600;font-size:14px;color:var(--soft)}td.n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.bad{color:var(--lost);font-weight:600}.fine{color:var(--ok);font-weight:600}
+.tick{display:grid;grid-template-columns:250px 1fr;gap:22px}.tlist{display:flex;flex-direction:column;gap:6px}.tlist button{text-align:left;font-size:14px;line-height:1.35;border-color:var(--line)}.tlist button[aria-pressed=true]{border-color:var(--ink)}
+blockquote{margin:0 0 14px;padding:2px 0 2px 14px;border-left:3px solid var(--ink);font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{padding:6px 11px;font-size:13.5px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px;margin:0;font-size:13px;line-height:1.55;max-height:460px;overflow:auto}pre.txt{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px}
+.fix{border-top:1px solid var(--line);padding:16px 0 4px}.fix h3{margin-top:0}.fix .now{color:var(--soft)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:700px){.tick{grid-template-columns:1fr}.cells{grid-template-columns:repeat(10,1fr)}.panel{padding:15px}h2{margin-top:48px}}
+</style>
+</head>
+<body><main>
+<h1>Completed, not stored</h1>
+<p class="lead">A customer’s script sends 100 servers to Sprinto, one a second. Every call returns 202. Every event says Completed. If each plan run takes 10 seconds, only 10 servers get saved.</p>
+<p>Sprinto’s docs already list this limit: a webhook’s plan runs once at a time, and events that arrive during a run are dropped, not queued. A fix is on their roadmap. I looked at what support has to handle until then: finding what’s missing, explaining it, and getting it back without making things worse.</p>
+<p class="who">By <a href="https://www.linkedin.com/in/adityaamathur">Aditya Mathur</a>, for the Product Support Engineer role. Independent work from public docs, built with AI help. I don’t have a Sprinto account, so every number here comes from a copy of the documented rules, not from Sprinto itself.</p>
+
+<section aria-labelledby="try"><h2 id="try" style="margin-top:34px">See it happen</h2>
+<div class="panel">
+ <div class="ctl"><label>One request every <b id="gv">1</b> s<input id="gap" type="range" min="1" max="15" value="1"></label><label>Each plan run takes <b id="rv">10</b> s<input id="run" type="range" min="1" max="30" value="10"></label></div>
+ <div class="lane"><b>What the script sees</b><span class="sum" id="s1"></span><div class="cells" id="l1" role="img"></div></div>
+ <div class="lane"><b>What the event log says</b><span class="sum" id="s2"></span><div class="cells" id="l2" role="img"></div></div>
+ <div class="lane"><b>What got saved</b><span class="sum" id="s3"></span><div class="cells" id="l3" role="img"></div></div>
+ <p class="say" id="say" aria-live="polite"></p>
+ <div class="btns"><button class="main" id="b1">Send 20 servers</button><button id="b2">Send the same ones again</button><button id="b3">Send one batch with new IDs</button></div>
+</div></section>
+
+<h2>Four tickets this creates</h2>
+<p>The first is in the docs. The other three come from putting two documented rules side by side.</p>
+<div class="wrap"><table><thead><tr><th>What the customer says</th><th>What’s going on</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><td>“It says Completed but the records aren’t there.”</td><td>The event arrived during another run and was dropped.</td><td>Documented as a known limitation.</td></tr>
+<tr><td>“I sent them again. Still nothing.”</td><td>The dropped event was already recorded, so the same bytes come back as <code>200 duplicate</code>. Most scripts read 200 as success.</td><td>The docs’ advice to “send the records again”, plus their duplicate rule.</td></tr>
+<tr><td>“I fixed it, but the check still fails.”</td><td>Encryption goes on, off, then on. The third message is identical to the first, so it’s skipped and Sprinto keeps the “off”.</td><td>The default duplicate rule compares the whole body to any earlier event.</td></tr>
+<tr><td>“I batched them like you said. Now nothing arrives.”</td><td>A filter such as <code>environment = "production"</code> is true for one record and <b>false for a list of two or more</b>. A test with one record passes, then the real batch is dropped.</td><td>The docs’ batching advice, plus how JSONata compares lists. Tested on JSONata 2.3.3.</td></tr>
+</tbody></table></div>
+
+<h2>Work a ticket</h2>
+<p>Pick a ticket. The tool compares what was sent with what’s saved, then writes the reply, the internal note and the file to resend. When the evidence isn’t enough, it says so and asks for the missing piece. The customers are made up.</p>
+<div class="panel tick"><div class="tlist" id="tlist"></div><div><blockquote id="ask"></blockquote><div class="tabs" role="tablist" id="tabs"></div><pre id="out" tabindex="0"></pre></div></div>
+
+<h2>Why you can’t just replay what was lost</h2>
+<p>Say 90 updates were dropped. Later, 20 servers turn encryption <b>off</b> and those updates do get saved. If you now replay all 90 old ones, 18 of those servers go back to showing encrypted. The check turns green for machines that aren’t encrypted, which is worse than the missing data you started with.</p>
+<div class="wrap"><table><thead><tr><th>What you do after the 100-server push</th><th>Servers saved</th><th>Wrongly shown as encrypted</th></tr></thead><tbody>
+<tr><td>Send the same requests again</td><td class="n bad">10 of 100</td><td>Not tested, nothing new is saved</td></tr>
+<tr><td>Send them again with new IDs, at the same speed</td><td class="n bad">10 of 100</td><td>Not tested, most are dropped again</td></tr>
+<tr><td>Replay every lost event slowly, with new IDs</td><td class="n fine">100 of 100</td><td class="n bad">18 of 20</td></tr>
+<tr><td>Send only the latest value of each record, in one batch</td><td class="n fine">100 of 100</td><td class="n fine">0 of 20</td></tr>
+</tbody></table></div>
+<p style="margin-top:16px">I also ran 2,000 random cases mixing speeds, filters, ID settings, values that flip, and customers who already pressed resend. The last method ended with the right data in all of them. Slowly replaying the lost events got only 505 of them right.</p>
+
+<h2>What I’d change in the docs this week</h2>
+<p>None of these need engineering time. Page: <a href="https://docs.sprinto.com/ingestion/webhooks/ingestion-webhooks-technical-guide">Ingestion Webhooks: Technical Guide</a>, read on 16 December 2026.</p>
+<div class="fix"><h3>1. “Send the records again”</h3><p class="now">Now: tells people to resend, without mentioning the duplicate rule.</p><p>Add: “Use a new event ID or change the body. The original was already recorded, so an identical request returns <code>duplicate</code> and won’t run. Send only the latest value of each record.”</p></div>
+<div class="fix"><h3>2. “Send many records in one request”</h3><p class="now">Now: doesn’t mention filters.</p><p>Add: “If your webhook has a filter, test it with at least two records. A filter written for one record is false for a list. This works for both: <code>$count($[environment = "production"]) &gt; 0</code>”. It checks that at least one record matches, so keep lists to one environment.</p></div>
+<div class="fix"><h3>3. “Split the records across several requests”</h3><p class="now">Now: the fix for a 413 error leads straight into the one-run-at-a-time limit.</p><p>Add: “Wait for each plan run to finish before sending the next.”</p></div>
+<div class="fix"><h3>4. Event ID Config</h3><p class="now">Now: optional, and “the defaults work for most senders”.</p><p>Add: “Set it if a value can change and change back, such as encryption on, off, on. Without it, the second ‘on’ is identical to the first and is ignored.”</p></div>
+<div class="fix"><h3>5. Links that go to the editor</h3><p>The “Create and Manage Webhooks” link on this page points to <code>app.gitbook.com</code>, the docs editor, instead of the public page. So do both “Next steps” links on the Webhooks page.</p></div>
+
+<h2>How I checked, and what I don’t know</h2>
+<ul>
+<li><b>Checked:</b> 31 tests, including 500 random cases, a run over real HTTP, and the filter and true/false claims run on the real JSONata library.</li>
+<li><b>Not checked:</b> anything on a live Sprinto account. The docs also don’t say how long Sprinto remembers an event, so the on, off, on problem could fade after some time.</li>
+<li><b>Assumed:</b> a 10-second plan run. The docs don’t give one. The slider shows other values. If runs take under a second and requests are a second apart, nothing is lost.</li>
+<li><b>My first step on day one:</b> run <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/blob/main/sprinto-completed-not-stored/check-on-a-real-account.sh">this five-request script</a> on a test webhook. It prints what should happen at each step, so it takes about two minutes to find out if I’m wrong.</li>
+</ul>
+<footer>Code and tests: <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/sprinto-completed-not-stored">GitHub</a>. Not affiliated with or endorsed by Sprinto. <a href="../">More of my work</a>.</footer>
+</main>
+<script>
+// A small copy of how Sprinto's docs say an ingestion webhook behaves.
+// Source: docs.sprinto.com/ingestion/webhooks/ingestion-webhooks-technical-guide (read 16 Dec 2026)
+// This is NOT Sprinto's code. It only follows the rules written on that page.
+// Time is passed in as `at` (seconds), so tests don't have to wait.
+
+const bytes = (s) => new TextEncoder().encode(s).length;
+const at_path = (o, path) => path.split('.').reduce((v, k) => (v == null ? undefined : v[k]), o);
+
+// What counts as "the same event". Docs, section "Duplicate events".
+function eventKey(eventId, raw, headers = {}) {
+  if (eventId?.source === 'header') {
+    const v = headers[eventId.key.toLowerCase()];
+    if (v) return 'id:' + v;
+  }
+  if (eventId?.source === 'body') {
+    let v;
+    try { v = at_path(JSON.parse(raw), eventId.path); } catch { /* not JSON */ }
+    if (v !== undefined && v !== null) return 'id:' + v;
+  }
+  return 'body:' + raw; // no config, or the field is missing: compare the whole body
+}
+
+class Replica {
+  constructor({ runSeconds = 10, ratePerMinute = 60, maxBytes = 512000, active = true,
+                eventId = null, filter = null, checkAuth = () => true, required = ['identifier', 'name'] } = {}) {
+    Object.assign(this, { runSeconds, ratePerMinute, maxBytes, active, eventId, filter, checkAuth, required });
+    this.seen = new Set();   // event keys already received
+    this.recent = [];        // request times, for the rate limit
+    this.busyUntil = -1;     // when the current plan run ends
+    this.events = [];        // the "Recent Events" list
+    this.stored = new Map(); // identifier -> record
+  }
+
+  receive({ raw, headers = {}, at }) {
+    // Checks 1 to 6, in the order the docs list them.
+    if (bytes(raw) > this.maxBytes) return { status: 413, body: {} };
+    if (!this.active) return { status: 404, body: { error: 'Webhook not found' } };
+    this.recent = this.recent.filter((t) => t > at - 60);
+    if (this.recent.length >= this.ratePerMinute) return { status: 429, body: { error: 'Rate limit exceeded' } };
+    this.recent.push(at);
+    if (!this.checkAuth(headers, raw)) return { status: 401, body: { error: 'Authentication failed' } };
+    const key = eventKey(this.eventId, raw, headers);
+    if (this.seen.has(key)) return { status: 200, body: { status: 'duplicate' } };
+    this.seen.add(key);
+    const event = { eventPk: 'evt-' + (this.events.length + 1), at, status: 'completed', run: null };
+    this.events.push(event);
+    this.process(event, JSON.parse(raw), at);
+    return { status: 202, body: { status: 'accepted', eventPk: event.eventPk } };
+  }
+
+  process(event, payload, at) {
+    if (this.filter && !this.filter(payload)) { event.status = 'filtered'; return; }
+    // Docs, "Known limitations": one run per plan. Others are declined, not queued,
+    // and the event still says completed.
+    if (at < this.busyUntil) { event.run = 'Waiting for live progress'; return; }
+    this.busyUntil = at + this.runSeconds;
+    const records = Array.isArray(payload) ? payload : [payload];
+    if (records.some((r) => this.required.some((f) => r[f] === undefined))) { event.run = 'Failed'; return; }
+    event.run = 'Completed';
+    for (const r of records) this.stored.set(r.identifier, { ...r });
+  }
+}
+
+// Takes what a customer can give you and answers three questions:
+// which records are missing or old, why, and what is safe to send again.
+//
+// ticket = {
+//   config: { eventId, hasFilter },          how the webhook is set up
+//   sent:   [{ at, raw, headers, http, reply }],   the sender's own log
+//   events: [{ eventPk, status, run }],      optional: copied from Recent Events
+//   stored: [{ identifier, ...fields }]      copied from the Entities tab
+// }
+
+
+const CAUSES = {
+  overlap:   { title: 'Arrived while the plan was still running', sure: true,  owner: 'Known limitation' },
+  overlap_q: { title: 'Accepted, but no record. Probably an overlap', sure: false, owner: 'Check the plan run' },
+  swallowed: { title: 'Ignored as a duplicate of an earlier event', sure: true,  owner: 'Known limitation' },
+  filtered:  { title: 'Stopped by the filter expression', sure: true,  owner: 'Customer setup' },
+  run_failed:{ title: 'A step in the plan run failed', sure: true,  owner: 'Customer setup' },
+  evt_failed:{ title: 'The event failed before the plan started', sure: true,  owner: 'Customer setup' },
+  http_401:  { title: 'Rejected: authentication failed', sure: true,  owner: 'Customer setup' },
+  http_404:  { title: 'Rejected: webhook not found', sure: true,  owner: 'Customer setup' },
+  http_413:  { title: 'Rejected: body over the size limit', sure: true,  owner: 'Customer setup' },
+  http_429:  { title: 'Rejected: rate limit', sure: true,  owner: 'Customer setup' },
+  http_500:  { title: 'Rejected: error on Sprinto’s side', sure: true,  owner: 'Engineering' },
+  changed:   { title: 'Stored with a different value than was sent', sure: false, owner: 'Customer setup' },
+  no_reason: { title: 'Run finished, nothing failed, record still missing', sure: false, owner: 'Engineering' },
+};
+const FIX_FIRST = new Set(['filtered', 'run_failed', 'evt_failed', 'http_401', 'http_404', 'changed', 'no_reason']);
+
+const recordsOf = (raw) => { const b = JSON.parse(raw); return Array.isArray(b) ? b : [b]; };
+// Two copies match when every field they share matches. `skip` is the event ID field, which is about the delivery, not the record.
+// Text "true" and a real true are the same answer, so only a real difference is reported.
+const plain = (v) => JSON.stringify(v === 'true' ? true : v === 'false' ? false : v);
+const matcher = (skip) => (a, b) => Object.keys(a).every((k) => k.startsWith('_') || k === skip || !(k in b) || plain(a[k]) === plain(b[k]));
+
+function diagnose(ticket) {
+  const { config = {}, sent, events = [], stored } = ticket;
+  const same = matcher(config.eventId?.source === 'body' ? config.eventId.path.split('.')[0] : null);
+  const eventBy = new Map(events.map((e) => [e.eventPk, e]));
+  const storedBy = new Map(stored.map((r) => [r.identifier, r]));
+  const requests = sent.map((s, i) => ({ ...s, i, key: eventKey(config.eventId, s.raw, s.headers) })).sort((a, b) => a.at - b.at || a.i - b.i);
+
+  const why = (req) => {
+    if (req.http >= 400) return 'http_' + (req.http >= 500 ? 500 : req.http);
+    if (req.reply?.status === 'duplicate') {
+      const original = requests.find((q) => q.key === req.key && q.reply?.eventPk);
+      return original && why(original) === 'filtered' ? 'filtered' : 'swallowed';
+    }
+    const e = eventBy.get(req.reply?.eventPk);
+    if (!e) return 'overlap_q';
+    if (e.status === 'filtered') return 'filtered';
+    if (e.status === 'failed') return 'evt_failed';
+    if (/waiting/i.test(e.run ?? '')) return 'overlap';
+    if (/fail/i.test(e.run ?? '')) return 'run_failed';
+    return 'no_reason';
+  };
+
+  // Every version of every record, oldest first.
+  const versions = new Map();
+  for (const req of requests) for (const rec of recordsOf(req.raw)) {
+    if (rec.identifier === undefined) continue;
+    if (!versions.has(rec.identifier)) versions.set(rec.identifier, []);
+    versions.get(rec.identifier).push({ rec, req });
+  }
+
+  const rows = [];
+  for (const [id, list] of versions) {
+    const latest = list.at(-1);
+    const now = storedBy.get(id);
+    if (now && same(latest.rec, now)) {
+      // Fine today. But were older versions lost? Those must not be replayed.
+      const older = list.filter((v) => !same(v.rec, latest.rec) && ['overlap', 'overlap_q'].includes(why(v.req)));
+      rows.push({ id, state: 'ok', doNotReplay: older.length });
+      continue;
+    }
+    // Find the request that first carried this version. A resend isn't the reason.
+    // Walk back only while the value is unchanged, because a setting can go on, off and on again.
+    let k = list.length - 1;
+    while (k > 0 && same(list[k - 1].rec, latest.rec)) k--;
+    const first = list[k];
+    const resent = list.slice(k + 1).some((v) => v.req.reply?.status === 'duplicate');
+    let cause = why(first.req);
+    if (cause === 'no_reason' && now) cause = 'changed';
+    const state = !now ? 'missing' : list.some((v) => v !== latest && same(v.rec, now)) ? 'old value' : 'wrong value';
+    rows.push({ id, state, cause, resent, latest: latest.rec, now, at: first.req.at, eventPk: first.req.reply?.eventPk ?? null });
+  }
+
+  const bad = rows.filter((r) => r.state !== 'ok');
+  const groups = Object.entries(Object.groupBy(bad, (r) => r.cause))
+    .map(([cause, items]) => ({ cause, ...CAUSES[cause], count: items.length, ids: items.map((r) => r.id), fixFirst: FIX_FIRST.has(cause) }))
+    .sort((a, b) => b.count - a.count);
+  return {
+    sent: versions.size, ok: rows.length - bad.length, bad: bad.length,
+    missing: bad.filter((r) => r.state === 'missing').length,
+    old: bad.filter((r) => r.state === 'old value').length,
+    wrong: bad.filter((r) => r.state === 'wrong value').length,
+    swallowed: bad.filter((r) => r.resent).length,
+    doNotReplay: rows.reduce((n, r) => n + (r.doNotReplay ?? 0), 0),
+    rows, groups,
+  };
+}
+
+// Builds requests that are safe to send. Three rules:
+//  1. Only the latest version of each record, so old data never overwrites new.
+//  2. A new event ID and a changed body, so it isn't ignored as a duplicate.
+//  3. One batch. If the webhook has a filter, one record at a time, because a filter
+//     written for one record turns false when it meets a list (see test/jsonata.test.mjs).
+function recovery(ticket, report, { tag = 'resend-1', maxBytes = 450000 } = {}) {
+  const { eventId, hasFilter } = ticket.config ?? {};
+  const bad = report.rows.filter((r) => r.state !== 'ok');
+  const now = bad.filter((r) => !FIX_FIRST.has(r.cause));
+  const later = bad.filter((r) => FIX_FIRST.has(r.cause) && r.cause !== 'no_reason');
+  let n = 0;
+  const stamp = (rec, single) => {
+    const out = structuredClone(rec), id = `${tag}-${++n}`;
+    out._resend = id; // the plan maps named fields only, so this is ignored
+    if (single && eventId?.source === 'body') {
+      const keys = eventId.path.split('.'), last = keys.pop();
+      let o = out; for (const k of keys) o = o[k] ??= {};
+      o[last] = id;
+    }
+    return out;
+  };
+  const build = (rows, single) => {
+    if (single) return rows.map((r) => JSON.stringify(stamp(r.latest, true)));
+    const bodies = []; let batch = [], size = 2;
+    for (const r of rows) {
+      const rec = stamp(r.latest, false), len = new TextEncoder().encode(JSON.stringify(rec)).length + 1;
+      if (batch.length && size + len > maxBytes) { bodies.push(JSON.stringify(batch)); batch = []; size = 2; }
+      batch.push(rec); size += len;
+    }
+    if (batch.length) bodies.push(JSON.stringify(batch));
+    return bodies;
+  };
+  let h = 0;
+  const wrap = (raw) => ({ raw, headers: eventId?.source === 'header' ? { [eventId.key.toLowerCase()]: `${tag}-req-${++h}` } : {} });
+  return {
+    requests: build(now, hasFilter).map(wrap), records: now.length, oneAtATime: !!hasFilter,
+    afterFix: build(later, hasFilter && !listHit(ticket)).map(wrap), laterRecords: later.length, waiting: later.map((r) => r.id),
+  };
+}
+
+// True when a webhook with a filter was sent a list of two or more.
+const listHit = (t) => !!t.config?.hasFilter && t.sent.some((q) => { const b = JSON.parse(q.raw); return Array.isArray(b) && b.length > 1; });
+
+// Turns a report into the two things support has to write: a reply and an internal note.
+
+const list = (ids, n = 4) => ids.slice(0, n).join(', ') + (ids.length > n ? ` and ${ids.length - n} more` : '');
+const s = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
+const WHAT = {
+  overlap: () => 'They reached Sprinto while an earlier run of the same plan was still going. Sprinto runs a plan once at a time and doesn’t queue the others. Those events still show Completed, so the log looked fine.',
+  overlap_q: () => 'Sprinto accepted the requests, but a 202 only means “received”. The likely reason is that they arrived while an earlier run was still going. I’d like to confirm that before calling it.',
+  swallowed: () => 'The request matched an earlier one exactly, so Sprinto treated it as a repeat and skipped it. This happens when a setting changes and then changes back, or when the same request is sent again.',
+  filtered: (g, t) => listHit(t) ? 'The webhook has a filter that was written for one record. When it gets a list of two or more, it compares the whole list to one value, comes out false, and stops everything.' : 'The webhook’s filter stopped them, so the plan never ran.',
+  run_failed: () => 'The plan ran, but one of its steps failed, so nothing was saved from that run.',
+  evt_failed: () => 'The event failed before the plan could start. The usual reason is a required plan parameter that the request didn’t include.',
+  http_401: () => 'The requests were turned away because the key or signature didn’t match.',
+  http_404: () => 'The webhook URL wasn’t found. It’s either inactive, or its ID was rotated and the old URL stopped working.',
+  http_413: () => 'The request was over the 500 KB limit, so it was turned away before Sprinto read it.',
+  http_429: () => 'The requests came in faster than the webhook’s limit per minute.',
+  http_500: () => 'Sprinto returned an error. That one is on our side and I’m raising it with engineering.',
+  changed: (g, t) => textBool(t) ? 'Your system sends disk encryption as the text "false". The plan is most likely turning that into true, because any text that isn’t empty counts as true. So machines that are not encrypted show as encrypted.' : 'The records were saved, but with a different value from the one you sent. The plan’s mapping is the place to look.',
+  no_reason: () => 'The run finished without an error, but the records aren’t there. I can’t explain that from the setup, so I’m taking it to engineering.',
+};
+const NEXT = {
+  filtered: (t) => listHit(t) ? 'Change the filter to: $count($[environment = "production"]) > 0. It works for one record and for a list. A list that mixes environments will still pass in full, so keep other environments out of it.' : 'Check the filter against the payload shown in Recent Events. If these records should be let in, change the filter first.',
+  run_failed: () => 'Open the plan run, find the failed step and send me its error message.',
+  evt_failed: () => 'Add the missing value to the Runtime Params Mapping, or give that parameter a default in the plan.',
+  http_401: () => 'Compare the header name and key with the webhook’s Auth Config. For signatures, sign the exact bytes you send.',
+  http_404: () => 'Copy the URL again from the webhook page.',
+  changed: (t) => textBool(t) ? 'In the plan, change the mapping to: "disk_encrypted": $d.disk_encrypted = "true".' : 'Compare the plan’s mapping with the entity type, field by field.',
+  no_reason: () => 'Nothing for you to do yet.',
+};
+const textBool = (t) => t.sent.some((q) => /"(true|false)"/.test(q.raw));
+
+function reply(t, d, p) {
+  if (!d.bad) return `Hi ${t.customer},\n\nI compared everything you sent with what’s in Sprinto. All ${d.sent} records match the latest version you sent, so nothing needs to be sent again.` +
+    (d.doNotReplay ? `\n\nOne thing to avoid: ${s(d.doNotReplay, 'older event')} didn’t go through, and ${d.doNotReplay === 1 ? 'it has' : 'they have'} since been replaced by newer data. Please don’t resend ${d.doNotReplay === 1 ? 'it' : 'them'}, or the old values will overwrite the new ones.` : '') + `\n\nAdi`;
+  const parts = [];
+  if (d.missing) parts.push(`${s(d.missing, 'record')} never got saved`);
+  if (d.old) parts.push(`${s(d.old, 'record')} still ${d.old === 1 ? 'shows an' : 'show'} old ${d.old === 1 ? 'value' : 'values'}`);
+  if (d.wrong) parts.push(`${s(d.wrong, 'record')} ${d.wrong === 1 ? 'was' : 'were'} saved with the wrong value`);
+  let out = `Hi ${t.customer},\n\nI checked the ${s(d.sent, 'record')} you sent against what’s in Sprinto: ${parts.join(', and ')}.${d.ok ? ` The other ${d.ok} ${d.ok === 1 ? 'matches' : 'match'} what you sent.` : ''}\n`;
+  for (const g of d.groups) out += `\nWhat happened to ${list(g.ids)}:\n${WHAT[g.cause](g, t)}\n`;
+  const steps = d.groups.filter((g) => NEXT[g.cause]).map((g) => NEXT[g.cause](t));
+  if (d.groups.some((g) => g.cause === 'overlap_q')) steps.push('Ask an admin to open one of these events under Recent Events and send me a screenshot of its plan run. “Waiting for live progress” confirms it.');
+  if (p.requests.length) {
+    steps.push(p.oneAtATime ? `Send the attached ${s(p.requests.length, 'request')} one at a time, and wait for each plan run to finish.` :
+      p.requests.length === 1 ? `Send the attached file as one request. It has the latest version of ${s(p.records, 'record')} and a new ID, so it won’t be skipped as a repeat.` :
+      `Send the attached ${p.requests.length} files in order, and wait for each plan run to finish.`);
+  }
+  if (p.afterFix.length) steps.push(`After that, send the attached ${p.afterFix.length === 1 ? 'file as one request' : p.afterFix.length + ' files one at a time'}. It has the latest version of ${s(p.laterRecords, 'record')} and a new ID.`);
+  if (p.requests.length || p.afterFix.length) steps.push('Please don’t resend the original requests. Sprinto may skip them as repeats.');
+  out += `\nWhat to do next:\n` + steps.map((x, i) => `${i + 1}. ${x}`).join('\n') + '\n';
+  if (d.doNotReplay) out += `\nI left ${s(d.doNotReplay, 'older event')} out on purpose. Newer data has replaced them.\n`;
+  return out + `\nOnce that’s done I’ll check the records again and confirm with you.\n\nAdi`;
+}
+
+function note(t, d, p) {
+  const eng = d.groups.filter((g) => g.owner === 'Engineering');
+  const times = d.rows.filter((r) => r.state !== 'ok').map((r) => r.at).sort((a, b) => a - b);
+  return [
+    `Title: ${t.title}`,
+    `Goes to: ${eng.length ? 'Engineering, needs a look' : d.groups.some((g) => g.owner === 'Known limitation') ? 'Product, add to the known limitation (no new bug)' : d.groups.some((g) => !g.sure) ? 'Stays with support until the cause is confirmed' : d.bad ? 'Stays with support (setup)' : 'Nobody, closed by support'}`,
+    ``, `Impact: ${d.bad} of ${d.sent} records wrong in Sprinto (${d.missing} missing, ${d.old} old value, ${d.wrong} wrong value). ${d.bad ? 'Checks on these records can’t be trusted until it’s fixed.' : ''}`,
+    ...(times.length && times[0] !== times.at(-1) ? [`When: ${times[0]}s to ${times.at(-1)}s after the first request`] : []),
+    ``, `Cause:`, ...(d.groups.length ? d.groups.map((g) => `- ${g.title}: ${g.count} (${g.sure ? 'confirmed from the log' : 'not confirmed'}). ${list(g.ids, 3)}`) : ['- No record is wrong right now.']),
+    ...(d.bad ? [``, `Evidence:`] : []), ...d.rows.filter((r) => r.state !== 'ok').slice(0, 3).map((r) => `- ${r.id}: ${r.eventPk ?? 'no event'}, sent ${JSON.stringify(r.latest.disk_encrypted)}, stored ${r.now ? JSON.stringify(r.now.disk_encrypted) : 'nothing'}`),
+    ``, `Recovery: ${p.requests.length ? `${s(p.records, 'record')} in ${s(p.requests.length, 'request')}${p.oneAtATime ? ', one at a time because of the filter' : ''}` : 'no resend yet'}${p.waiting.length ? `; ${s(p.waiting.length, 'record')} ready to send once the setup is fixed` : ''}${d.doNotReplay ? `; ${d.doNotReplay} old events left out on purpose` : ''}`,
+  ].join('\n');
+}
+
+const TICKETS = [{"customer":"Priya","title":"Every event says Completed, most servers are missing","asks":"Our script sent 40 servers last night. Every call came back 202 and your log says Completed for all of them. I can only see 4. I tried sending a few again and nothing changed.","config":{},"sent":[{"at":0,"raw":"{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-1"}},{"at":1,"raw":"{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-2"}},{"at":2,"raw":"{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-3"}},{"at":3,"raw":"{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-4"}},{"at":4,"raw":"{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-5"}},{"at":5,"raw":"{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-6"}},{"at":6,"raw":"{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-7"}},{"at":7,"raw":"{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-8"}},{"at":8,"raw":"{\"identifier\":\"srv-009\",\"name\":\"web-prod-9\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-9"}},{"at":9,"raw":"{\"identifier\":\"srv-010\",\"name\":\"web-prod-10\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-10"}},{"at":10,"raw":"{\"identifier\":\"srv-011\",\"name\":\"web-prod-11\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-11"}},{"at":11,"raw":"{\"identifier\":\"srv-012\",\"name\":\"web-prod-12\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-12"}},{"at":12,"raw":"{\"identifier\":\"srv-013\",\"name\":\"web-prod-13\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-13"}},{"at":13,"raw":"{\"identifier\":\"srv-014\",\"name\":\"web-prod-14\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-14"}},{"at":14,"raw":"{\"identifier\":\"srv-015\",\"name\":\"web-prod-15\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-15"}},{"at":15,"raw":"{\"identifier\":\"srv-016\",\"name\":\"web-prod-16\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-16"}},{"at":16,"raw":"{\"identifier\":\"srv-017\",\"name\":\"web-prod-17\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-17"}},{"at":17,"raw":"{\"identifier\":\"srv-018\",\"name\":\"web-prod-18\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-18"}},{"at":18,"raw":"{\"identifier\":\"srv-019\",\"name\":\"web-prod-19\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-19"}},{"at":19,"raw":"{\"identifier\":\"srv-020\",\"name\":\"web-prod-20\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-20"}},{"at":20,"raw":"{\"identifier\":\"srv-021\",\"name\":\"web-prod-21\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-21"}},{"at":21,"raw":"{\"identifier\":\"srv-022\",\"name\":\"web-prod-22\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-22"}},{"at":22,"raw":"{\"identifier\":\"srv-023\",\"name\":\"web-prod-23\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-23"}},{"at":23,"raw":"{\"identifier\":\"srv-024\",\"name\":\"web-prod-24\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-24"}},{"at":24,"raw":"{\"identifier\":\"srv-025\",\"name\":\"web-prod-25\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-25"}},{"at":25,"raw":"{\"identifier\":\"srv-026\",\"name\":\"web-prod-26\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-26"}},{"at":26,"raw":"{\"identifier\":\"srv-027\",\"name\":\"web-prod-27\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-27"}},{"at":27,"raw":"{\"identifier\":\"srv-028\",\"name\":\"web-prod-28\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-28"}},{"at":28,"raw":"{\"identifier\":\"srv-029\",\"name\":\"web-prod-29\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-29"}},{"at":29,"raw":"{\"identifier\":\"srv-030\",\"name\":\"web-prod-30\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-30"}},{"at":30,"raw":"{\"identifier\":\"srv-031\",\"name\":\"web-prod-31\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-31"}},{"at":31,"raw":"{\"identifier\":\"srv-032\",\"name\":\"web-prod-32\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-32"}},{"at":32,"raw":"{\"identifier\":\"srv-033\",\"name\":\"web-prod-33\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-33"}},{"at":33,"raw":"{\"identifier\":\"srv-034\",\"name\":\"web-prod-34\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-34"}},{"at":34,"raw":"{\"identifier\":\"srv-035\",\"name\":\"web-prod-35\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-35"}},{"at":35,"raw":"{\"identifier\":\"srv-036\",\"name\":\"web-prod-36\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-36"}},{"at":36,"raw":"{\"identifier\":\"srv-037\",\"name\":\"web-prod-37\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-37"}},{"at":37,"raw":"{\"identifier\":\"srv-038\",\"name\":\"web-prod-38\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-38"}},{"at":38,"raw":"{\"identifier\":\"srv-039\",\"name\":\"web-prod-39\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-39"}},{"at":39,"raw":"{\"identifier\":\"srv-040\",\"name\":\"web-prod-40\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-40"}},{"at":601,"raw":"{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}},{"at":602,"raw":"{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}},{"at":603,"raw":"{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}},{"at":604,"raw":"{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}},{"at":605,"raw":"{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}},{"at":606,"raw":"{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}},{"at":607,"raw":"{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}},{"at":608,"raw":"{\"identifier\":\"srv-009\",\"name\":\"web-prod-9\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}},{"at":609,"raw":"{\"identifier\":\"srv-010\",\"name\":\"web-prod-10\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}}],"events":[{"eventPk":"evt-1","at":0,"status":"completed","run":"Completed"},{"eventPk":"evt-2","at":1,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-3","at":2,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-4","at":3,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-5","at":4,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-6","at":5,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-7","at":6,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-8","at":7,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-9","at":8,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-10","at":9,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-11","at":10,"status":"completed","run":"Completed"},{"eventPk":"evt-12","at":11,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-13","at":12,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-14","at":13,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-15","at":14,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-16","at":15,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-17","at":16,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-18","at":17,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-19","at":18,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-20","at":19,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-21","at":20,"status":"completed","run":"Completed"},{"eventPk":"evt-22","at":21,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-23","at":22,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-24","at":23,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-25","at":24,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-26","at":25,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-27","at":26,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-28","at":27,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-29","at":28,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-30","at":29,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-31","at":30,"status":"completed","run":"Completed"},{"eventPk":"evt-32","at":31,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-33","at":32,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-34","at":33,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-35","at":34,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-36","at":35,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-37","at":36,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-38","at":37,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-39","at":38,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-40","at":39,"status":"completed","run":"Waiting for live progress"}],"stored":[{"identifier":"srv-001","name":"web-prod-1","disk_encrypted":true},{"identifier":"srv-011","name":"web-prod-11","disk_encrypted":true},{"identifier":"srv-021","name":"web-prod-21","disk_encrypted":true},{"identifier":"srv-031","name":"web-prod-31","disk_encrypted":true}]},{"customer":"Daniel","title":"Encryption is back on, the check still fails","asks":"srv-002 had encryption turned off by mistake. We turned it back on and our system sent the update, but Sprinto still shows it as failing. Our audit is on Monday.","config":{},"sent":[{"at":0,"raw":"{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-1"}},{"at":60,"raw":"{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-2"}},{"at":3600,"raw":"{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":false}","http":202,"reply":{"status":"accepted","eventPk":"evt-3"}},{"at":7200,"raw":"{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}","http":200,"reply":{"status":"duplicate"}}],"events":[{"eventPk":"evt-1","at":0,"status":"completed","run":"Completed"},{"eventPk":"evt-2","at":60,"status":"completed","run":"Completed"},{"eventPk":"evt-3","at":3600,"status":"completed","run":"Completed"}],"stored":[{"identifier":"srv-001","name":"web-prod-1","disk_encrypted":true},{"identifier":"srv-002","name":"web-prod-2","disk_encrypted":false}]},{"customer":"Meera","title":"Batching records stopped all of them","asks":"Your guide said to send many records in one request, so we changed our script. The test with one server worked. The real one with 30 shows “filtered” and nothing came in.","config":{"hasFilter":true},"sent":[{"at":0,"raw":"{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true,\"environment\":\"production\"}","http":202,"reply":{"status":"accepted","eventPk":"evt-1"}},{"at":60,"raw":"[{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-009\",\"name\":\"web-prod-9\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-010\",\"name\":\"web-prod-10\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-011\",\"name\":\"web-prod-11\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-012\",\"name\":\"web-prod-12\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-013\",\"name\":\"web-prod-13\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-014\",\"name\":\"web-prod-14\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-015\",\"name\":\"web-prod-15\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-016\",\"name\":\"web-prod-16\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-017\",\"name\":\"web-prod-17\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-018\",\"name\":\"web-prod-18\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-019\",\"name\":\"web-prod-19\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-020\",\"name\":\"web-prod-20\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-021\",\"name\":\"web-prod-21\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-022\",\"name\":\"web-prod-22\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-023\",\"name\":\"web-prod-23\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-024\",\"name\":\"web-prod-24\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-025\",\"name\":\"web-prod-25\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-026\",\"name\":\"web-prod-26\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-027\",\"name\":\"web-prod-27\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-028\",\"name\":\"web-prod-28\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-029\",\"name\":\"web-prod-29\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-030\",\"name\":\"web-prod-30\",\"disk_encrypted\":true,\"environment\":\"production\"},{\"identifier\":\"srv-031\",\"name\":\"web-prod-31\",\"disk_encrypted\":true,\"environment\":\"production\"}]","http":202,"reply":{"status":"accepted","eventPk":"evt-2"}}],"events":[{"eventPk":"evt-1","at":0,"status":"completed","run":"Completed"},{"eventPk":"evt-2","at":60,"status":"filtered","run":null}],"stored":[{"identifier":"srv-001","name":"web-prod-1","disk_encrypted":true,"environment":"production"}]},{"customer":"Tom","title":"Check passes for servers that aren’t encrypted","asks":"Our auditor picked srv-001 at random. It isn’t encrypted, but Sprinto shows it as encrypted and the check is green. How many others are wrong?","config":{},"sent":[{"at":0,"raw":"[{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":\"false\"},{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":\"false\"},{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-009\",\"name\":\"web-prod-9\",\"disk_encrypted\":\"false\"},{\"identifier\":\"srv-010\",\"name\":\"web-prod-10\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-011\",\"name\":\"web-prod-11\",\"disk_encrypted\":\"true\"},{\"identifier\":\"srv-012\",\"name\":\"web-prod-12\",\"disk_encrypted\":\"true\"}]","http":202,"reply":{"status":"accepted","eventPk":"evt-1"}}],"events":[{"eventPk":"evt-1","at":0,"status":"completed","run":"Completed"}],"stored":[{"identifier":"srv-001","name":"web-prod-1","disk_encrypted":true},{"identifier":"srv-002","name":"web-prod-2","disk_encrypted":true},{"identifier":"srv-003","name":"web-prod-3","disk_encrypted":true},{"identifier":"srv-004","name":"web-prod-4","disk_encrypted":true},{"identifier":"srv-005","name":"web-prod-5","disk_encrypted":true},{"identifier":"srv-006","name":"web-prod-6","disk_encrypted":true},{"identifier":"srv-007","name":"web-prod-7","disk_encrypted":true},{"identifier":"srv-008","name":"web-prod-8","disk_encrypted":true},{"identifier":"srv-009","name":"web-prod-9","disk_encrypted":true},{"identifier":"srv-010","name":"web-prod-10","disk_encrypted":true},{"identifier":"srv-011","name":"web-prod-11","disk_encrypted":true},{"identifier":"srv-012","name":"web-prod-12","disk_encrypted":true}]},{"customer":"Sara","title":"Servers missing, no event log shared","asks":"Some servers didn’t come through. Here’s the output of our script. I’m not an admin, so I can’t open the webhook page.","config":{},"sent":[{"at":0,"raw":"{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-1"}},{"at":4,"raw":"{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-2"}},{"at":8,"raw":"{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-3"}},{"at":12,"raw":"{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-4"}},{"at":16,"raw":"{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-5"}},{"at":20,"raw":"{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-6"}},{"at":24,"raw":"{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-7"}},{"at":28,"raw":"{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-8"}}],"events":[],"stored":[{"identifier":"srv-001","name":"web-prod-1","disk_encrypted":true},{"identifier":"srv-004","name":"web-prod-4","disk_encrypted":true},{"identifier":"srv-007","name":"web-prod-7","disk_encrypted":true}]},{"customer":"Arjun","title":"Can we resend last night’s failed events?","asks":"Five of our events were dropped last night. We’ve saved them. Should we just send them again with new IDs?","config":{},"sent":[{"at":0,"raw":"{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-1"}},{"at":1,"raw":"{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-2"}},{"at":2,"raw":"{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-3"}},{"at":3,"raw":"{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-4"}},{"at":4,"raw":"{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-5"}},{"at":5,"raw":"{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true}","http":202,"reply":{"status":"accepted","eventPk":"evt-6"}},{"at":600,"raw":"{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":false}","http":202,"reply":{"status":"accepted","eventPk":"evt-7"}},{"at":615,"raw":"{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":false}","http":202,"reply":{"status":"accepted","eventPk":"evt-8"}},{"at":630,"raw":"{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":false}","http":202,"reply":{"status":"accepted","eventPk":"evt-9"}},{"at":645,"raw":"{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":false}","http":202,"reply":{"status":"accepted","eventPk":"evt-10"}},{"at":660,"raw":"{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":false}","http":202,"reply":{"status":"accepted","eventPk":"evt-11"}},{"at":675,"raw":"{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":false}","http":202,"reply":{"status":"accepted","eventPk":"evt-12"}}],"events":[{"eventPk":"evt-1","at":0,"status":"completed","run":"Completed"},{"eventPk":"evt-2","at":1,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-3","at":2,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-4","at":3,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-5","at":4,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-6","at":5,"status":"completed","run":"Waiting for live progress"},{"eventPk":"evt-7","at":600,"status":"completed","run":"Completed"},{"eventPk":"evt-8","at":615,"status":"completed","run":"Completed"},{"eventPk":"evt-9","at":630,"status":"completed","run":"Completed"},{"eventPk":"evt-10","at":645,"status":"completed","run":"Completed"},{"eventPk":"evt-11","at":660,"status":"completed","run":"Completed"},{"eventPk":"evt-12","at":675,"status":"completed","run":"Completed"}],"stored":[{"identifier":"srv-001","name":"web-prod-1","disk_encrypted":false},{"identifier":"srv-002","name":"web-prod-2","disk_encrypted":false},{"identifier":"srv-003","name":"web-prod-3","disk_encrypted":false},{"identifier":"srv-004","name":"web-prod-4","disk_encrypted":false},{"identifier":"srv-005","name":"web-prod-5","disk_encrypted":false},{"identifier":"srv-006","name":"web-prod-6","disk_encrypted":false}]}];
+const $ = (id) => document.getElementById(id);
+let rep, sentLog, clock;
+const N = 20, server = (i) => ({ identifier: 'srv-' + (i + 1), name: 'web-' + (i + 1), disk_encrypted: true });
+function draw(http, log) {
+  const paint = (id, f, label) => { $(id).innerHTML = Array.from({ length: N }, (_, i) => `<div class="c ${f(i)}"></div>`).join(''); $(id).setAttribute('aria-label', label); };
+  const saved = (i) => rep.stored.has('srv-' + (i + 1)); const n = rep.stored.size;
+  paint('l1', (i) => http.cls, http.text); $('s1').textContent = http.text;
+  paint('l2', () => log.cls, log.text); $('s2').textContent = log.text;
+  paint('l3', (i) => (saved(i) ? 'good' : 'lost'), n + ' of 20 saved'); $('s3').textContent = n + ' of 20 saved';
+}
+function first() {
+  const gap = +$('gap').value, run = +$('run').value; $('gv').textContent = gap; $('rv').textContent = run;
+  rep = new Replica({ runSeconds: run }); for (let i = 0; i < N; i++) rep.receive({ raw: JSON.stringify(server(i)), at: i * gap }); clock = 1000;
+  draw({ cls: 'good', text: '20 × 202 accepted' }, { cls: 'good', text: '20 × Completed' });
+  const n = rep.stored.size;
+  $('say').textContent = n === N ? 'Each run finishes before the next request arrives, so everything is saved.' : `The script and the log both look fine. ${N - n} servers were never saved, and nothing says so unless you open each plan run.`;
+}
+$('b1').onclick = first; $('gap').oninput = first; $('run').oninput = first;
+$('b2').onclick = () => { const before = rep.stored.size; for (let i = 0; i < N; i++) rep.receive({ raw: JSON.stringify(server(i)), at: clock + i * +$('gap').value }); clock += 1000;
+  draw({ cls: 'dup', text: '20 × 200 duplicate' }, { cls: '', text: 'No new events listed' }); $('say').textContent = `Sprinto already has these events on record, so it skips all 20. Saved is still ${before}. The script got a 200 each time, so it looks like the resend worked.`; };
+$('b3').onclick = () => { rep.receive({ raw: JSON.stringify(Array.from({ length: N }, (_, i) => ({ ...server(i), _resend: clock }))), at: clock }); clock += 1000;
+  draw({ cls: 'good', text: '1 × 202 accepted' }, { cls: 'good', text: '1 × Completed' }); $('say').textContent = 'One request means one run, so nothing can overlap. The body is new, so it isn’t skipped. All 20 are saved.'; };
+first();
+let cur = 0, tab = 'Reply to customer';
+function show() {
+  const t = TICKETS[cur], d = diagnose(t), p = recovery(t, d);
+  $('tlist').innerHTML = TICKETS.map((x, i) => `<button aria-pressed="${i === cur}" data-i="${i}">${x.title}</button>`).join('');
+  $('ask').textContent = `${t.customer}: “${t.asks}”`;
+  const tabs = ['Reply to customer', 'Internal note', 'File to resend', 'What was sent'];
+  $('tabs').innerHTML = tabs.map((x) => `<button role="tab" aria-selected="${x === tab}" data-t="${x}">${x}</button>`).join('');
+  const pretty = (q, i, label) => `${label} ${i + 1}${Object.keys(q.headers).length ? '  header ' + JSON.stringify(q.headers) : ''}\n${JSON.stringify(JSON.parse(q.raw), null, 1)}`;
+  $('out').className = tab === 'Reply to customer' ? 'txt' : '';
+  $('out').textContent = tab === tabs[0] ? reply(t, d, p) : tab === tabs[1] ? note(t, d, p) : tab === tabs[2]
+    ? ([...p.requests.map((q, i) => pretty(q, i, 'Request')), ...p.afterFix.map((q, i) => pretty(q, i, 'Send only after the setup is fixed. Request'))].join('\n\n') || 'Nothing to send. Sprinto already has the latest value of every record.')
+    : t.sent.map((q) => `${String(q.at).padStart(5)}s  HTTP ${q.http} ${q.reply.status ?? ''} ${q.reply.eventPk ?? ''}  ${q.raw.length > 110 ? q.raw.slice(0, 110) + '…' : q.raw}`).join('\n');
+  $('out').scrollTop = 0;
+}
+$('tlist').onclick = (e) => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; show(); $('tlist').children[cur].focus(); } };
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; show(); } };
+show();
+</script>
+</body></html>

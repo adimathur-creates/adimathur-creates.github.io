@@ -1,0 +1,88 @@
+{
+ "note": "Simulated on a replica of the documented rules. Not measured on Sprinto.",
+ "one": {
+  "requests": 100,
+  "http202": 100,
+  "completed": 100,
+  "stored": 10
+ },
+ "resendSame": {
+  "stored": 10,
+  "duplicates": 100
+ },
+ "resendNew": {
+  "stored": 10
+ },
+ "ours": {
+  "stored": 100,
+  "requests": 1
+ },
+ "gaps": [
+  1,
+  2,
+  5,
+  10,
+  30
+ ],
+ "runs": [
+  2,
+  5,
+  10,
+  30,
+  60
+ ],
+ "grid": [
+  [
+   50,
+   100,
+   100,
+   100,
+   100
+  ],
+  [
+   20,
+   34,
+   100,
+   100,
+   100
+  ],
+  [
+   10,
+   20,
+   50,
+   100,
+   100
+  ],
+  [
+   4,
+   7,
+   17,
+   34,
+   100
+  ],
+  [
+   2,
+   4,
+   9,
+   17,
+   50
+  ]
+ ],
+ "replayAll": {
+  "stored": 100,
+  "falsePass": 18,
+  "replayed": 90
+ },
+ "replayLatest": {
+  "stored": 100,
+  "falsePass": 0,
+  "heldBack": 18
+ },
+ "random": {
+  "cases": 2000,
+  "before": 29,
+  "resendSame": 29,
+  "replayLost": 505,
+  "ours": 2000
+ }
+}

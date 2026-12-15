@@ -1,0 +1,15 @@
+{
+  "name": "sprinto-completed-not-stored",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "experiment": "node src/experiment.mjs",
+    "replica": "node src/server.mjs",
+    "diagnose": "node src/cli.mjs",
+    "build": "node src/build.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "jsonata": "2.3.3" }
+}

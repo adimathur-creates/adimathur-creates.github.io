@@ -1,0 +1,98 @@
+{
+ "customer": "Sara",
+ "title": "Servers missing, no event log shared",
+ "asks": "Some servers didn’t come through. Here’s the output of our script. I’m not an admin, so I can’t open the webhook page.",
+ "config": {},
+ "sent": [
+  {
+   "at": 0,
+   "raw": "{\"identifier\":\"srv-001\",\"name\":\"web-prod-1\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-1"
+   }
+  },
+  {
+   "at": 4,
+   "raw": "{\"identifier\":\"srv-002\",\"name\":\"web-prod-2\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-2"
+   }
+  },
+  {
+   "at": 8,
+   "raw": "{\"identifier\":\"srv-003\",\"name\":\"web-prod-3\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-3"
+   }
+  },
+  {
+   "at": 12,
+   "raw": "{\"identifier\":\"srv-004\",\"name\":\"web-prod-4\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-4"
+   }
+  },
+  {
+   "at": 16,
+   "raw": "{\"identifier\":\"srv-005\",\"name\":\"web-prod-5\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-5"
+   }
+  },
+  {
+   "at": 20,
+   "raw": "{\"identifier\":\"srv-006\",\"name\":\"web-prod-6\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-6"
+   }
+  },
+  {
+   "at": 24,
+   "raw": "{\"identifier\":\"srv-007\",\"name\":\"web-prod-7\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-7"
+   }
+  },
+  {
+   "at": 28,
+   "raw": "{\"identifier\":\"srv-008\",\"name\":\"web-prod-8\",\"disk_encrypted\":true}",
+   "http": 202,
+   "reply": {
+    "status": "accepted",
+    "eventPk": "evt-8"
+   }
+  }
+ ],
+ "events": [],
+ "stored": [
+  {
+   "identifier": "srv-001",
+   "name": "web-prod-1",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-004",
+   "name": "web-prod-4",
+   "disk_encrypted": true
+  },
+  {
+   "identifier": "srv-007",
+   "name": "web-prod-7",
+   "disk_encrypted": true
+  }
+ ]
+}
