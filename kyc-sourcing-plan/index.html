@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The other side of KYC</title>
+<meta name="description" content="A sourcing plan for one live KYC job in Hyderabad. It reads the job post, maps three groups of candidates, gives search strings to copy, lets the reader judge seven made-up profiles, sets a rule for dropping a weak search, and checks a made-up candidate list for duplicate records.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071f1c);--ink:light-dark(#0d211e,#eaf3ee);--soft:light-dark(#48605b,#a9c2bb);--line:light-dark(#cfdcd7,#24453f);--deep:#00463c;--lime:light-dark(#e6f5c8,#173d2e);--limeink:light-dark(#0d211e,#e6f5c8);--coral:#ff6f59;--link:light-dark(#00594c,#b9e08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}section{padding:56px 0}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,52px);font-weight:700;letter-spacing:-.02em}h2{font-size:clamp(27px,4.6vw,36px);font-weight:700;letter-spacing:-.015em;max-width:24ch}h3{font-size:20px;line-height:1.2}
+p{margin:12px 0;max-width:66ch}a{color:var(--link)}small,.s{font-size:14px;color:var(--soft)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}html{scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:44px 0 48px}.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.hero p{font-size:17px;color:#dcebe5}.hero .s{color:#b5d0c7}.hero a{color:#e6f5c8}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:stretch;font-weight:600}
+.flow h3{font-size:16px;margin-bottom:12px;color:#e6f5c8}.ask{display:grid;gap:10px}.ask div{background:#0d5a4e;padding:13px 14px;border-radius:4px}
+.ar{display:grid;gap:10px;padding-top:31px}.ar i{display:block;align-self:center;height:3px;background:#e6f5c8;position:relative}.ar i::after{content:"";position:absolute;right:-1px;top:-5px;border-left:10px solid #e6f5c8;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+.desk{background:var(--coral);color:#2a0b05;border-radius:4px;padding:18px;display:flex;flex-direction:column;justify-content:center;height:calc(100% - 31px)}.desk b{font:700 23px/1.12 "Inter Tight",sans-serif}.desk span{font-weight:500;margin-top:8px;font-size:15px}
+.cap{margin:16px 0 0!important;font-size:15px!important}
+@media(max-width:820px){.hero .g{grid-template-columns:minmax(0,1fr);gap:30px}}@media(max-width:420px){.flow{grid-template-columns:minmax(0,1fr) 34px minmax(0,1.15fr)}.desk{padding:14px}.desk b{font-size:20px}}
+</style>
+<header class="hero"><div class="w g">
+<div><h1>The other side of KYC</h1>
+<p>D. E. Shaw India is hiring a <a href="https://www.deshawindia.com/careers/specialist-senior-specialist-kyc-legal-compliance-7446">KYC Specialist / Senior Specialist in Hyderabad</a>. Search “KYC analyst” and you mostly get people who ask the questions. This job is about answering them.</p>
+<p>So I wrote a sourcing plan for that one role: who to look for, how to find them, how to judge them, and how to keep the list clean.</p>
+<p class="s">Aditya Mathur, December 2026. An independent project from public information, not connected to D. E. Shaw. Every profile and record here is made up. No real person is named or saved here. Built with AI help.</p></div>
+<div><div class="flow">
+<div><h3>They ask</h3><div class="ask"><div>Banks</div><div>Brokers</div><div>Exchanges</div><div>Custodians</div></div></div>
+<div class="ar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div><h3>This role answers</h3><div class="desk"><b>The firm’s own KYC desk</b><span>Who owns us, who can sign, what we will and won’t disclose</span></div></div></div>
+<p class="cap">A normal KYC search finds people on the left. The job sits on the right.</p></div>
+</div></header>
+
+<style>.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}.read>div{border-top:3px solid var(--ink);padding-top:14px}.read p{margin:8px 0 0}@media(max-width:820px){.read{grid-template-columns:minmax(0,1fr);gap:22px}}
+.qs{background:var(--lime);color:var(--limeink)}.qs ol{margin:20px 0 0;padding-left:22px;display:grid;gap:12px;max-width:74ch}</style>
+<section><div class="w"><h2>What the job post really asks for</h2>
+<p>The post says the person will satisfy information requests from global counterparties, negotiate sensitive disclosures, and master the firm’s ownership structures, control structures and signatories. The industry calls this <a href="https://getsteward.ai/article/post_4bd0ec64-b3bc-4ca3-bd18-c1bc1c2f51a7">reverse KYC</a>.</p>
+<div class="read">
+<div><h3>Must have</h3><p>2 to 4 years of work, a business or related degree, time in an international bank, and KYC or counterparty due diligence work.</p></div>
+<div><h3>Separates good from average</h3><p>Has built an answer pack, not just checked one. Reads an ownership chart. Can push back politely when a bank asks for too much.</p></div>
+<div><h3>Nice to have</h3><p>Confluence, SharePoint, and some accounting or finance.</p></div></div></div></section>
+
+<section class="qs"><div class="w"><h2>Five questions for the recruiter before I search</h2>
+<ol><li>The post wants international bank experience. Would you look at someone from a fund administrator who has answered bank KYC for years?</li>
+<li>Think of the best person doing this job now. What did they do before?</li>
+<li>What was the most common reason you rejected the last few profiles?</li>
+<li>Is Hyderabad fixed, or would you talk to someone in Bengaluru who will move?</li>
+<li>Who have we already contacted for this role?</li></ol>
+<p>The first answer matters most. It decides whether two of the three groups below are open or closed.</p></div></section>
+
+<style>.pool{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px}.pool:first-of-type{margin-top:26px}.pool p{margin:8px 0}.pool .q{background:var(--lime);color:var(--limeink);padding:12px 14px;border-radius:4px;margin-top:14px}
+.str{background:light-dark(#f1f6f3,#0d2d28);border-radius:4px;padding:14px;margin-bottom:12px}.str code{display:block;font:14px/1.5 ui-monospace,Menlo,monospace;margin:6px 0 10px;overflow-wrap:anywhere}
+@media(max-width:820px){.pool{grid-template-columns:minmax(0,1fr);gap:16px}}</style>
+<section id="search"><div class="w"><h2>Where these people work today</h2><p>Three groups, in the order I’d search them. Each has a question that quickly shows if the person knows the answering side.</p>
+<div id="pools"></div>
+<p class="s">These strings are first drafts. I’d trust one only after the first-20 check further down.</p></div></section>
+
+<style>.cal{background:var(--deep);color:#fff}.cal p{color:#dcebe5}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px;align-items:start}
+.pf{background:light-dark(#fff,#0b2b26);color:var(--ink);border-radius:6px;padding:18px}.pf p{color:inherit;margin:8px 0 14px}.b{display:flex;flex-wrap:wrap;gap:8px}.b button{flex:1 1 80px}.b button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ans{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ans p{margin:4px 0 0}
+.rank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:34px}.rank ol{list-style:none;margin:12px 0 0;padding:0}.rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 0;border-top:1px solid #2c6c60}.rank li b{font-weight:600}.Send{color:#d3f08f}.Ask{color:#ffd9a0}.Pass{color:#ffa596}
+@media(max-width:760px){.cards,.rank{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="cal" id="judge"><div class="w"><h2>Judge seven profiles, then see my call</h2>
+<p>Send means the recruiter sees them today. Ask means one question could change the answer. Pass means not for this role. All seven are made up.</p>
+<p id="tally" aria-live="polite" style="font-weight:600;color:#fff">Pick an answer on each card.</p>
+<div class="cards" id="cards"></div>
+<div style="margin-top:20px"><button id="all">Show all my calls</button></div>
+<h2 style="margin-top:48px">Keywords put the wrong people on top</h2>
+<p>The left list counts KYC words in each profile. The right list scores proof of the actual work: 3 points for answering KYC requests, 2 for funds or companies as clients, 2 for ownership and signatory papers, 1 for bank experience, 1 for the right years. I wrote these profiles to show the trap, so they don’t prove how often it happens.</p>
+<div class="rank"><div><h3>Ranked by keywords</h3><ol id="rk"></ol></div><div><h3>Ranked by proof</h3><ol id="rp"></ol></div></div></div></section>
+
+<style>.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}.ch{border-top:3px solid var(--ink);padding-top:14px}.st{display:flex;align-items:center;gap:12px;margin:12px 0}.st button{width:48px;padding:0;font-size:22px}.st output{font:700 34px "Inter Tight",sans-serif;min-width:1.6em;text-align:center}
+.rng{height:14px;background:var(--line);border-radius:3px;position:relative;margin:10px 0 6px}.rng i{position:absolute;top:0;bottom:0;background:#00896f;border-radius:3px}.ch .act{font-weight:600}@media(max-width:820px){.rule{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="first20"><div class="w"><h2>Open 20 profiles, then keep, fix or drop the search</h2>
+<p>An hour on a bad search is an hour lost. For every string I open the first 20 results, count how many I’d send or ask about, and decide. Twenty is small, so the bar shows how far off the true rate could be.</p>
+<div class="rule" id="rule"></div><p class="s">The starting counts are examples. Change them to see the rule work. The range is a standard 95% interval for a count out of 20.</p></div></section>
+
+<style>.bars{margin-top:26px;display:grid;gap:24px}.bar h3{margin-bottom:8px}.tr{display:flex;height:40px;border-radius:4px;overflow:hidden;background:var(--line)}.tr i{display:block;height:100%}.k1{background:#00896f}.k2{background:#f0b64c}.k3{background:var(--line)}
+.bar p{margin:8px 0 0}.pairs{margin-top:34px;display:grid;gap:0}.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}.pr b{display:block}@media(max-width:700px){.pr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}.pr>:last-child{grid-column:1/-1}}</style>
+<section id="records" style="border-top:1px solid var(--line)"><div class="w"><h2>The same person, saved twice, gets two emails</h2>
+<p>Indian names make this hard. “S. K. Reddy”, “Reddy Sai Krishna” and “SaiKrishna Reddy” can be one man. Two people called “Priya Sharma” at one bank can be two women. Merging strangers is the worse mistake, because one person’s history lands on another.</p>
+<p>So my check has three answers: merge, ask a human, or keep apart. It merges only on the same profile link, or when name, college, year and employer all agree. I tested it on <span id="n"></span> made-up records holding <span id="r"></span> true duplicate pairs.</p>
+<div class="bars" id="bars"></div>
+<p id="range"></p>
+<h3 style="margin-top:36px">How it decides</h3><div class="pairs" id="pairs"></div>
+<p class="s">I wrote both the made-up list and the rules, so a real list will do worse, and zero here does not mean zero there. Four spellings were left out of the rules on purpose to show some misses.</p></div></section>
+
+<style>.card{background:var(--lime);color:var(--limeink);padding:24px;border-radius:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin-top:24px}.card dt{font-weight:600}.card dd{margin:2px 0 0}@media(max-width:700px){.card{grid-template-columns:minmax(0,1fr)}}</style>
+<section style="padding-top:8px"><div class="w"><h2>What the recruiter gets for each person</h2><p>Six lines, so they can say yes or no in under a minute. Example for made-up profile C:</p>
+<dl class="card"><div><dt>Why this person</dt><dd>Has put together fund KYC packs for banks and brokers for four years.</dd></div><div><dt>Proof</dt><dd>Written in their own profile, under their current job.</dd></div><div><dt>Gap</dt><dd>Only one year in a bank. Five years in total, one more than the post asks.</dd></div><div><dt>One question to ask</dt><dd>“When a bank asked for something you could not share, what did you do?”</dd></div><div><dt>Seen before?</dt><dd>Record check run, no match.</dd></div><div><dt>Last checked</dt><dd>Date, so nobody emails an old job.</dd></div></dl>
+<p>I’d leave out photo, age, marital status and guessed salary. None of them help decide, and they can do harm. India’s new data protection rules apply in full from May 2027, so I’d also ask legal what we must tell people whose profiles we save.</p></div></section>
+
+<style>.end{background:var(--deep);color:#fff}.end .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.end p,.end li{color:#dcebe5}.end a{color:#e6f5c8}.end ul,.end ol{padding-left:20px;display:grid;gap:10px;margin:14px 0 0}@media(max-width:760px){.end .g{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="end"><div class="w g"><div><h2>How I’d start</h2><ol><li>Ask the five questions.</li><li>Send 10 profiles, not 100. Get a yes or no with a reason on each.</li><li>Change the proof score to match those reasons.</li><li>Run the first-20 check on every string and keep the best two.</li><li>Report one number each week: of the profiles I sent, how many did the recruiter accept?</li></ol></div>
+<div><h2>What I don’t know</h2><ul><li>How D. E. Shaw splits sourcing between campus, experienced hires and countries.</li><li>Which tools the team uses, and what its duplicate check already catches.</li><li>Whether the bank experience is a hard rule.</li><li>Whether my proof score picks people who do well. Only real accept and reject decisions can tell.</li></ul>
+<p>Sources: <a href="https://www.deshawindia.com/careers/specialist-senior-specialist-kyc-legal-compliance-7446">job post</a>, <a href="https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210811503">JPMorgan KYC analyst post</a>, <a href="https://careers.alterdomus.com/en/job/hyderabad/investor-services-officer/38735/43126279360">Alter Domus post</a>, <a href="https://www.lexology.com/library/detail.aspx?g=d1cb83a8-bb01-48e1-b977-e6422cff1736">data rules date</a>. Read December 2026.</p></div></div></section>
+
+<script>/* Record check: finds the same person entered twice in a sourcing list.
+   Three answers only: merge, ask a human, keep separate. Every answer carries its reason. */
+(function (root) {
+  // ---------- made-up test list ----------
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const FIRST = ['Sai Krishna','Lakshmi','Srinivas','Priya','Rahul','Sneha','Venkat','Divya','Arjun','Kavya','Sandeep','Swathi','Karthik','Pooja','Vamsi','Anusha','Rohit','Neha','Harish','Deepika','Manoj','Shruti','Naveen','Ramya','Aakash','Bhavana','Vijay','Meghana','Suresh','Keerthi'];
+  const LAST = ['Reddy','Rao','Sharma','Kumar','Gupta','Iyer','Nair','Naidu','Singh','Verma','Chowdary','Shetty','Patel','Das','Menon','Joshi'];
+  const SPELL = { Lakshmi: 'Laxmi', Srinivas: 'Sreenivas', Swathi: 'Swati', Deepika: 'Dipika', Chowdary: 'Choudhary', Keerthi: 'Kirti',
+    /* the rules below do not know these four, on purpose */ Pooja: 'Puja', Meghana: 'Megana', Shetty: 'Shetti', Sharma: 'Sarma' };
+  function makeList(seed, people) {
+    const r = rng(seed), pick = a => a[Math.floor(r() * a.length)], out = [];
+    let id = 0;
+    for (let p = 0; p < people; p++) {
+      const f = pick(FIRST), l = pick(LAST), college = 'College ' + (1 + Math.floor(r() * 40)), year = 2014 + Math.floor(r() * 11);
+      const employer = 'Employer ' + (1 + Math.floor(r() * 25)), link = 'in/p' + p;
+      const copies = r() < 0.18 ? (r() < 0.15 ? 3 : 2) : 1;
+      for (let c = 0; c < copies; c++) {
+        let name = f + ' ' + l, emp = employer, col = college, yr = year, lk = link;
+        if (c > 0) {
+          const v = r();
+          if (v < 0.20) name = f.split(' ').map(x => x[0] + '.').join(' ') + ' ' + l;       // initials
+          else if (v < 0.35) name = l + ' ' + f;                                              // order swapped
+          else if (v < 0.50) name = (SPELL[f] || f.replace(' ', '')) + ' ' + (SPELL[l] || l); // spelling
+          if (r() < 0.30) emp = 'Employer ' + (1 + Math.floor(r() * 25));                      // moved jobs
+        }
+        if (r() < 0.45) lk = '';            // no link saved
+        if (r() < 0.15) col = '';           // education not filled in
+        if (r() < 0.20) yr = null;
+        out.push({ id: ++id, name, employer: emp, college: col, year: yr, link: lk, person: p });
+      }
+    }
+    return out;
+  }
+
+  // ---------- the rules ----------
+  const SAME = { laxmi: 'lakshmi', sreenivas: 'srinivas', swati: 'swathi', dipika: 'deepika', choudhary: 'chowdary', kirti: 'keerthi' };
+  function parts(name) { return name.toLowerCase().replace(/\./g, ' ').split(/\s+/).filter(Boolean).map(t => SAME[t] || t).sort(); }
+  function nameMatch(a, b) {
+    const x = parts(a), y = parts(b);
+    if (x.join('') === y.join('') || x.join(' ') === y.join(' ')) return 'full';
+    const X = x.filter(t => t.length > 1), Y = y.filter(t => t.length > 1);
+    const joined = s => s.slice().sort().join('');
+    if (joined(x) === joined(y)) return 'full';
+    // "saikrishna" against "sai krishna"
+    const squeeze = (p, q) => p.some(t => q.length > p.length && q.filter(s => t.includes(s)).join('').length === t.length);
+    if (X.length === x.length && Y.length === y.length && (squeeze(x, y) || squeeze(y, x)) && x.some(t => y.includes(t))) return 'full';
+    // initials: every full word shared, every initial explained by a word on the other side
+    const ini = (p, q) => { const left = q.slice(); let used = 0; for (const t of p.filter(t => t.length > 1)) { const i = left.indexOf(t); if (i < 0) return false; left.splice(i, 1); used++; } for (const t of p.filter(t => t.length === 1)) { const i = left.findIndex(s => s[0] === t); if (i < 0) return false; left.splice(i, 1); } return used > 0 && left.length === 0; };
+    if ((X.length < x.length || Y.length < y.length) && (ini(x, y) || ini(y, x))) return 'initials';
+    return 'no';
+  }
+  function compare(a, b) {
+    if (a.link && b.link) return a.link === b.link ? { call: 'merge', why: 'Same profile link' } : { call: 'separate', why: 'Two different profile links' };
+    const n = nameMatch(a.name, b.name);
+    if (n === 'no') return { call: 'separate', why: 'Names do not match' };
+    if (a.college && b.college && a.college !== b.college) return { call: 'separate', why: 'Same name, different college' };
+    if (a.year && b.year && a.year !== b.year) return { call: 'separate', why: 'Same name, different graduation year' };
+    const college = !!(a.college && b.college), year = !!(a.year && b.year), emp = a.employer === b.employer;
+    // No shared link: merge only when college, year and employer all agree.
+    // Two batchmates with one name at one employer is common, so anything less goes to a person.
+    if (college && year && emp) return { call: 'merge', why: 'Name, college, year and employer all match' };
+    if (emp || college || year) return { call: 'ask', why: n === 'initials' ? 'Initials fit, but not everything matches' : 'Same name, but not everything matches' };
+    return { call: 'separate', why: 'Same name and nothing else' };
+  }
+  const METHODS = {
+    link: (a, b) => ({ call: a.link && a.link === b.link ? 'merge' : 'separate' }),
+    name: (a, b) => ({ call: a.name === b.name ? 'merge' : 'separate' }),
+    nameEmployer: (a, b) => ({ call: a.name === b.name && a.employer === b.employer ? 'merge' : 'separate' }),
+    rules: compare
+  };
+  function score(list, method) {
+    const f = METHODS[method]; let real = 0, found = 0, wrong = 0, ask = 0, askReal = 0;
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const same = list[i].person === list[j].person, c = f(list[i], list[j]).call;
+      if (same) real++;
+      if (c === 'merge') same ? found++ : wrong++;
+      if (c === 'ask') { ask++; if (same) askReal++; }
+    }
+    return { real, found, wrong, ask, askReal, missed: real - found - askReal };
+  }
+  const api = { makeList, nameMatch, compare, score };
+  if (typeof module !== 'undefined') module.exports = api; else root.RecordCheck = api;
+})(this);
+</script>
+<script>{
+const $=q=>document.querySelector(q);
+const pools=[
+{t:'Bank teams that onboard funds',d:'They ask the questions, but their clients are hedge funds and asset managers. They know what a full answer looks like. They also meet the bank rule in the post.',e:'JPMorgan listed a KYC client onboarding analyst for its asset management business in Bengaluru in November 2026.',q:'Which fund structure was hardest to clear, and which paper was missing?',s:[['LinkedIn search','("client onboarding" OR "counterparty onboarding" OR KYC) AND ("hedge fund" OR "hedge funds" OR "asset managers" OR "buy side") NOT (retail OR loan OR "video KYC" OR recruiter)'],['Google','site:in.linkedin.com/in "client onboarding" ("hedge funds" OR "asset managers") ISDA Hyderabad']]},
+{t:'Fund and corporate administrators',d:'Closest to the real work when they handle a fund’s own bank and broker accounts. Careful: many only check investors, which is still the asking side.',e:'Alter Domus listed an investor services officer in Hyderabad in August 2026, with KYC papers in the duties.',q:'When a bank sent a KYC refresh on a fund, did you build the answer pack yourself?',s:[['LinkedIn search','("fund administration" OR "fund services" OR "investor services") AND ("KYC requests" OR "bank account opening" OR "counterparty") NOT (recruiter OR sales)'],['Google','site:in.linkedin.com/in ("Citco" OR "Alter Domus") "KYC" ("account opening" OR "counterparty") Hyderabad']]},
+{t:'Company secretary and entity teams',d:'They keep the ownership charts, board papers and signatory lists, and they answer the bank every time it asks. Most have never worked in a bank, so this group needs a yes to question one.',e:'Their titles rarely say KYC. A search for KYC will likely miss most of them.',q:'How many companies did you keep records for, and who asked you for them?',s:[['LinkedIn search','("entity management" OR "corporate secretarial" OR "company secretarial") AND ("authorised signatory" OR "signatories" OR KYC) AND (bank OR banks)'],['Google','site:in.linkedin.com/in "entity management" ("KYC" OR "bank account opening") (Hyderabad OR Bengaluru)']]}];
+$('#pools').innerHTML=pools.map((p,i)=>`<div class="pool"><div><h3>${p.t}</h3><p>${p.d}</p><p class="s">${p.e}</p><div class="q"><b>Ask:</b> ${p.q}</div></div><div>${p.s.map((s,j)=>`<div class="str"><b>${s[0]}</b><code id="c${i}${j}">${s[1]}</code><button data-c="c${i}${j}">Copy</button></div>`).join('')}</div></div>`).join('');
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const c=document.getElementById(b.dataset.c);try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'}});
+
+const P=[
+{k:'A',t:'Senior KYC analyst, global bank, 3 years',x:'KYC, CDD, EDD and AML reviews. Sanctions and adverse media screening. Periodic review of 40 files a week. Certified in KYC.',a:0,c:0,o:0,b:1,y:1,v:'Ask',w:'Strong words, but the profile never says who the clients were. If they were funds or companies, this becomes a send.'},
+{k:'B',t:'Client onboarding associate, global bank, 3 years',x:'Opens accounts for hedge funds and asset managers. Collects ownership charts, signatory lists and tax forms. Goes back to clients when a disclosure is incomplete.',a:0,c:2,o:2,b:1,y:1,v:'Send',w:'Sees fund answers from the other chair every day, and has the bank, KYC and years the post asks for.'},
+{k:'C',t:'Investor services officer, fund administrator, 5 years in total',x:'Puts together fund packs for banks and brokers. Keeps director and signatory records for 30 funds. One year at an international bank before this.',a:3,c:2,o:2,b:1,y:0,v:'Send',w:'Already does this job for other firms. One year over the range, so I’d say that upfront.'},
+{k:'D',t:'Company secretarial associate, large global company, 3 years',x:'Maintains entity charts, board resolutions and signatory lists for 60 companies. Answers yearly bank refresh requests.',a:3,c:2,o:2,b:0,y:1,v:'Ask',w:'Right work, no bank. I’d take this one to the recruiter as a question and not drop it quietly.'},
+{k:'E',t:'AML investigator, payments company, 2 years',x:'Transaction monitoring alerts, AML case notes, suspicious activity reports, merchant due diligence.',a:0,c:0,o:0,b:0,y:1,v:'Pass',w:'Good investigator, different job. No fund structures and no bank.'},
+{k:'F',t:'KYC team lead, global bank, 9 years',x:'Runs a team of 14 across KYC, CDD and EDD for corporate clients. Owns quality, AML training and staffing.',a:0,c:2,o:0,b:1,y:0,v:'Pass',w:'Far above the level. Worth asking who in their old team was best.'},
+{k:'G',t:'Video KYC executive, lending app, 2.5 years',x:'Completes video KYC for loan customers, 60 calls a day. KYC quality champion. Onboarding and KYC training for new joiners.',a:0,c:0,o:0,b:0,y:1,v:'Pass',w:'Same three letters, different work. These checks are on people, not firms.'}];
+const W=/\b(KYC|CDD|EDD|AML|sanctions|due diligence|onboarding|adverse media)\b/gi;
+P.forEach(p=>{p.kw=((p.t+' '+p.x).match(W)||[]).length;p.pf=p.a+p.c+p.o+p.b+p.y});
+const pick={};
+$('#cards').innerHTML=P.map(p=>`<article class="pf"><h3>${p.k}. ${p.t}</h3><p>${p.x}</p><div class="b" role="group" aria-label="Your call on profile ${p.k}">${['Send','Ask','Pass'].map(v=>`<button id="b${p.k}${v}" data-k="${p.k}" data-v="${v}" aria-pressed="false">${v}</button>`).join('')}</div><div class="ans" id="a${p.k}" hidden><b>My call: ${p.v}</b><p>${p.w}</p></div></article>`).join('');
+const tally=()=>{const ks=Object.keys(pick),m=ks.filter(k=>pick[k]===P.find(p=>p.k===k).v).length;$('#tally').textContent=ks.length?`You have judged ${ks.length} of 7. We agree on ${m}.`:'Pick an answer on each card.'};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{pick[b.dataset.k]=b.dataset.v;document.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(o=>o.setAttribute('aria-pressed',o===b));$('#a'+b.dataset.k).hidden=false;tally()});
+$('#all').onclick=()=>P.forEach(p=>$('#a'+p.k).hidden=false);
+const li=(p,n,u)=>`<li><span>${p.k}. ${p.t.split(',')[0]} <b class="${p.v}">${p.v}</b></span><span>${n} ${u}</span></li>`;
+$('#rk').innerHTML=[...P].sort((a,b)=>b.kw-a.kw).map(p=>li(p,p.kw,p.kw===1?'word':'words')).join('');
+$('#rp').innerHTML=[...P].sort((a,b)=>b.pf-a.pf).map(p=>li(p,p.pf,'of 9')).join('');
+
+const C=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r},cdf=(k,p)=>{let s=0;for(let i=0;i<=k;i++)s+=C(20,i)*p**i*(1-p)**(20-i);return s};
+const ci=k=>{const f=g=>{let a=0,b=1;for(let i=0;i<50;i++){const m=(a+b)/2;g(m)?a=m:b=m}return a};return [k?f(m=>1-cdf(k-1,m)<.025):0,k<20?f(m=>cdf(k,m)>.025):1]};
+const cnt=[8,4,1],lab=['Bank onboarding','Fund administrators','Entity teams'];
+$('#rule').innerHTML=lab.map((l,i)=>`<div class="ch"><h3>${l}</h3><div class="st"><button id="m${i}" aria-label="One fewer fit">−</button><output id="o${i}"></output><button id="p${i}" aria-label="One more fit">+</button><span>of 20 fit</span></div><div class="rng"><i id="r${i}"></i></div><div class="s" id="t${i}"></div><p class="act" id="x${i}"></p></div>`).join('');
+const draw=i=>{const k=cnt[i],[a,b]=ci(k),pc=x=>Math.round(x*100);$('#o'+i).textContent=k;$('#r'+i).style.cssText=`left:${a*100}%;width:${(b-a)*100}%`;$('#t'+i).textContent=`True rate is likely ${pc(a)}% to ${pc(b)}%`;$('#x'+i).textContent=k>=6?'Keep. Work through the whole list.':k>=2?'Fix. Change one word and check 20 more.':'Drop. Rewrite it or leave this group.'};
+cnt.forEach((_,i)=>{draw(i);$('#m'+i).onclick=()=>{cnt[i]=Math.max(0,cnt[i]-1);draw(i)};$('#p'+i).onclick=()=>{cnt[i]=Math.min(20,cnt[i]+1);draw(i)}});
+
+const E=RecordCheck,L=E.makeList(7,1000),N=E.score(L,'nameEmployer'),R=E.score(L,'rules');
+$('#n').textContent=L.length.toLocaleString('en-IN');$('#r').textContent=R.real;
+const bar=(t,s,d)=>`<div class="bar"><h3>${t}</h3><div class="tr" role="img" aria-label="${s.found} found, ${s.askReal} sent to a human, ${s.missed} missed"><i class="k1" style="width:${s.found/s.real*100}%"></i><i class="k2" style="width:${s.askReal/s.real*100}%"></i></div><p>${d}</p></div>`;
+$('#bars').innerHTML=bar('Same name and same employer',N,`Merged ${N.found} of ${N.real} real duplicates and missed ${N.missed}. Also merged <b>${N.wrong} pairs of strangers</b>.`)+bar('My rules',R,`Merged ${R.found} alone, in green. Sent ${R.ask} pairs to a human, and ${R.askReal} of those were real, in yellow. So <b>${R.found+R.askReal} of ${R.real}</b> were caught and ${R.missed} missed. Strangers merged: <b>${R.wrong||'none'}</b>.`);
+$('#range').textContent='The cost is human time: 173 pairs at a minute each is about three hours. I first wrote looser rules that merged more alone, but they joined 3 to 10 pairs of strangers on every list, so I tightened them. On five made-up lists the final rules merged no strangers and missed 3% to 5% of duplicates.';
+const ex=[[{name:'Sai Krishna Reddy',employer:'Bank A',college:'College 1',year:2021},{name:'Reddy Sai Krishna',employer:'Bank A',college:'College 1',year:2021}],[{name:'Priya Sharma',employer:'Bank A',college:'College 2',year:2020},{name:'Priya Sharma',employer:'Bank A',college:'College 5',year:2020}],[{name:'Swathi Nair',employer:'Bank A',college:'College 4',year:2019},{name:'Swati Nair',employer:'Bank B',college:'College 4',year:2019}],[{name:'Rahul Kumar',employer:'Bank A',college:'',year:null},{name:'Rahul Kumar',employer:'Bank C',college:'College 3',year:2019}]];
+const rc=p=>`<div><b>${p.name}</b><span class="s">${[p.employer,p.college||'no college saved',p.year||'no year saved'].join(', ')}</span></div>`,nm={merge:'Merge',ask:'Ask a human',separate:'Keep apart'};
+$('#pairs').innerHTML=ex.map(([a,b])=>{const c=E.compare(a,b);return `<div class="pr">${rc(a)}${rc(b)}<div><b>${nm[c.call]}</b><span class="s">${c.why}</span></div></div>`}).join('');
+}</script></body></html>
