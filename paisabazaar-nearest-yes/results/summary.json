@@ -1,0 +1,111 @@
+{
+  "default": {
+    "n": 20000,
+    "matched": 8775,
+    "now_tenure": 1404,
+    "now_lower": 6538,
+    "now_lower_stretched": 2929,
+    "weeks": 0,
+    "months": 2992,
+    "build": 30,
+    "structural": 261,
+    "unmatchedShown": 202190,
+    "zeroAtAsk": 11225,
+    "ntc": 1982,
+    "ntcOnlyHighApr": 1850,
+    "blindPulls": 60000,
+    "blindPullsWasted": 52403,
+    "codes": {
+      "income": 39405,
+      "score": 51987,
+      "work": 30484,
+      "amount": 29382,
+      "employment": 25935,
+      "city": 3372,
+      "no_history": 15246,
+      "age": 2643,
+      "obligations": 253,
+      "below_min": 4
+    },
+    "avgUnmatchedShown": 10.1095,
+    "medianCut": 0.39428571428571424,
+    "medianPoints": 11,
+    "meanNowAmount": 342012.7171996978,
+    "medianStretchExtra": 0.5089167773722856,
+    "monthsScoreShare": 0.6985294117647058
+  },
+  "scenarios": [
+    {
+      "label": "My default",
+      "matched": 0.43875,
+      "now": 0.3971,
+      "months": 0.1496,
+      "avgUnmatchedShown": 10.1095,
+      "blindWaste": 0.8733833333333333
+    },
+    {
+      "label": "Lower scores (mean 690)",
+      "matched": 0.37925,
+      "now": 0.36305,
+      "months": 0.24315,
+      "avgUnmatchedShown": 10.5398,
+      "blindWaste": 0.901
+    },
+    {
+      "label": "Higher scores (mean 740)",
+      "matched": 0.48045,
+      "now": 0.4107,
+      "months": 0.0943,
+      "avgUnmatchedShown": 9.7334,
+      "blindWaste": 0.8494333333333334
+    },
+    {
+      "label": "Lower income (median ₹25k)",
+      "matched": 0.4104,
+      "now": 0.4011,
+      "months": 0.14565,
+      "avgUnmatchedShown": 10.4155,
+      "blindWaste": 0.8999666666666667
+    },
+    {
+      "label": "Higher income (median ₹45k)",
+      "matched": 0.45905,
+      "now": 0.38685,
+      "months": 0.15145,
+      "avgUnmatchedShown": 9.8363,
+      "blindWaste": 0.8423333333333334
+    },
+    {
+      "label": "Smaller asks (6x income)",
+      "matched": 0.59365,
+      "now": 0.2422,
+      "months": 0.1496,
+      "avgUnmatchedShown": 9.3988,
+      "blindWaste": 0.8401333333333333
+    },
+    {
+      "label": "Bigger asks (12x income)",
+      "matched": 0.31845,
+      "now": 0.5174,
+      "months": 0.1496,
+      "avgUnmatchedShown": 10.66585,
+      "blindWaste": 0.9044666666666666
+    },
+    {
+      "label": "More existing EMIs",
+      "matched": 0.3889,
+      "now": 0.45105,
+      "months": 0.14395,
+      "avgUnmatchedShown": 10.3667,
+      "blindWaste": 0.8932166666666667
+    },
+    {
+      "label": "More new-to-credit (20%)",
+      "matched": 0.4241,
+      "now": 0.4229,
+      "months": 0.13765,
+      "avgUnmatchedShown": 10.28115,
+      "blindWaste": 0.8867333333333334
+    }
+  ]
+}

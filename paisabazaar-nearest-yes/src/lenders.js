@@ -1,0 +1,19 @@
+// Twelve made-up lender composites. Every threshold sits inside the ranges Paisabazaar
+// publishes on its own eligibility pages (age 21-60, income from Rs 10k to Rs 50k a month,
+// scores from 650 to 760+, EMIs within 55% of in-hand income, 10-24x income, 9.95%-36% p.a.,
+// fees 0.5%-5%). No lender's real underwriting is known or claimed.
+const LENDERS = [
+  { id: 'A', kind: 'Large private bank', minScore: 720, minIncome: 50000, emp: ['salaried'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 20, foir: 0.55, minAmt: 50000, maxAmt: 4000000, maxTenure: 72, rate: [10.5, 16], feePct: 1.0, cities: 'all', penal: '2% p.m. on overdue EMI' },
+  { id: 'B', kind: 'Private bank', minScore: 700, minIncome: 25000, emp: ['salaried'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 18, foir: 0.55, minAmt: 50000, maxAmt: 4000000, maxTenure: 72, rate: [10.99, 18], feePct: 2.0, cities: 'all', penal: '2% p.m. on overdue EMI' },
+  { id: 'C', kind: 'Private bank', minScore: 710, minScoreSE: 760, minIncome: 20000, minIncomeSE: 40000, emp: ['salaried', 'self'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 16, foir: 0.55, minAmt: 50000, maxAmt: 5000000, maxTenure: 60, rate: [10.99, 23], feePct: 2.0, cities: 'all', penal: '₹500 per missed EMI + 2% p.m.' },
+  { id: 'D', kind: 'Large NBFC', minScore: 685, minIncome: 25000, minIncomeSE: 40000, emp: ['salaried', 'self'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 16, foir: 0.55, minAmt: 50000, maxAmt: 4000000, maxTenure: 84, rate: [11, 31], feePct: 3.5, cities: 'all', penal: '3.5% p.m. on overdue EMI' },
+  { id: 'E', kind: 'NBFC', minScore: 725, minIncome: 15000, emp: ['salaried'], minWorkM: 12, ageMin: 21, ageMax: 58, mult: 14, foir: 0.55, minAmt: 75000, maxAmt: 3500000, maxTenure: 72, rate: [11.99, 29], feePct: 3.0, cities: 'all', penal: '3% p.m. on overdue EMI' },
+  { id: 'F', kind: 'Mid-size bank', minScore: 650, minIncome: 25000, emp: ['salaried'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 15, foir: 0.5, minAmt: 50000, maxAmt: 4000000, maxTenure: 72, rate: [10.85, 24], feePct: 2.0, cities: 'all', penal: '2% p.m. on overdue EMI' },
+  { id: 'G', kind: 'Digital lender', minScore: 650, minIncome: 13500, minIncomeSE: 25000, emp: ['salaried', 'self'], minWorkM: 6, ageMin: 21, ageMax: 57, mult: 10, foir: 0.5, minAmt: 10000, maxAmt: 1000000, maxTenure: 60, rate: [14, 36], feePct: 4.0, cities: 'all', penal: '₹500 per missed EMI' },
+  { id: 'H', kind: 'Digital lender', minScore: 650, acceptsNoHistory: true, minIncome: 10000, emp: ['salaried', 'self'], minWorkM: 3, ageMin: 21, ageMax: 60, mult: 8, foir: 0.5, minAmt: 10000, maxAmt: 500000, maxTenure: 36, rate: [18, 36], feePct: 5.0, cities: 'all', penal: '₹500 per missed EMI' },
+  { id: 'I', kind: 'Public sector bank', minScore: 700, minIncome: 15000, emp: ['salaried'], minWorkM: 24, ageMin: 21, ageMax: 60, mult: 18, foir: 0.5, minAmt: 50000, maxAmt: 2000000, maxTenure: 84, rate: [10.5, 15], feePct: 0.5, cities: 'all', penal: '2% p.a. over the rate on overdue' },
+  { id: 'J', kind: 'NBFC for the self-employed', minScore: 700, minIncome: 25000, emp: ['self'], minWorkM: 36, ageMin: 23, ageMax: 65, mult: 12, foir: 0.55, minAmt: 100000, maxAmt: 3000000, maxTenure: 60, rate: [14, 26], feePct: 3.0, cities: 'all', penal: '3% p.m. on overdue EMI' },
+  { id: 'K', kind: 'Small finance bank', minScore: 680, minIncome: 20000, emp: ['salaried', 'self'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 12, foir: 0.5, minAmt: 50000, maxAmt: 1000000, maxTenure: 60, rate: [13, 28], feePct: 3.0, cities: 'all', penal: '2% p.m. on overdue EMI' },
+  { id: 'L', kind: 'Fintech NBFC', minScore: 700, minIncome: 20000, emp: ['salaried'], minWorkM: 6, ageMin: 21, ageMax: 55, mult: 10, foir: 0.5, minAmt: 25000, maxAmt: 500000, maxTenure: 48, rate: [15, 30], feePct: 3.0, cities: ['metro', 'tier1'], penal: '₹600 per missed EMI' },
+];
+if (typeof module !== 'undefined') module.exports = { LENDERS };

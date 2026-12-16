@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The nearest yes: Paisabazaar's offer screen for people it can't lend to yet · Aditya Mathur</title>
+<meta name="description" content="RBI's multi-lender rule makes a loan marketplace name every lender that didn't match. A working offer screen, a matching engine and 20,000 made-up applicants show what each 'no' should say.">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#15151f;--ink-soft:#3b414b;--muted:#5b6170;--line:#e4e3de;--accent:#4b3fd1;--accent-soft:#eeecfc;--tag:#f0efea;--good:#1f6b45;--good-soft:#e5f3eb;--bad:#a5332a;--bad-soft:#fbeae8;--s2:#9aa0ab;--grid:#ebeae6;--money:#b9e4cd}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--surface:#171a1f;--ink:#e9ebee;--ink-soft:#c3c8d0;--muted:#9aa1ad;--line:#2a2e36;--accent:#a49cff;--accent-soft:#1f1c40;--tag:#1f232a;--good:#6fd09c;--good-soft:#142a1e;--bad:#f09186;--bad-soft:#2d1816;--s2:#5d6470;--grid:#24272d;--money:#1d3a2b}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a.src{font-size:12px;white-space:nowrap}.wrap{max-width:1000px;margin:0 auto;padding:44px 18px 80px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 14px;max-width:840px}.byline{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:18px 0 0}
+h2{font-size:24px;line-height:1.2;margin:56px 0 10px;letter-spacing:-.01em}h2 .n{color:var(--muted);font-weight:500;margin-right:8px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+.tldr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:28px 0 0}.tldr h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 14px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--tag)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.top td{background:var(--accent-soft)}.tablewrap{overflow-x:auto}.note{font-size:13px;color:var(--muted)}
+.callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h3{margin-top:0}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:12px;font-family:inherit}.chart .lab{fill:var(--ink);font-size:13px;font-weight:600}.chart .val{fill:var(--ink);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;max-width:280px;line-height:1.4;z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft);margin:6px 0 0 4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+code{font-size:13px;background:var(--tag);padding:1px 5px;border-radius:4px}.sources li{font-size:13.5px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.rep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.rep .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.rep .tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rep .tile small{display:block;font-size:12px;color:var(--muted)}.rep .tile b{font-size:20px;font-variant-numeric:tabular-nums}
+td.off,.tile.off{background:var(--bad-soft)}td.held,.tile.held{background:var(--tag);color:var(--muted)}.flag{font-size:12.5px;color:var(--muted)}.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--tag);color:var(--ink-soft);margin-left:6px}
+.issues{font-size:13.5px;margin:8px 0 0}.issues li{margin:3px 0}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+@media (max-width:760px){.rep .tiles{grid-template-columns:1fr 1fr}}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}.controls label{font-size:12.5px;color:var(--muted);display:block}.controls input,.controls select{width:100%;font:inherit;font-size:14px;margin-top:4px;accent-color:var(--accent);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}.controls output{font-weight:600;color:var(--ink)}
+td.neg{color:var(--bad);font-weight:600}td.pos{color:var(--good);font-weight:600}.assume{border-bottom:1px dotted var(--muted)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.demo label{display:block;font-size:13px;color:var(--muted);margin:6px 0 2px}.demo input,.demo select{width:100%;font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.verdict{border-radius:10px;padding:10px 12px;margin-top:8px}.verdict.ok{background:var(--good-soft)}.verdict.flag{background:var(--bad-soft)}
+@media (max-width:760px){.controls{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.flow .card{position:relative}.flow .card small{display:block;color:var(--muted);font-size:12.5px}
+.flow .card:not(:last-child):after{content:"→";position:absolute;right:-12px;top:40%;color:var(--muted)}
+.who{font-size:11.5px;border-radius:999px;padding:1px 8px;white-space:nowrap}.who.insurer{background:var(--bad-soft);color:var(--bad)}.who.us{background:var(--accent-soft);color:var(--accent)}.who.person{background:var(--tag);color:var(--ink-soft)}.who.none{background:var(--good-soft);color:var(--good)}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}.flow .card:after{display:none}}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}#presets,#langs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}#presets button,#langs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}#presets button.on,#langs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}#form{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}#form label{font-size:12.5px;color:var(--muted);display:block}#form input,#form select{width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#screen{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}@media (max-width:760px){#form{grid-template-columns:1fr 1fr}}</style></head><body><div class="wrap">
+<p class="kicker">Credit marketplace · offer screen · written for Paisabazaar's D2C product team</p>
+<h1>The nearest yes</h1>
+<p class="lede">Since 1 November 2025, RBI has required a loan marketplace to show every lender whose offer matches a borrower's request, and to name every lender that didn't. Paisabazaar ranks offers from 30+ lenders, and over 6 crore people have checked their credit score on it. So the offer screen is where those people turn into loans, or leave. I built that screen with a working engine behind it, and ran 20,000 made-up applicants through 12 made-up lenders built from Paisabazaar's own published eligibility ranges. The rule turns most of the screen into a list of no's. The useful question is what each no should say.</p>
+<div class="byline"><span>Aditya Mathur</span><span>December 2026</span><span><a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/paisabazaar-nearest-yes">Code and tests</a></span></div>
+<p class="disclaimer">Independent work, not affiliated with Paisabazaar or any lender. Lenders A to L are made-up composites: every threshold sits inside the ranges Paisabazaar publishes on its eligibility pages, but no real lender's underwriting is known or claimed. The applicant population is my assumption, shown with its settings, and section 4 shows how the findings move when the assumptions do. Public facts are cited at the end.</p>
+
+<section class="tldr"><h2>What I found</h2><ul>
+<li><b>The "not matched" list is most of the screen, for everyone.</b> On average 10.1 of 12 lenders show as not matched, even for people who get an offer (9.4 to 10.7 across my scenarios). A flat list of names reads as rejection. Grouped by when it can change, it becomes a plan.</li>
+<li><b>Most people with no offer at their ask can get a yes today.</b> 40% of all applicants can get one by changing the amount or tenure in the same session, against 15% who need months. Today's yes is usually smaller: a median 39% below what they asked for.</li>
+<li><b>Some of today's yeses keep the full amount by stretching the loan, and that has a cost.</b> For 18% of them, a longer tenure keeps the full amount, and total interest rises by a median 51%. In every one of those cases a smaller loan at the person's own tenure also exists. Show both, the smaller one first, with the extra interest beside the longer one. Otherwise the screen nudges people into costlier debt, the kind of design RBI's rule tells marketplaces to avoid.</li>
+<li><b>For new-to-credit users, the only yes is expensive.</b> 93% of applicants with no credit history only get offers at 30%+ APR (in my set, one digital lender takes them). A secured card that builds history belongs on the same screen.</li>
+<li><b>Applying blind wastes inquiries.</b> If someone applied to the three lenders with the lowest advertised rates, 87% of those applications would fail a published rule (84% to 90% across scenarios), because the cheapest lenders are the strictest. That is the marketplace's value, and why the screen should say why before anyone applies.</li>
+</ul></section>
+<div class="stats"><div class="stat"><b>10.1 of 12</b><span>lenders shown as not matched, on average</span></div><div class="stat"><b>40%</b><span>of applicants can get a yes today by changing amount or tenure</span></div><div class="stat"><b>+51%</b><span>median rise in total interest when a longer tenure keeps the full amount</span></div><div class="stat"><b>11 points</b><span>median score gap for people whose yes is months away</span></div></div>
+
+<h2><span class="n">1</span>Why this screen, and why now</h2>
+<ul>
+<li><b>Credit is the slower half of PB Fintech.</b> In Q2 FY27, Paisabazaar's core credit revenue grew 19% to ₹125 crore while core insurance revenue grew 42%. Core disbursals rose 22% to ₹2,791 crore, but total disbursals fell to ₹4,739 crore after wholesale sourcing was cut back, and management said core disbursals were broadly flat quarter on quarter.</li>
+<li><b>The growth has to come from Paisabazaar's own users.</b> Over 6 crore people have checked their score on it, in 850+ cities. The offer screen is where that base becomes revenue. Every person who reaches it and leaves with nothing is the most expensive drop-off in the funnel, because they came in with intent.</li>
+<li><b>RBI made this screen a regulated surface.</b> Para 6 of the Digital Lending Directions, 2025, in force since 1 November 2025, says a marketplace must show all loan offers matching the borrower's request, name the lenders that didn't match, show each offer's lender, amount, tenor, APR, monthly repayment, penal charges and a KFS link, stay unbiased, avoid dark patterns, and rank only by a metric it discloses. Paisabazaar's public pages say offers are ranked in order of chances of approval, which is that kind of disclosed metric.</li>
+</ul>
+
+<h2><span class="n">2</span>Try the screen</h2>
+<p>Pick a person, or change any field. The same engine that produced every number on this page runs here in your browser.</p>
+<div id="presets"></div>
+<div id="form">
+<label>Age<input id="f-age" type="number" min="18" max="70"></label>
+<label>Employment<select id="f-emp"><option value="salaried">Salaried</option><option value="self">Self-employed</option></select></label>
+<label>In-hand income / month (₹)<input id="f-income" type="number" step="500"></label>
+<label>Credit score<input id="f-score" type="number" min="300" max="900"></label>
+<label style="display:flex;align-items:end;gap:6px"><input id="f-nohist" type="checkbox" style="width:auto">No credit history</label>
+<label>Months in job / business<input id="f-work" type="number" min="0"></label>
+<label>Existing EMIs / month (₹)<input id="f-emi" type="number" step="500"></label>
+<label>Amount asked (₹)<input id="f-amount" type="number" step="10000"></label>
+<label>Tenure<select id="f-tenure"><option>12</option><option>24</option><option>36</option><option>48</option><option>60</option><option>72</option><option>84</option></select></label>
+<label>City<select id="f-city"><option value="metro">Metro</option><option value="tier1">Tier 1</option><option value="tier2">Tier 2 and smaller</option></select></label>
+</div>
+<div id="langs"><button data-l="en" class="on">English</button><button data-l="hi">Hinglish</button></div>
+<div id="screen"></div>
+<p class="note">Fee includes 18% GST. APR is the monthly rate at which the money received (loan minus fee) equals the EMIs paid, times 12. "KFS" stands in for each lender's Key Facts Statement.</p>
+
+<h2><span class="n">3</span>How matching works</h2>
+<p>Each lender has hard rules (score, income, employment type, time in job, age at the end of the loan, city) and a limit on how much it lends: the lowest of its maximum, a multiple of monthly income, and what fits once all EMIs stay inside a share of income. Price moves inside the lender's range with the score. A lender either matches the ask, offers a smaller amount, or doesn't match, with every reason recorded.</p>
+<div class="tablewrap"><table><tr><th></th><th>Kind</th><th class="num">Min score</th><th class="num">Min income</th><th>Lends to</th><th class="num">Time in job</th><th class="num">Age</th><th class="num">Income x · EMI cap</th><th class="num">Max</th><th class="num">Rate</th><th class="num">Fee</th></tr><tr><td>A</td><td>Large private bank</td><td class="num">720</td><td class="num">₹50,000</td><td>salaried</td><td class="num">12 mo</td><td class="num">21–60</td><td class="num">20x · 55%</td><td class="num">₹40 lakh</td><td class="num">10.5–16%</td><td class="num">1%</td></tr><tr><td>B</td><td>Private bank</td><td class="num">700</td><td class="num">₹25,000</td><td>salaried</td><td class="num">12 mo</td><td class="num">21–60</td><td class="num">18x · 55%</td><td class="num">₹40 lakh</td><td class="num">10.99–18%</td><td class="num">2%</td></tr><tr><td>C</td><td>Private bank</td><td class="num">710 / 760 SE</td><td class="num">₹20,000<br><span class="note">₹40,000 SE</span></td><td>salaried, self-employed</td><td class="num">12 mo</td><td class="num">21–60</td><td class="num">16x · 55%</td><td class="num">₹50 lakh</td><td class="num">10.99–23%</td><td class="num">2%</td></tr><tr><td>D</td><td>Large NBFC</td><td class="num">685</td><td class="num">₹25,000<br><span class="note">₹40,000 SE</span></td><td>salaried, self-employed</td><td class="num">12 mo</td><td class="num">21–60</td><td class="num">16x · 55%</td><td class="num">₹40 lakh</td><td class="num">11–31%</td><td class="num">3.5%</td></tr><tr><td>E</td><td>NBFC</td><td class="num">725</td><td class="num">₹15,000</td><td>salaried</td><td class="num">12 mo</td><td class="num">21–58</td><td class="num">14x · 55%</td><td class="num">₹35 lakh</td><td class="num">11.99–29%</td><td class="num">3%</td></tr><tr><td>F</td><td>Mid-size bank</td><td class="num">650</td><td class="num">₹25,000</td><td>salaried</td><td class="num">12 mo</td><td class="num">21–60</td><td class="num">15x · 50%</td><td class="num">₹40 lakh</td><td class="num">10.85–24%</td><td class="num">2%</td></tr><tr><td>G</td><td>Digital lender</td><td class="num">650</td><td class="num">₹13,500<br><span class="note">₹25,000 SE</span></td><td>salaried, self-employed</td><td class="num">6 mo</td><td class="num">21–57</td><td class="num">10x · 50%</td><td class="num">₹10 lakh</td><td class="num">14–36%</td><td class="num">4%</td></tr><tr><td>H</td><td>Digital lender</td><td class="num">650<br><span class="note">takes no history</span></td><td class="num">₹10,000</td><td>salaried, self-employed</td><td class="num">3 mo</td><td class="num">21–60</td><td class="num">8x · 50%</td><td class="num">₹5 lakh</td><td class="num">18–36%</td><td class="num">5%</td></tr><tr><td>I</td><td>Public sector bank</td><td class="num">700</td><td class="num">₹15,000</td><td>salaried</td><td class="num">24 mo</td><td class="num">21–60</td><td class="num">18x · 50%</td><td class="num">₹20 lakh</td><td class="num">10.5–15%</td><td class="num">0.5%</td></tr><tr><td>J</td><td>NBFC for the self-employed</td><td class="num">700</td><td class="num">₹25,000</td><td>self-employed</td><td class="num">36 mo</td><td class="num">23–65</td><td class="num">12x · 55%</td><td class="num">₹30 lakh</td><td class="num">14–26%</td><td class="num">3%</td></tr><tr><td>K</td><td>Small finance bank</td><td class="num">680</td><td class="num">₹20,000</td><td>salaried, self-employed</td><td class="num">12 mo</td><td class="num">21–60</td><td class="num">12x · 50%</td><td class="num">₹10 lakh</td><td class="num">13–28%</td><td class="num">3%</td></tr><tr><td>L</td><td>Fintech NBFC</td><td class="num">700</td><td class="num">₹20,000</td><td>salaried</td><td class="num">6 mo</td><td class="num">21–55</td><td class="num">10x · 50%</td><td class="num">₹5 lakh</td><td class="num">15–30%</td><td class="num">3%</td></tr></table></div>
+<p class="note">Ranges come from Paisabazaar's pages: age usually 21 to 60, income from ₹10,000 to ₹50,000 a month depending on lender, scores from 650 to 760+, all EMIs within 55% of in-hand income, loan amounts of 10 to 24 times monthly income, rates from 9.95% to 36%, fees from 0.5% to 5%. Which lender gets which mix is my choice.</p>
+<h3>The nearest yes</h3>
+<p>When nothing matches the ask, the engine looks for the smallest change that gets at least one offer, at the earliest point in time:</p>
+<ol>
+<li><b>Today:</b> the same amount over a longer tenure, or the largest amount any lender gives now. If both exist, both are shown, with the extra interest of going longer.</li>
+<li><b>Weeks:</b> the smallest cut in existing EMIs that opens a lender.</li>
+<li><b>Months:</b> the fewest score points, or months in a job, that open a lender. The screen never promises a date for a score; scores move only when lenders report.</li>
+<li><b>Build:</b> no history and nothing lends without one: start one.</li>
+<li><b>Not soon:</b> income, age, employment type or city. Say so plainly.</li>
+</ol>
+<p>It names a change and how many lenders that change opens. It never names a single lender, because picking one for the user is exactly the bias para 6 rules out.</p>
+
+<h2><span class="n">4</span>20,000 made-up applicants</h2>
+<p>My default population: in-hand income median ₹32,000; 10% with no history; scores averaging 715; 25% self-employed; 45% with existing EMIs; asks around 9 times monthly income; 45% in metros. None of this is Paisabazaar data, so the table runs the same engine on eight other populations. The shape holds across all of them.</p>
+<div class="tablewrap"><table><tr><th>Population</th><th class="num">Matched at ask</th><th class="num">Yes today</th><th class="num">Yes in months</th><th class="num">Not soon</th><th class="num">Not matched shown</th><th class="num">Blind applications that fail</th></tr><tr class="top"><td>My default</td><td class="num">44%</td><td class="num">40%</td><td class="num">15%</td><td class="num">1%</td><td class="num">10.1</td><td class="num">87%</td></tr><tr><td>Lower scores (mean 690)</td><td class="num">38%</td><td class="num">36%</td><td class="num">24%</td><td class="num">1%</td><td class="num">10.5</td><td class="num">90%</td></tr><tr><td>Higher scores (mean 740)</td><td class="num">48%</td><td class="num">41%</td><td class="num">9%</td><td class="num">1%</td><td class="num">9.7</td><td class="num">85%</td></tr><tr><td>Lower income (median ₹25k)</td><td class="num">41%</td><td class="num">40%</td><td class="num">15%</td><td class="num">4%</td><td class="num">10.4</td><td class="num">90%</td></tr><tr><td>Higher income (median ₹45k)</td><td class="num">46%</td><td class="num">39%</td><td class="num">15%</td><td class="num">0%</td><td class="num">9.8</td><td class="num">84%</td></tr><tr><td>Smaller asks (6x income)</td><td class="num">59%</td><td class="num">24%</td><td class="num">15%</td><td class="num">1%</td><td class="num">9.4</td><td class="num">84%</td></tr><tr><td>Bigger asks (12x income)</td><td class="num">32%</td><td class="num">52%</td><td class="num">15%</td><td class="num">1%</td><td class="num">10.7</td><td class="num">90%</td></tr><tr><td>More existing EMIs</td><td class="num">39%</td><td class="num">45%</td><td class="num">14%</td><td class="num">2%</td><td class="num">10.4</td><td class="num">89%</td></tr><tr><td>More new-to-credit (20%)</td><td class="num">42%</td><td class="num">42%</td><td class="num">14%</td><td class="num">2%</td><td class="num">10.3</td><td class="num">89%</td></tr></table></div>
+<ul>
+<li><b>"Yes today" beats "yes in months" in every population.</b> The biggest lever is in the session, not in a reminder six months later.</li>
+<li><b>The months group is close.</b> 70% of it is a score gap, with a median of 11 points to the nearest lender's line, because lender cut-offs bunch between 650 and 760. The rest just need more months in a job. That is a date, and a reminder can carry it.</li>
+<li><b>Even people who match see a long no-list.</b> Ten names marked "not matched" under two offers is what the rule produces if nobody designs it.</li>
+</ul>
+
+<h2><span class="n">5</span>Checked against para 6</h2>
+<div class="tablewrap"><table><tr><th>What the rule asks</th><th>What the screen does</th><th>Test</th></tr>
+<tr><td>A digital view of all offers matching the request</td><td>Every lender whose rules pass at the asked amount and tenure is listed</td><td>Every matched lender appears, sorted by the printed rule</td></tr>
+<tr><td>Name the lenders that didn't match</td><td>All are named, grouped by when they could change, each with its reason</td><td>Matched + smaller + unmatched always adds up to all 12</td></tr>
+<tr><td>Lender, amount, tenor, APR, monthly repayment, penal charges, KFS link</td><td>Every offer row carries all seven</td><td>No offer row has an empty field</td></tr>
+<tr><td>Unbiased, no dark patterns, rank by a disclosed metric</td><td>One sort rule, printed above the offers, the same for every lender; smaller-amount offers kept apart from matches; extra interest shown beside any longer tenure</td><td>The nearest yes never names a lender</td></tr>
+<tr><td>Apply the matching consistently and document it</td><td>One engine, rules published above</td><td>Each rule fires at its threshold minus one and clears at the threshold</td></tr>
+</table></div>
+<p class="note">One question for legal: does an offer for a smaller amount "match the borrower's request"? I kept those in their own section, labelled, so the matched list stays exactly what was asked for.</p>
+
+<h2><span class="n">6</span>Where AI fits: Paisa Saathi and the no-list</h2>
+<p>Paisabazaar already has an AI credit expert in the app. The no-list is where people will ask it "why was I rejected?". The risky failure isn't a rude answer; it's a confident one that is wrong: "you'll be approved if you close your card", or "go with Lender B". So the engine decides and the assistant only phrases it:</p>
+<ul>
+<li><b>A fixed line for every reason and every change</b>, in English and Hinglish, filled from the engine's numbers. If a number is missing, the line refuses rather than guessing.</li>
+<li><b>Banned words are tested:</b> no "guaranteed", "pakka", "approved", "best lender", "recommended" or pressure lines.</li>
+<li><b>Coverage is tested:</b> every reason the engine can produce on 4,000 applicants has a line in both languages.</li>
+</ul>
+
+<h2><span class="n">7</span>Roadmap, ranked by return for effort</h2>
+<div class="tablewrap"><table><tr><th>#</th><th>Bet</th><th>Effort</th><th>What should move</th><th>Guardrail</th></tr>
+<tr><td>1</td><td><b>Group the no-list by when it can change</b>, one plain reason per lender. The matcher already knows the reasons; this is mostly front end.</td><td>S</td><td>Offer-screen exits; "rejected" in support tickets and reviews</td><td>All unmatched lenders still named (para 6)</td></tr>
+<tr><td>2</td><td><b>Show today's nearest yes</b>: the smaller amount at the person's own tenure first, then the longer tenure with its extra interest beside it.</td><td>M</td><td>Share of no-offer sessions that end in an application that gets sanctioned; revenue per session</td><td>Share of loans that came from stretched tenure; early missed EMIs on them (from lender feedback)</td></tr>
+<tr><td>3</td><td><b>Turn "months" into a dated follow-up</b>: "10 points from 3 lenders", re-checked after the next bureau update, linked to the credit improvement programme.</td><td>M</td><td>Return-and-sanction rate within 90 days for the months group</td><td>Opt-in only; no call unless asked</td></tr>
+<tr><td>4</td><td><b>Put the secured card beside the only 30%+ offer</b> for people with no history.</td><td>S–M</td><td>Secured-card take-up among new-to-credit users</td><td>Share of new-to-credit users taking 30%+ APR loans</td></tr>
+<tr><td>5</td><td><b>Give Paisa Saathi the line library</b> and its tests.</td><td>S</td><td>Chat answers about rejection that use an approved line</td><td>Escalations and complaints from chat</td></tr>
+</table></div>
+<p><b>How big bet 2 could be, as a formula you can fill.</b> Per 1,000 people who reach the offer screen, my default population has 397 with a yes today, at an average of ₹3,42,013. Paisabazaar's own blended figure is about 4.5% (₹125 crore revenue on ₹2,791 crore core disbursals in Q2 FY27). That includes card revenue, so treat it as a ceiling for personal loans.</p>
+<div class="tablewrap"><table><tr><th class="num">If this share take the smaller yes</th><th class="num">Loans per 1,000 visits</th><th class="num">Disbursal</th><th class="num">Revenue at the 4.5% ceiling</th></tr><tr><td class="num">5%</td><td class="num">20</td><td class="num">₹0.68 crore</td><td class="num">₹3.0 lakh</td></tr><tr><td class="num">10%</td><td class="num">40</td><td class="num">₹1.36 crore</td><td class="num">₹6.1 lakh</td></tr><tr><td class="num">20%</td><td class="num">79</td><td class="num">₹2.72 crore</td><td class="num">₹12.2 lakh</td></tr></table></div>
+<p class="note">Every input here is either my assumption or a blended public figure. The real number needs Paisabazaar's no-offer rate and take-up, which only an A/B test on the screen gives.</p>
+<h3>Bet 2 as user stories</h3>
+<ul>
+<li>As a borrower with no offer at my ask, I see the largest amount I can get today at my own tenure, so I can decide without calling anyone. <i>Done when:</i> the amount equals the engine's figure, and applying pre-fills it.</li>
+<li>As a borrower shown a longer tenure, I see how much more interest I'd pay before I choose it. <i>Done when:</i> the extra interest sits beside the option, in rupees and per cent, and the option is never pre-selected.</li>
+<li>As the compliance owner, I can see that smaller-amount offers never mix with matched offers. <i>Done when:</i> a test fails the build if they do.</li>
+</ul>
+<h3>How I'd test it</h3>
+<p>An A/B test on people who reach the screen with no offer at their ask. Primary: sanctioned applications per session. Secondary: applications per hard inquiry. Guardrails: stretched-tenure share, complaints, and early missed EMIs reported back by lenders. Run it until the primary metric's confidence interval excludes zero, with an even split by city tier and employment type.</p>
+
+<h2><span class="n">8</span>What I don't know</h2>
+<ul>
+<li>Real lender rules. Underwriting uses bureau detail, employer category and bank statements that no public page shows.</li>
+<li>Paisabazaar's real funnel: how many reach the offer screen with nothing, how often smaller amounts are already shown, and how people respond.</li>
+<li>How the live screen groups unmatched lenders today. It may already do some of this; if so, the useful parts here are probably the stretched-tenure cost and the new-to-credit pairing.</li>
+<li>Whether any lender on the platform takes applicants with no history. I assumed one does.</li>
+</ul>
+
+<h2>Sources</h2><ul class="sources">
+<li>RBI, <a href="https://www.rbi.org.in/SCRIPTS/BS_ViewMasDirections.aspx?id=12848">Reserve Bank of India (Digital Lending) Directions, 2025</a>, para 6 (in force from 1 November 2025) and para 8.</li>
+<li>PB Fintech Q2 FY27: <a href="https://www.tradingview.com/news/cnbctv:8c5a00cb7094b:0/">CNBC-TV18</a> (core credit revenue ₹125 crore, core disbursals ₹2,791 crore, total ₹4,739 crore); <a href="https://www.medianama.com/2026/11/223-pb-fintech-43-percent-profit-growth-q2/">Medianama</a>; <a href="https://ph.investing.com/news/stock-market-news/earnings-call-transcript-pb-fintech-q2-2026-revenue-beats-eps-misses-93CH-2665341">earnings call transcript</a> (core insurance +42%, core disbursals broadly flat sequentially); <a href="https://www.multibagg.ai/market-pulse/articles/paisabazaar-core-disbursals-retail-rebuild-ppt-cmvvddj4e00i62klzvsfgas9u">Multibagg</a> (99,000 cards, wholesale cut back).</li>
+<li>Paisabazaar: <a href="https://www.businessminutes.in/2026/07/paisabazaar-s-free-credit-score-platform-reaches-60-million-consumers.html">60 million score checks, 850+ cities</a>; <a href="https://www.paisabazaar.com/personal-loan">offers from 30+ lenders ranked by chances of approval</a>; <a href="https://play.google.com/store/apps/details?id=com.paisabazaar&hl=en_GB">Paisa Saathi, the in-app AI credit expert</a>.</li>
+<li>Eligibility ranges, all on paisabazaar.com: <a href="https://paisabazaar.com/personal-loan/eligibility-calculator">eligibility calculator</a>, <a href="https://www.paisabazaar.com/personal-loan/gurgaon">EMIs within 55% of in-hand income</a>, <a href="https://www.paisabazaar.com/personal-loan/personal-loan-for-25000-salary/">10 to 24 times monthly income</a>, <a href="https://www.paisabazaar.com/hdfc-bank/personal-loan-eligibility">HDFC Bank</a>, <a href="https://www.paisabazaar.com/idfc-first-bank/personal-loan-eligibility/">IDFC FIRST Bank</a>, <a href="https://www.paisabazaar.com/tata-capital/personal-loan-eligibility">Tata Capital</a>, <a href="https://www.paisabazaar.com/personal-loan/kreditbee/eligibility">KreditBee</a>, <a href="https://www.paisabazaar.com/personal-loan/money-view-eligibility">Money View</a>, <a href="https://www.paisabazaar.com/personal%20loan">bank listings</a>, <a href="https://www.paisabazaar.com/loan">rates from 9.95% to 36%</a>.</li>
+</ul>
+<p class="note">Run it: <code>node test/run.js && node src/build_page.js</code></p>
+</div><script>// Twelve made-up lender composites. Every threshold sits inside the ranges Paisabazaar
+// publishes on its own eligibility pages (age 21-60, income from Rs 10k to Rs 50k a month,
+// scores from 650 to 760+, EMIs within 55% of in-hand income, 10-24x income, 9.95%-36% p.a.,
+// fees 0.5%-5%). No lender's real underwriting is known or claimed.
+const LENDERS = [
+  { id: 'A', kind: 'Large private bank', minScore: 720, minIncome: 50000, emp: ['salaried'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 20, foir: 0.55, minAmt: 50000, maxAmt: 4000000, maxTenure: 72, rate: [10.5, 16], feePct: 1.0, cities: 'all', penal: '2% p.m. on overdue EMI' },
+  { id: 'B', kind: 'Private bank', minScore: 700, minIncome: 25000, emp: ['salaried'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 18, foir: 0.55, minAmt: 50000, maxAmt: 4000000, maxTenure: 72, rate: [10.99, 18], feePct: 2.0, cities: 'all', penal: '2% p.m. on overdue EMI' },
+  { id: 'C', kind: 'Private bank', minScore: 710, minScoreSE: 760, minIncome: 20000, minIncomeSE: 40000, emp: ['salaried', 'self'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 16, foir: 0.55, minAmt: 50000, maxAmt: 5000000, maxTenure: 60, rate: [10.99, 23], feePct: 2.0, cities: 'all', penal: '₹500 per missed EMI + 2% p.m.' },
+  { id: 'D', kind: 'Large NBFC', minScore: 685, minIncome: 25000, minIncomeSE: 40000, emp: ['salaried', 'self'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 16, foir: 0.55, minAmt: 50000, maxAmt: 4000000, maxTenure: 84, rate: [11, 31], feePct: 3.5, cities: 'all', penal: '3.5% p.m. on overdue EMI' },
+  { id: 'E', kind: 'NBFC', minScore: 725, minIncome: 15000, emp: ['salaried'], minWorkM: 12, ageMin: 21, ageMax: 58, mult: 14, foir: 0.55, minAmt: 75000, maxAmt: 3500000, maxTenure: 72, rate: [11.99, 29], feePct: 3.0, cities: 'all', penal: '3% p.m. on overdue EMI' },
+  { id: 'F', kind: 'Mid-size bank', minScore: 650, minIncome: 25000, emp: ['salaried'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 15, foir: 0.5, minAmt: 50000, maxAmt: 4000000, maxTenure: 72, rate: [10.85, 24], feePct: 2.0, cities: 'all', penal: '2% p.m. on overdue EMI' },
+  { id: 'G', kind: 'Digital lender', minScore: 650, minIncome: 13500, minIncomeSE: 25000, emp: ['salaried', 'self'], minWorkM: 6, ageMin: 21, ageMax: 57, mult: 10, foir: 0.5, minAmt: 10000, maxAmt: 1000000, maxTenure: 60, rate: [14, 36], feePct: 4.0, cities: 'all', penal: '₹500 per missed EMI' },
+  { id: 'H', kind: 'Digital lender', minScore: 650, acceptsNoHistory: true, minIncome: 10000, emp: ['salaried', 'self'], minWorkM: 3, ageMin: 21, ageMax: 60, mult: 8, foir: 0.5, minAmt: 10000, maxAmt: 500000, maxTenure: 36, rate: [18, 36], feePct: 5.0, cities: 'all', penal: '₹500 per missed EMI' },
+  { id: 'I', kind: 'Public sector bank', minScore: 700, minIncome: 15000, emp: ['salaried'], minWorkM: 24, ageMin: 21, ageMax: 60, mult: 18, foir: 0.5, minAmt: 50000, maxAmt: 2000000, maxTenure: 84, rate: [10.5, 15], feePct: 0.5, cities: 'all', penal: '2% p.a. over the rate on overdue' },
+  { id: 'J', kind: 'NBFC for the self-employed', minScore: 700, minIncome: 25000, emp: ['self'], minWorkM: 36, ageMin: 23, ageMax: 65, mult: 12, foir: 0.55, minAmt: 100000, maxAmt: 3000000, maxTenure: 60, rate: [14, 26], feePct: 3.0, cities: 'all', penal: '3% p.m. on overdue EMI' },
+  { id: 'K', kind: 'Small finance bank', minScore: 680, minIncome: 20000, emp: ['salaried', 'self'], minWorkM: 12, ageMin: 21, ageMax: 60, mult: 12, foir: 0.5, minAmt: 50000, maxAmt: 1000000, maxTenure: 60, rate: [13, 28], feePct: 3.0, cities: 'all', penal: '2% p.m. on overdue EMI' },
+  { id: 'L', kind: 'Fintech NBFC', minScore: 700, minIncome: 20000, emp: ['salaried'], minWorkM: 6, ageMin: 21, ageMax: 55, mult: 10, foir: 0.5, minAmt: 25000, maxAmt: 500000, maxTenure: 48, rate: [15, 30], feePct: 3.0, cities: ['metro', 'tier1'], penal: '₹600 per missed EMI' },
+];
+if (typeof module !== 'undefined') module.exports = { LENDERS };
+
+// Matching, offer maths and the "nearest yes". Pure functions, no randomness.
+// Runs the same in Node (tests, analysis) and in the browser (the page).
+(function (root) {
+const R = (x, step) => Math.floor(x / step) * step;
+
+function emi(P, annualPct, n) {
+  const r = annualPct / 1200;
+  if (r === 0) return P / n;
+  const f = Math.pow(1 + r, n);
+  return P * r * f / (f - 1);
+}
+function pvFromEmi(E, annualPct, n) {
+  const r = annualPct / 1200;
+  if (E <= 0) return 0;
+  if (r === 0) return E * n;
+  const f = Math.pow(1 + r, n);
+  return E * (f - 1) / (r * f);
+}
+// APR: the yearly rate at which the money actually received (loan minus fee and GST on it)
+// equals the EMIs paid. Monthly IRR x 12, the form RBI's KFS illustration uses.
+function apr(amount, feeTotal, monthlyEmi, n) {
+  const net = amount - feeTotal;
+  let lo = 0, hi = 0.2;
+  for (let k = 0; k < 200; k++) {
+    const mid = (lo + hi) / 2;
+    const pv = mid === 0 ? monthlyEmi * n : monthlyEmi * (1 - Math.pow(1 + mid, -n)) / mid;
+    if (pv > net) lo = mid; else hi = mid;
+  }
+  return ((lo + hi) / 2) * 1200;
+}
+// Risk-based price inside the lender's published range: best rate at 800+, worst at 650 or no history.
+function priceFor(l, score) {
+  if (score == null) return l.rate[1];
+  const t = Math.min(1, Math.max(0, (800 - score) / 150));
+  return Math.round((l.rate[0] + (l.rate[1] - l.rate[0]) * t) * 100) / 100;
+}
+const minScoreFor = (l, a) => (a.emp === 'self' && l.minScoreSE) ? l.minScoreSE : l.minScore;
+const minIncomeFor = (l, a) => (a.emp === 'self' && l.minIncomeSE) ? l.minIncomeSE : l.minIncome;
+const maxTenureFor = (l, a) => Math.min(l.maxTenure, Math.floor((l.ageMax - a.age) * 12));
+
+// Largest amount this lender could lend at tenure T, given existing EMIs.
+function capacity(l, a, T, existingEmi) {
+  const rate = priceFor(l, a.score);
+  const room = l.foir * a.income - (existingEmi == null ? a.existingEmi : existingEmi);
+  const byEmi = room > 0 ? pvFromEmi(room, rate, T) : 0;
+  return R(Math.min(l.maxAmt, l.mult * a.income, byEmi), 1000);
+}
+
+// Hard gates: things no amount or tenure change can fix in this session.
+// horizon: months (score, time in job), build (no credit history), structural (the rest).
+function gates(l, a) {
+  const out = [];
+  if (!l.emp.includes(a.emp)) out.push({ code: 'employment', horizon: 'structural', text: a.emp === 'self' ? 'Lends to salaried applicants only' : 'Lends to the self-employed only' });
+  if (l.cities !== 'all' && !l.cities.includes(a.city)) out.push({ code: 'city', horizon: 'structural', text: 'Does not lend in your city yet' });
+  if (a.age < l.ageMin) out.push({ code: 'age', horizon: 'structural', text: `Minimum age ${l.ageMin}` });
+  else if (maxTenureFor(l, a) < 12) out.push({ code: 'age', horizon: 'structural', text: `Loan must end by age ${l.ageMax}` });
+  const mi = minIncomeFor(l, a);
+  if (a.income < mi) out.push({ code: 'income', horizon: 'structural', need: mi, text: `Needs ₹${mi.toLocaleString('en-IN')} a month in-hand` });
+  const ms = minScoreFor(l, a);
+  if (a.score == null) { if (!l.acceptsNoHistory) out.push({ code: 'no_history', horizon: 'build', text: 'Needs a credit history' }); }
+  else if (a.score < ms) out.push({ code: 'score', horizon: 'months', need: ms, gap: ms - a.score, text: `Needs a score of ${ms}; yours is ${a.score}` });
+  if (a.workM < l.minWorkM) out.push({ code: 'work', horizon: 'months', need: l.minWorkM, gap: l.minWorkM - a.workM, text: a.emp === 'self' ? `Needs ${l.minWorkM} months of business` : `Needs ${l.minWorkM} months in your current job` });
+  return out;
+}
+
+function offer(l, a, amount, T) {
+  const rate = priceFor(l, a.score);
+  const m = emi(amount, rate, T);
+  const fee = Math.round(amount * l.feePct / 100 * 1.18);
+  return { lender: l.id, kind: l.kind, amount, tenure: T, rate, emi: Math.round(m), fee, apr: Math.round(apr(amount, fee, m, T) * 100) / 100, penal: l.penal };
+}
+
+// One lender, one applicant, at the applicant's own amount and tenure.
+function evaluate(l, a) {
+  const g = gates(l, a);
+  if (g.length) return { lender: l.id, kind: l.kind, status: 'unmatched', reasons: g };
+  const T = Math.min(a.tenure, maxTenureFor(l, a));
+  const cap = capacity(l, a, T);
+  if (a.amount < l.minAmt) return { lender: l.id, kind: l.kind, status: 'unmatched', reasons: [{ code: 'below_min', horizon: 'now', text: `Smallest loan is ₹${l.minAmt.toLocaleString('en-IN')}` }] };
+  if (cap >= a.amount) return { lender: l.id, kind: l.kind, status: 'match', offer: offer(l, a, a.amount, T) };
+  if (cap >= l.minAmt) return { lender: l.id, kind: l.kind, status: 'lower', cap, offer: offer(l, a, cap, T), reasons: [{ code: 'amount', horizon: 'now', text: `Can lend up to ₹${cap.toLocaleString('en-IN')} over ${T} months` }] };
+  const room = l.foir * a.income - a.existingEmi;
+  return { lender: l.id, kind: l.kind, status: 'unmatched', reasons: [{ code: 'obligations', horizon: 'weeks', text: room <= 0 ? 'Your current EMIs already use the room this lender allows' : 'Your current EMIs leave too little room for its smallest loan' }] };
+}
+
+const ORDER = { now: 0, weeks: 1, months: 2, build: 3, structural: 4 };
+
+// The smallest change that gets at least one offer, at the earliest horizon.
+// It names a change and how many lenders it unlocks, never a lender to pick.
+function nearestYes(lenders, a) {
+  const evals = lenders.map(l => evaluate(l, a));
+  if (evals.some(e => e.status === 'match')) return { horizon: 'matched', evals };
+  const open = lenders.filter(l => gates(l, a).length === 0);
+
+  // Now: keep the amount with a longer tenure, else the most anyone can lend today.
+  const longer = [];
+  for (const l of open) {
+    const Tmax = maxTenureFor(l, a);
+    if (a.amount >= l.minAmt && capacity(l, a, Tmax) >= a.amount) {
+      let T = Math.min(a.tenure, Tmax);
+      while (T < Tmax && capacity(l, a, T) < a.amount) T += 6;
+      T = Math.min(T, Tmax);
+      longer.push({ l, T });
+    }
+  }
+  // The most anyone lends today at the applicant's own tenure (no stretching).
+  const ownT = open.map(l => ({ l, T: Math.min(a.tenure, maxTenureFor(l, a)) })).map(x => ({ l: x.l, T: x.T, cap: capacity(x.l, a, x.T) })).filter(x => x.cap >= x.l.minAmt);
+  const lowerOwn = ownT.length ? { type: 'lower_amount', amount: Math.max(...ownT.map(x => x.cap)), tenure: a.tenure, unlocks: ownT.map(x => x.l.id) } : null;
+  if (longer.length) {
+    const T = Math.min(...longer.map(x => x.T));
+    return { horizon: 'now', change: { type: 'longer_tenure', tenure: T }, alt: lowerOwn, unlocks: longer.filter(x => x.T <= T).map(x => x.l.id), evals };
+  }
+  const lower = open.map(l => ({ l, cap: capacity(l, a, maxTenureFor(l, a)) })).filter(x => x.cap >= x.l.minAmt);
+  if (lower.length) {
+    const best = Math.max(...lower.map(x => x.cap));
+    return { horizon: 'now', change: { type: 'lower_amount', amount: best, stretched: !lowerOwn || best > lowerOwn.amount }, alt: lowerOwn, unlocks: lower.map(x => x.l.id), evals };
+  }
+
+  // Weeks: cut existing EMIs (close a small loan, clear a card) by the least amount that opens a lender.
+  if (open.length && a.existingEmi > 0) {
+    const cuts = [];
+    for (const l of open) {
+      const Tmax = maxTenureFor(l, a);
+      if (capacity(l, a, Tmax, 0) < l.minAmt) continue;
+      let lo = 0, hi = a.existingEmi;
+      while (hi - lo > 100) { const mid = (lo + hi) / 2; if (capacity(l, a, Tmax, a.existingEmi - mid) >= l.minAmt) hi = mid; else lo = mid; }
+      cuts.push({ l, cut: Math.ceil(hi / 100) * 100 });
+    }
+    if (cuts.length) {
+      const cut = Math.min(...cuts.map(x => x.cut));
+      return { horizon: 'weeks', change: { type: 'reduce_emi', by: cut }, unlocks: cuts.filter(x => x.cut <= cut).map(x => x.l.id), evals };
+    }
+  }
+
+  // Months: lenders whose only gates are score and/or time in job, and which could lend once those clear.
+  const monthsFix = [];
+  for (const l of lenders) {
+    const g = gates(l, a);
+    if (!g.length || !g.every(x => x.horizon === 'months')) continue;
+    const s = g.find(x => x.code === 'score'), w = g.find(x => x.code === 'work');
+    const fixed = Object.assign({}, a, s ? { score: s.need } : {}, w ? { workM: w.need } : {});
+    if (capacity(l, fixed, maxTenureFor(l, fixed)) < l.minAmt) continue;
+    monthsFix.push({ l, points: s ? s.gap : 0, months: w ? w.gap : 0 });
+  }
+  if (monthsFix.length) {
+    monthsFix.sort((x, y) => (x.points - y.points) || (x.months - y.months));
+    const b = monthsFix[0];
+    const same = monthsFix.filter(x => x.points <= b.points && x.months <= b.months);
+    return { horizon: 'months', change: { type: b.points ? (b.months ? 'score_and_time' : 'raise_score') : 'wait_in_job', points: b.points, months: b.months }, unlocks: same.map(x => x.l.id), evals };
+  }
+  if (a.score == null) return { horizon: 'build', change: { type: 'build_history' }, unlocks: [], evals };
+  return { horizon: 'structural', change: { type: 'not_soon', codes: [...new Set(evals.flatMap(e => (e.reasons || []).map(r => r.code)))] }, unlocks: [], evals };
+}
+
+const api = { emi, pvFromEmi, apr, priceFor, capacity, gates, evaluate, nearestYes, maxTenureFor, ORDER };
+if (typeof module !== 'undefined') module.exports = api; else root.Engine = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// The offer screen as data: what RBI's para 6 asks a marketplace to show, plus the nearest yes.
+(function (root) {
+const E = typeof module !== 'undefined' ? require('./engine') : root.Engine;
+const SORT_RULE = 'Lowest APR first. The same rule for every lender, published on the page.';
+function screen(lenders, a) {
+  const r = E.nearestYes(lenders, a);
+  const name = id => { const l = lenders.find(x => x.id === id); return `Lender ${l.id} (${l.kind})`; };
+  const card = e => ({ lender: name(e.lender), amount: e.offer.amount, tenure: e.offer.tenure, apr: e.offer.apr, rate: e.offer.rate, emi: e.offer.emi, fee: e.offer.fee, penal: e.offer.penal, kfs: `#kfs-${e.lender}` });
+  const byApr = (x, y) => x.apr - y.apr || x.lender.localeCompare(y.lender);
+  const matched = r.evals.filter(e => e.status === 'match').map(card).sort(byApr);
+  const lower = r.evals.filter(e => e.status === 'lower').map(card).sort(byApr);
+  const unmatched = r.evals.filter(e => e.status === 'unmatched').map(e => {
+    const rs = e.reasons.slice().sort((x, y) => E.ORDER[y.horizon] - E.ORDER[x.horizon]);
+    return { lender: name(e.lender), reason: rs[0].text, horizon: rs[0].horizon, more: rs.slice(1).map(x => x.text) };
+  }).sort((x, y) => x.lender.localeCompare(y.lender));
+  return { sortRule: SORT_RULE, matched, lower, unmatched, nearest: r.horizon === 'matched' ? null : { horizon: r.horizon, change: r.change, alt: r.alt || null, unlocks: r.unlocks.map(name) } };
+}
+const api = { screen, SORT_RULE };
+if (typeof module !== 'undefined') module.exports = api; else root.View = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// Plain-language lines for each reason and each change, in English and Hinglish.
+// A chat assistant (or a voice agent) may only say these lines, filled from the engine.
+// The engine decides; the words never do.
+(function (root) {
+const T = {
+  score:       { en: 'This lender needs a credit score of {need}. Yours is {have}.', hi: 'Is lender ko {need} ka credit score chahiye. Aapka {have} hai.' },
+  income:      { en: 'This lender needs ₹{need} a month in-hand.', hi: 'Is lender ko har mahine ₹{need} in-hand income chahiye.' },
+  work:        { en: 'This lender needs {need} months in your current job or business.', hi: 'Is lender ko current job ya business mein {need} mahine chahiye.' },
+  employment:  { en: 'This lender does not lend to your type of employment.', hi: 'Yeh lender aapke employment type ko loan nahi deta.' },
+  city:        { en: 'This lender does not lend in your city yet.', hi: 'Yeh lender abhi aapke shehar mein loan nahi deta.' },
+  age:         { en: 'This lender has an age limit your loan would cross.', hi: 'Is lender ki age limit aapke loan ke beech mein cross ho jaayegi.' },
+  no_history:  { en: 'This lender needs some credit history first.', hi: 'Is lender ko pehle thodi credit history chahiye.' },
+  obligations: { en: 'Your current EMIs leave too little room for this lender.', hi: 'Aapki abhi ki EMIs ke baad is lender ke liye jagah kam bachti hai.' },
+  amount:      { en: 'This lender can lend up to ₹{cap} at your tenure.', hi: 'Yeh lender aapke tenure par ₹{cap} tak de sakta hai.' },
+  below_min:   { en: 'This lender\'s smallest loan is larger than your ask.', hi: 'Is lender ka sabse chhota loan aapki maang se bada hai.' },
+  longer_tenure: { en: 'Over {tenure} months, {count} can lend your full amount. Total interest goes up by about {extra}.', hi: '{tenure} mahine mein, {count} poora amount de sakte hain. Total interest lagbhag {extra} badhega.' },
+  lower_amount:  { en: 'Today, lenders can lend up to ₹{amount}. You can apply for that, or keep your amount and check again later.', hi: 'Aaj lenders ₹{amount} tak de sakte hain. Aap utne ke liye apply kar sakte hain, ya apna amount rakh kar baad mein dobara check kar sakte hain.' },
+  reduce_emi:    { en: 'If your current EMIs drop by ₹{by} a month, {count} open up.', hi: 'Agar aapki abhi ki EMIs ₹{by} mahine kam ho jaayein, to {count} khul jaate hain.' },
+  raise_score:   { en: 'A score {points} points higher opens {count}. Scores move only when lenders report new payments, so this takes time.', hi: 'Score {points} points zyada hone par {count} khulte hain. Score tabhi badhta hai jab lenders naye payments report karein, isme samay lagta hai.' },
+  wait_in_job:   { en: 'After {months} more months in your job, {count} open up.', hi: 'Job mein {months} mahine aur hone par {count} khul jaate hain.' },
+  score_and_time:{ en: 'A score {points} points higher and {months} more months in your job open {count}.', hi: 'Score {points} points zyada aur job mein {months} mahine aur hone par {count} khulte hain.' },
+  build_history: { en: 'No lender here lends without a credit history today. A secured card is one way to start one.', hi: 'Abhi yahan koi lender bina credit history ke loan nahi deta. Secured card se history shuru ki ja sakti hai.' },
+  ntc_pair:      { en: 'With no credit history, the only offer here costs {apr} a year. A secured card, backed by a fixed deposit, is a cheaper way to start a history. You can do either, or both.', hi: 'Credit history na hone se yahan ka akela offer {apr} saalana ka hai. Fixed deposit wala secured card history shuru karne ka sasta tareeka hai. Aap dono mein se koi bhi, ya dono, le sakte hain.' },
+  not_soon:      { en: 'Nothing here is likely to change soon. Here is what each lender needs.', hi: 'Jaldi kuch badalne ki sambhavna kam hai. Har lender ko kya chahiye, yeh dekhiye.' },
+};
+// Words the assistant may never use: promises, pressure, or picking a lender for the user.
+const BANNED = /guarantee|guaranteed|pakka|sure shot|definitely|approved|best lender|recommended|hurry|limited time|abhi lo|instant approval/i;
+function say(key, lang, vals) {
+  const t = T[key]; if (!t) throw new Error('No line for ' + key);
+  return t[lang || 'en'].replace(/\{(\w+)\}/g, (_, k) => { if (vals == null || vals[k] == null) throw new Error(`Missing ${k} for ${key}`); return typeof vals[k] === 'number' && k !== 'tenure' && k !== 'months' && k !== 'points' && k !== 'have' ? vals[k].toLocaleString('en-IN') : vals[k]; });
+}
+const api = { T, BANNED, say };
+if (typeof module !== 'undefined') module.exports = api; else root.Explain = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// Browser side of the prototype. Uses Engine, View, Explain and LENDERS from the inlined files.
+(function () {
+const $ = id => document.getElementById(id);
+const inr = x => '₹' + Math.round(x).toLocaleString('en-IN');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PRESETS = {
+  over: { label: 'Asks for more than any lender gives', score: 702, income: 28000, emp: 'salaried', workM: 20, age: 26, existingEmi: 4000, amount: 500000, tenure: 36, city: 'tier1' },
+  close: { label: '10 points short', score: 640, income: 30000, emp: 'salaried', workM: 18, age: 29, existingEmi: 0, amount: 200000, tenure: 36, city: 'metro' },
+  ntc: { label: 'No credit history', score: null, income: 22000, emp: 'salaried', workM: 14, age: 23, existingEmi: 0, amount: 100000, tenure: 24, city: 'tier2' },
+  se: { label: 'Self-employed, smaller town', score: 715, income: 45000, emp: 'self', workM: 48, age: 38, existingEmi: 8000, amount: 800000, tenure: 60, city: 'tier2' },
+  ok: { label: 'Strong profile', score: 780, income: 65000, emp: 'salaried', workM: 40, age: 31, existingEmi: 0, amount: 600000, tenure: 48, city: 'metro' },
+};
+let lang = 'en';
+function read() {
+  const noHist = $('f-nohist').checked;
+  return { score: noHist ? null : +$('f-score').value, income: +$('f-income').value, emp: $('f-emp').value, workM: +$('f-work').value, age: +$('f-age').value, existingEmi: +$('f-emi').value, amount: +$('f-amount').value, tenure: +$('f-tenure').value, city: $('f-city').value };
+}
+function fill(p) {
+  $('f-score').value = p.score == null ? 700 : p.score; $('f-nohist').checked = p.score == null; $('f-income').value = p.income; $('f-emp').value = p.emp; $('f-work').value = p.workM;
+  $('f-age').value = p.age; $('f-emi').value = p.existingEmi; $('f-amount').value = p.amount; $('f-tenure').value = p.tenure; $('f-city').value = p.city;
+}
+function offerRows(list) {
+  return list.map(o => `<tr><td>${esc(o.lender)}</td><td class="num">${inr(o.amount)}</td><td class="num">${o.tenure} mo</td><td class="num"><b>${o.apr.toFixed(2)}%</b><br><span class="note">rate ${o.rate}%</span></td><td class="num">${inr(o.emi)}</td><td class="num">${inr(o.fee)}</td><td class="note">${esc(o.penal)}</td><td class="note"><u>KFS</u></td></tr>`).join('');
+}
+const HEAD = '<tr><th>Lender</th><th class="num">Amount</th><th class="num">Tenure</th><th class="num">APR</th><th class="num">EMI</th><th class="num">Fee + GST</th><th>Penal charges</th><th>KFS</th></tr>';
+function nearestBox(a, n) {
+  if (!n) return '';
+  const c = n.change, count = n.unlocks.length;
+  const cnt = k => k + (k === 1 ? ' lender' : ' lenders');
+  const L = LENDERS.filter(l => n.unlocks.some(u => u.startsWith('Lender ' + l.id + ' ')));
+  let line, extra = '';
+  if (c.type === 'longer_tenure') {
+    const rates = L.map(l => Engine.priceFor(l, a.score)); const r = Math.min(...rates);
+    const int = T => Engine.emi(a.amount, r, T) * T - a.amount;
+    const up = Math.round((int(c.tenure) / int(a.tenure) - 1) * 100);
+    const longer = Explain.say('longer_tenure', lang, { tenure: c.tenure, count: cnt(count), extra: up + '%' });
+    if (n.alt) { line = Explain.say('lower_amount', lang, { amount: n.alt.amount }); extra = `<p class="note">${lang === 'hi' ? 'Ya poora amount, lambe tenure par' : 'Or keep the full amount over a longer tenure'}: ${esc(longer)}</p>`; }
+    else line = longer;
+  } else if (c.type === 'lower_amount') {
+    line = Explain.say('lower_amount', lang, { amount: c.amount });
+    if (c.stretched && n.alt) extra = `<p class="note">${inr(c.amount)} needs a longer tenure. At your own ${a.tenure} months the most is ${inr(n.alt.amount)}.</p>`;
+    else if (c.stretched) extra = '<p class="note">This needs a longer tenure than you picked.</p>';
+  } else if (c.type === 'reduce_emi') line = Explain.say('reduce_emi', lang, { by: c.by, count: cnt(count) });
+  else if (c.type === 'raise_score') line = Explain.say('raise_score', lang, { points: c.points, count: cnt(count) });
+  else if (c.type === 'wait_in_job') line = Explain.say('wait_in_job', lang, { months: c.months, count: cnt(count) });
+  else if (c.type === 'score_and_time') line = Explain.say('score_and_time', lang, { points: c.points, months: c.months, count: cnt(count) });
+  else line = Explain.say(c.type, lang, {});
+  const when = { now: 'Possible today', weeks: 'Possible in weeks', months: 'Possible in months', build: 'Start a credit history', structural: 'Not likely soon' }[n.horizon];
+  return `<div class="callout"><div class="note" style="text-transform:uppercase;letter-spacing:.06em">Nearest yes · ${when}</div><p style="margin:4px 0 6px;font-size:16px">${esc(line)}</p>${extra}<p class="note" style="margin:0">It names a change and how many lenders it opens. It never names one lender to pick.</p></div>`;
+}
+function render() {
+  const a = read(), s = View.screen(LENDERS, a);
+  const groups = [['months', 'Could change in months'], ['build', 'Needs a credit history'], ['weeks', 'Needs lower EMIs first'], ['now', 'Cannot lend this amount'], ['structural', 'Not likely to change soon']];
+  let html = `<p class="note">Sorted by: ${esc(View.SORT_RULE)}</p>`;
+  html += s.matched.length ? `<h3>${s.matched.length} lender${s.matched.length > 1 ? 's' : ''} can lend ${inr(a.amount)}</h3><div class="tablewrap"><table>${HEAD}${offerRows(s.matched)}</table></div>` : `<h3>No lender can lend ${inr(a.amount)} over ${a.tenure} months today</h3>`;
+  html += nearestBox(a, s.nearest);
+  const all = s.matched.concat(s.lower);
+  if (a.score == null && all.length && Math.min(...all.map(o => o.apr)) >= 30) html += `<div class="callout"><div class="note" style="text-transform:uppercase;letter-spacing:.06em">New to credit</div><p style="margin:4px 0 0;font-size:16px">${esc(Explain.say('ntc_pair', lang, { apr: Math.min(...all.map(o => o.apr)).toFixed(1) + '%' }))}</p></div>`;
+  if (s.lower.length) html += `<h3>${s.lower.length} lender${s.lower.length > 1 ? 's' : ''} can lend a smaller amount</h3><p class="note">Shown apart from the offers above, because they do not match what you asked for.</p><div class="tablewrap"><table>${HEAD}${offerRows(s.lower)}</table></div>`;
+  html += `<h3>${s.unmatched.length} lender${s.unmatched.length === 1 ? '' : 's'} did not match</h3>`;
+  for (const [h, title] of groups) {
+    const rows = s.unmatched.filter(u => u.horizon === h); if (!rows.length) continue;
+    html += `<p style="margin:10px 0 4px"><b>${title}</b></p><ul style="margin-top:0">${rows.map(u => `<li>${esc(u.lender)}: ${esc(u.reason)}${u.more.length ? `<span class="note"> · also: ${esc(u.more.join('; '))}</span>` : ''}</li>`).join('')}</ul>`;
+  }
+  $('screen').innerHTML = html;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  $('presets').innerHTML = Object.entries(PRESETS).map(([k, p]) => `<button data-k="${k}">${esc(p.label)}</button>`).join('');
+  $('presets').addEventListener('click', e => { const k = e.target.dataset.k; if (!k) return; [...$('presets').children].forEach(b => b.classList.toggle('on', b === e.target)); fill(PRESETS[k]); render(); });
+  document.querySelectorAll('#form input, #form select').forEach(x => x.addEventListener('input', render));
+  $('langs').addEventListener('click', e => { if (!e.target.dataset.l) return; lang = e.target.dataset.l; [...$('langs').children].forEach(b => b.classList.toggle('on', b === e.target)); render(); });
+  $('presets').children[0].classList.add('on'); fill(PRESETS.over); render();
+});
+})();
+</script></body></html>
