@@ -3,7 +3,7 @@ create or replace view mart_cohorts as
 with firsts as (
     select * from int_first_seen
     where is_first_sighting and is_complete and next_snapshot is not null and snap_no >= 2
-      -- a listing with reviews older than the previous scrape is not new, it just reappeared
+      -- a listing first reviewed 200 or more days earlier is not new, it just reappeared
       and (first_review is null or first_review > snapshot_date - interval 200 day)
 ), med as (
     select city, snapshot_date, neighbourhood, room_type,

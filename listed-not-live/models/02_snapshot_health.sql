@@ -1,5 +1,5 @@
 -- A scrape that returned far fewer rows than the city's usual size cannot prove a listing
--- was absent, so it is marked incomplete and left out of the absence test.
+-- was absent, so it is marked incomplete and no listing is counted as new from it.
 create or replace view snapshot_health as
 with counts as (
     select city, snapshot_date, count(*) as listings

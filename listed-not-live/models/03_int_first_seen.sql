@@ -1,4 +1,4 @@
--- When each listing first appears in a complete scrape, and whether it is new that time.
+-- When each listing first appears in any scrape, and whether this row is that first sighting.
 create or replace view int_first_seen as
 with s as (
     select l.*, h.is_complete, h.snap_no, h.next_snapshot

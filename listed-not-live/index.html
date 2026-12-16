@@ -55,15 +55,15 @@ code{background:#eef1ef;padding:1px 5px;border-radius:4px;font-size:13px}
 <h2>How it was built</h2>
 <ul>
 <li>Data: Inside Airbnb, public quarterly scrapes, four per city for London, Barcelona, Madrid, Lisbon and Amsterdam, December 2025 to September 2026. Licence CC BY 4.0; this page and the repo hold code, aggregate results and no raw records.</li>
-<li>New listing: present in a scrape, absent from every earlier complete scrape, and either no reviews or a first review newer than the previous scrape.</li>
-<li>Two scrapes returned far fewer rows than the city's usual size (London March 2026: 53,639 against a 92,296 typical). They are marked incomplete and excluded from the test for whether a listing was absent before, because a short file cannot prove absence.</li>
+<li>New listing: present in a scrape, absent from every earlier scrape (short ones included), first seen in a complete scrape, and either no first review or one dated less than 200 days before that scrape.</li>
+<li>Two scrapes returned far fewer rows than the city's usual size (London March 2026: 53,639 against a 92,296 typical). They are marked incomplete, because a short file cannot prove absence. They are used only to rule listings out: no listing is counted as new from a short file.</li>
 <li>Pipeline: Python ingest into DuckDB, SQL models in <code>models/</code> run in order, each one a plain view over the one before. The rule is built on the March cohort only and scored once on June.</li>
 </ul>
 
 <h2>What this cannot tell you</h2>
 <ul>
 <li>A review is not a booking. Listings that sell without reviews look like failures here, so every start rate is a floor.</li>
-<li>Two listings in five leave before the next scrape, and a listing that left has no outcome. Those are reported separately, not scored.</li>
+<li>28.2% of new listings leave before the next scrape, and a listing that left has no outcome. Those are reported separately, not scored.</li>
 <li>Homes are not tours. The shared problem is new supply waiting for its first customer, and the method is what transfers, not the market.</li>
 <li>This is a link, not a cause. The next step is a test: prompt half of the new operators to fix the flagged issue, then compare first bookings in 30 days.</li>
 </ul>

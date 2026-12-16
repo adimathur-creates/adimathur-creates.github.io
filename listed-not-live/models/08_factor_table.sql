@@ -1,5 +1,6 @@
 -- Start rate for each candidate signal, among waiting new listings that were still listed
--- at the next scrape. Built on the March cohort only, so June stays a clean test.
+-- at the next scrape. March and June cohorts together. The March-only table used
+-- to choose the rule is 09_rule_selection.sql.
 create or replace view factor_table as
 with base as (select * from mart_cohorts where waiting and not left_platform),
 signals as (
