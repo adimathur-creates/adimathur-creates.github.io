@@ -29,7 +29,7 @@
    {
     "label": "Original note",
     "status": "final",
-    "date": "2020-03-02",
+    "date": "2020-03-03",
     "url": "https://www.sec.gov/Archives/edgar/data/72971/000138713120002451/ex4-6.htm",
     "partial": true,
     "fields": {
@@ -37,7 +37,8 @@
      "pricingDate": "2020-02-27",
      "maturityDate": "2030-03-04",
      "couponRate": 8.65
-    }
+    },
+    "note": "This is the note itself, dated 3 March. Its pricing supplement was filed on 2 March."
    },
    {
     "label": "Restated",
