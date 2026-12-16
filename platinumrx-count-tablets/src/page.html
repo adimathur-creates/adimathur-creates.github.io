@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Count tablets, not strips</title>
+<meta name="description" content="What happens to the savings line, the quantity and the retention number when a substitute comes in a different strip size.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17212b;--soft:#586573;--line:#d9dfe4;--bg:#f4f6f7;--card:#fff;--old:#8a96a3;--new:#0b7a53;--bad:#b3371f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:44px 20px 80px}h1{font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:26px;line-height:1.2;margin:56px 0 10px}p{margin:0 0 14px;max-width:68ch}a{color:var(--new)}.soft{color:var(--soft)}.small{font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two>*{min-width:0}.lab{font-size:14px;color:var(--soft);margin:0 0 6px}
+.strips{display:flex;flex-wrap:wrap;gap:8px}.strip{display:grid;grid-template-columns:repeat(5,11px);gap:5px;padding:8px;border:1px solid var(--line);border-radius:7px;background:#fafbfb;align-content:start}
+.strip i{width:11px;height:11px;border-radius:50%;background:var(--old)}.n .strip i{background:var(--new)}
+.num{font:500 30px/1.15 "IBM Plex Mono",monospace;letter-spacing:-.03em}.bad{color:var(--bad)}.good{color:var(--new)}
+label{display:block;font-size:15px;font-weight:500;margin-bottom:6px}select,input[type=range]{width:100%;font:inherit;accent-color:var(--new)}select{padding:9px;border:1px solid #aeb8c1;border-radius:8px;background:#fff;color:var(--ink)}
+.scroll{overflow-x:auto;margin-bottom:16px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--soft);font-size:14px}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}tr.hi td{font-weight:700}
+pre{background:#17212b;color:#e6edf2;border-radius:10px;padding:16px;overflow-x:auto;font:13.5px/1.55 "IBM Plex Mono",monospace}details{margin:12px 0}summary{cursor:pointer;font-weight:500}
+button{font:inherit;font-size:15px;padding:7px 14px;border:1px solid #aeb8c1;background:#fff;color:var(--ink);border-radius:8px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid #6bb99a;outline-offset:2px}ul{padding-left:20px;max-width:68ch}li{margin-bottom:7px}
+@media(max-width:640px){.two{grid-template-columns:1fr}body{font-size:16px}h2{font-size:23px;margin-top:44px}}
+</style></head><body><main>
+<p class="small soft">A study for the PlatinumRx data team, by <a href="https://adimathur-creates.github.io">Aditya Mathur</a>. Site checked 16 December 2026. I don't work there and haven't seen any internal data.</p>
+<h1>Count tablets, not strips</h1>
+<p>PlatinumRx swaps a costly brand for a cheaper one with the same salt. The new brand often comes in a different strip size. Patients take tablets, but the cart counts strips, and the savings line comes out wrong.</p>
+
+<div class="card"><div class="two">
+<div><p class="lab">Storvas 20mg, MRP ₹202.4</p><div class="strips" id="h1"></div><p class="small" style="margin:8px 0 0">15 tablets</p></div>
+<div class="n"><p class="lab">Lipvas 20mg, the substitute, ₹67.5</p><div class="strips" id="h2"></div><p class="small" style="margin:8px 0 0">10 tablets</p></div></div>
+<div class="two" style="margin-top:18px"><div><p class="lab">The cart said</p><div class="num bad">₹134.9 saved</div></div><div><p class="lab">For the same 10 tablets</p><div class="num good">₹67.4 saved</div></div></div></div>
+
+<h2>What I saw in the cart</h2>
+<p>I added three substitutes to a logged-out cart in Bengaluru. Each time, the "You saved" line was the old strip's MRP minus the price paid, with no allowance for strip size. I worked out the Dapy figure before I opened the cart.</p>
+<div class="scroll"><table><thead><tr><th>Swap</th><th>Strip size</th><th class="r">Strips</th><th class="r">Cart said</th><th class="r">Same tablets</th></tr></thead><tbody id="cart"></tbody></table></div>
+<p>It goes wrong both ways. Teltan patients are told they saved ₹35.8 when the fair figure is ₹96.8, so PlatinumRx undersells itself there.</p>
+<p>The product pages already get this right. Dapy's page says "Save 27%", and that matches the like-for-like figure. The total at the top of the cart uses a different sum and isn't affected. This looks like one line to fix.</p>
+
+<h2>How often the strip size changes</h2>
+<p>I picked 12 common long-term medicines and checked every brand listed on each page. One page listed no brands, which left 11 medicines and @@pages@@ brand pages. Four of those offered no substitute.</p>
+<div class="card two"><div><div class="num">@@changed@@ of @@swaps@@</div><p class="small" style="margin:4px 0 0">swaps change the strip size. @@smaller@@ get smaller and @@bigger@@ get bigger.</p></div>
+<div><div class="num">@@fto@@ of @@fifteens@@</div><p class="small" style="margin:4px 0 0">strips of 15 become strips of 10. Telma AM, Atorva, Storvas and Cilacar are all in this group.</p></div></div>
+<p>If the cart uses the same sum for all @@changed@@, it overstates a typical shrinking swap by about ₹@@over@@ a strip and understates a typical growing one by about ₹@@under@@. I only checked three of them in the cart.</p>
+
+<h2>Try a swap</h2>
+<div class="card"><div class="two"><div><label for="med">Medicine the patient takes now</label><select id="med"></select></div><div><label for="q">Strips they usually buy: <span id="qv"></span></label><input type="range" id="q" min="1" max="6" value="2"></div></div>
+<div class="two" style="margin-top:20px"><div><p class="lab" id="ol"></p><div class="strips" id="os"></div></div><div class="n"><p class="lab" id="nl"></p><div class="strips" id="ns"></div></div></div>
+<p id="say" style="margin:18px 0 0" aria-live="polite"></p></div>
+<p class="small soft">Days assume one tablet a day. A pharmacist should confirm the quantity against the prescription.</p>
+
+<h2>Why a data team should care</h2>
+<p>After I added one strip of Lipvas, a popup offered 6 strips, already selected. That's 60 days of tablets for someone on one a day. The 15-tablet substitute gets its extra discount at 4 strips, also 60 tablets. So the offers seem to be built around 60 tablets, but the patient only ever sees strips and rupees.</p>
+<p>That matters for retention. A patient with 60 days of tablets isn't lost on day 31. I don't know how PlatinumRx measures this, so I tested the idea on made-up patients.</p>
+<p><b>The test.</b> Freeze the data on one day, let each rule name its lapsed patients, then see who orders again. You could run the same test on real orders.</p>
+<p role="group" aria-label="Buying pattern"><button data-w="mixed" aria-pressed="true">Many buy 2 or 3 months</button> <button data-w="monthly" aria-pressed="false">Almost all buy monthly</button></p>
+<div class="scroll"><table><thead><tr><th>Who counts as lapsed</th><th class="r">Called lapsed, but came back</th><th class="r">Lost patients found</th></tr></thead><tbody id="bt"></tbody></table></div>
+<p id="btsay"></p>
+<p class="small soft">Average of 20 runs of 5,000 simulated patients. Purchase sizes, missed doses and drop-off rates are my assumptions. Only the strip-size changes come from the real pages.</p>
+<details><summary>SQL: when each patient runs out</summary><pre>@@sql1@@</pre></details>
+<details><summary>SQL: who to remind, call or count as lapsed</summary><pre>@@sql2@@</pre></details>
+
+<h2>What I'd do, in order</h2>
+<ul><li><b>Fix the savings line.</b> Use MRP per tablet × tablets bought − price paid. Then check whether any other savings total uses the same sum.</li>
+<li><b>Run one query before building anything.</b> How many days of tablets does each order hold? If most orders are about 30 days, keep a simple 60-day rule and stop there.</li>
+<li><b>Test a quantity hint.</b> When strip size changes, say "2 strips of 15 is 30 tablets. You need 3 strips of 10."</li></ul>
+<div class="card"><p><b>How I'd test the hint</b></p><ul style="margin-bottom:0"><li>Split by patient. Count only those whose swap changes the strip size, in both groups, or the effect gets watered down.</li>
+<li>Main measure: share of patients who had tablets on all of the first 60 days.</li>
+<li>Stop if checkout rate falls, or returns or "wrong quantity" complaints rise. Never suggest more than the prescription allows.</li>
+<li>Size: about @@n2@@ patients a side to spot a 2-point change, or @@n3@@ for 3 points. That assumes the measure sits near 50%, which is the worst case.</li></ul></div>
+
+<h2>What I don't know</h2>
+<ul><li>How PlatinumRx defines retention or times its reminders. The gap I found is in the cart, not in their reporting.</li>
+<li>Whether the app or a logged-in cart shows the same line. I used the website, logged out.</li>
+<li>How many patients take more than one tablet a day. If dose isn't recorded, assuming one a day finds fewer lost patients, as the table shows.</li>
+<li>Whether these brands match what patients really buy. I picked the medicines, and the pages picked the brands.</li></ul>
+<p class="small soft">I first thought some substitutes cost more per tablet than the original. That came from a price in the page's code, and the price on screen was lower, so I dropped the claim. Strip sizes and MRPs also come from the page code. I built this with AI help; the checks and the code are in the <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/platinumrx-count-tablets">repository</a>, with @@tests@@ passing tests.</p>
+</main><script>
+const D=@@data@@;const $=i=>document.getElementById(i),r=n=>'₹'+(Math.round(n*10)/10).toFixed(1);
+const strips=(el,n,p)=>{el.innerHTML=Array(n).fill('<span class="strip" aria-hidden="true">'+'<i></i>'.repeat(p)+'</span>').join('')};
+strips($('h1'),1,15);strips($('h2'),1,10);
+$('cart').innerHTML=D.cart.map(c=>`<tr><td>${c.original} → ${c.substitute}</td><td>${c.original_pack} → ${c.substitute_pack}</td><td class="r">${c.strips}</td><td class="r bad">${r(c.cart_said_saved)}</td><td class="r good">${r(c.fair)}</td></tr>`).join('');
+const groups={};D.swaps.forEach((s,i)=>(groups[s.salt]??=[]).push(i));
+$('med').innerHTML=Object.entries(groups).map(([g,a])=>`<optgroup label="${g}">`+a.map(i=>`<option value="${i}">${D.swaps[i].o}</option>`).join('')+'</optgroup>').join('');
+$('med').value=D.swaps.findIndex(s=>s.o.startsWith('Telma AM'));
+function draw(){const s=D.swaps[+$('med').value],q=+$('q').value,a=s.op*q,b=s.sp*q,k=Math.ceil(a/s.sp),g=s.mrp*q*(1-s.sp/s.op);$('qv').textContent=q;
+strips($('os'),q,s.op);strips($('ns'),q,s.sp);$('ol').textContent=`${s.o}: ${a} tablets`;$('nl').textContent=`${s.s}: ${b} tablets`;
+const st=n=>n+(n===1?' strip':' strips');
+$('say').innerHTML=a===b?`Same strip size, so the same number of strips lasts just as long and the savings line is right.`:
+`Buying ${st(q)} again gives <b>${Math.abs(a-b)} days ${b<a?'less':'more'}</b>. `+(k===q?'':`To cover the same ${a} days they need <b>${st(k)}</b>. `)+`On ${st(q)}, the cart's sum would ${g>0?'overstate':'understate'} the saving by <b>${r(Math.abs(g))}</b>.`}
+$('med').onchange=$('q').oninput=draw;draw();
+const pc=x=>Math.round(x*100)+'%';
+function bt(w){$('bt').innerHTML=Object.entries(D.bt[w]).map(([k,v])=>`<tr class="${k==='tablets ran out'?'hi':''}"><td>${D.names[k]}</td><td class="r">${pc(v.wrongly_called.mean)}</td><td class="r">${pc(v.found.mean)}</td></tr>`).join('');$('btsay').textContent=D.say[w];
+document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w))}
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>bt(b.dataset.w));bt('mixed');
+</script></body></html>

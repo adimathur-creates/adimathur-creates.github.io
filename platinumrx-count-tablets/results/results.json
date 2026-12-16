@@ -1,0 +1,309 @@
+{
+ "pages": 121,
+ "swaps": 117,
+ "changed": 45,
+ "smaller": 32,
+ "bigger": 13,
+ "fifteens": 33,
+ "fifteens_to_ten": 26,
+ "median_over": 62.589999999999996,
+ "median_under": 70.315,
+ "cart": [
+  {
+   "original": "Storvas 20mg",
+   "original_pack": 15.0,
+   "original_mrp": 202.39,
+   "substitute": "Lipvas 20mg",
+   "substitute_pack": 10.0,
+   "strips": 1.0,
+   "paid": 67.52,
+   "cart_said_saved": 134.9,
+   "called_in_advance": "no",
+   "formula": 134.9,
+   "fair": 67.4
+  },
+  {
+   "original": "Storvas 20mg",
+   "original_pack": 15.0,
+   "original_mrp": 202.39,
+   "substitute": "Lipvas 20mg",
+   "substitute_pack": 10.0,
+   "strips": 3.0,
+   "paid": 202.56,
+   "cart_said_saved": 404.6,
+   "called_in_advance": "no",
+   "formula": 404.6,
+   "fair": 202.2
+  },
+  {
+   "original": "Teltan",
+   "original_pack": 10.0,
+   "original_mrp": 121.88,
+   "substitute": "Telmistrum MT 50/40mg",
+   "substitute_pack": 15.0,
+   "strips": 1.0,
+   "paid": 86.06,
+   "cart_said_saved": 35.8,
+   "called_in_advance": "no",
+   "formula": 35.8,
+   "fair": 96.8
+  },
+  {
+   "original": "Dapy 10",
+   "original_pack": 14.0,
+   "original_mrp": 120.94,
+   "substitute": "Dapaquest 10mg",
+   "substitute_pack": 10.0,
+   "strips": 1.0,
+   "paid": 63.3,
+   "cart_said_saved": 57.6,
+   "called_in_advance": "yes",
+   "formula": 57.6,
+   "fair": 23.1
+  }
+ ],
+ "backtest": {
+  "mixed": {
+   "30 days since last order": {
+    "called_lapsed": {
+     "mean": 2863.45,
+     "low": 2782,
+     "high": 2905
+    },
+    "wrongly_called": {
+     "mean": 0.43412256374713887,
+     "low": 0.4199721642310369,
+     "high": 0.44401679496151153
+    },
+    "found": {
+     "mean": 0.8554109108445689,
+     "low": 0.8394004282655246,
+     "high": 0.8671548117154811
+    }
+   },
+   "45 days since last order": {
+    "called_lapsed": {
+     "mean": 2185.95,
+     "low": 2122,
+     "high": 2264
+    },
+    "wrongly_called": {
+     "mean": 0.3208652856648846,
+     "low": 0.31186752529898804,
+     "high": 0.3303886925795053
+    },
+    "found": {
+     "mean": 0.7837088752777165,
+     "low": 0.7664576802507836,
+     "high": 0.8042440318302387
+    }
+   },
+   "60 days since last order": {
+    "called_lapsed": {
+     "mean": 1747.1,
+     "low": 1683,
+     "high": 1822
+    },
+    "wrongly_called": {
+     "mean": 0.22721842420016647,
+     "low": 0.21468926553672316,
+     "high": 0.2402044293015332
+    },
+    "found": {
+     "mean": 0.7127220053416239,
+     "low": 0.6943573667711599,
+     "high": 0.7358090185676393
+    }
+   },
+   "75 days since last order": {
+    "called_lapsed": {
+     "mean": 1352.35,
+     "low": 1286,
+     "high": 1399
+    },
+    "wrongly_called": {
+     "mean": 0.12997496614055168,
+     "low": 0.11595273264401773,
+     "high": 0.14823175319789314
+    },
+    "found": {
+     "mean": 0.6211447103429276,
+     "low": 0.5968950749464668,
+     "high": 0.6472148541114059
+    }
+   },
+   "90 days since last order": {
+    "called_lapsed": {
+     "mean": 1081.1,
+     "low": 1031,
+     "high": 1137
+    },
+    "wrongly_called": {
+     "mean": 0.06853416225893995,
+     "low": 0.05860805860805861,
+     "high": 0.0825515947467167
+    },
+    "found": {
+     "mean": 0.5316581211559864,
+     "low": 0.5114942528735632,
+     "high": 0.5607427055702918
+    }
+   },
+   "tablets ran out": {
+    "called_lapsed": {
+     "mean": 1343.9,
+     "low": 1293,
+     "high": 1380
+    },
+    "wrongly_called": {
+     "mean": 0.07599234632522593,
+     "low": 0.0674401740391588,
+     "high": 0.08745247148288973
+    },
+    "found": {
+     "mean": 0.6555612537921972,
+     "low": 0.6350858927641854,
+     "high": 0.676923076923077
+    }
+   },
+   "tablets ran out, dose guessed": {
+    "called_lapsed": {
+     "mean": 1136.6,
+     "low": 1083,
+     "high": 1185
+    },
+    "wrongly_called": {
+     "mean": 0.06445528730008766,
+     "low": 0.05355493998153278,
+     "high": 0.07233273056057866
+    },
+    "found": {
+     "mean": 0.5613358893194348,
+     "low": 0.5475065616797901,
+     "high": 0.58004158004158
+    }
+   }
+  },
+  "monthly": {
+   "30 days since last order": {
+    "called_lapsed": {
+     "mean": 2600.85,
+     "low": 2543,
+     "high": 2713
+    },
+    "wrongly_called": {
+     "mean": 0.24455924345551278,
+     "low": 0.23032629558541268,
+     "high": 0.2621580547112462
+    },
+    "found": {
+     "mean": 0.8568560267357075,
+     "low": 0.8433362753751104,
+     "high": 0.87478184991274
+    }
+   },
+   "45 days since last order": {
+    "called_lapsed": {
+     "mean": 2041.25,
+     "low": 1994,
+     "high": 2135
+    },
+    "wrongly_called": {
+     "mean": 0.12066113406369976,
+     "low": 0.10444119082479258,
+     "high": 0.13542688910696762
+    },
+    "found": {
+     "mean": 0.7828237265444424,
+     "low": 0.7613685578172369,
+     "high": 0.8022747156605424
+    }
+   },
+   "60 days since last order": {
+    "called_lapsed": {
+     "mean": 1718.5,
+     "low": 1674,
+     "high": 1797
+    },
+    "wrongly_called": {
+     "mean": 0.057717580333172404,
+     "low": 0.04611792177466433,
+     "high": 0.06810035842293907
+    },
+    "found": {
+     "mean": 0.7062378909222774,
+     "low": 0.6756171502815072,
+     "high": 0.7219770520741394
+    }
+   },
+   "75 days since last order": {
+    "called_lapsed": {
+     "mean": 1443.75,
+     "low": 1389,
+     "high": 1525
+    },
+    "wrongly_called": {
+     "mean": 0.022410764674771377,
+     "low": 0.01709986320109439,
+     "high": 0.029331514324693043
+    },
+    "found": {
+     "mean": 0.6155256134234711,
+     "low": 0.5889995669120831,
+     "high": 0.6301853486319505
+    }
+   },
+   "90 days since last order": {
+    "called_lapsed": {
+     "mean": 1223.25,
+     "low": 1162,
+     "high": 1287
+    },
+    "wrongly_called": {
+     "mean": 0.011539567801607855,
+     "low": 0.008084074373484237,
+     "high": 0.015806988352745424
+    },
+    "found": {
+     "mean": 0.5273213109763845,
+     "low": 0.49761801645734083,
+     "high": 0.5414827890556045
+    }
+   },
+   "tablets ran out": {
+    "called_lapsed": {
+     "mean": 1775.2,
+     "low": 1726,
+     "high": 1859
+    },
+    "wrongly_called": {
+     "mean": 0.06253478707493289,
+     "low": 0.0530093870789619,
+     "high": 0.07753254102999434
+    },
+    "found": {
+     "mean": 0.7257841679158716,
+     "low": 0.7067994802944998,
+     "high": 0.7412739965095986
+    }
+   },
+   "tablets ran out, dose guessed": {
+    "called_lapsed": {
+     "mean": 1535.6,
+     "low": 1486,
+     "high": 1625
+    },
+    "wrongly_called": {
+     "mean": 0.05117136044884723,
+     "low": 0.044529262086514,
+     "high": 0.06640625
+    },
+    "found": {
+     "mean": 0.6354047332924965,
+     "low": 0.6128048780487805,
+     "high": 0.6566317626527051
+    }
+   }
+  }
+ }
+}
