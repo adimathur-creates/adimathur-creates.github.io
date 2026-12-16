@@ -10,7 +10,7 @@
 - **28.2% of new listings were gone from the city's next scrape.** Listing counts overstate live supply by roughly a quarter.
 - **A listing with no open night almost never sells.** New listings with zero open nights in the next 90 days got a first review 8.6% of the time, against 54.4% for the rest (486 listings, a 46-point gap).
 - **A long minimum stay does the same thing.** 28 nights or more: 23.1% start rate, against 56.1%.
-- **A two-check rule is precise and incomplete.** Built on the March cohort, tested on June: it flagged 19.4% of June's waiting listings, and 80.6% of those never got a first review, against 43.5% of the ones it left alone. It caught 30.9% of all failures. Four out of five failures look identical on public data, which is the case for an internal listing-state field and a randomised nudge, not for a cleverer guess from outside.
+- **A two-check rule is precise and incomplete.** Built on the March cohort, tested on June: it flagged 19.4% of June's waiting listings, and 80.6% of those never got a first review, against 43.5% of the ones it left alone. It caught 30.9% of all failures. Four out of five failures are not flagged, and the public fields here do not separate them, which is the case for an internal listing-state field and a randomised nudge, not for a cleverer guess from outside.
 
 Dashboard: `index.html` (static, no dependencies). Open it in a browser.
 
@@ -34,6 +34,8 @@ Airbnb hosts are not tours. What transfers is the shape of the problem and the m
 | `models/06_mart_factor_lift.sql` | Start rate by factor group. |
 | `models/07_mart_rule.sql` | The three-check rule, scored per cohort. |
 | `models/08_factor_table.sql` | Every candidate signal on the same footing. |
+| `models/09_rule_selection.sql` | Chooses the two checks using the March cohort only: the two signals with the largest negative gap in start rate. |
+| `models/10_rule_two_checks.sql` | Scores the two-check rule on each cohort separately. |
 | `python/build_dashboard.py` | Renders `index.html` from the marts. |
 
 Definitions:
@@ -44,11 +46,12 @@ Definitions:
 - **Window**: the gap between the two scrapes, 85 to 95 days depending on city.
 - **Left**: absent from the next scrape. Reported separately; never scored as a failure.
 
-Two cohorts, kept apart on purpose: the **March 2026** cohort (Barcelona, Madrid, Lisbon) builds the rule; the **June 2026** cohort (all five cities) tests it once.
+Two cohorts, kept apart on purpose: the **March 2026** cohort (Barcelona, Madrid, Lisbon) chooses the rule; the **June 2026** cohort (all five cities) tests it once. The choice rule is mechanical and written down: among the seven candidate signals, take the two with the largest negative gap in start rate on March alone. On March the gaps ran from 57.6 points (no open nights) and 34.2 (minimum stay 28+) down to 17.6 for private rooms and 5.5 for price, so the two checks follow from the March data, not from the June result.
 
 ## Run it
 
 ```bash
+pip install duckdb pandas
 python3 python/download.py
 python3 python/ingest.py
 python3 run.py            # runs every model, prints the marts
@@ -64,11 +67,11 @@ python3 python/build_dashboard.py
 
 ## Data and licence
 
-Inside Airbnb public scrapes, CC BY 4.0, fetched 16 December 2026. This repository holds code, aggregate results and no raw records; the publisher asks that its data not be reposted. Inside Airbnb is not affiliated with this work, and neither is Headout.
+Inside Airbnb public scrapes, CC BY 4.0, fetched 16 December 2026. raw/ and the DuckDB file are git-ignored and not committed, because the publisher asks that its data not be reposted. This repository holds code and aggregate results only. Inside Airbnb is not affiliated with this work, and neither is Headout.
 
 ## One limit worth naming: London and Amsterdam
 
 The March file for London holds about 58% of the city's usual rows, and Amsterdam's about 62%. Those files can prove a listing existed but not that it did not, so they are excluded from the absence test. The cost: a listing added before March but missing from the short file still counts as new in June. London is roughly half of the June cohort, so some of its 9,376 "new" listings may be older than they look. The wording used throughout is "newly seen" and "first appeared in the data" for that reason.
 
-Re-running the June test on the three cities whose files are complete (Barcelona, Lisbon, Madrid) keeps the rule's shape: 2,244 waiting listings, 35.0% flagged, 76.2% of flagged listings never get a first review against 39.6% of the rest, and 50.9% of all failures caught. Fewer flags, more of them right.
+Re-running the June test on the three cities whose files are complete (Barcelona, Lisbon, Madrid) keeps the rule's shape: 2,244 waiting listings, 35.0% flagged, 76.2% of flagged listings never get a first review against 39.6% of the rest, and 50.9% of all failures caught. On those three cities it flags a larger share than across all five (35.0% against 19.4%), slightly less of what it flags goes on to fail (76.2% against 80.6%), and it catches far more of the failures (50.9% against 30.9%).
 
