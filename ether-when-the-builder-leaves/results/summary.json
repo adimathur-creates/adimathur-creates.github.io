@@ -1,0 +1,189 @@
+{
+  "default": {
+    "none": {
+      "policy": "none",
+      "built": 5000,
+      "notBuilt": 0,
+      "lostUsers": 0,
+      "valueUserWeeks": 1018486,
+      "brokenUserWeeks": 116601,
+      "pausedUserWeeks": 0,
+      "zombieWeeks": 1770,
+      "zombieHighWeeks": 77,
+      "wasteSpend": 968384.526558898,
+      "builderHours": 0,
+      "itHours": 0,
+      "leadHours": 0,
+      "handovers": 0,
+      "autoHandovers": 0,
+      "pauses": 0,
+      "archived": 0,
+      "orphansEnd": 885,
+      "orphansEndBig": 13,
+      "maxZombieSpell": 51,
+      "tiers": {
+        "low": 3719,
+        "medium": 1130,
+        "high": 151
+      },
+      "medianFixWeeks": 1
+    },
+    "gate": {
+      "policy": "gate",
+      "built": 4455,
+      "notBuilt": 545,
+      "lostUsers": 3970,
+      "valueUserWeeks": 977168,
+      "brokenUserWeeks": 58353,
+      "pausedUserWeeks": 0,
+      "zombieWeeks": 0,
+      "zombieHighWeeks": 0,
+      "wasteSpend": 1084245.2655889143,
+      "builderHours": 1058,
+      "itHours": 3174,
+      "leadHours": 0,
+      "handovers": 0,
+      "autoHandovers": 0,
+      "pauses": 0,
+      "archived": 0,
+      "orphansEnd": 502,
+      "orphansEndBig": 7,
+      "maxZombieSpell": 0,
+      "tiers": {
+        "low": 3719,
+        "medium": 1130,
+        "high": 151
+      },
+      "medianFixWeeks": 3
+    },
+    "tiered": {
+      "policy": "tiered",
+      "built": 4987,
+      "notBuilt": 13,
+      "lostUsers": 331,
+      "valueUserWeeks": 1111904,
+      "brokenUserWeeks": 15652,
+      "pausedUserWeeks": 56,
+      "zombieWeeks": 32,
+      "zombieHighWeeks": 2,
+      "wasteSpend": 473573.6720554293,
+      "builderHours": 62.833333333332604,
+      "itHours": 0,
+      "leadHours": 208.00000000000153,
+      "handovers": 829,
+      "autoHandovers": 205,
+      "pauses": 1,
+      "archived": 1033,
+      "orphansEnd": 8,
+      "orphansEndBig": 0,
+      "maxZombieSpell": 2,
+      "tiers": {
+        "low": 3719,
+        "medium": 1130,
+        "high": 151
+      },
+      "medianFixWeeks": 1
+    }
+  },
+  "ablation": [
+    {
+      "variant": "Full proposal",
+      "zombieWeeks": 32,
+      "zombieHighWeeks": 2
+    },
+    {
+      "variant": "Without the handover on exit",
+      "zombieWeeks": 1579,
+      "zombieHighWeeks": 247
+    },
+    {
+      "variant": "Without failure alerts",
+      "zombieWeeks": 32,
+      "zombieHighWeeks": 2
+    },
+    {
+      "variant": "Without archiving unused ones",
+      "zombieWeeks": 33,
+      "zombieHighWeeks": 2
+    },
+    {
+      "variant": "Without the publish-screen asks",
+      "zombieWeeks": 51,
+      "zombieHighWeeks": 3
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "My default",
+      "zombieWeeks": [
+        1770,
+        0,
+        32
+      ],
+      "gateNotBuilt": 545
+    },
+    {
+      "label": "Slower claims (20% a week)",
+      "zombieWeeks": [
+        1770,
+        0,
+        71
+      ],
+      "gateNotBuilt": 545
+    },
+    {
+      "label": "Gate loses only 10%",
+      "zombieWeeks": [
+        1770,
+        0,
+        32
+      ],
+      "gateNotBuilt": 227
+    },
+    {
+      "label": "Attrition 10%",
+      "zombieWeeks": [
+        1050,
+        0,
+        16
+      ],
+      "gateNotBuilt": 546
+    },
+    {
+      "label": "Attrition 25%",
+      "zombieWeeks": [
+        2676,
+        0,
+        53
+      ],
+      "gateNotBuilt": 545
+    },
+    {
+      "label": "80% on shared connections",
+      "zombieWeeks": [
+        3818,
+        0,
+        71
+      ],
+      "gateNotBuilt": 545
+    },
+    {
+      "label": "Connectors break twice a year",
+      "zombieWeeks": [
+        913,
+        0,
+        29
+      ],
+      "gateNotBuilt": 545
+    },
+    {
+      "label": "Another random seed",
+      "zombieWeeks": [
+        1967,
+        0,
+        49
+      ],
+      "gateNotBuilt": 582
+    }
+  ]
+}

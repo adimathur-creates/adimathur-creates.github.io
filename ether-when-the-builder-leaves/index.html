@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the builder leaves: ownership for Ether automations · Aditya Mathur</title>
+<meta name="description" content="Ether's controls answer who can do what today. A customer's security review will also ask who answers for each automation next year. A model of one customer year, three ownership policies, and a design that asks most builders nothing.">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#15151f;--ink-soft:#3b414b;--muted:#5b6170;--line:#e4e3de;--accent:#4b3fd1;--accent-soft:#eeecfc;--tag:#f0efea;--good:#1f6b45;--good-soft:#e5f3eb;--bad:#a5332a;--bad-soft:#fbeae8;--s2:#9aa0ab;--grid:#ebeae6;--money:#b9e4cd}
+@media (prefers-color-scheme:dark){:root{--bg:#101215;--surface:#171a1f;--ink:#e9ebee;--ink-soft:#c3c8d0;--muted:#9aa1ad;--line:#2a2e36;--accent:#a49cff;--accent-soft:#1f1c40;--tag:#1f232a;--good:#6fd09c;--good-soft:#142a1e;--bad:#f09186;--bad-soft:#2d1816;--s2:#5d6470;--grid:#24272d;--money:#1d3a2b}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a.src{font-size:12px;white-space:nowrap}.wrap{max-width:1000px;margin:0 auto;padding:44px 18px 80px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--muted);margin:0 0 14px;max-width:840px}.byline{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:18px 0 0}
+h2{font-size:24px;line-height:1.2;margin:56px 0 10px;letter-spacing:-.01em}h2 .n{color:var(--muted);font-weight:500;margin-right:8px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:5px 0}
+.tldr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:28px 0 0}.tldr h2{margin:0 0 10px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:13.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 14px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--tag)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.top td{background:var(--accent-soft)}.tablewrap{overflow-x:auto}.note{font-size:13px;color:var(--muted)}
+.callout{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.card h3{margin-top:0}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-size:12px;font-family:inherit}.chart .lab{fill:var(--ink);font-size:13px;font-weight:600}.chart .val{fill:var(--ink);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;max-width:280px;line-height:1.4;z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-soft);margin:6px 0 0 4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+code{font-size:13px;background:var(--tag);padding:1px 5px;border-radius:4px}.sources li{font-size:13.5px}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+.rep{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}.rep .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 12px}
+.rep .tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rep .tile small{display:block;font-size:12px;color:var(--muted)}.rep .tile b{font-size:20px;font-variant-numeric:tabular-nums}
+td.off,.tile.off{background:var(--bad-soft)}td.held,.tile.held{background:var(--tag);color:var(--muted)}.flag{font-size:12.5px;color:var(--muted)}.pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--tag);color:var(--ink-soft);margin-left:6px}
+.issues{font-size:13.5px;margin:8px 0 0}.issues li{margin:3px 0}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+@media (max-width:760px){.rep .tiles{grid-template-columns:1fr 1fr}}
+.controls{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}.controls label{font-size:12.5px;color:var(--muted);display:block}.controls input,.controls select{width:100%;font:inherit;font-size:14px;margin-top:4px;accent-color:var(--accent);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px}.controls output{font-weight:600;color:var(--ink)}
+td.neg{color:var(--bad);font-weight:600}td.pos{color:var(--good);font-weight:600}.assume{border-bottom:1px dotted var(--muted)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.demo label{display:block;font-size:13px;color:var(--muted);margin:6px 0 2px}.demo input,.demo select{width:100%;font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.verdict{border-radius:10px;padding:10px 12px;margin-top:8px}.verdict.ok{background:var(--good-soft)}.verdict.flag{background:var(--bad-soft)}
+@media (max-width:760px){.controls{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.flow .card{position:relative}.flow .card small{display:block;color:var(--muted);font-size:12.5px}
+.flow .card:not(:last-child):after{content:"→";position:absolute;right:-12px;top:40%;color:var(--muted)}
+.who{font-size:11.5px;border-radius:999px;padding:1px 8px;white-space:nowrap}.who.insurer{background:var(--bad-soft);color:var(--bad)}.who.us{background:var(--accent-soft);color:var(--accent)}.who.person{background:var(--tag);color:var(--ink-soft)}.who.none{background:var(--good-soft);color:var(--good)}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}.flow .card:after{display:none}}
+#knobs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}#knobs label{font-size:12.5px;color:var(--muted);display:block}#knobs input{width:100%}#knobs b{color:var(--ink)}#tiers{display:flex;gap:6px;margin:8px 0}#tiers button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:5px 12px;cursor:pointer}#tiers button.on{background:var(--accent);color:#fff;border-color:var(--accent)}#card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}@media (max-width:760px){#knobs{grid-template-columns:1fr 1fr}}</style></head><body><div class="wrap">
+<p class="kicker">Platform governance · ownership · written for Ether's product team</p>
+<h1>When the builder leaves</h1>
+<p class="lede">Ether's controls answer who can do what today: permissions, connectors, spend limits, audit logs, a pause switch, and published apps that run with each user's own permissions. A 1,000-person customer will ask a second question in its first security review: who answers for each of these a year from now, after the person who built it has left? Apps that run as their user are mostly safe. The exposure is in workflows and agents that run with nobody present. I modelled one customer year at Eternal's own published shape, 5,000 apps, workflows and agents from 3,363 builders in 92 teams, and compared three ways to handle ownership.</p>
+<div class="byline"><span>Aditya Mathur</span><span>December 2026</span><span><a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/ether-when-the-builder-leaves">Model, tests and code</a></span><span><a href="../ether-day-ninety/">Companion: day 90 at a new Ether customer</a></span></div>
+<p class="disclaimer">Independent work, not affiliated with Eternal or Ether. I have not used Ether and don't know how it handles ownership today; the "no ownership rules" baseline is a reference point, not a description of Ether. The estate's size comes from Eternal's published numbers; every rate (attrition, connector changes, who gives up at a queue) is my assumption, has a slider below, and section 5 shows the results under eight other sets of assumptions.</p>
+
+<section class="tldr"><h2>What I found</h2><ul>
+<li><b>Without ownership rules, 1 in 6 things built has no active owner by month 12.</b> 885 of 5,000, 13 of them still used by 50+ people. Automations that change data or message customers ran for 1,770 weeks with nobody answerable for them.</li>
+<li><b>Making IT approve every automation fixes that, at the price Ether exists to remove.</b> About 4,232 hours of IT and builder time, and 545 automations never built if a quarter of builders give up at a queue.</li>
+<li><b>Owners by blast radius gets almost all of the safety for a fraction of the cost.</b> 98% fewer unowned weeks than no rules, 94% fewer hours than gating everything, and 13 builds lost. For 74% of things built, the builder is asked nothing extra at publish.</li>
+<li><b>The exit matters more than the publish screen.</b> Take away the handover when a builder leaves and unowned weeks go from 32 to 1,579. Take away the publish-screen questions and they only go to 51.</li>
+<li><b>Shared connections without a handover make it worse, not better.</b> Moving high-risk automations off personal connections stops them breaking when the builder leaves, so they keep running unowned: 247 high-risk unowned weeks against 77 with no rules at all.</li>
+</ul></section>
+<div class="stats"><div class="stat"><b>885</b><span>things with no active owner at month 12, with no rules</span></div><div class="stat"><b>98%</b><span>fewer weeks of automations running unowned, with owners by blast radius</span></div><div class="stat"><b>271 vs 4,232</b><span>hours a year: owners by blast radius vs IT approving everything</span></div><div class="stat"><b>74%</b><span>of things built ask their builder nothing extra at publish</span></div></div>
+
+<h2><span class="n">1</span>What Ether already answers, and what it doesn't yet</h2>
+<div class="tablewrap"><table><tr><th>The customer asks</th><th>What Ether has said publicly</th><th>Still open</th></tr>
+<tr><td>Who can build, and with which systems?</td><td>Admins control which teams reach which systems, set permissions on apps and agents, and require approval for sensitive connections</td><td>Answered</td></tr>
+<tr><td>Can an app see more than its user can?</td><td>Published apps run with the permissions of the people using them</td><td>Answered for apps</td></tr>
+<tr><td>What did it do, and what did it cost?</td><td>Audit trails, usage and spending limits, and a switch to pause any app</td><td>Answered</td></tr>
+<tr><td>Who answers for a workflow that runs at 3 a.m. with nobody present?</td><td>Not said publicly</td><td><b>Open.</b> Platforms that do say (Datadog, Coworker, Glean) run scheduled jobs as their owner or a service account, so the owner matters</td></tr>
+<tr><td>What happens to it when that person leaves or changes teams?</td><td>Not said publicly</td><td><b>Open.</b> Outside commentary on the launch flagged sprawl and workflows tied to one person's key</td></tr>
+</table></div>
+<p>Ether's next step is selling to other organisations. Their CISOs will ask the last two questions first, and Ether's promise of no gatekeepers rules out the usual answer, which is to route everything through IT.</p>
+
+<h2><span class="n">2</span>The design: owners by blast radius</h2>
+<h3>a. At publish: ask only what the risk needs</h3>
+<p>Every app, workflow or agent gets plain points a builder can read. Five or more is high, three or four is medium, the rest is low.</p>
+<div class="grid2"><div class="tablewrap"><table><tr><th>If it…</th><th class="num">Points</th></tr><tr><td>used by 50+ people</td><td class="num">+2</td></tr><tr><td>used by 500+ people</td><td class="num">+1</td></tr><tr><td>runs with nobody watching</td><td class="num">+1</td></tr><tr><td>changes data, not just reads it</td><td class="num">+1</td></tr><tr><td>touches finance, HR or customer records</td><td class="num">+2</td></tr><tr><td>sends to customers or outside the company</td><td class="num">+2</td></tr><tr><td>moves or approves money</td><td class="num">+3</td></tr><tr><td>spends ₹5,000+ a month on AI</td><td class="num">+1</td></tr></table></div>
+<div><table><tr><th>Tier</th><th>The publish screen asks</th><th class="num">Share</th></tr>
+<tr><td>Low</td><td>Nothing</td><td class="num">74%</td></tr>
+<tr><td>Medium</td><td>Name a co-owner from your team (they get a notification, nothing to approve)</td><td class="num">23%</td></tr>
+<tr><td>High</td><td>Name a co-owner, who accepts before it goes live; Run it on your team's connection, not your personal one</td><td class="num">3%</td></tr></table>
+<p class="note">Low-tier things still get an owner of record, an audit trail and the exit handover. They just don't slow anyone down.</p></div></div>
+<h3>b. When someone leaves: a handover, not a break</h3>
+<div class="flow"><div class="card"><b>Identity provider says they left</b><small>The exit event from the company's directory</small></div><div class="card"><b>Co-owner takes it</b><small>Straight away, if there is one and they're still here</small></div><div class="card"><b>Otherwise the team lead gets a card</b><small>What it does, who uses it, what it touches, what it costs</small></div><div class="card"><b>14 days unclaimed</b><small>High, or medium that writes: paused, users told first. The rest: parked with the lead</small></div></div>
+<h3>c. While it runs: tell the owner first</h3>
+<ul><li>A failed run alerts its owner, so a broken connector gets fixed in a week instead of when someone complains.</li><li>A reminder before a personal connection needs signing in again.</li><li>Anything unused for 8 weeks is archived, so it stops running and stops spending.</li></ul>
+
+<h2><span class="n">3</span>Try the model</h2>
+<p>Change an assumption and the year re-runs in your browser: the same 5,000 things, the same people leaving, under all three policies.</p>
+<div id="knobs">
+<label>Builders who leave in a year: <b id="v-attr"></b><input id="k-attr" type="range" min="5" max="35" value="18"></label>
+<label>Unattended ones on a personal connection: <b id="v-personal"></b><input id="k-personal" type="range" min="0" max="100" value="60"></label>
+<label>Builders who give up at an IT queue: <b id="v-giveup"></b><input id="k-giveup" type="range" min="0" max="50" value="25"></label>
+<label>Chance a team lead claims a handover each week: <b id="v-claim"></b><input id="k-claim" type="range" min="10" max="90" value="50"></label>
+</div>
+<div class="tablewrap" id="out"></div>
+<h3>The handover card</h3>
+<p>What a team lead sees when a builder leaves. It is built only from the thing's own definition and run history, so it can't make up what the automation does. Pick a tier:</p>
+<div id="tiers"><button data-t="high" class="on">High</button><button data-t="medium">Medium</button><button data-t="low">Low</button></div>
+<div id="card"></div>
+
+<h2><span class="n">4</span>Which part does the work</h2>
+<p>I switched off one piece of the design at a time:</p>
+<div class="tablewrap"><table><tr><th>Variant</th><th class="num">Unowned weeks</th><th class="num">…high risk</th><th class="num">No owner at month 12</th><th class="num">People-weeks broken</th><th class="num">AI spend on unused automations</th></tr><tr class="top"><td>Full proposal</td><td class="num">32</td><td class="num">2</td><td class="num">8</td><td class="num">15,652</td><td class="num">₹4.7 lakh</td></tr><tr><td>Without the handover on exit</td><td class="num">1,579</td><td class="num">247</td><td class="num">627</td><td class="num">88,594</td><td class="num">₹4.3 lakh</td></tr><tr><td>Without failure alerts</td><td class="num">32</td><td class="num">2</td><td class="num">8</td><td class="num">45,212</td><td class="num">₹4.4 lakh</td></tr><tr><td>Without archiving unused ones</td><td class="num">33</td><td class="num">2</td><td class="num">8</td><td class="num">15,652</td><td class="num">₹13.3 lakh</td></tr><tr><td>Without the publish-screen asks</td><td class="num">51</td><td class="num">3</td><td class="num">12</td><td class="num">18,472</td><td class="num">₹4.7 lakh</td></tr><tr><td>No ownership rules at all</td><td class="num">1,770</td><td class="num">77</td><td class="num">885</td><td class="num">1,16,601</td><td class="num">₹9.7 lakh</td></tr></table></div>
+<ul><li><b>The handover does most of the work.</b> Without it, the design is barely better than nothing.</li><li><b>Failure alerts are what keep tools working.</b> They cut people-weeks lost to broken tools by about two thirds.</li><li><b>Archiving is where the money is.</b> It cuts AI spend on things nobody uses by more than half.</li><li><b>The publish questions matter least.</b> That is good news: the part that adds friction is the part that can stay light.</li></ul>
+
+<h2><span class="n">5</span>Does it hold if my assumptions are wrong?</h2>
+<div class="tablewrap"><table><tr><th>Assumptions</th><th class="num">Unowned weeks: no rules</th><th class="num">Gate all</th><th class="num">Tiered</th><th class="num">Never built under gate</th><th class="num">Hours: gate / tiered</th></tr><tr class="top"><td>My default</td><td class="num">1,770</td><td class="num">0</td><td class="num">32</td><td class="num">545</td><td class="num">4,232 / 271</td></tr><tr><td>Slower claims (20% a week)</td><td class="num">1,770</td><td class="num">0</td><td class="num">71</td><td class="num">545</td><td class="num">4,232 / 271</td></tr><tr><td>Gate loses only 10%</td><td class="num">1,770</td><td class="num">0</td><td class="num">32</td><td class="num">227</td><td class="num">4,232 / 271</td></tr><tr><td>Attrition 10%</td><td class="num">1,050</td><td class="num">0</td><td class="num">16</td><td class="num">546</td><td class="num">4,232 / 173</td></tr><tr><td>Attrition 25%</td><td class="num">2,676</td><td class="num">0</td><td class="num">53</td><td class="num">545</td><td class="num">4,232 / 348</td></tr><tr><td>80% on shared connections</td><td class="num">3,818</td><td class="num">0</td><td class="num">71</td><td class="num">545</td><td class="num">4,232 / 271</td></tr><tr><td>Connectors break twice a year</td><td class="num">913</td><td class="num">0</td><td class="num">29</td><td class="num">545</td><td class="num">4,234 / 271</td></tr><tr><td>Another random seed</td><td class="num">1,967</td><td class="num">0</td><td class="num">49</td><td class="num">582</td><td class="num">4,286 / 313</td></tr></table></div>
+<p>In every case, tiered cuts unowned weeks by more than 90% against no rules, loses far fewer builds than gating, and costs a small fraction of its hours. The size of each number moves; the ranking doesn't.</p>
+
+<h2><span class="n">6</span>As a spec</h2>
+<h3>Who it's for</h3>
+<ul><li><b>The CISO or IT head at a new customer</b>, who needs one answer for the security review: every automation has a named, active owner, and leaving the company doesn't change that.</li><li><b>The team lead</b>, who inherits things and needs to decide in a minute: keep, pause or retire.</li><li><b>The builder</b>, who should notice almost none of this.</li></ul>
+<h3>What has to be true</h3>
+<ul><li><b>Must:</b> owner of record on everything; exit and team-change events from the identity provider; handover queue with the card; 14-day pause rule for high and medium-write; users told before any pause.</li><li><b>Must:</b> tier points visible to the builder, with the reason for every question asked.</li><li><b>Should:</b> failed-run alerts to the owner; sign-in reminders; archive after 8 weeks unused, reversible for 30 days.</li><li><b>Later:</b> an "ownership health" page for the customer's admin, the slide for their quarterly review.</li></ul>
+<h3>How we'd know it works</h3>
+<ul><li><b>North star:</b> share of unattended automations with an active, named owner. Target: above 99% at all times.</li><li><b>Speed:</b> median days from a builder's exit to a claim.</li><li><b>Friction:</b> seconds added to publish, by tier. Low must stay at zero.</li><li><b>Mistakes:</b> pauses that a user reversed within a day, which means we paused something people needed.</li></ul>
+<h3>How I'd roll it out</h3>
+<ol><li><b>Month 1, at Eternal:</b> tier the existing 5,000+ things after the fact, and count how many have a builder who has already left. That one number tells us whether this is urgent.</li><li><b>Month 2:</b> turn on the exit handover for Eternal, alerts only, no pauses. Measure claim time.</li><li><b>Month 3:</b> turn on pauses for high tier, then publish questions. Ship it as part of the enterprise setup for the first external customers.</li></ol>
+<h3>What could go wrong</h3>
+<ul><li><b>Team leads ignore the cards.</b> Then high-risk things pause. That's the right failure, but it will be loud; the users-are-told-first rule is there for this.</li><li><b>Co-owner becomes a rubber stamp.</b> Measure how often co-owners open the thing before accepting.</li><li><b>No exit feed.</b> Some customers won't connect their HR system on day one. Fall back to "owner hasn't signed in for 30 days".</li></ul>
+
+<h2><span class="n">7</span>What I don't know</h2>
+<ul><li>How Ether runs scheduled workflows and agents today, and whose identity they use.</li><li>Whether shared connections already have owners, and what happens to them on exit.</li><li>Real attrition among builders, and how often connectors change under live automations.</li><li>Whether Eternal already sees orphaned automations. Month 1 of the rollout answers that.</li><li>Team changes. The spec includes them, but the model only simulates people leaving; someone who moves teams is still reachable, so I left them out rather than guess.</li></ul>
+
+<h2>Sources</h2><ul class="sources">
+<li>Eternal's numbers: the Ether team's own launch posts (3,363 builders across 92 teams since March; 15,000+ people using apps built on Ether; 80%+ of builders non-technical); <a href="https://www.business-standard.com/technology/artificial-intelligence/deepinder-goyal-opens-ether-ai-platform-built-by-rogue-zomato-engineers-126120201468_1.html">Business Standard</a> (5,000+ apps, workflows and agents; access, roles, teams, connectors, usage and spending limits, audit trail; VPC and on-premises); <a href="https://yourstory.com/ai-story/deepinder-goyal-unveils-ether-after-zomato-engineers-build-it-in-secret">YourStory</a>.</li>
+<li>Controls: <a href="https://www.businesstoday.in/technology/news/story/deepinder-goyal-brings-ether-beyond-zomato-what-is-this-new-ai-platform-all-about-571059-2026-12-03">Business Today</a> (team access to systems, permissions on apps and agents, approval for sensitive connections, audit); <a href="https://magica.com/news/eternal-opens-ether-enterprise-ai-platform">Magica</a> (published apps run with their users' permissions; pause switch); <a href="https://startupcrunch.in/ether-ai-platform-eternal-deepinder-goyal/">StartupCrunch</a> (for organisations with 1,000+ employees).</li>
+<li>Outside commentary on risks: <a href="https://dev.to/paullovelace/eternal-just-opened-ether-the-enterprise-ai-platform-that-lets-anyone-build-apps-with-plain-words-4o2j">DEV Community</a> (sprawl, workflows tied to one person's key, agents with excess access).</li>
+<li>How other platforms run scheduled work: <a href="https://docs.datadoghq.com/fr/workflows/access">Datadog Workflows</a> (owner, initiator or service account), <a href="https://intercom.help/coworker-ai/en/articles/18247194-agent-ownership-and-sharing">Coworker</a> (scheduled runs run as the owner), <a href="https://docs.glean.com/security/agents/background-agents">Glean</a> (scheduled agents shift control to governance).</li>
+</ul>
+<p class="note">Run it: <code>node test/run.js && node src/build_page.js</code></p>
+</div><script>// A made-up customer estate for Ether's first year at a new enterprise.
+// Shape is calibrated to the numbers Eternal published (about 21,000 people, 92 teams,
+// 3,363 builders, 5,000+ apps, workflows and agents); every rate is an assumption and a knob.
+// All randomness is drawn once per artifact and builder, so every policy faces the same world.
+(function (root) {
+function rng(seed) { let t = seed >>> 0; return () => { t += 0x6D2B79F5; let x = Math.imul(t ^ (t >>> 15), 1 | t); x ^= x + Math.imul(x ^ (x >>> 7), 61 | x); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+const DEFAULTS = {
+  seed: 42, weeks: 52, teams: 92, builders: 3363, artifacts: 5000,
+  mix: { app: 0.5, workflow: 0.35, agent: 0.15 },
+  unattended: { app: 0, workflow: 0.9, agent: 0.7 },   // runs with no user present (schedule or trigger)
+  runAsBuilder: 0.6,                                     // share of unattended ones on the builder's own connection (rest: a shared connection)
+  attrition: 0.18, moves: 0.10,                          // per year
+  connectors: 40, connectorBreaksPerYear: 0.5,           // breaking changes per connector per year
+  tokenWeeks: 13,                                        // personal connections need re-auth this often
+  abandonShare: 0.35,                                    // artifacts people stop using during the year
+};
+const CONNECTOR_KINDS = ['Slack', 'Gmail', 'Sheets', 'Salesforce', 'Freshdesk', 'Jira', 'Notion', 'HubSpot', 'Databricks', 'Workday', 'SAP', 'Zoho Books', 'WhatsApp Business', 'Teams', 'Linear', 'Asana', 'Google Drive', 'Outlook', 'BigQuery', 'Razorpay'];
+function make(p) {
+  p = Object.assign({}, DEFAULTS, p || {});
+  const r = rng(p.seed);
+  const norm = () => { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const weekOf = annual => { const w = Math.log(1 - r()) / Math.log(1 - annual) * 52; return w < p.weeks ? Math.floor(w) : null; };
+  const teamW = Array.from({ length: p.teams }, () => Math.pow(r(), 2.2) + 0.02);
+  const pick = w => { const s = w.reduce((a, b) => a + b, 0); let x = r() * s; for (let i = 0; i < w.length; i++) { x -= w[i]; if (x <= 0) return i; } return w.length - 1; };
+  const builders = Array.from({ length: p.builders }, (_, id) => {
+    const exit = weekOf(p.attrition), move = weekOf(p.moves);
+    return { id, team: pick(teamW), weight: Math.exp(1.1 * norm()), exit, move: move != null && (exit == null || move < exit) ? move : null };
+  });
+  const bW = builders.map(b => b.weight);
+  const connW = Array.from({ length: p.connectors }, (_, i) => 1 / Math.pow(i + 1, 0.9));
+  const connBreaks = Array.from({ length: p.connectors }, () => { const out = []; let t = 0; while (true) { t += -Math.log(1 - r()) * 52 / p.connectorBreaksPerYear; if (t >= p.weeks) break; out.push(Math.floor(t)); } return out; });
+  const artifacts = Array.from({ length: p.artifacts }, (_, id) => {
+    const u = r(); const type = u < p.mix.app ? 'app' : u < p.mix.app + p.mix.workflow ? 'workflow' : 'agent';
+    const b = builders[pick(bW)];
+    const unattended = r() < p.unattended[type];
+    const users = Math.max(1, Math.min(2000, Math.round(3 * Math.exp(1.5 * norm()))));
+    const writes = r() < { app: 0.35, workflow: 0.6, agent: 0.5 }[type];
+    const sor = r() < 0.25;
+    const external = r() < { app: 0.05, workflow: 0.15, agent: 0.2 }[type];
+    const money = writes && r() < 0.03;
+    const spend = Math.round(({ app: 50, workflow: 150, agent: 800 }[type]) * Math.exp(1.0 * norm()));
+    const nConn = 1 + Math.floor(r() * 3); const conns = new Set(); while (conns.size < nConn) conns.add(pick(connW));
+    const created = Math.floor(r() * (b.exit != null ? Math.max(1, b.exit) : p.weeks)); // built while the builder is still here
+    const abandon = r() < p.abandonShare ? created + 2 + Math.floor(r() * 30) : null;
+    return { id, type, builder: b.id, team: b.team, unattended, runAs: unattended ? (r() < p.runAsBuilder ? 'builder' : 'shared') : 'user',
+      users, writes, sor, external, money, spend, conns: [...conns], created, abandon,
+      draws: { gate: r(), light: r(), claim: Array.from({ length: p.weeks }, () => r()) } };
+  });
+  // A co-owner candidate per artifact: someone else on the same team, if the team has anyone else.
+  const byTeam = {}; builders.forEach(b => (byTeam[b.team] = byTeam[b.team] || []).push(b.id));
+  artifacts.forEach(a => { const mates = byTeam[a.team].filter(x => x !== a.builder); a.mate = mates.length ? mates[Math.floor(a.draws.light * mates.length)] : null; });
+  return { p, builders, artifacts, connBreaks, connectorNames: Array.from({ length: p.connectors }, (_, i) => CONNECTOR_KINDS[i % CONNECTOR_KINDS.length] + (i >= CONNECTOR_KINDS.length ? ' (' + (Math.floor(i / CONNECTOR_KINDS.length) + 1) + ')' : '')) };
+}
+const api = { make, DEFAULTS };
+if (typeof module !== 'undefined') module.exports = api; else root.Estate = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// Blast radius: how much can go wrong, and for how many people, if nobody is answerable for this.
+// Plain points a builder can read on the publish screen. No model involved.
+(function (root) {
+const RULES = [
+  { key: 'users50', points: 2, test: a => a.users >= 50, text: 'used by 50+ people' },
+  { key: 'users500', points: 1, test: a => a.users >= 500, text: 'used by 500+ people' },
+  { key: 'unattended', points: 1, test: a => a.unattended, text: 'runs with nobody watching' },
+  { key: 'writes', points: 1, test: a => a.writes, text: 'changes data, not just reads it' },
+  { key: 'sor', points: 2, test: a => a.sor, text: 'touches finance, HR or customer records' },
+  { key: 'external', points: 2, test: a => a.external, text: 'sends to customers or outside the company' },
+  { key: 'money', points: 3, test: a => a.money, text: 'moves or approves money' },
+  { key: 'spend', points: 1, test: a => a.spend >= 5000, text: 'spends ₹5,000+ a month on AI' },
+];
+function score(a) { const hits = RULES.filter(r => r.test(a)); return { points: hits.reduce((s, r) => s + r.points, 0), reasons: hits.map(r => r.text) }; }
+function tier(a) { const s = score(a).points; return s >= 5 ? 'high' : s >= 3 ? 'medium' : 'low'; }
+// What the publish screen asks for, by tier. Low asks nothing.
+const ASK = {
+  low: [],
+  medium: ['Name a co-owner from your team (they get a notification, nothing to approve)'],
+  high: ['Name a co-owner, who accepts before it goes live', 'Run it on your team\'s connection, not your personal one'],
+};
+const api = { RULES, score, tier, ASK };
+if (typeof module !== 'undefined') module.exports = api; else root.Tier = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// One year at a new customer, week by week, under three ownership policies.
+// Every policy sees the same builders, the same exits and the same connector breaks.
+(function (root) {
+const T = typeof module !== 'undefined' ? require('./tier') : root.Tier;
+const POLICIES = {
+  none:   { label: 'No ownership rules', short: 'None' },
+  gate:   { label: 'IT approves every automation', short: 'Gate all' },
+  tiered: { label: 'Owners by blast radius (proposed)', short: 'Tiered' },
+};
+const DEF = { alerts: true, archive: true, handover: true, publishAsks: true, leadMinutes: 20, gateAbandon: 0.25, gateDelayWeeks: 1, gateItHours: 1.5, gateBuilderHours: 0.5, claimRate: 0.5, lateClaimRate: 0.2, archiveAfter: 8 };
+
+function run(world, policy, knobs) {
+  const k = Object.assign({}, DEF, knobs || {});
+  const { p, builders, artifacts, connBreaks } = world;
+  const W = p.weeks;
+  const active = (id, w) => id === 'team' || builders[id].exit == null || w < builders[id].exit;
+  const m = { policy, built: 0, notBuilt: 0, lostUsers: 0, valueUserWeeks: 0, brokenUserWeeks: 0, pausedUserWeeks: 0, zombieWeeks: 0, zombieHighWeeks: 0, wasteSpend: 0,
+    builderHours: 0, itHours: 0, leadHours: 0, handovers: 0, autoHandovers: 0, pauses: 0, archived: 0, orphansEnd: 0, orphansEndBig: 0, maxZombieSpell: 0, brokenSpellWeeks: [], tiers: { low: 0, medium: 0, high: 0 } };
+  for (const a of artifacts) {
+    const tier = T.tier(a); m.tiers[tier]++;
+    let start = a.created, identity = a.runAs, owner = a.builder, co = null;
+    // Publish
+    if (policy === 'gate' && a.unattended) {
+      m.itHours += k.gateItHours; m.builderHours += k.gateBuilderHours;
+      if (a.draws.gate < k.gateAbandon) { m.notBuilt++; m.lostUsers += a.users; continue; }
+      start += k.gateDelayWeeks; identity = 'team'; owner = 'team';
+    }
+    if (policy === 'tiered' && k.publishAsks) {
+      if (tier === 'high') { m.builderHours += 10 / 60; if (a.draws.gate < 0.03) { m.notBuilt++; m.lostUsers += a.users; continue; } co = a.mate; if (a.unattended) identity = 'team'; }
+      else if (tier === 'medium') { m.builderHours += 2 / 60; if (a.draws.gate < 0.01) { m.notBuilt++; m.lostUsers += a.users; continue; } co = a.mate; }
+    }
+    if (start >= W) { m.notBuilt++; continue; }
+    m.built++;
+    let spell = 0;
+    let status = 'ok', fixAt = null, pendingSince = null, nominal = false, brokeAt = null, archived = false;
+    const breaks = new Set(); a.conns.forEach(c => connBreaks[c].forEach(w => breaks.add(w)));
+    const breakNow = w => { if (status === 'ok') { status = 'broken'; brokeAt = w; } };
+    const fixNow = w => { if (status === 'broken') { m.brokenSpellWeeks.push(w - brokeAt); status = 'ok'; brokeAt = null; } fixAt = null; };
+    for (let w = start; w < W; w++) {
+      const inUse = a.abandon == null || w < a.abandon;
+      const ownerOk = active(owner, w) && pendingSince == null;
+      // Owner leaves this week
+      if (owner !== 'team' && builders[owner].exit === w) {
+        if (policy === 'tiered' && k.handover) {
+          m.handovers++;
+          if (co != null && active(co, w)) { owner = co; co = null; m.autoHandovers++; if (identity === 'builder') { breakNow(w); fixAt = w + 1; } }
+          else { pendingSince = w; m.leadHours += k.leadMinutes / 60; if (identity === 'builder') breakNow(w); }
+        } else if (identity === 'builder') breakNow(w); // identity revoked; nobody to reconnect it
+      }
+      // Handover queue (tiered only): the team lead claims, or it is paused or parked
+      if (pendingSince != null) {
+        const waited = w - pendingSince;
+        const rate = status === 'paused' ? k.lateClaimRate : k.claimRate;
+        if (a.draws.claim[w] < rate) { owner = 'team'; pendingSince = null; nominal = false; if (status === 'paused') status = 'ok'; if (status === 'broken') fixAt = w + 1; }
+        else if (waited >= 2 && status !== 'paused' && !nominal) {
+          if (tier === 'high' || (tier === 'medium' && a.writes)) { if (status === 'broken') { m.brokenSpellWeeks.push(w - brokeAt); brokeAt = null; } status = 'paused'; m.pauses++; }
+          else { owner = 'team'; pendingSince = null; nominal = true; }
+        }
+      }
+      const accountable = active(owner, w) && pendingSince == null;
+      // Connector breaking change
+      if (breaks.has(w) && status === 'ok') {
+        breakNow(w);
+        if (accountable && !nominal) fixAt = w + (policy === 'tiered' && k.alerts ? 1 : policy === 'gate' && owner === 'team' ? 2 : (inUse ? 3 : 99));
+      }
+      // Personal token expiry
+      if (identity === 'builder' && status === 'ok' && (w - a.created) > 0 && (w - a.created) % world.p.tokenWeeks === 0) {
+        if (!(policy === 'tiered' && k.alerts && accountable)) { breakNow(w); if (accountable) fixAt = w + 1; }
+      }
+      if (fixAt != null && w >= fixAt && accountable) fixNow(w);
+      // Archive unused things (tiered only)
+      if (policy === 'tiered' && k.archive && !inUse && w - a.abandon >= k.archiveAfter) { archived = true; m.archived++; break; }
+      // Count the week
+      if (inUse) { if (status === 'ok') m.valueUserWeeks += a.users; else if (status === 'broken') m.brokenUserWeeks += a.users; else m.pausedUserWeeks += a.users; }
+      if (a.unattended && status === 'ok' && (a.writes || a.external || a.money) && !accountable) { m.zombieWeeks++; spell++; if (spell > m.maxZombieSpell) m.maxZombieSpell = spell; if (tier === 'high') m.zombieHighWeeks++; } else spell = 0;
+      if (!inUse && a.unattended && status === 'ok') m.wasteSpend += a.spend / 4.33;
+      if (w === W - 1 && !accountable) { m.orphansEnd++; if (a.users >= 50 && inUse) m.orphansEndBig++; }
+    }
+  }
+  const s = m.brokenSpellWeeks.slice().sort((x, y) => x - y);
+  m.medianFixWeeks = s.length ? s[Math.floor(s.length / 2)] : null;
+  delete m.brokenSpellWeeks;
+  return m;
+}
+function compare(world, knobs) { return Object.keys(POLICIES).map(pk => run(world, pk, knobs)); }
+const api = { run, compare, POLICIES, DEF };
+if (typeof module !== 'undefined') module.exports = api; else root.Sim = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// The handover card a new owner gets when a builder leaves. Built only from the artifact's
+// own definition and run history, so it can't invent what the automation does.
+(function (root) {
+const T = typeof module !== 'undefined' ? require('./tier') : root.Tier;
+function card(a, world, leftWeek) {
+  const conns = a.conns.map(c => world.connectorNames[c]);
+  const s = T.score(a), tier = T.tier(a);
+  const what = a.unattended ? `Runs on its own (${a.runAs === 'builder' ? 'on the builder\'s personal connection' : a.runAs === 'shared' ? 'on a shared connection' : 'on the team\'s connection'})` : 'Opens when someone uses it, with that person\'s own permissions';
+  const lines = [
+    ['What it is', `${a.type[0].toUpperCase() + a.type.slice(1)} #${a.id}. ${what}.`],
+    ['Connected to', conns.join(', ')],
+    ['Who depends on it', `${a.users} ${a.users === 1 ? 'person' : 'people'}`],
+    ['Why it needs an owner', s.reasons.length ? s.reasons.join('; ') : 'low blast radius'],
+    ['AI spend', `₹${a.spend.toLocaleString('en-IN')} a month`],
+    ['Built by', `Builder #${a.builder}, left in week ${leftWeek}`],
+    ['Tier', tier],
+  ];
+  for (const [k, v] of lines) if (v == null || v === '' || /undefined|NaN/.test(String(v))) throw new Error('Card field missing: ' + k);
+  const choices = a.unattended && a.runAs === 'builder' ? ['Keep it: reconnect on your team\'s connection', 'Pause it', 'Retire it'] : ['Keep it', 'Pause it', 'Retire it'];
+  return { tier, lines, choices, deadline: tier === 'high' || (tier === 'medium' && a.writes) ? 'Paused automatically if nobody claims it in 14 days' : 'Parked with the team lead if nobody claims it in 14 days' };
+}
+const api = { card };
+if (typeof module !== 'undefined') module.exports = api; else root.Card = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+(function () {
+const $ = id => document.getElementById(id);
+const fmt = x => Math.round(x).toLocaleString('en-IN');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let world = null, lastKey = '';
+function knobs() { return { attrition: +$('k-attr').value / 100, runAsBuilder: +$('k-personal').value / 100 }; }
+function simKnobs() { return { gateAbandon: +$('k-giveup').value / 100, claimRate: +$('k-claim').value / 100 }; }
+function labels() { $('v-attr').textContent = $('k-attr').value + '%'; $('v-personal').textContent = $('k-personal').value + '%'; $('v-giveup').textContent = $('k-giveup').value + '%'; $('v-claim').textContent = $('k-claim').value + '%'; }
+function run() {
+  labels();
+  const key = JSON.stringify(knobs());
+  if (key !== lastKey) { world = Estate.make(knobs()); lastKey = key; }
+  const r = Sim.compare(world, simKnobs());
+  const rows = [
+    ['Automations that change data, running with nobody answerable (weeks)', m => fmt(m.zombieWeeks)],
+    ['…of them high blast radius', m => fmt(m.zombieHighWeeks)],
+    ['Things with no active owner at month 12', m => fmt(m.orphansEnd)],
+    ['…of them still used by 50+ people', m => fmt(m.orphansEndBig)],
+    ['Never built (builder gave up at publish)', m => fmt(m.notBuilt)],
+    ['People-weeks of work served', m => fmt(m.valueUserWeeks)],
+    ['People-weeks lost to broken tools', m => fmt(m.brokenUserWeeks)],
+    ['Hours: builders + IT + team leads', m => fmt(m.builderHours + m.itHours + m.leadHours)],
+    ['AI spend on automations nobody uses', m => '₹' + (m.wasteSpend / 1e5).toFixed(1) + ' lakh'],
+  ];
+  $('out').innerHTML = '<table><tr><th></th>' + r.map(m => `<th class="num">${esc(Sim.POLICIES[m.policy].label)}</th>`).join('') + '</tr>' + rows.map(([lab, f]) => `<tr><td>${lab}</td>${r.map(m => `<td class="num">${f(m)}</td>`).join('')}</tr>`).join('') + '</table>';
+}
+function cardFor(tier) {
+  const w = world || Estate.make();
+  const a = w.artifacts.find(x => Tier.tier(x) === tier && w.builders[x.builder].exit != null && x.unattended === (tier !== 'low')) || w.artifacts.find(x => Tier.tier(x) === tier && w.builders[x.builder].exit != null);
+  const c = Card.card(a, w, w.builders[a.builder].exit);
+  $('card').innerHTML = `<div class="note" style="text-transform:uppercase;letter-spacing:.06em">Handover · ${c.tier} blast radius</div><table style="margin-top:6px">${c.lines.map(([k, v]) => `<tr><td style="width:180px" class="note">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table><div style="display:flex;gap:8px;flex-wrap:wrap">${c.choices.map((x, i) => `<span class="pill" style="border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px${i === 0 ? ';background:var(--accent);color:#fff;border-color:var(--accent)' : ''}">${esc(x)}</span>`).join('')}</div><p class="note" style="margin:8px 0 0">${esc(c.deadline)}. Everyone who uses it is told before anything is paused.</p>`;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#knobs input').forEach(x => x.addEventListener('change', run));
+  document.querySelectorAll('#knobs input').forEach(x => x.addEventListener('input', labels));
+  $('tiers').addEventListener('click', e => { const t = e.target.dataset.t; if (!t) return; [...$('tiers').children].forEach(b => b.classList.toggle('on', b === e.target)); cardFor(t); });
+  run(); cardFor('high');
+});
+})();
+</script></body></html>
