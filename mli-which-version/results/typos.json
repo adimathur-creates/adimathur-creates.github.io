@@ -1,0 +1,66 @@
+{
+ "tried": 283,
+ "caught": 252,
+ "fields": {
+  "cusip": {
+   "tried": 29,
+   "caught": 28
+  },
+  "pricingDate": {
+   "tried": 14,
+   "caught": 7
+  },
+  "issueDate": {
+   "tried": 14,
+   "caught": 13
+  },
+  "maturityDate": {
+   "tried": 13,
+   "caught": 6
+  },
+  "couponRate": {
+   "tried": 7,
+   "caught": 6
+  },
+  "estimatedValue": {
+   "tried": 13,
+   "caught": 3
+  },
+  "couponThresholdPct": {
+   "tried": 3,
+   "caught": 3
+  },
+  "downsideThresholdPct": {
+   "tried": 4,
+   "caught": 4
+  },
+  "start": {
+   "tried": 44,
+   "caught": 44
+  },
+  "couponThreshold": {
+   "tried": 46,
+   "caught": 46
+  },
+  "downsideThreshold": {
+   "tried": 51,
+   "caught": 51
+  },
+  "offering": {
+   "tried": 13,
+   "caught": 9
+  },
+  "discountTotal": {
+   "tried": 10,
+   "caught": 10
+  },
+  "proceeds": {
+   "tried": 16,
+   "caught": 16
+  },
+  "couponCash": {
+   "tried": 6,
+   "caught": 6
+  }
+ }
+}

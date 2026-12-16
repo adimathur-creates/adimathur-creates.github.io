@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which version is right? Product records for market-linked notes</title>
+<meta name="description" content="Four real notes whose terms changed between filings, and a product record that can say what changed, what to do and why a vendor disagrees.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2430;--soft:#5b6675;--line:#d8dde5;--bg:#fbfbf9;--card:#fff;--blue:#1f4e8c;--stop:#a32a1c;--rev:#8a5a00;--ok:#1c6b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:44px 20px 80px}h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15}h1{font-size:clamp(34px,6vw,52px);margin:0 0 14px}h2{font-size:28px;margin:56px 0 10px}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--blue)}.small{font-size:15px}.soft{color:var(--soft)}ul{padding-left:20px;max-width:68ch}li{margin-bottom:7px}
+.line{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0 10px;border-top:3px solid var(--ink)}.line>div{padding:12px 14px 0 0;position:relative}.line>div:before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--ink)}.line>div:last-child:before{background:var(--blue)}
+.big{font:600 clamp(24px,5vw,38px)/1.15 "Source Serif 4",serif}.line>div:last-child .big{color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:18px 0}
+.scroll{overflow-x:auto;margin-bottom:16px}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;font-size:14px;color:var(--soft)}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.d{font-weight:700;white-space:nowrap}.stop{color:var(--stop)}.review{color:var(--rev)}.accept,.log{color:var(--ok)}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}select,input{font:inherit;width:100%;padding:9px;border:1px solid #a9b3c0;border-radius:7px;background:#fff;color:var(--ink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>*{min-width:0}
+:focus-visible{outline:3px solid #8db4e6;outline-offset:2px}button{font:inherit;font-size:15px;padding:7px 13px;margin:0 6px 6px 0;border:1px solid #a9b3c0;border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
+@media(max-width:640px){.two{grid-template-columns:1fr}body{font-size:16px}h2{font-size:24px;margin-top:44px}}
+</style></head><body><main>
+<p class="small soft">By <a href="https://adimathur-creates.github.io">Aditya Mathur</a>, December 2026. Built on public SEC filings. Not affiliated with any issuer named here.</p>
+<h1>Which version is right?</h1>
+<p>A market-linked note is a bank note whose return depends on a stock or an index. Its terms can change between the first document and the last. Here is the coupon on one real note, CUSIP 95001HG21:</p>
+<div class="line"><div><div class="big">8.00%+</div><span class="small soft">Draft, Feb 2020.<br>A minimum, not a rate.</span></div><div><div class="big">8.65%</div><span class="small soft">Original note, Mar 2020</span></div><div><div class="big">8.90%</div><span class="small soft">Amended, Aug 2020</span></div></div>
+<p>If a product record stores one value per field, it can hold any of these and look fine. When a data vendor shows something else, nobody can tell whether the vendor is late, rounding, or wrong.</p>
+
+<h2>Four real notes, four different answers</h2>
+<p>I compared the filings for four notes field by field. All four involve a restatement, which is why I picked them, so this says nothing about how common they are.</p>
+<div class="scroll"><table><thead><tr><th>Note</th><th>What happened</th><th>What the team should do</th></tr></thead><tbody id="cases"></tbody></table></div>
+<p>The third one matters as much as the others. A rule that says "reprocess every restatement" wastes time on it. A rule that says "ignore them" misses the first two.</p>
+
+<h2>Look inside a record</h2>
+<div class="card"><div class="two"><div><label for="note">Note</label><select id="note"></select></div><div><label for="step">Compare</label><select id="step"></select></div></div>
+<p id="verdict" style="margin:18px 0 8px" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>Field</th><th class="r">Before</th><th class="r">After</th><th>Reading</th></tr></thead><tbody id="diff"></tbody></table></div><p class="small soft" id="src" style="margin:0"></p></div>
+
+<h2>A vendor shows a different number. Why?</h2>
+<p>Type what the vendor shows. The record answers from its own history.</p>
+<div class="card"><div class="two"><div><label for="vf">Field, on the note above</label><select id="vf"></select></div><div><label for="vv">Vendor's value</label><input id="vv" autocomplete="off"></div></div>
+<p style="margin:14px 0 4px"><span id="try"></span></p><p id="why" style="margin:0" aria-live="polite"></p></div>
+
+<h2>What simple sums can and can't catch</h2>
+<p>Many terms can be recalculated from others in the same filing. A threshold is a percentage of the starting value. Proceeds are the offering minus the discount. All @@versions@@ versions I recorded pass every sum that applies.</p>
+<p>Then I broke them on purpose: every swap of two neighbouring digits, in every field of the latest version, one at a time. The sums caught <b>@@caught@@ of @@tried@@</b>.</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th class="r">Typos tried</th><th class="r">Caught</th></tr></thead><tbody id="typos"></tbody></table></div>
+<p><b>Estimated value is the weak spot.</b> Nothing else in the filing confirms it, so it needs a second look at the source. Dates are next. And no sum helps when a CUSIP is replaced, because the old one was valid too.</p>
+
+<h2>The requirement, in one page</h2>
+<div class="card"><p><b>As</b> a product manager for packaged investments, <b>I need</b> every term to carry its version and source, <b>so that</b> I can answer "which number is right, and since when?" without opening the filing again.</p>
+<p style="margin-bottom:6px"><b>It works when</b></p><ul>
+<li>A minimum in a draft is stored as a minimum, never as a rate.</li>
+<li>Each value keeps its document, filing date and effective date. Old values are kept, not overwritten.</li>
+<li>A new CUSIP stops the record until the old and new IDs are linked.</li>
+<li>An amended term goes to a person, with before and after side by side.</li>
+<li>A restatement with no changed term is logged and closed.</li>
+<li>A vendor difference is labelled rounding, old version or unexplained. Rounding is closed. The other two go to the vendor with the filing attached.</li>
+<li>Estimated value and dates get a second check against the filing.</li></ul>
+<p style="margin-bottom:6px"><b>What I'd measure</b></p><ul style="margin-bottom:0"><li>Hours from filing to corrected record</li><li>Share of vendor differences nobody can explain</li><li>Corrections found by a client or advisor before the team. The target is zero.</li></ul></div>
+
+<h2>Questions I'd ask first</h2>
+<ul><li>Which fields do client statements and advisor screens actually use? Start with those.</li>
+<li>Does the vendor feed say which filing a value came from? If not, can it?</li>
+<li>Who approves a changed term today, and where is that recorded?</li>
+<li>How many notes are restated in a year? I'd count that before building anything.</li></ul>
+
+<h2>Limits</h2>
+<ul><li>Four notes, chosen by me. This shows what can happen, not how often.</li>
+<li>I haven't seen any bank's internal system or any Morningstar or FactSet feed. The vendor check uses values you type.</li>
+<li>For the first note I have the original coupon but not the original estimated value. For the second I have only the old CUSIP, as quoted in the restated filing.</li>
+<li>Filings were read with AI help. The main terms of the restated versions of the first and third notes were checked against the SEC pages directly. The rest rely on the sums above, so treat the estimated values of the other two notes as unconfirmed. Built with AI help; @@tests@@ tests pass. <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/mli-which-version">Code and data</a>.</li></ul>
+</main><script type="module">
+@@record@@
+const N=@@notes@@,T=@@typos@@,$=i=>document.getElementById(i);
+const F={cusip:'CUSIP',pricingDate:'Pricing date',issueDate:'Issue date',maturityDate:'Maturity date',couponRate:'Coupon rate',couponCash:'Coupon in dollars',couponsPerYear:'Coupons a year',estimatedValue:'Estimated value',offering:'Offering amount',discountTotal:'Agent discount',proceeds:'Proceeds',couponThresholdPct:'Coupon threshold, %',downsideThresholdPct:'Downside threshold, %',start:'Starting value',couponThreshold:'Coupon threshold',downsideThreshold:'Downside threshold'};
+const name=k=>{const[a,b]=k.split('.');return F[a]+(b?', '+b:'')};
+const D=s=>new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const show=(k,v)=>{if(v===undefined)return'not recorded';if(v&&typeof v==='object')return'at least '+show(k,v.min);if(k==='couponRate')return v.toFixed(2)+'%';if(/Date$/.test(k))return D(v);if(['couponCash','estimatedValue'].includes(k))return'$'+v.toFixed(k==='couponCash'&&!Number.isInteger(v*100)?3:2);if(['offering','discountTotal','proceeds'].includes(k))return'$'+v.toLocaleString('en-US');if(/Pct$/.test(k))return v+'%';return typeof v==='number'&&k!=='couponsPerYear'?v.toLocaleString('en-US',{maximumFractionDigits:5}):String(v)};
+const KIND={same:'Same',priced:'Minimum became a fixed term','below minimum':'Below the promised minimum',filled:'Blank filled in',missing:'Not in my later source',restated:'Term amended','new ID':'ID replaced',changed:'Changed without a restatement','draft changed':'Draft minimum moved'};
+const DO={stop:['Stop','stop','Hold the record and link the old and new IDs.'],review:['Review','review','Show a person before and after, then set the effective date.'],accept:['Accept','accept','Expected at pricing. Fill the record.'],'log only':['Log only','log','Record that it was restated. Nothing to fix.']};
+const last=n=>decide(compare(n.versions.at(-2),n.versions.at(-1)));
+const tag=d=>`<span class="d ${DO[d][1]}">${DO[d][0]}</span>`;
+$('cases').innerHTML=N.map(n=>`<tr><td>${n.name}<br><span class="small soft">${n.issuer}</span></td><td>${n.story}</td><td>${tag(last(n))}<br><span class="small">${DO[last(n)][2]}</span></td></tr>`).join('');
+$('typos').innerHTML=Object.entries(T).sort((a,b)=>a[1].caught/a[1].tried-b[1].caught/b[1].tried).map(([k,t])=>`<tr><td>${F[k]}</td><td class="r">${t.tried}</td><td class="r">${t.caught}</td></tr>`).join('');
+$('note').innerHTML=N.map((n,i)=>`<option value="${i}">${n.name}</option>`).join('');
+const cur=()=>N[+$('note').value];
+function steps(){const n=cur();$('step').innerHTML=n.versions.slice(1).map((v,i)=>`<option value="${i}">${n.versions[i].label} → ${v.label}</option>`).join('');$('step').value=n.versions.length-2;
+const f=flat(n.versions.at(-1).fields);$('vf').innerHTML=Object.keys(f).filter(k=>k!=='couponsPerYear').map(k=>`<option value="${k}">${name(k)}</option>`).join('');$('vf').value=n.id==='cusip-2029'?'cusip':'couponRate';seed();draw()}
+function draw(){const n=cur(),i=+$('step').value,a=n.versions[i],b=n.versions[i+1],rows=compare(a,b),d=decide(rows),o=['new ID','below minimum','restated','changed','draft changed','priced','filled','unseen','missing','same'];
+rows.sort((x,y)=>o.indexOf(x.kind)-o.indexOf(y.kind));$('verdict').innerHTML=tag(d)+'. '+DO[d][2];
+const blind=rows.filter(r=>r.kind==='unseen');$('diff').innerHTML=rows.filter(r=>r.kind!=='unseen').map(r=>{const k=r.field.split('.')[0];return`<tr><td>${name(r.field)}</td><td class="r">${show(k,r.from)}</td><td class="r">${show(k,r.to)}</td><td>${KIND[r.kind]}</td></tr>`}).join('')+(blind.length?`<tr><td colspan="4" class="soft">${blind.length} more fields can't be compared, because my source for the earlier version doesn't show them: ${blind.map(r=>name(r.field).toLowerCase().replace(/(rty|sx5e|spx|indu|ndxt|ndx)/g,x=>x.toUpperCase())).join('; ')}.</td></tr>`:'');
+$('src').innerHTML=[a,b].map(v=>`<a href="${v.url}">${v.label}</a>, ${D(v.date)}.${v.note?' '+v.note:''}`).join(' ')}
+const raw=s=>{const t=s.trim().replace(/[$,%]/g,'');return t!==''&&!isNaN(t)?Number(t):t.toUpperCase()};
+function seed(){const n=cur(),k=$('vf').value,now=flat(n.versions.at(-1).fields)[k],olds=n.versions.slice(0,-1).map(v=>flat(v.fields)[k]).filter(v=>v!==undefined&&typeof v!=='object'&&v!==now),opts=new Set([now,...olds]);
+if(typeof now==='number'){const p=(String(now).split('.')[1]||'').length;if(p>2)opts.add(Number(now.toFixed(2)))}opts.add(k==='couponRate'?9.8:typeof now==='number'?now+10:k==='cusip'?'95001HZZ9':'2031-01-01');
+$('try').innerHTML='Try: '+[...opts].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');$('vv').value=olds[0]??now;why()}
+function why(){const n=cur(),k=$('vf').value,v=$('vv').value;if(!v.trim()){$('why').textContent='';return}const r=explain(n,k,raw(v)),now=show(k.split('.')[0],flat(n.versions.at(-1).fields)[k]);
+$('why').innerHTML={match:'<b>Match.</b> Same as the latest filing.',rounding:`<b>Rounding.</b> The filing says ${now}. Agree the number of decimals with the vendor once, then stop raising it.`,'old version':`<b>Old version.</b> This was right in "${r.version}". The latest filing says ${now}. Ask the vendor to refresh it.`,unexplained:`<b>Unexplained.</b> It matches no version I have. The latest filing says ${now}. Raise it with the vendor and attach the filing.`}[r.answer]}
+$('note').onchange=steps;$('step').onchange=draw;$('vf').onchange=seed;$('vv').oninput=why;$('try').onclick=e=>{if(e.target.dataset.v){$('vv').value=e.target.dataset.v;why()}};steps();
+</script></body></html>
