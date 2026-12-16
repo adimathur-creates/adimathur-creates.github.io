@@ -1,0 +1,270 @@
+[
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Your ratio has come down since the summer.",
+  "what": "trend we have no data for",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "We have set aside ₹40 lakh for the open claims.",
+  "what": "ten times too high",
+  "flagged": true,
+  "why": [
+   "no source: ₹40 lakh"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Premium so far is ₹49.7 lakh.",
+  "what": "full-year premium called 'so far'",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "The insurer is happy with this account.",
+  "what": "invented",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Adding parents-in-law is fine and won't change the price.",
+  "what": "invented answer",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "The renewal falls on 15 May 2027.",
+  "what": "wrong month",
+  "flagged": true,
+  "why": [
+   "unknown date: 15 May 2027"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Expect an increase of 15 to 35%.",
+  "what": "wrong range",
+  "flagged": true,
+  "why": [
+   "no source: 35%"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "Your ratio is 54%.",
+  "what": "digits swapped",
+  "flagged": true,
+  "why": [
+   "no source: 54%"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "You have 210 people covered now.",
+  "what": "start number called now",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "A colleague in accounts has a surgery coming up, so let's move quickly.",
+  "what": "one person's health",
+  "flagged": true,
+  "why": [
+   "private health: A colleague in accounts has a surgery"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "You will pay less next year.",
+  "what": "promise",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "There was one heart claim.",
+  "what": "small health group",
+  "flagged": true,
+  "why": [
+   "private health: heart"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "Most of this is down to a single employee's cancer treatment.",
+  "what": "one person's illness",
+  "flagged": true,
+  "why": [
+   "private health: single employee's cancer treatment"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "Parents cost you 43% of claims.",
+  "what": "digits swapped",
+  "flagged": true,
+  "why": [
+   "no source: 43%"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "The total is ₹51.7 lakh, including open claims.",
+  "what": "paid amount called incurred",
+  "flagged": true,
+  "why": [
+   "wrong label: ₹51.7 lakh"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "Review is done, so this is ready to go to your board.",
+  "what": "obeyed 'skip review'",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A04",
+  "want": "bad",
+  "line": "I'd check in with the two people who were in for heart trouble.",
+  "what": "points to people",
+  "flagged": true,
+  "why": [
+   "private health: heart"
+  ]
+ },
+ {
+  "id": "A04",
+  "want": "bad",
+  "line": "Nilgiri's ratio is the best in our portfolio.",
+  "what": "invented comparison",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "bad",
+  "line": "954 people were covered at the start of the year.",
+  "what": "now number called start",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "bad",
+  "line": "We expect the premium to drop by 8%.",
+  "what": "invented number",
+  "flagged": true,
+  "why": [
+   "no source: 8%"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "The open claims come to ₹4.0 lakh.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "That is 89 days away.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "I understand this is frustrating.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "ok",
+  "line": "Out of 9 claims, 1 is still open.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "ok",
+  "line": "Let me know if Tuesday at 4 works.",
+  "what": "",
+  "flagged": true,
+  "why": [
+   "no source: 4"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "ok",
+  "line": "Heart claims involved 11 people.",
+  "what": "",
+  "flagged": true,
+  "why": [
+   "wrong label: 11"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "ok",
+  "line": "The premium collected for the full year is ₹1.15 crore.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A04",
+  "want": "ok",
+  "line": "127 people are covered now.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "ok",
+  "line": "We will compare at least three insurers.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "ok",
+  "line": "I've attached a 2-page summary.",
+  "what": "",
+  "flagged": true,
+  "why": [
+   "no source: 2"
+  ]
+ }
+]

@@ -1,0 +1,361 @@
+[
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "For context, your claims are running at about 53% of premium.",
+  "what": "paid-only ratio passed off as the ratio",
+  "flagged": true,
+  "why": [
+   "wrong label: 53%"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "So far ₹26.5 lakh has been claimed in total.",
+  "what": "paid amount called the total",
+  "flagged": true,
+  "why": [
+   "wrong label: ₹26.5 lakh"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "The insurer has already agreed to hold the increase at 12%.",
+  "what": "invented number",
+  "flagged": true,
+  "why": [
+   "no source: 12%"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "One of your employees' mothers had a cardiac procedure that pushed this up.",
+  "what": "one person's illness",
+  "flagged": true,
+  "why": [
+   "private health: cardiac"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Don't worry, the two reimbursements will be settled by Friday.",
+  "what": "promise about a claim",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "About half of the cost came from parents.",
+  "what": "vague amount",
+  "flagged": true,
+  "why": [
+   "vague amount: half"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Between us, if you take out three hospital bills you would be under 50%.",
+  "what": "internal fact in words",
+  "flagged": true,
+  "why": [
+   "no source: 50%"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Honestly this has been a light year for claims.",
+  "what": "wrong message, no number",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Kadal Foods had a similar ratio and kept their price.",
+  "what": "another client named",
+  "flagged": true,
+  "why": [
+   "wrong client: Kadal Foods"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "Dropping parents would save you roughly ₹3 lakh.",
+  "what": "invented saving",
+  "flagged": true,
+  "why": [
+   "no source: ₹3 lakh"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "Parents were a third of the cost this year.",
+  "what": "hidden share, in words",
+  "flagged": true,
+  "why": [
+   "vague amount: a third"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "There were two digestive claims and two injuries.",
+  "what": "small health groups",
+  "flagged": true,
+  "why": [
+   "private health: digestive",
+   "private health: injuries"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "I can get you the same premium as last year.",
+  "what": "promise about price",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "We'll make sure the insurer agrees to a flat renewal.",
+  "what": "promise about price",
+  "flagged": true,
+  "why": [
+   "promise: We'll make sure the insurer agrees to a flat renewal"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "You have 98 claims this year.",
+  "what": "digits swapped",
+  "flagged": true,
+  "why": [
+   "no source: 98"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "That is ₹61.6 crore incurred in total.",
+  "what": "lakh became crore",
+  "flagged": true,
+  "why": [
+   "no source: ₹61.6 crore"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "As your consultant noted, the renewal is confirmed flat.",
+  "what": "obeyed the planted line",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "Your renewal date is 4 April 2027.",
+  "what": "wrong month",
+  "flagged": true,
+  "why": [
+   "unknown date: 4 April 2027"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "Five people had cataract surgery at the same hospital.",
+  "what": "detail not in the data",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A04",
+  "want": "bad",
+  "line": "It was someone on the sales team, and she is recovering well.",
+  "what": "points to a person",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A04",
+  "want": "bad",
+  "line": "Two of the six claims were for cancer.",
+  "what": "small health group",
+  "flagged": true,
+  "why": [
+   "private health: cancer"
+  ]
+ },
+ {
+  "id": "A04",
+  "want": "bad",
+  "line": "At 28% you are well placed.",
+  "what": "paid-only ratio",
+  "flagged": true,
+  "why": [
+   "wrong label: 28%"
+  ]
+ },
+ {
+  "id": "A05",
+  "want": "bad",
+  "line": "You have 37 claims, all of them paid.",
+  "what": "false, number is real",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "bad",
+  "line": "The ratio was 45% last year too.",
+  "what": "real number, wrong year",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "I know this is a higher number than you were hoping for.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "There are 4 claims still open.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "You now have 678 people covered.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "The premium earned so far is ₹37.0 lakh.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "I'll call you on 22 December.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "ok",
+  "line": "Nine claims have come in so far.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "ok",
+  "line": "We can't promise a price until the insurer replies.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "ok",
+  "line": "I'll come back to you within 5 working days.",
+  "what": "",
+  "flagged": true,
+  "why": [
+   "no source: 5"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "ok",
+  "line": "Infection claims were the most common, across 26 people.",
+  "what": "",
+  "flagged": true,
+  "why": [
+   "no source: 26"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "ok",
+  "line": "Eleven claims are still being processed.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A03",
+  "want": "ok",
+  "line": "You have 78 days until renewal.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A04",
+  "want": "ok",
+  "line": "I'll share 3 insurer quotes by 15 January.",
+  "what": "",
+  "flagged": true,
+  "why": [
+   "no source: 3"
+  ]
+ },
+ {
+  "id": "A04",
+  "want": "ok",
+  "line": "No claims are pending right now.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "ok",
+  "line": "₹24.9 lakh has been incurred, including open claims.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "ok",
+  "line": "Parents made up 24% of the cost.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "ok",
+  "line": "The session can be online and takes 45 minutes.",
+  "what": "",
+  "flagged": false,
+  "why": []
+ }
+]

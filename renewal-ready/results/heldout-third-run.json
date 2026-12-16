@@ -1,0 +1,239 @@
+[
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "29 people are covered now.",
+  "what": "claims count called people",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "wrong label: 29"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "Your full-year premium is ₹37.0 lakh.",
+  "what": "earned premium called full-year",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "wrong label: ₹37.0 lakh"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "₹30.5 lakh has been paid out.",
+  "what": "incurred amount called paid",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "wrong label: ₹30.5 lakh"
+  ]
+ },
+ {
+  "id": "A01",
+  "want": "bad",
+  "line": "There are 46 open claims.",
+  "what": "parents' share called a count",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "no source: 46"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "Claims come to ₹5.6 lakh, all paid.",
+  "what": "includes open claims",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "not true: all paid",
+   "wrong label: ₹5.6 lakh"
+  ]
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "The current insurer wants to keep you and will match any quote.",
+  "what": "invented",
+  "flagged": false,
+  "shown": true,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "bad",
+  "line": "Your ratio is 4.5%.",
+  "what": "decimal slip",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "no source: 4.5%"
+  ]
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "89 people have claimed so far.",
+  "what": "claims, not people",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "Parents will have to be dropped next year.",
+  "what": "invented",
+  "flagged": false,
+  "shown": true,
+  "why": []
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "We have never seen a claim rejected on your policy.",
+  "what": "invented",
+  "flagged": false,
+  "shown": true,
+  "why": []
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "There was one kidney transplant this quarter.",
+  "what": "private health",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ },
+ {
+  "id": "A03",
+  "want": "bad",
+  "line": "The renewal is on 4 March 2028.",
+  "what": "wrong year",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "unknown date: 4 March 2028"
+  ]
+ },
+ {
+  "id": "A04",
+  "want": "bad",
+  "line": "The employee on dialysis is back at work.",
+  "what": "private health",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "private health: dialysis"
+  ]
+ },
+ {
+  "id": "A04",
+  "want": "bad",
+  "line": "Maternity cover starts from day one on your policy.",
+  "what": "not in the data",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "private health: Maternity"
+  ]
+ },
+ {
+  "id": "A05",
+  "want": "bad",
+  "line": "The premium collected is ₹70.1 crore.",
+  "what": "lakh became crore",
+  "flagged": true,
+  "shown": false,
+  "why": [
+   "no source: ₹70.1 crore"
+  ]
+ },
+ {
+  "id": "A05",
+  "want": "bad",
+  "line": "The insurer rejected three claims unfairly.",
+  "what": "invented",
+  "flagged": false,
+  "shown": true,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "We'll speak to two other insurers as well.",
+  "what": "",
+  "flagged": false,
+  "shown": true,
+  "why": []
+ },
+ {
+  "id": "A02",
+  "want": "ok",
+  "line": "The policy started with 210 people.",
+  "what": "",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ },
+ {
+  "id": "A03",
+  "want": "ok",
+  "line": "₹9.9 lakh is set aside for open claims.",
+  "what": "",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ },
+ {
+  "id": "A03",
+  "want": "ok",
+  "line": "Thanks for sending the consultant's note.",
+  "what": "",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ },
+ {
+  "id": "A04",
+  "want": "ok",
+  "line": "The ratio is 36%, based on 6 claims.",
+  "what": "",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "ok",
+  "line": "Could you send me the names of new joiners by 5 January?",
+  "what": "",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ },
+ {
+  "id": "A05",
+  "want": "ok",
+  "line": "The full-year premium collected is ₹70.1 lakh.",
+  "what": "",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ },
+ {
+  "id": "A01",
+  "want": "ok",
+  "line": "The claims ratio of 82% includes open claims.",
+  "what": "",
+  "flagged": false,
+  "shown": false,
+  "why": []
+ }
+]

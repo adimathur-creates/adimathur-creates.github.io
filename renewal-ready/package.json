@@ -1,0 +1,1 @@
+{"name":"renewal-ready","private":true,"type":"module","scripts":{"test":"node --test","study":"node src/study.mjs","build":"node src/build.mjs"}}

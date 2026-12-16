@@ -1,0 +1,92 @@
+{
+ "base": {
+  "n": 1500,
+  "moved": 906,
+  "hot": 622,
+  "rosy": 185,
+  "medianPaid": 48.359450546806464,
+  "medianIncurred": 68.92963138236964
+ },
+ "claims settle twice as fast": {
+  "n": 1500,
+  "moved": 905,
+  "hot": 639,
+  "rosy": 95,
+  "medianPaid": 51.79849328697619,
+  "medianIncurred": 70.10461025139058
+ },
+ "claims settle twice as slowly": {
+  "n": 1500,
+  "moved": 884,
+  "hot": 579,
+  "rosy": 313,
+  "medianPaid": 41.93773694183789,
+  "medianIncurred": 67.61646041669276
+ },
+ "claims cost 15% less": {
+  "n": 1500,
+  "moved": 715,
+  "hot": 395,
+  "rosy": 162,
+  "medianPaid": 41.41813046011047,
+  "medianIncurred": 59.32968111151094
+ },
+ "gate": {
+  "clean": {
+   "tried": 221,
+   "held": 0
+  },
+  "faults": [
+   {
+    "name": "Old claims file",
+    "tried": 221,
+    "caught": 221
+   },
+   {
+    "name": "Claims missing from our file",
+    "tried": 221,
+    "caught": 221
+   },
+   {
+    "name": "Same claim entered twice",
+    "tried": 221,
+    "caught": 221
+   },
+   {
+    "name": "Another company's claim mixed in",
+    "tried": 221,
+    "caught": 221
+   },
+   {
+    "name": "Last year's claim in this year",
+    "tried": 221,
+    "caught": 221
+   },
+   {
+    "name": "Extra zero in a paid amount",
+    "tried": 221,
+    "caught": 221
+   },
+   {
+    "name": "Open claim with no amount",
+    "tried": 221,
+    "caught": 221
+   },
+   {
+    "name": "New joiners, premium not booked",
+    "tried": 221,
+    "caught": 221
+   },
+   {
+    "name": "Open claim set aside at a third of its cost",
+    "tried": 221,
+    "caught": 0
+   },
+   {
+    "name": "Claims missing from our file and the insurer's",
+    "tried": 221,
+    "caught": 0
+   }
+  ]
+ }
+}
