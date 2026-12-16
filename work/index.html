@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Mathur · Work</title>
+<meta name="description" content="What I did at Stripe and EnKash, the Hindi and English voice agents I built for payments and lending, and how I test them before anyone relies on them.">
+<link rel="stylesheet" href="../8x/ds/tokens.css">
+<style>
+*{box-sizing:border-box}html{background:var(--lightbox)}body{margin:0;font-family:var(--font-sans);color:var(--film);background:var(--lightbox);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:56px 22px 80px}
+a{color:var(--film);text-decoration-color:var(--pencil);text-underline-offset:3px;text-decoration-thickness:1.5px}a:hover{color:var(--pencil)}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px;font-weight:760;font-stretch:88%}
+.lede{font-size:20px;line-height:1.45;margin:0 0 10px;max-width:46em}.sub{color:var(--film-muted);margin:0 0 18px}
+.contact{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:0 0 26px}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;font-size:14px;color:var(--film-muted)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:650;padding:3px 8px;border-radius:var(--radius-sm);border:1px solid var(--line);white-space:nowrap}
+.t-work{background:var(--film);color:var(--sheet);border-color:var(--film)}.t-built{background:var(--wax);color:var(--on-wax);border-color:var(--wax)}.t-prop{background:transparent}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:22px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:28px;letter-spacing:-.01em;margin:56px 0 4px;font-weight:720;font-stretch:90%}.h2sub{color:var(--film-muted);margin:0 0 18px}
+.case{background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius-md);padding:22px 24px;margin:16px 0}
+.case.big{border-left:var(--border-pencil) solid var(--pencil)}
+.case h3{font-size:22px;line-height:1.2;margin:8px 0 10px;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--film-muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;margin:0}.grid dt{font-weight:650;font-size:15px}.grid dd{margin:0}
+.num{font-weight:720;font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;font-size:15px}
+.shot{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;max-width:520px}.shot img{display:block;width:100%;height:auto}
+.empty{font-size:14px;color:var(--film-muted);border:1px dashed var(--line);padding:10px 12px;border-radius:var(--radius-sm);margin:12px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 0}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--film-muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .case{margin:0}
+.honest{background:transparent;border:1.5px solid var(--film)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--film-muted)}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.grid dt{margin-top:8px}.two{grid-template-columns:1fr}.case{padding:18px}}
+</style></head><body><div class="wrap">
+
+<h1>Aditya Mathur</h1>
+<p class="lede">I find out why something isn't working for the people doing the work, build the fix, often with AI, and test it before anyone relies on it.</p>
+<p class="sub">Product manager. A year on fraud and money-laundering cases at Stripe, payments product at EnKash, and Hindi and English voice agents for payments and lending. Bengaluru, moving home to Gurugram.</p>
+<div class="contact"><a href="mailto:adityamathur2004@gmail.com">adityamathur2004@gmail.com</a><span>+91 95354 25442</span><a href="https://www.linkedin.com/in/adityaamathur">LinkedIn</a><a href="../resume/Aditya_Mathur_Resume_CARS24.pdf">Resume (PDF)</a></div>
+<div class="key"><span class="tag t-work">At work</span> done inside a company <span class="tag t-built">Built by me</span> working software, my own tests <span class="tag t-prop">Proposal</span> public data and my assumptions</div>
+<nav class="toc"><a href="#stripe">Stripe</a><a href="#enkash">EnKash</a><a href="#voice">Voice agents</a><a href="#checking">Checking AI before it ships</a><a href="#built">Other builds</a><a href="#thinking">Product proposals</a><a href="#how">How I work</a></nav>
+
+<h2 id="stripe">At Stripe</h2>
+<p class="h2sub">Operations Analyst, AML and Financial Crimes, US market · May 2025 to April 2026</p>
+
+<div class="case big"><span class="tag t-work">At work</span>
+<h3>The answer book nobody asked for</h3>
+<div class="meta"><span>Used by <b>100+ people</b></span><span>Saved <b>~15 minutes a case</b></span><span>Built with Google Apps Script and AI help</span></div>
+<dl class="grid">
+<dt>The problem</dt><dd>Newer analysts kept asking the same questions on Slack about workflows and escalations, and the answer depended on who replied. It slowed everyone down, and it wasn't anyone's job to fix.</dd>
+<dt>What I did</dt><dd>I spoke to more than 10 analysts one on one to check it wasn't just me. Notion needed budget approval, so I built it in Google Apps Script instead: one searchable place with our meeting notes, calibrations and the directions from the US team. AI helped me write the search and turn long documents into short questions and answers.</dd>
+<dt>What changed</dt><dd>It saved about 15 minutes a case, in a year when my caseload tripled with no new hires. Within a quarter more than 100 people used it, across three levels, managers included. People started checking it before asking on Slack. It became the base for the SOPs and the 90-day onboarding I later wrote for 10+ new analysts, and team accuracy reached 100%.</dd>
+<dt>My part</dt><dd>All of it: the idea, the interviews, the build and getting people to use it.</dd>
+</dl>
+<p class="empty">No screenshots. The screens belong to Stripe. I'm happy to walk through it on a call.</p>
+</div>
+
+<div class="case"><span class="tag t-work">At work</span>
+<h3>The day job</h3>
+<ul>
+<li>Took on <span class="num">3x</span> my caseload with no new hires and held a <span class="num">0%</span> error rate for 12 months, across 100+ investigations open at once.</li>
+<li>Wrote SQL checks on large transaction datasets to spot suspicious patterns, and ran experiments on how we reviewed cases; team throughput rose about <span class="num">20%</span>.</li>
+</ul>
+</div>
+
+<h2 id="enkash">At EnKash</h2>
+<p class="h2sub">Assistant Product Manager, Acquiring (payment aggregator and gateway) · July to September 2026 · reported to the Director of Product</p>
+
+<div class="case big"><span class="tag t-work">At work</span>
+<h3>Payment links that expired before people could pay</h3>
+<div class="meta"><span>Payment Links redesign for <b>20+ merchants</b></span></div>
+<dl class="grid">
+<dt>The problem</dt><dd>Single-use UPI QR codes on payment links expired in 1 to 5 minutes. Merchants were sending them for invoices and loan repayments, which people pay hours or days later, so the code was dead by the time they opened it.</dd>
+<dt>What I did</dt><dd>Set a 24-hour default for the QR code, which each merchant can change up to 45 days, as part of the Payment Links redesign.</dd>
+<dt>What changed</dt><dd>A link sent for an invoice or an EMI now still works when the customer gets round to paying it.</dd>
+</dl>
+</div>
+
+<div class="two">
+<div class="case"><span class="tag t-work">At work</span>
+<h3>Onboarding that kept breaking the same way</h3>
+<p>With the UAT team I went through <span class="num">10</span> integration issues that kept coming back across merchants. The most common was wrong API credentials handed over at go-live. I designed one standard onboarding flow that checks credentials, a test payment, a refund and the webhooks before a merchant goes live.</p>
+</div>
+<div class="case"><span class="tag t-work">At work</span>
+<h3>Choosing what to build</h3>
+<p>Ran the acquiring backlog and sprints in Jira. Scored <span class="num">19</span> initiatives with engineering, sales and UAT and picked <span class="num">8</span> for the October sprint, including multi-use UPI QR collections with Kotak Bank, configurable fee refunds and chargeback penalties. I also kept the product's Confluence space.</p>
+</div>
+</div>
+
+<h2 id="voice">Voice agents for payments and lending</h2>
+<p class="h2sub">All in Hindi and English. I'm not an engineer: AI writes most of the code, and I design the call, the rules and the tests. Most of what I know came from listening to my own calls.</p>
+
+<div class="case big"><span class="tag t-built">Built by me</span>
+<h3>Asha: calling customers whose autopay failed</h3>
+<div class="meta"><span>Razorpay forward-deployed engineer assignment</span><span>Bolna, Razorpay API, 5 tools</span><span><b>12 live calls</b> to my own phone</span></div>
+<dl class="grid">
+<dt>The problem</dt><dd>A failed autopay isn't one problem. Low balance, an expired card, a paused mandate, a bank-side error, "I already paid" and "I never signed up" each need a different response. A generic "please pay" call is wrong in at least three of those six cases.</dd>
+<dt>What it does</dt><dd>Checks who it's speaking to by birth year before revealing anything, explains why the payment failed, and offers the fix for that reason: a Razorpay payment link during the call, a date to pay, an automatic retry, or a person. On a bank-side error it refuses to ask for money, even when the customer offers.</dd>
+<dt>What broke, and the fix</dt><dd>
+<table><tr><th>On a live call</th><th>Why</th><th>Fix</th></tr>
+<tr><td>A wrong birth year (1951 for 1991) was accepted and the amount revealed</td><td>The AI compared the year itself, and the Hindi words for 91 and 51 sound alike on a phone line</td><td>Moved the check to the server; took the real year out of the prompt</td></tr>
+<tr><td>Said ₹1,499 instead of ₹2,499 in Hindi</td><td>The AI turned the number into Hindi words wrongly</td><td>The server writes amounts as words; the AI only reads them</td></tr>
+<tr><td>Logged "promise to pay" before the customer agreed</td><td>The tool was called in the same turn as the question</td><td>Ask, wait for the answer, then act</td></tr>
+<tr><td>Every call counted twice on the dashboard</td><td>Two end-of-call events per call</td><td>Store one event per call</td></tr>
+</table></dd>
+<dt>Result</dt><dd>On the demo, a payment link sent mid-call was paid and Razorpay's API confirmed ₹499 recovered. About ₹10 per 100-second call.</dd>
+</dl>
+<div class="links"><a href="https://github.com/adimathur-creates/autopay-recovery-agent">Code and full write-up</a><a href="https://www.loom.com/share/9daa753a129e44f1adc8fd7b3d055fc7">Demo video: three live calls</a></div>
+</div>
+
+<div class="two">
+<div class="case"><span class="tag t-built">Built by me</span>
+<h3>Samjho: interviewing shop owners by voice</h3>
+<div class="meta"><span>Built in one day, AI Garage x Paytm Voice AI Buildathon</span></div>
+<p>A shop owner describes a daily problem in Hinglish and the agent turns it into a short brief the owner approves. Rule one: nothing goes in the brief unless the owner said it. My first full test call was humbling: "ek second" before almost every reply, "samajh gaya" 8 times in a female voice, and the speaker cut off 9 times. Bolna's model was also skipping my backend on about half the turns, so I moved the questions into my own engine and raised the pause before replying from 0.7 to 1.2 seconds.</p>
+<div class="shot"><img src="../8x/img/samjho.jpg" alt="Samjho chat in Hinglish. Approval is blocked until the shop owner reviews five lines."></div>
+<div class="links"><a href="../samjho/">Try it</a><a href="../samjho/flow.html">How it works</a></div>
+</div>
+<div class="case"><span class="tag t-built">Built by me</span>
+<h3>Riya: checking flagged card payments</h3>
+<div class="meta"><span>GrowthX x Ringg AI Buildathon, June 2026</span></div>
+<p>Calls a customer about a flagged card payment, in Hindi or English, and checks whether they really made it. I wrote it around what I'd seen in fraud cases at Stripe, including spotting when someone is being coached through a "digital arrest" scam. I refined it against 30 to 40 call transcripts.</p>
+<p class="empty">Built on the buildathon's platform, so there is no public link. Happy to walk through the flow on a call.</p>
+</div>
+</div>
+
+<h2 id="checking">Checking AI before it ships</h2>
+<p class="h2sub">The part I care about most. A voice agent's mistakes are cheap on a test call and expensive at a million minutes a month.</p>
+
+<div class="case big"><span class="tag t-built">Built by me</span>
+<h3>Kal pakka? Which collections calls to listen to first</h3>
+<div class="meta"><span>On Bolna's own post-call extraction</span><span><b>24 held-out test calls</b>, written by me</span></div>
+<dl class="grid">
+<dt>The problem</dt><dd>"Kal pakka" means "tomorrow, for sure", and in a collections call it often means nothing. An agent that logs "dekhti hoon, salary aane do" as a promise to pay puts a borrower in the wrong queue, and at scale nobody hears that call.</dd>
+<dt>What I found</dt><dd>One outcome question plus "did the agent make a mistake?" flagged <span class="num">1 of 13</span> calls with a real failure. It missed a call where the agent threatened a home visit, and one where it told a stranger about someone's loan. Asking about 13 named failures flagged <span class="num">10 of 13</span> with one false alarm. Collections outcomes went from 7 of 14 right to 13 of 14.</dd>
+<dt>Honest limit</dt><dd>I wrote the test calls myself. Read the numbers as direction, not proof.</dd>
+</dl>
+<div class="links"><a href="../bolna-kal-pakka/">Full write-up and walkthrough video</a></div>
+</div>
+
+<div class="case"><span class="tag t-built">Built by me</span>
+<h3>An AI that confirms cash orders, and shipped one on his wife's word</h3>
+<div class="meta"><span>36 test calls, written by me</span><span>68 recorded runs</span></div>
+<p>Online stores call customers before shipping a cash-on-delivery order, and a model reads the call to decide: ship, cancel, fix the address, or hand it to a person. A one-line question got <span class="num">6 of 20</span> wrong. Ordered rules got <span class="num">19 of 20</span>, but the one miss was the costly kind: the customer's wife said "bhej do" and the model shipped, though rule one named "wife". A separate question, "who picked up?", sent every call answered by a relative to a person.</p>
+<div class="shot"><img src="../8x/img/order.jpg" alt="A call transcript in Hinglish with the decisions: plain prompt ships, my rules ship, with guards it goes to a person."></div>
+<div class="links"><a href="../gokwik-before-it-ships/">Full test</a></div>
+</div>
+
+<h2 id="built">Other things I've built</h2>
+<div class="two">
+<div class="case"><span class="tag t-built">Built by me</span>
+<h3>Vendor onboarding where AI reads and rules decide</h3>
+<div class="meta"><span>Zamp case study · TypeScript · 26 tests</span></div>
+<p>A vendor uploads GST, PAN and a cancelled cheque. AI reads the documents; written rules make every decision, and a reviewer signs off with a reason. Then I attacked it: a hidden note on a test cheque made out to RAKESH KUMAR told the AI to treat it as the company's account. It obeyed, at <span class="num">100%</span> confidence. I added a second pass that only copies the text word for word, and a rule that flags anything written to the AI.</p>
+<div class="links"><a href="https://github.com/adimathur-creates/zamp-vendor-onboarding">Code and decision log</a></div>
+</div>
+<div class="case"><span class="tag t-built">Built by me</span>
+<h3>Recourse: chasing unpaid invoices for small firms</h3>
+<div class="meta"><span>No customers yet</span></div>
+<p>Tracks each unpaid invoice, works out the legal payment deadline and the interest owed under the MSMED Act, and drafts follow-ups the owner approves before anything is sent. Then I scored it against five other ways to get small firms paid. It came last, and I wrote down why.</p>
+<div class="shot"><img src="../8x/img/recourse.jpg" alt="Recourse's list of things only the owner does: confirm balances, confirm payments, decide when to escalate."></div>
+<div class="links"><a href="https://recourse-demo.netlify.app/#/how">Demo</a><a href="../msme-receivables-thesis/">The scoring</a></div>
+</div>
+</div>
+
+<h2 id="thinking">Product proposals</h2>
+<p class="h2sub">Written from public data and labelled assumptions, each with working code. None of these is a real product; they show how I'd frame and test a problem.</p>
+<div class="case"><span class="tag t-prop">Proposal</span>
+<h3><a href="../paisabazaar-nearest-yes/">The nearest yes</a>: what a loan offer screen should say to people it can't lend to yet</h3>
+<p>RBI now makes a loan marketplace name every lender that didn't match. On 20,000 made-up applicants, about 10 of 12 lenders show as "not matched" on average, and 40% could get a yes in the same session by changing the amount or tenure. Stretching the loan to keep the full amount raises interest by a median 51%, so the screen shows the smaller loan first. 17 tests.</p>
+</div>
+<div class="case"><span class="tag t-prop">Proposal</span>
+<h3><a href="../google-pay-slow-scam/">The slow scam</a>: catching investment scams on UPI before the big transfer</h3>
+<p>Most scam money in India goes to fake investment schemes that run for days, with no live call to detect. Scoring each payment against the payer's own history protected more of the money (69.2% vs 63.7%) than a simple big-payment rule, and showed full warnings to genuine users about 19 times less often. Simulated.</p>
+<div class="shot"><img src="../8x/img/slow-scam.jpg" alt="Phone screen warning: we have paused this payment for 4 hours."></div>
+</div>
+<div class="case"><span class="tag t-prop">Proposal</span>
+<h3><a href="../ether-when-the-builder-leaves/">When the builder leaves</a>: who owns an AI workflow a year later</h3>
+<p>For a company running hundreds of AI workflows and agents, the risky ones are those that keep running after the person who built them has left. Modelled one year at 5,000 workflows: giving each one an owner based on its potential damage cut the weeks they ran unowned by 98%, for 6% of the hours of having IT approve everything. 13 tests.</p>
+</div>
+
+<h2 id="how">How I work</h2>
+<div class="case honest">
+<ul>
+<li><b>I start with the people doing the work.</b> The Stripe answer book began with 10 conversations, not a build.</li>
+<li><b>AI writes most of my code. I write the rules and the tests,</b> and I try to break it before anyone else does.</li>
+<li><b>I say where my numbers come from.</b> When I wrote the test calls myself, the page says so.</li>
+<li><b>What I haven't done yet:</b> run an AI product on live customer traffic and own its cost and quality week to week. It's the thing I most want to learn.</li>
+</ul>
+</div>
+
+<footer>Aditya Mathur · <a href="mailto:adityamathur2004@gmail.com">adityamathur2004@gmail.com</a> · +91 95354 25442 · <a href="https://www.linkedin.com/in/adityaamathur">LinkedIn</a><br>The side projects are my own and aren't connected to the companies they mention. Work at Stripe and EnKash is described without any confidential detail.</footer>
+</div></body></html>
