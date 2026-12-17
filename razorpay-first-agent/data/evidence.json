@@ -1,0 +1,37 @@
+{
+ "checked": "18 December 2026",
+ "urls": {
+  "page": "https://razorpay.com/agent-studio/",
+  "blog": "https://razorpay.com/blog/razorpay-agent-studio-principles-guardrails-and-merchant-control/",
+  "terms": "https://razorpay.com/tnc/agent-studio/",
+  "october": "https://yourstory.com/2026/10/beyond-transactions-how-phonepe-and-razorpay-are-using-ai-to-improve-digital-payments",
+  "november": "https://egov.eletsonline.com/2026/11/razorpay-expands-agent-studio-ai-platform-beyond-core-payments/"
+ },
+ "questions": [
+  {"q": "What will it do for a business like mine?", "where": "page", "answer": "Agents listed by industry"},
+  {"q": "Can I approve things before they go out?", "where": "page", "answer": "Yes, review-first"},
+  {"q": "Can I try it free?", "where": "blog", "answer": "30 days with a credit limit, for early partners"},
+  {"q": "Can I switch it off?", "where": "blog", "answer": "Yes, at any time"},
+  {"q": "Could it offer a discount I didn't set?", "where": "blog", "answer": "No, your own limit applies"},
+  {"q": "Will it keep contacting someone who said no?", "where": "blog", "answer": "No, opt-outs are permanent"},
+  {"q": "Who tells my customers it's an AI?", "where": "terms", "answer": "You do, where the law or your own promises need it (3.8)"},
+  {"q": "Who pays if it gets something wrong?", "where": "terms", "answer": "Razorpay's liability is capped at one month's fees, with narrow exceptions (13.1)"},
+  {"q": "What does it cost?", "where": "part", "answer": "Three pricing models are named. I found no prices"},
+  {"q": "Who uses it, and what did they get?", "where": "part", "answer": "Totals in the press. I found no named customer with a result"}
+ ],
+ "jobs": [
+  {"job": "Finish what they started", "agents": [["Cart Recovery","Ecommerce"],["Incomplete Loan Application","Lending"],["Incomplete Application","Investments"],["Drop-off Recovery","Insurance"]]},
+  {"job": "Collect a payment that failed", "agents": [["EMI Recovery","Lending"],["SIP Failure Recovery","Investments"],["Payment Retry","Insurance"],["Lapsed Policy Revival","Insurance"]]},
+  {"job": "Answer a dispute", "agents": [["Dispute Responder","Ecommerce"],["EMI Dispute","Lending"],["Transaction Dispute","Investments"],["Chargeback Defence","Insurance"]]},
+  {"job": "Confirm it before it ships or pays out", "agents": [["COD Confirmation","Ecommerce"],["Loan Disbursement","Lending"]]},
+  {"job": "Ask or nudge", "agents": [["Post-Purchase Feedback","Ecommerce"],["Behavioural Nudge","Investments"]]},
+  {"job": "Report and predict", "agents": [["Loan Collection Prediction","Lending"],["Refund Insights","Lending"],["Daily Withdrawal Report","Investments"],["Daily Refund Report","Insurance"],["Money Prediction","Insurance"]]}
+ ],
+ "claims": [
+  {"topic": "The off switch", "said": "The March blog post says switching off is immediate.", "but": "The July terms say a run already in progress will finish (3.15).", "line": "Pause any agent in one tap. Nothing new starts. Anything already running finishes.", "check": "Product: how long is a typical run?"},
+  {"topic": "Consent", "said": "The blog says consent is checked before any contact.", "but": "The terms make valid consent, DLT registration and opt-outs the merchant's job (3.11).", "line": "We check for consent before an agent contacts anyone. Collecting it stays with you. Here's the checklist.", "check": "Legal: is the check on every channel?"},
+  {"topic": "Where data goes", "said": "The blog says merchant data stays inside Razorpay's systems.", "but": "The terms allow it to go to AI providers outside India (6.10).", "line": "See every provider that handles your data, and where.", "check": "Legal: can the provider list be public?"},
+  {"topic": "Review-first", "said": "The product page says every agent runs this way.", "but": "The blog calls it a setting. The terms say a default applies if you don't choose (3.14).", "line": "Every agent starts by asking you. You decide when it can act alone.", "check": "Product: is review-first the default today?"},
+  {"topic": "The success number", "said": "A card on the product page shows a 56% recovery rate on WhatsApp.", "but": "In November, the reported voice figure was 8-10% in most cases.", "line": "Of every 100 carts the agent followed up, X more were paid than in a group it left alone.", "check": "Data: both may be right, but measured differently. Pick one definition."}
+ ]
+}

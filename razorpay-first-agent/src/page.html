@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The first agent is the hard one: a launch plan for Razorpay Agent Studio</title>
+<meta name="description" content="A product marketing plan for getting a merchant to switch on their first AI agent, built from public sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17231d;--soft:#56645c;--line:#d5dcd3;--bg:#f7f8f3;--card:#fff;--green:#14663f;--mark:#ffe9a3;--red:#a83a1e;--wash:#e8f1e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 Figtree,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:48px 22px 90px}h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.1;letter-spacing:-.015em}
+h1{font-size:clamp(38px,7.4vw,70px);font-weight:700;margin:18px 0 20px;max-width:15ch}h2{font-size:clamp(27px,4vw,36px);font-weight:700;margin:72px 0 12px;max-width:30ch}h3{font-size:20px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}.lead{font-size:20px;line-height:1.5}a{color:var(--green)}.small{font-size:15px;line-height:1.5}.soft{color:var(--soft)}ul{padding-left:20px;margin:0 0 14px;max-width:66ch}li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;font-weight:500;color:var(--soft)}
+.w{font-weight:700;white-space:nowrap}.page{color:var(--green)}.part{color:var(--red)}
+.score{display:grid;grid-template-columns:2fr 6fr 2fr;gap:4px;margin:22px 0 6px}.score div{padding:12px 14px;border-radius:6px;font-size:15px;line-height:1.35}.score b{display:block;font:700 30px/1 "Bricolage Grotesque",sans-serif}.score div:nth-child(1){background:var(--green);color:#fff}.score div:nth-child(2){background:var(--mark)}.score div:nth-child(3){background:#f3d2c6}
+.claim{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:20px 0;border-bottom:1px solid var(--line)}.claim:first-of-type{border-top:1px solid var(--line)}.claim p{margin:0 0 8px}.use{background:var(--mark);padding:2px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:500;font-size:18.5px;line-height:1.65}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin:22px 0}.ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}label{display:block;font-size:15px;font-weight:500}output{float:right;font-weight:700}input[type=range]{width:100%;accent-color:var(--green);margin:8px 0 0}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}.ans b{display:block;font:700 clamp(26px,4.6vw,38px)/1.1 "Bricolage Grotesque",sans-serif;margin-bottom:6px}.ans p{margin:0}
+.bar{display:grid;grid-template-columns:84px 1fr 48px;gap:12px;align-items:center;margin:7px 0;font-size:15.5px}.bar i{display:block;height:20px;background:var(--green);border-radius:0 4px 4px 0}.bar span:last-child{font-weight:700;text-align:right}
+.copy{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 26px;margin:22px 0}.copy>div{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:26px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:start}.copy>div:last-child{border:0}.copy .h{font:700 clamp(24px,3.8vw,34px)/1.12 "Bricolage Grotesque",sans-serif}.src{font-size:14.5px;line-height:1.4;border-left:3px solid var(--green);padding-left:10px}.src.ask{border-color:#d9a400}.src.no{border-color:var(--red)}.no-yet{color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.tabs button{font:500 16px Figtree,sans-serif;padding:9px 15px;border:1px solid #aebbb0;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}:focus-visible{outline:3px solid #7fb695;outline-offset:2px}
+details{margin:0 0 18px}summary{cursor:pointer}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-size:18px}.stack td[data-l]:before{content:attr(data-l)": ";color:var(--soft)}#qs tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#qs td{display:block;border:0;padding:1px 0}#qs td:first-child{font-weight:700}.qt thead{display:none}.claim,.ans,.ctl,.copy>div{grid-template-columns:1fr;gap:12px}.copy{padding:6px 18px}body{font-size:16.5px}h2{margin-top:56px}.score{grid-template-columns:1fr}.panel{padding:18px}}
+</style></head><body><main>
+<p class="small soft">By <a href="https://adimathur-creates.github.io">Aditya Mathur</a>, December 2026. Independent work from public sources. Not affiliated with Razorpay.</p>
+<h1>The first agent is the hard one</h1>
+<p class="lead">In October, Razorpay's product chief said <a href="@@october@@">600 brands</a> were using Agent Studio, and that the goal is eventually 100,000 businesses. This is a plan for the step in between: getting one merchant to switch on one agent, and giving them a reason to believe it worked.</p>
+<ul><li><b>The problem:</b> a merchant can't find the answers they need before saying yes, and can't prove the result afterwards.</li><li><b>The bet:</b> start with cash-on-delivery stores and one agent, and run one test across 40 of them.</li><li><b>What's here:</b> the message, the page copy, the launch kit, a 12-week plan and the maths behind the test.</li></ul>
+
+<h2>Ten questions before "Sign Up"</h2>
+<p>I wrote down ten things I'd want to know before letting an agent near my customers, then looked for each answer. The list is mine, so test it with real merchants.</p>
+<div class="score"><div><b>2</b>answered on the product page</div><div><b>6</b>answered somewhere else: four in an 11-minute blog post, two in the terms</div><div><b>2</b>not fully answered anywhere I looked</div></div>
+<div class="scroll"><table class="qt"><thead><tr><th>A merchant asks</th><th>Answer found</th><th>Where</th></tr></thead><tbody id="qs"></tbody></table></div>
+<p>The good news is that most of the work is done. The blog post is a strong sales page. I couldn't find a link to it on the product page.</p>
+
+<h2>Five claims to settle before writing any copy</h2>
+<p>The blog post is from 30 March. The terms are dated 1 July. A careful buyer will read both, so each claim needs one version that marketing, sales and legal all stand behind.</p>
+<div id="claims"></div>
+
+<h2>Start with cash on delivery</h2>
+<p>The page lists 21 agents across four industries. By my count they do six jobs. It doesn't say which are live, and "which one first?" is left to the merchant. I'd answer it for them:</p>
+<table class="stack"><thead><tr><th>First agent</th><th>Why a merchant says yes</th><th>Why they hesitate</th><th>My call</th></tr></thead><tbody>
+<tr><td class="w">COD confirmation</td><td data-l="Why yes">A buyer who just ordered expects to be asked. No discount involved. The parcel is delivered or it comes back, so the result is clear.</td><td data-l="Why not yet">A real order could be cancelled by mistake</td><td data-l="My call"><b>Lead with this</b> for stores with many COD orders</td></tr>
+<tr><td class="w">Dispute responder</td><td data-l="Why yes">It drafts, you approve. It never speaks to your customers.</td><td data-l="Why not yet">Small stores probably see few disputes</td><td data-l="My call">Lead for high-value and prepaid stores</td></tr>
+<tr><td class="w">Cart recovery</td><td data-l="Why yes">Biggest number on paper</td><td data-l="Why not yet">Some buyers would have come back anyway. Raises worries about discounts and pestering.</td><td data-l="My call">Second agent, once trust exists</td></tr>
+<tr><td class="w">Failed payments</td><td data-l="Why yes">The customer already agreed to pay</td><td data-l="Why not yet">For loans, contact is sensitive</td><td data-l="My call">Separate launch for lenders and subscriptions</td></tr></tbody></table>
+<details class="small"><summary>How I grouped the 21 agents</summary><div class="scroll"><table><tbody id="jobs"></tbody></table></div></details>
+<p>I'd bet the real competitor is a person with a spreadsheet and a phone, not another AI product. So the message is about work they already do and dislike.</p>
+
+<h2>A small store can't prove it works. Forty can.</h2>
+<p>A fair test gives the agent to half the orders and leaves the other half alone. A 30-day trial at one store rarely has enough orders to tell a real fall in returns from luck. Try a store:</p>
+<div class="panel"><div class="ctl"><label>COD orders a month <output id="o1"></output><input id="n" type="range" min="100" max="10000" step="100" value="500"></label><label>Orders that come back <output id="o2"></output><input id="b" type="range" min="10" max="45" step="1" value="25"></label><label>Fall you hope to see <output id="o3"></output><input id="d" type="range" min="1" max="9" step="1" value="2"></label></div>
+<div class="ans" aria-live="polite"><div><b id="a1"></b><p class="small soft" id="t1"></p></div><div><b id="a2"></b><p class="small soft" id="t2"></p></div></div></div>
+<p>I checked the formula by simulating it 4,000 times. Returns really do fall, by 2 points on average, in every run below. This is how often the test notices:</p>
+<div id="bars" role="img" aria-label="Chance of noticing a real 2-point fall, by number of stores"></div>
+<p class="small soft">Assumes 500 COD orders per store and an average of 25% coming back, varying by store from 15% to 35%. These are my assumptions, not Razorpay data.</p>
+<p>This changes the marketing. "See results in 30 days" is a promise most small stores can't check. "Tested across 40 stores like yours" is one Razorpay can make and a single merchant can't.</p>
+
+<h2>The page I'd write</h2>
+<p>For a store with many COD orders. Every line shows what backs it.</p>
+<div class="copy">
+<div><div class="h">Check cash-on-delivery orders before you ship them.</div><div class="src">Backed: the agent is live, per the October interview</div></div>
+<div><div>An agent checks with the buyer first, so you spend less on parcels that come straight back.</div><div class="src ask">"Spend less" waits for the test result</div></div>
+<div><div>It starts by asking you. Nothing goes out until you say so.</div><div class="src ask">Confirm with product: is this the default?</div></div>
+<div><div>If a buyer says no, it stops.</div><div class="src">Backed: blog post, section 5</div></div>
+<div><div>Pause it in one tap. Anything already running finishes.</div><div class="src">Backed: blog post and terms 3.15</div></div>
+<div><div>Free for 30 days. You see the price before you install.</div><div class="src ask">In the blog post. Confirm the trial is still open</div></div>
+<div><div class="no-yet">Across 40 stores, returns fell from __% to __%. Here's how we measured it.</div><div class="src no">Not true yet. This is the line the launch exists to earn</div></div>
+<div><div><b>Button:</b> Try it on your next 50 COD orders</div><div class="src ask">Smaller ask than "Sign Up". Needs product support</div></div></div>
+
+<h2>The launch kit</h2>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="k0">Merchant message</button><button role="tab" aria-selected="false" aria-controls="k1">Sales call</button><button role="tab" aria-selected="false" aria-controls="k2">Trial messages</button></div>
+<div class="panel" id="k0" role="tabpanel"><h3>To invite a store into the test, on WhatsApp</h3><p>Hi Meera, about 1 in 4 of your COD orders came back last month. We're testing an agent that checks with buyers before you ship. We need 40 stores.</p><p>It's free while the test runs. You approve the first messages. We'd leave half your orders alone so we can both see if it really helps, and you'd get your own numbers at the end.</p><p>Shall I send the one-page version?</p><p class="small soft">The name and numbers are examples. Send only to merchants who have agreed to messages like this.</p></div>
+<div class="panel" id="k1" role="tabpanel" hidden><h3>Three questions that will come up</h3><p><b>"What if it cancels a good order?"</b><br>It shouldn't act alone at the start. You approve first, and every action is logged. If it's wrong, tell us and pause it.</p><p><b>"Will it annoy my customers?"</b><br>If someone opts out, it doesn't contact them again. You're still responsible for having consent, so let's check that today.</p><p><b>"Who's responsible if something goes wrong?"</b><br>Read section 13 of the terms with them. Liability is limited, and they should hear it from you before they find it themselves.</p><p><b>Don't say:</b> any recovery rate until the definition is agreed, or "instant off".</p></div>
+<div class="panel" id="k2" role="tabpanel" hidden><h3>Four messages, each tied to something the merchant did</h3><p><b>First draft ready:</b> Your agent has prepared its first 10 checks. Approve them, or tell it what to change.</p><p><b>Nothing approved in 3 days:</b> Not comfortable yet? Here's exactly what a buyer receives. Reply with your worry and a person will answer.</p><p><b>Halfway:</b> 250 orders checked, 250 left alone. It's too early to call, so we won't. Here's what buyers said.</p><p><b>End of trial:</b> Your result, with the range it could really be. If it didn't help, we'll say so and suggest switching it off.</p></div>
+
+<h2>Twelve weeks</h2>
+<div class="scroll"><table><tbody>
+<tr><td class="w">Weeks 1-2</td><td><b>Agree the words.</b> Settle the five claims. Link the blog post from the product page. Call five merchants who switched an agent on and five who signed up and didn't.</td></tr>
+<tr><td class="w">Weeks 3-4</td><td><b>Find 40 stores.</b> By my maths @@need@@ are enough to see a 2-point fall, so 40 leaves room for drop-outs. Free use in return for leaving half the orders alone and letting us publish the combined result.</td></tr>
+<tr><td class="w">Weeks 5-9</td><td><b>Run it.</b> Four weeks of orders plus time for parcels to come back. Stop at any store where opt-outs or wrongly cancelled orders pass a limit agreed at the start.</td></tr>
+<tr><td class="w">Week 10</td><td><b>Publish the result, good or bad.</b> With three named stores if it's good. If returns don't clearly fall, don't scale this message. Lead with time saved, or move to disputes.</td></tr>
+<tr><td class="w">Weeks 11-12</td><td><b>Launch to COD-heavy stores</b> through the dashboard, RAY on WhatsApp and the sales team, with the new page and numbers.</td></tr></tbody></table></div>
+<p><b>The number I'd own:</b> of merchants who sign up, how many have an agent doing approved work within 7 days. <b>The two I'd watch:</b> agents paused within 30 days, and customers opting out. I don't know today's figures, so I haven't set targets.</p>
+
+<h2>Why I think trust is the story</h2>
+<p>In October I built a voice agent for failed autopay payments on Razorpay's test API, for a Razorpay assignment. I called my own phone 12 times. It once accepted a wrong birth year and revealed the amount due. I fixed that by moving the check out of the AI's hands.</p>
+<p>The other lesson was about the message. When a payment fails because of the bank, the right call doesn't ask for money at all. "It knows when not to ask" sold the agent to me better than any recovery rate. <a href="https://github.com/adimathur-creates/autopay-recovery-agent">Code, failures and a demo</a>.</p>
+
+<h2>What I don't know</h2>
+<ul><li>I haven't seen the merchant dashboard, Razorpay's data or any merchant interviews. Some answers I couldn't find may be shown after sign-up.</li><li>Public counts differ: 600 brands in an October interview, <a href="@@november@@">350 in November reports</a>. I don't know why.</li><li>The test assumes returns differ between stores but the agent helps all of them by a similar share. If it helps some stores and hurts others, 40 stores need a closer look.</li><li>I'm not a lawyer. Lines about the terms need legal review.</li><li>Pages checked on @@checked@@: <a href="@@page@@">product page</a>, <a href="@@blog@@">blog post</a>, <a href="@@terms@@">terms</a>. They may change.</li><li>Built with AI help. @@tests@@ tests pass. <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/razorpay-first-agent">Code and sources</a>.</li></ul>
+</main><script type="module">
+@@stats@@
+const D=@@data@@,S=@@sim@@,$=i=>document.getElementById(i);
+const W={page:'Product page',blog:'Blog post',terms:'Terms',part:'Not fully found'};
+$('qs').innerHTML=D.questions.map(q=>`<tr><td>${q.q}</td><td>${q.answer}</td><td class="w ${q.where}">${W[q.where]}</td></tr>`).join('');
+$('claims').innerHTML=D.claims.map(c=>`<div class="claim"><div><h3>${c.topic}</h3><p>${c.said}</p><p>${c.but}</p></div><div><p><span class="use">${c.line}</span></p><p class="small soft">${c.check}</p></div></div>`).join('');
+$('jobs').innerHTML=D.jobs.map(j=>`<tr><td class="w">${j.job}</td><td>${j.agents.map(a=>a[0]).join(', ')}</td></tr>`).join('');
+$('bars').innerHTML=S.map(s=>`<div class="bar"><span>${s.stores} ${s.stores>1?'stores':'store'}</span><i style="width:${s.seen*100}%"></i><span>${Math.round(s.seen*100)}%</span></div>`).join('');
+const f=x=>x.toLocaleString('en-IN');
+function go(){const n=+$('n').value,b=+$('b').value,d=+$('d').value;$('o1').textContent=f(n);$('o2').textContent=b+'%';$('o3').textContent=d+(d>1?' points':' point');
+const s=smallestDrop(b/100,n),k=storesNeeded(b/100,d/100,n);
+$('a1').textContent=s===null?'Nothing at all':`${b}% to ${Math.max(0,b-s*100).toFixed(0)}%`;$('t1').textContent=s===null?'Even if returns fell to zero, one month at this store is too small to be sure.':'The smallest fall one month at this store could reliably show. Anything smaller looks like luck.';
+$('a2').textContent=k===1?'This store alone':f(k)+' stores';$('t2').textContent=`${k===1?'is enough':'this size, tested together,'} to show returns falling from ${b}% to ${b-d}%.`}
+['n','b','d'].forEach(i=>$(i).oninput=go);go();
+const T=[...document.querySelectorAll('[role=tab]')];T.forEach((t,i)=>{t.onclick=()=>T.forEach((u,j)=>{u.setAttribute('aria-selected',i===j);$('k'+j).hidden=i!==j});t.onkeydown=e=>{const m={ArrowRight:1,ArrowLeft:-1}[e.key];if(m){const u=T[(i+m+T.length)%T.length];u.focus();u.click()}}});
+</script></body></html>

@@ -1,0 +1,39 @@
+{
+ "settings": {
+  "perStore": 500,
+  "base": 0.25,
+  "runs": 4000,
+  "seed": 7,
+  "drop": 0.02
+ },
+ "sim": [
+  {
+   "stores": 1,
+   "seen": 0.06975
+  },
+  {
+   "stores": 5,
+   "seen": 0.2295
+  },
+  {
+   "stores": 10,
+   "seen": 0.3855
+  },
+  {
+   "stores": 20,
+   "seen": 0.6565
+  },
+  {
+   "stores": 30,
+   "seen": 0.8165
+  },
+  {
+   "stores": 40,
+   "seen": 0.9165
+  }
+ ],
+ "extra": {
+  "oneStoreFivePointFall": 0.26875,
+  "fortyStoresNoEffect": 0.026
+ }
+}

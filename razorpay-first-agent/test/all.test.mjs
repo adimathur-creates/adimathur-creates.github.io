@@ -1,0 +1,13 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import { ordersNeeded, smallestDrop, storesNeeded } from '../src/stats.mjs'; import { detect } from '../src/sim.mjs';
+const d = JSON.parse(readFileSync(new URL('../data/evidence.json', import.meta.url)));
+test('formula matches a worked example: 25% to 20% needs 1,091 a side', () => assert.equal(ordersNeeded(.25, .05) / 2, 1091));
+test('smallest drop and orders needed are the same sum backwards', () => { for (const n of [500, 5000, 20000]) { const x = smallestDrop(.25, n); assert.ok(ordersNeeded(.25, x) <= n && ordersNeeded(.25, x * .99) > n); } });
+test('tiny stores can show nothing', () => assert.equal(smallestDrop(.05, 100), null));
+test('more orders, smaller visible drop', () => assert.ok(smallestDrop(.25, 5000) < smallestDrop(.25, 500)));
+test('bad inputs throw', () => { for (const a of [[.25, 0], [.25, .3], [1, .1]]) assert.throws(() => ordersNeeded(...a)); });
+test('simulation agrees with the formula at the edge (about 80%)', () => { const s = storesNeeded(.25, .02, 500), p = detect({ stores: s, perStore: 500, base: .25, drop: .02, runs: 1500, seed: 1 }); assert.ok(p > .76 && p < .88, String(p)); });
+test('no effect: false alarms stay near 2.5%', () => { const p = detect({ stores: 40, perStore: 500, base: .25, drop: 0, runs: 1500, seed: 2 }); assert.ok(p > .012 && p < .04, String(p)); });
+test('21 agents, each in one job and one industry', () => { const a = d.jobs.flatMap(j => j.agents); assert.equal(a.length, 21); assert.equal(new Set(a.map(x => x.join())).size, 21); const by = Object.groupBy(a, x => x[1]); assert.deepEqual(Object.fromEntries(Object.entries(by).map(([k, v]) => [k, v.length])), { Ecommerce: 4, Lending: 6, Investments: 5, Insurance: 6 }); });
+test('question list: every answer names a source, or is marked not found', () => { assert.equal(d.questions.length, 10); for (const q of d.questions) { assert.ok(['page', 'blog', 'terms', 'part'].includes(q.where)); assert.ok(q.answer.length > 10); } });
+test('every claim has both sources and a line to use', () => { for (const c of d.claims) assert.ok(c.said && c.but && c.line && c.check); });
