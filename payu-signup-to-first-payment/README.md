@@ -4,7 +4,7 @@ A program pack for a product leadership office: one defined problem (merchants w
 
 **Every merchant, rate, rupee amount, owner and date is invented. Nothing here is PayU data.** Public facts on the page are sourced.
 
-Independent work by Aditya Mathur for an application to PayU's Associate, Product Strategy & Operations role. Built with Claude.
+Independent work by Aditya Mathur. Built with AI help. The feature I'd build first is here: [payu-step-two](../payu-step-two/).
 
 ## Files
 - `index.html` — the page, self-contained (engine and tracker data are inlined; open it on its own)

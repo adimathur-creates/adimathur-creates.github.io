@@ -1,0 +1,26 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { DatabaseSync } from 'node:sqlite';
+import { check, compareNames, separable, perGroup, TYPES, HOLDER } from '../src/checks.mjs';
+const J = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url))), R = J('reasons.json').reasons;
+const ok = { type: 'Pvt Ltd', pan: 'AAACK1234F', panName: 'Kavya Textiles Pvt Ltd', gstin: '29AAACK1234F1Z5', ifsc: 'HDFC0001234', holder: 'KAVYA TEXTILES PRIVATE LIMITED' };
+const ids = m => check({ ...ok, ...m }).map(x => x.id);
+test('66 published reasons in six documents', () => { assert.equal(R.length, 66); const c = Object.values(Object.groupBy(R, r => r.doc)).map(x => x.length); assert.deepEqual(c, [18, 6, 16, 13, 7, 6]); });
+test('wrong business type is listed once under every document', () => { const t = R.filter(r => r.reason.startsWith('Business type')); assert.equal(t.length, 6); assert.equal(new Set(t.map(r => r.doc)).size, 6); });
+test('a correct merchant sees no questions', () => assert.deepEqual(ids({}), []));
+test('the letter rules themselves, written out again by hand', () => assert.deepEqual(TYPES, { Individual: 'P', 'Sole Proprietorship': 'P', Partnership: 'F', LLP: 'F', 'Pvt Ltd': 'C', 'Public Limited': 'C', 'One Person Company': 'C', Trust: 'T', Society: 'ATBJ', NGO: 'TACBJ', Government: 'GLCJ', 'Hindu Undivided Family': 'H' }));
+test('every type accepts its own letters and asks about the rest', () => { for (const [t, l] of Object.entries(TYPES)) for (const c of Object.keys(HOLDER)) assert.equal(ids({ type: t, pan: `AAA${c}K1234F`, gstin: '' }).includes('type'), !l.includes(c), t + c); });
+test("the sample PAN in PayU's docs passes a format check but not this one", () => assert.deepEqual(ids({ pan: 'ABCDE1234F', gstin: '' }), ['pan_letter']));
+test('fifth letter: any word for a person, first word for a business', () => { assert.deepEqual(ids({ type: 'Individual', pan: 'AAAPS1234F', panName: 'Rakesh Sharma', holder: 'Rakesh Sharma', gstin: '' }), []); assert.deepEqual(ids({ type: 'Individual', pan: 'AAAPZ1234F', panName: 'Rakesh Sharma', holder: 'Rakesh Sharma', gstin: '' }), ['pan_name']); assert.deepEqual(ids({ pan: 'AAACT1234F', gstin: '' }), ['pan_name']); });
+test('GST number must contain the same PAN', () => { assert.deepEqual(ids({ gstin: '29AAACZ1234F1Z5' }), ['gst_pan']); assert.deepEqual(ids({ gstin: '29' }), ['gst_format']); });
+test("bank account may be in the owner's or the shop's name, not a third person's", () => { const s = { type: 'Sole Proprietorship', pan: 'AAAPS1234F', panName: 'Rakesh Sharma', shop: 'Sharma Traders', gstin: '' }; assert.deepEqual(ids({ ...s, holder: 'SHARMA TRADERS' }), []); assert.deepEqual(ids({ ...s, holder: 'Rakesh Sharma' }), []); assert.deepEqual(ids({ ...s, holder: 'Rakesh Kumar Sharma' }), ['holder_close']); assert.deepEqual(ids({ ...s, holder: 'Sunita Sharma' }), ['holder']); });
+test('IFSC shape', () => { assert.deepEqual(ids({ ifsc: 'HDFCO001234' }), ['ifsc']); assert.deepEqual(ids({ ifsc: ' hdfc0001234 ' }), []); });
+test('every name pair, both ways round', () => { for (const [a, b, w] of J('names.json')) { assert.equal(compareNames(a, b), w, `${a} | ${b}`); assert.equal(compareNames(b, a), w, `${b} | ${a}`); } });
+test('letter separates most, not all, pairs of types', () => { const s = separable(); assert.equal(s.all, 66); assert.ok(s.yes < s.all); });
+test('sample size against a worked example', () => assert.equal(perGroup(.5, .05), 1562));
+test('SQL gives the right answer on a small made-up table', () => {
+  const db = new DatabaseSync(':memory:'); db.exec(`CREATE TABLE merchant(merchant_id,test_group,signed_up_at,is_test);CREATE TABLE kyc_review(merchant_id,doc,status,reviewed_at);CREATE TABLE payment(merchant_id,status,paid_at,is_test);
+  INSERT INTO merchant VALUES(1,'A','2026-12-01',0),(2,'A','2026-12-01',0),(3,'B','2026-12-01',0),(4,'B','2026-12-01',0),(5,'B','2026-12-01',1),(6,'B','2026-12-01',0);
+  INSERT INTO kyc_review VALUES(1,'pan','REJECTED','2026-12-03'),(1,'bank','APPROVED','2026-12-03'),(1,'pan','APPROVED','2026-12-06'),(2,'pan','APPROVED','2026-12-03'),(3,'pan','APPROVED','2026-12-02'),(4,'pan','APPROVED','2026-12-02'),(5,'pan','REJECTED','2026-12-02');
+  INSERT INTO payment VALUES(1,'SUCCESS','2026-12-20',0),(2,'SUCCESS','2026-12-10',0),(3,'FAILED','2026-12-04',0),(3,'SUCCESS','2026-12-05',0),(4,'SUCCESS','2026-12-05',1);`);
+  const r = db.prepare(readFileSync(new URL('../src/funnel.sql', import.meta.url), 'utf8')).all().map(x => ({ ...x }));
+  assert.deepEqual(r, [{ test_group: 'A', signups: 2, reviewed: 2, first_time_approval_pct: 50, paid_in_14_days_pct: 50 }, { test_group: 'B', signups: 3, reviewed: 2, first_time_approval_pct: 100, paid_in_14_days_pct: 33.3 }]);
+});

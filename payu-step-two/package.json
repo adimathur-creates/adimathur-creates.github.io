@@ -1,0 +1,1 @@
+{"name":"payu-step-two","private":true,"type":"module","scripts":{"test":"node --test","build":"node src/build.mjs"}}

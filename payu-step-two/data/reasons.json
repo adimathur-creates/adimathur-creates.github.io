@@ -1,0 +1,338 @@
+{
+"source": "https://docs.payu.in/reference/kyc-errors-and-solutions",
+"updated": "25 August 2026",
+"read": "18 December 2026",
+"note": "Reasons shortened in my words. \"caught\" is my judgement: form = known before any file is opened; read = software could read the file and compare; person = needs a reviewer or an outside register.",
+"reasons": [
+{
+"doc": "Authorisation letter",
+"reason": "Not all partners have signed",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Partners' names missing",
+"caught": "read"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Not on the firm's letterhead",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Company stamp missing",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Letter not uploaded",
+"caught": "form"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Not all members have signed",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Members' names missing",
+"caught": "read"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Signature missing",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Not all directors have signed",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Directors' names missing",
+"caught": "read"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Letter not in the right format",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Authorised person's name doesn't match KYC",
+"caught": "read"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Wrong person signed the agreement digitally",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Business type doesn't match the documents",
+"caught": "form"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Signature doesn't match KYC",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Director not listed with MCA",
+"caught": "person"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Letter not clear",
+"caught": "read"
+},
+{
+"doc": "Authorisation letter",
+"reason": "Date missing on board resolution",
+"caught": "read"
+},
+{
+"doc": "PAN card of the partnership",
+"reason": "Business name differs between agreement and PAN",
+"caught": "read"
+},
+{
+"doc": "PAN card of the partnership",
+"reason": "PAN number not clear",
+"caught": "read"
+},
+{
+"doc": "PAN card of the partnership",
+"reason": "Company PAN not uploaded",
+"caught": "form"
+},
+{
+"doc": "PAN card of the partnership",
+"reason": "PAN name doesn't match profile",
+"caught": "read"
+},
+{
+"doc": "PAN card of the partnership",
+"reason": "Business type doesn't match the documents",
+"caught": "form"
+},
+{
+"doc": "PAN card of the partnership",
+"reason": "PAN card not clear",
+"caught": "read"
+},
+{
+"doc": "Government certificate",
+"reason": "Business name differs between profile and certificate",
+"caught": "read"
+},
+{
+"doc": "Government certificate",
+"reason": "Certificate not verified by an official",
+"caught": "person"
+},
+{
+"doc": "Government certificate",
+"reason": "Partnership deed not verified by registrar",
+"caught": "person"
+},
+{
+"doc": "Government certificate",
+"reason": "Society deed not verified by registrar",
+"caught": "person"
+},
+{
+"doc": "Government certificate",
+"reason": "Incorporation details differ from MCA",
+"caught": "person"
+},
+{
+"doc": "Government certificate",
+"reason": "Certificate of incorporation not uploaded",
+"caught": "form"
+},
+{
+"doc": "Government certificate",
+"reason": "80G copy not received",
+"caught": "form"
+},
+{
+"doc": "Government certificate",
+"reason": "12AA copy not received",
+"caught": "form"
+},
+{
+"doc": "Government certificate",
+"reason": "Trust deed not verified by registrar",
+"caught": "person"
+},
+{
+"doc": "Government certificate",
+"reason": "Certificate has expired",
+"caught": "read"
+},
+{
+"doc": "Government certificate",
+"reason": "Address differs from profile",
+"caught": "read"
+},
+{
+"doc": "Government certificate",
+"reason": "Address not written on certificate",
+"caught": "read"
+},
+{
+"doc": "Government certificate",
+"reason": "Incomplete certificate",
+"caught": "read"
+},
+{
+"doc": "Government certificate",
+"reason": "Business type doesn't match the documents",
+"caught": "form"
+},
+{
+"doc": "Government certificate",
+"reason": "Certificate not uploaded",
+"caught": "form"
+},
+{
+"doc": "Government certificate",
+"reason": "Legal name differs between agreement and certificate",
+"caught": "read"
+},
+{
+"doc": "Bank proof",
+"reason": "Account number not printed",
+"caught": "read"
+},
+{
+"doc": "Bank proof",
+"reason": "Account holder name doesn't match",
+"caught": "read"
+},
+{
+"doc": "Bank proof",
+"reason": "IFSC doesn't match",
+"caught": "read"
+},
+{
+"doc": "Bank proof",
+"reason": "Account number doesn't match",
+"caught": "read"
+},
+{
+"doc": "Bank proof",
+"reason": "Bank proof not uploaded",
+"caught": "form"
+},
+{
+"doc": "Bank proof",
+"reason": "Bank's signature and stamp missing on letter",
+"caught": "person"
+},
+{
+"doc": "Bank proof",
+"reason": "Letter not on bank letterhead",
+"caught": "person"
+},
+{
+"doc": "Bank proof",
+"reason": "Bank stamp missing on passbook",
+"caught": "person"
+},
+{
+"doc": "Bank proof",
+"reason": "IFSC not printed",
+"caught": "read"
+},
+{
+"doc": "Bank proof",
+"reason": "Not a valid bank proof",
+"caught": "read"
+},
+{
+"doc": "Bank proof",
+"reason": "Bank proof not clear",
+"caught": "read"
+},
+{
+"doc": "Bank proof",
+"reason": "Business type doesn't match the documents",
+"caught": "form"
+},
+{
+"doc": "Bank proof",
+"reason": "Account name not printed",
+"caught": "read"
+},
+{
+"doc": "Address proof of signatory",
+"reason": "Address differs from profile",
+"caught": "read"
+},
+{
+"doc": "Address proof of signatory",
+"reason": "Incomplete address proof",
+"caught": "read"
+},
+{
+"doc": "Address proof of signatory",
+"reason": "Address proof not uploaded",
+"caught": "form"
+},
+{
+"doc": "Address proof of signatory",
+"reason": "Address proof not clear",
+"caught": "read"
+},
+{
+"doc": "Address proof of signatory",
+"reason": "Not a valid address proof",
+"caught": "read"
+},
+{
+"doc": "Address proof of signatory",
+"reason": "Incomplete address on profile",
+"caught": "form"
+},
+{
+"doc": "Address proof of signatory",
+"reason": "Business type doesn't match the documents",
+"caught": "form"
+},
+{
+"doc": "PAN card of signatory",
+"reason": "Business name doesn't match PAN",
+"caught": "read"
+},
+{
+"doc": "PAN card of signatory",
+"reason": "PAN name doesn't match profile",
+"caught": "read"
+},
+{
+"doc": "PAN card of signatory",
+"reason": "PAN number not clear",
+"caught": "read"
+},
+{
+"doc": "PAN card of signatory",
+"reason": "PAN card not uploaded",
+"caught": "form"
+},
+{
+"doc": "PAN card of signatory",
+"reason": "Business type doesn't match the documents",
+"caught": "form"
+},
+{
+"doc": "PAN card of signatory",
+"reason": "Physical signature missing on PAN",
+"caught": "person"
+}
+]
+}
