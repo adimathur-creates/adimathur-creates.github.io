@@ -1,0 +1,21 @@
+{
+ "about": "Every call of 40 seconds or longer placed to Asha v2, Asha v3 and Samjho v1 to v3 between 5 and 18 October 2026. I was the only caller. Costs are what Bolna billed, in US cents. Phone numbers and call ids removed.",
+ "calls": [
+  {"agent":"Asha v2","date":"2026-10-06","channel":"phone","seconds":100,"cents":12.0,"what":"Payment failed, low balance. Customer asks for salary day."},
+  {"agent":"Asha v2","date":"2026-10-06","channel":"phone","seconds":71,"cents":9.0,"what":"Autopay paused by mistake. Link sent."},
+  {"agent":"Asha v2","date":"2026-10-06","channel":"phone","seconds":60,"cents":6.0,"what":"Card expired. Link sent."},
+  {"agent":"Asha v2","date":"2026-10-06","channel":"phone","seconds":74,"cents":9.0,"what":"Bank error. Told to do nothing."},
+  {"agent":"Asha v2","date":"2026-10-06","channel":"phone","seconds":62,"cents":9.0,"what":"Says already paid. Reference noted."},
+  {"agent":"Asha v2","date":"2026-10-06","channel":"phone","seconds":74,"cents":9.0,"what":"Cancelled on purpose. Request noted."},
+  {"agent":"Asha v2","date":"2026-10-06","channel":"phone","seconds":66,"cents":9.0,"what":"Says never subscribed. Passed to a person."},
+  {"agent":"Asha v2","date":"2026-10-06","channel":"phone","seconds":50,"cents":6.0,"what":"Wrong person picks up. Callback."},
+  {"agent":"Asha v3","date":"2026-10-06","channel":"phone","seconds":74,"cents":9.0,"what":"Bank error, in Hindi. Told to do nothing."},
+  {"agent":"Asha v3","date":"2026-10-12","channel":"phone","seconds":68,"cents":9.0,"what":"Low balance. Link sent."},
+  {"agent":"Asha v3","date":"2026-10-12","channel":"phone","seconds":93,"cents":12.0,"what":"Autopay paused by mistake. Link sent."},
+  {"agent":"Samjho v1","date":"2026-10-18","channel":"app","seconds":69.1,"cents":8.25,"what":"Interview dropped early."},
+  {"agent":"Samjho v1","date":"2026-10-18","channel":"app","seconds":445.9,"cents":41.25,"what":"Shopkeeper interview. Agent kept asking about the notebook."},
+  {"agent":"Samjho v2","date":"2026-10-18","channel":"app","seconds":206.3,"cents":14.06,"model_billed_elsewhere":true,"what":"Shopkeeper interview, brief finished."},
+  {"agent":"Samjho v2","date":"2026-10-18","channel":"app","seconds":140,"cents":9.14,"model_billed_elsewhere":true,"what":"Shopkeeper interview, dropped at the end."},
+  {"agent":"Samjho v3","date":"2026-10-18","channel":"app","seconds":42.6,"cents":3.69,"model_billed_elsewhere":true,"what":"Interview opened, then dropped."}
+ ]
+}

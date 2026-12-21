@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rupees a minute</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI makes India's next 300 million cheaper to serve. I used the bills from my own voice agents to check for whom. By Aditya Mathur.">
+<meta property="og:title" content="Rupees a minute"><meta property="og:description" content="Rs 299 a month buys 40 minutes of AI talk. Which consumer businesses survive that?"><meta property="og:url" content="https://adimathur-creates.github.io/rupees-a-minute/">
+<link rel="stylesheet" href="../8x/ds/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--lightbox);color:var(--film);font:17px/27px var(--font-sans)}
+.page{max-width:960px;margin:0 auto;padding:40px 32px 96px}h1,h2,p,ul,ol,figure{margin:0}
+h1{font-size:68px;line-height:66px;font-weight:760;letter-spacing:-.02em;font-variation-settings:"wdth" 72;text-wrap:balance;max-width:11em;margin-top:48px}
+h2{font-size:30px;line-height:34px;font-weight:720;letter-spacing:-.01em;font-variation-settings:"wdth" 78;margin:72px 0 12px;text-wrap:balance}
+p,li{max-width:64ch;text-wrap:pretty}p+p{margin-top:14px}.lede{font-size:21px;line-height:32px;margin-top:24px}
+.small{font-size:14px;line-height:21px;color:var(--film-muted)}a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+.who{font-size:15px;color:var(--film-muted)}.who b{color:var(--film);font-weight:640}
+.panel{background:var(--sheet);border:1px solid var(--film);margin-top:28px}
+.dial{padding:20px 24px;border-bottom:1px solid var(--film)}.dial label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-weight:640}
+input[type=range]{width:100%;margin:14px 0 2px;accent-color:var(--pencil);height:28px}.ends{display:flex;justify-content:space-between}
+.case{padding:20px 24px;border-bottom:1px solid var(--line)}.case:last-child{border:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;align-items:baseline}.top b{font-size:19px;font-weight:660}
+.v{font-weight:660}.v.no{color:var(--pencil)}
+.bar{position:relative;height:22px;margin:10px 0 8px;background:var(--lightbox);overflow:hidden}.fill{position:absolute;inset:0 auto 0 0;background:var(--film)}.fill.no{background:var(--pencil)}
+.line{position:absolute;top:0;bottom:0;left:40%;width:4px;background:var(--wax);box-shadow:0 0 0 1px var(--film)}
+.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;padding:20px 24px}.own label{font-size:14px;line-height:20px;color:var(--film-muted)}
+.own input,.own select{display:block;width:100%;margin-top:6px;font:inherit;font-size:19px;color:var(--film);background:var(--lightbox);border:1.5px solid var(--film);border-radius:2px;padding:9px 12px}
+#ans{grid-column:1/-1;font-size:19px;line-height:29px;min-height:58px;max-width:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:20px}.two h3{font-size:19px;line-height:26px;margin:0 0 6px;font-weight:680}
+.scroll{overflow-x:auto;margin-top:20px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:21px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:640;border-bottom:1px solid var(--film);padding:8px 12px 8px 0}td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:top}.r{text-align:right}
+li{margin-top:10px}ul,ol{padding-left:22px}details summary{cursor:pointer;font-weight:640;margin-top:20px;padding:6px 0}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--film)}
+@media(max-width:640px){.page{padding:24px 20px 64px}h1{font-size:46px;line-height:46px;margin-top:32px}.lede{font-size:19px;line-height:29px}h2{font-size:26px;line-height:30px;margin-top:56px}.own,.two{grid-template-columns:minmax(0,1fr)}.dial,.case,.own{padding:16px}}
+</style></head><body><div class="page">
+<p class="who"><b>Aditya Mathur</b>, Bengaluru, December 2026</p>
+<h1>₹299 a month buys 40 minutes of AI talk</h1>
+<p class="lede">Lightspeed's Rahul Taneja <a href="https://lsip.substack.com/p/building-for-indias-next-300-million">wrote</a> that India's next 300 million aren't left out because they're too poor. They're too expensive to serve, and AI is changing that. I build Hindi and English voice agents, so I took out my own bills to see how far it's true.</p>
+<p class="lede">It's true when the talk is short and the money is big. A daily speaking app needs about 300 minutes a month. On rented voice, ₹299 runs out after 40.</p>
+
+<h2>How much of the money does the talk eat?</h2>
+<p>The yellow line is my cut-off, 40%. Past it, there isn't enough left for finding customers, staff and everything else. Drag to make talk cheaper.</p>
+<div class="panel">
+<div class="dial"><label for="cheap"><span id="dl">Today's price</span><span id="dr"></span></label>
+<input type="range" id="cheap" min="0" max="100" value="0" aria-describedby="de"><div class="ends small" id="de"><span>Today</span><span>40 times cheaper</span></div></div>
+<div id="cases"></div></div>
+<p class="small" style="margin-top:14px">Some of the money and minutes are my guesses. Each row says which.</p>
+
+<h2>So I'd look for two kinds of company</h2>
+<div class="two">
+<div><h3>It owns the money moment</h3><p>Short talk, big stakes: a failed payment, a loan, a claim, a relationship manager you hear from twice a month. Rented voice is already cheap enough. The hard part is trust and what happens after the call.</p></div>
+<div><h3>It owns the voice</h3><p>Long talk, small price: tutors, companions, practice. These need talk at well under a rupee a minute, so the company has to run its own speech models. Renting means your most loyal customer is your worst one.</p></div>
+</div>
+<p style="margin-top:24px">I'd be slow to back the middle: a daily talking product on someone else's voice. The better it holds people, the more it loses.</p>
+<p>SpeakX is why I believe the second kind can work. It charges ₹299, says about 2 lakh people pay, and says it was <a href="https://inc42.com/buzz/exclusive-ms-dhoni-joins-edtech-startup-speakxs-cap-table/">EBITDA profitable last year</a>. Either its talk costs far less than mine, or people talk far less than 15 minutes a day. That's the first thing I'd ask.</p>
+
+<h2>When does the rest become possible?</h2>
+<div class="scroll"><table><thead><tr><th>Business</th><th class="r">Price of talk it needs</th><th class="r">If talk halves in price every year</th><th class="r">At Rahul's pace</th></tr></thead><tbody id="when"></tbody></table></div>
+<p class="small" style="margin-top:12px">His figures: a lost-card call cost a bank about ₹50 a year ago and about ₹11 by September, and he guesses ₹2 a year from now. ₹11 to ₹2 is 5.5 times cheaper in a year. My Hindi and English phone calls averaged ₹8.64 each, so his ₹11 looks right to me.</p>
+
+<h2>Try your own</h2>
+<div class="panel own"><label>Price the customer pays a month, ₹<input id="p" type="number" inputmode="decimal" min="1" value="499"></label><label>Minutes of talk a month<input id="m" type="number" inputmode="decimal" min="1" value="60"></label><label>Where<select id="c"><option value="app">In an app</option><option value="phone">On a phone call</option></select></label><p id="ans" role="status"></p></div>
+<p class="small" style="margin-top:12px">Takes off 18% GST, and a 15% store fee for apps.</p>
+
+<h2>What I'd ask a founder</h2>
+<ol><li>How many minutes does a paying customer talk in month one, and in month three?</li><li>What does one minute cost you, all in, and which parts do you rent?</li><li>When a customer uses it twice as much, do you make more or less?</li></ol>
+
+<h2>What would prove me wrong</h2>
+<ul><li><b>Meesho.</b> It says its voice agent <a href="https://www.medianama.com/2026/05/223-meesho-uses-ai-across-shopping-ads-logistics/">brought down the cost of winning rural customers</a>. If voice pays for itself in marketing, judging it order by order is too harsh.</li><li><b>Less live talk.</b> Recorded lines, or models running on the phone, could cut the cost without the price of voice moving at all.</li><li><b>My sample.</b> Sixteen calls, one voice company, and I was the only caller.</li></ul>
+
+<h2>Where the prices come from</h2>
+<p>Phone, ₹7.20 a minute: what I was billed for 11 calls by Asha, my agent that rings people whose autopay failed. App, ₹5.30: <a href="https://www.bolna.ai/docs/pricing/call-pricing">Bolna's standard rate</a> without the phone line. My own app calls, by Samjho, came to between ₹4.90 and ₹5.50. I used ₹96 to the dollar.</p>
+<details><summary>All 16 calls</summary><div class="scroll"><table><thead><tr><th>Agent</th><th>What happened</th><th class="r">Seconds</th><th class="r">Bill</th></tr></thead><tbody id="log"></tbody></table></div><p class="small" style="margin-top:12px">Every call of 40 seconds or more to these versions, 5 to 18 October 2026. The customers are made up. Three app calls marked * leave out the language model, which ran on another account.</p></details>
+
+<h2>The tool behind this</h2>
+<p>I turned the check into <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/rupees-a-minute/skill/SKILL.md">instructions an AI agent can follow</a>. Give it a company. It finds the price, the store reviews and any usage figure, then runs a small script and writes the questions to ask. The script does the sums so the AI can't invent them, and it won't give an answer if nobody knows the minutes. <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/rupees-a-minute">Code and 13 tests</a>.</p>
+
+<footer class="small"><p>My own work from public pages and my own bills. Not connected to Lightspeed or any company named here. <a href="mailto:adityamathur2004@gmail.com">adityamathur2004@gmail.com</a> · <a href="https://www.linkedin.com/in/adityaamathur">LinkedIn</a> · <a href="../work/">Other work</a></p></footer>
+</div>
+<script type="module">
+import { CASES, RATE, check, net, years } from './model.mjs';
+const $ = id => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const rs = (x, d) => '₹' + x.toLocaleString('en-IN', { minimumFractionDigits: d ?? 0, maximumFractionDigits: d ?? 0 });
+const rows = CASES.map(c => {
+  const box = el('div', 'case'), top = el('div', 'top'), v = el('span', 'v'), bar = el('div', 'bar'), fill = el('div', 'fill');
+  top.append(el('b', '', c.name), v); bar.append(fill, el('div', 'line')); bar.setAttribute('role', 'img');
+  const n = el('p', 'small'); box.append(top, bar, n, el('p', 'small', `Money: ${c.moneyWhy.replaceAll('Rs ', '₹')}. Minutes: ${c.minWhy}.`));
+  $('cases').append(box); return { c, v, fill, bar, n };
+});
+function draw() {
+  const cheaper = Math.pow(40, $('cheap').value / 100);
+  const lbl = cheaper < 1.05 ? "Today's price" : `${cheaper.toFixed(cheaper < 10 ? 1 : 0)} times cheaper than today`;
+  $('dl').textContent = lbl; $('dr').textContent = `${rs(RATE.phone / cheaper, 2)} a minute by phone, ${rs(RATE.app / cheaper, 2)} in an app`;
+  $('cheap').setAttribute('aria-valuetext', lbl);
+  for (const { c, v, fill, bar, n } of rows) {
+    const r = check({ ...c, cheaper }), pct = Math.round(r.share * 100);
+    v.textContent = r.share > 1 ? `Talk costs ${r.share < 1.995 ? 'more than' : r.share.toFixed(1) + ' times'} the money` : `Talk eats ${pct}%`;
+    v.className = 'v' + (r.ok ? '' : ' no'); fill.className = 'fill' + (r.ok ? '' : ' no'); fill.style.width = Math.min(100, r.share * 100) + '%';
+    bar.setAttribute('aria-label', `${pct}% of the money, against a 40% line`);
+    n.textContent = `${rs(c.money, c.money < 100 ? 0 : 0)} ${c.per}, ${c.minutes < 2 ? c.minutes.toFixed(1) : c.minutes} minutes of talk, costing ${rs(r.cost, r.cost < 100 ? 2 : 0)}.`;
+  }
+}
+$('cheap').addEventListener('input', draw); draw();
+const yr = x => x === 0 ? 'Works now' : x < 1 ? `${Math.round(x * 12)} months` : `${x.toFixed(1)} years`;
+for (const c of CASES) { const r = check(c), t = el('tr'); t.append(el('td', '', c.name), el('td', 'r', rs(r.needRate, 2)), el('td', 'r', yr(years(r.gap, 2))), el('td', 'r', yr(years(r.gap, 5.5)))); $('when').append(t); }
+function own() {
+  const p = +$('p').value, m = +$('m').value, ch = $('c').value;
+  if (!(p > 0 && m > 0)) { $('ans').textContent = 'Put in a price and the minutes. If you don’t know the minutes, that’s your first question for the founder.'; return; }
+  const money = ch === 'app' ? net(p) : net(p, { store: 0 }), r = check({ money, minutes: m, channel: ch });
+  $('ans').textContent = `${rs(p)} leaves ${rs(money)}, which buys ${Math.round(r.buys)} minutes. ` + (r.ok ? `The talk eats ${Math.round(r.share * 100)}% of the money. That works on rented voice.` : `The talk needs ${rs(r.cost)}. It clears my line at ${rs(r.needRate, 2)} a minute, ${r.gap.toFixed(1)} times cheaper than today.`);
+}
+for (const i of ['p', 'm', 'c']) $(i).addEventListener('input', own); own();
+fetch('calls.json').then(r => r.json()).then(({ calls }) => { for (const c of calls) { const t = el('tr'); t.append(el('td', '', c.agent), el('td', '', c.what), el('td', 'r', String(Math.round(c.seconds))), el('td', 'r', rs(c.cents * .96, 2) + (c.model_billed_elsewhere ? ' *' : ''))); $('log').append(t); } });
+</script></body></html>
