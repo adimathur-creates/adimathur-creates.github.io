@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Can I drive today?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="What a money app should say after someone pays for car insurance but isn't covered yet. A working prototype by Aditya Mathur.">
+<meta property="og:title" content="Can I drive today?"><meta property="og:description" content="Paid isn't the same as covered. A working prototype for BJAK's AI Neobank app."><meta property="og:url" content="https://adimathur-creates.github.io/can-i-drive-today/">
+<link rel="stylesheet" href="../8x/ds/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--lightbox);color:var(--film);font:17px/27px var(--font-sans)}
+.page{max-width:1000px;margin:0 auto;padding:40px 32px 96px}h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1{font-size:76px;line-height:72px;font-weight:760;letter-spacing:-.02em;font-variation-settings:"wdth" 72;margin-top:44px}
+h2{font-size:30px;line-height:34px;font-weight:720;letter-spacing:-.01em;font-variation-settings:"wdth" 78;margin:72px 0 12px;text-wrap:balance}
+p,li{max-width:64ch;text-wrap:pretty}p+p{margin-top:14px}li{margin-top:10px}ul,ol{padding-left:22px}
+.lede{font-size:21px;line-height:32px;margin-top:22px}.small{font-size:14px;line-height:21px;color:var(--film-muted)}.who{font-size:15px;color:var(--film-muted)}.who b{color:var(--film)}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}button{font:inherit;font-size:15px;line-height:21px;font-weight:600;color:var(--film);background:var(--sheet);border:1.5px solid var(--film);border-radius:2px;padding:10px 14px;cursor:pointer}button[aria-pressed=true]{background:var(--film);color:var(--lightbox)}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;margin-top:20px;align-items:start}
+.card{background:var(--sheet);border:1px solid var(--film);border-radius:20px;overflow:hidden}
+.top{padding:24px;background:var(--film);color:var(--lightbox);min-height:206px}.top .q{font-size:15px}.top .a{font-size:64px;line-height:64px;font-weight:760;font-variation-settings:"wdth" 74;margin:6px 0 10px}.top.no{background:var(--pencil);color:var(--on-pencil)}
+.rows{padding:4px 24px 20px}.rows div{padding:14px 0;border-bottom:1px solid var(--line)}.rows div:last-child{border:0}.rows dt{font-size:14px;line-height:20px;color:var(--film-muted)}.rows dd{font-size:17px;line-height:25px}
+.rows .warn{background:color-mix(in srgb,var(--wax) 40%,transparent);margin:0 -24px;padding:14px 24px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:18px}.facts label{font-size:14px;line-height:20px;color:var(--film-muted)}
+select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--film);background:var(--sheet);border:1.5px solid var(--film);border-radius:2px;padding:9px 8px}
+#note{min-height:81px}.scroll{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:22px}th{text-align:left;font-weight:640;border-bottom:1px solid var(--film);padding:10px 16px 10px 0}td{border-bottom:1px solid var(--line);padding:12px 16px 12px 0;vertical-align:top;min-width:190px}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--film)}
+@media(max-width:760px){.page{padding:24px 20px 64px}h1{font-size:52px;line-height:50px;margin-top:32px}.lede{font-size:19px;line-height:29px}h2{font-size:26px;line-height:30px;margin-top:56px}.stage{grid-template-columns:minmax(0,1fr);gap:24px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#note{min-height:0}}
+</style></head><body><div class="page">
+<p class="who"><b>Aditya Mathur</b>, Bengaluru, December 2026</p>
+<h1>Can I drive today?</h1>
+<p class="lede">BJAK has a line on its help page that I keep coming back to: <a href="https://bjak.my/en/trust/quotes-pricing-and-fees/how-do-i-know-my-insurance-policy-is-active">“Paid is not the same as covered.”</a> Between the two, the money has left your account, and if your old policy has ended you can't legally take the car out.</p>
+<p class="lede">Doit, the new money app, is meant to let people get things done by asking, and the job post says insurance is part of it. The first time someone asks it to renew their car policy, “payment done” will sound like “you're insured”. I built the screen that comes after the payment.</p>
+
+<h2>Try it</h2>
+<p>Four of these come from public reviews of BJAK. Two are mine. You can change any fact and the answer changes with it.</p>
+<div class="pick" id="pick" role="group" aria-label="Pick a case"></div>
+<div class="stage"><div class="card" aria-live="polite"><div class="top" id="top"><p class="q">Can I drive today?</p><p class="a" id="a"></p><p id="why"></p></div><dl class="rows" id="rows"></dl></div>
+<div><p id="note"></p><div class="facts" id="facts"></div></div></div>
+<p class="small" style="margin-top:16px">The reviews don't say when the old policy or road tax ended, so I filled those in.</p>
+
+<h2>Where this comes from</h2>
+<p>I read one page of BJAK's Trustpilot reviews. It had seven reviews of three stars or lower, all from 8 to 12 December. Four of them were about the same thing: money paid, order not finished. One person had sent their car photos four days earlier, and the chatbot asked for them again.</p>
+<p>That's one page, and BJAK is rated 4.3 with three in four reviews at five stars. So I can't say how common it is. I'd want to know that before building much.</p>
+
+<h2>What the AI can't do</h2>
+<ul>
+<li>It can't decide the Yes or No. Written rules do that from the order's facts. The AI explains the answer in the customer's own words and language.</li>
+<li>It can't say Yes because a payment went through. The insurer has to have issued the policy, with the right details, and the start date has to have come.</li>
+<li>It can't ask again for something the customer has already sent.</li>
+<li>It can't keep a late order to itself. If someone has paid and has no cover, a person picks it up with the whole order in front of them.</li></ul>
+<p style="margin-top:14px">I ran the rules over 19,008 combinations of order facts, and none of these broke.</p>
+
+<h2>The first version</h2>
+<div class="scroll"><table><thead><tr><th>In</th><th>Left out, and why</th></tr></thead><tbody>
+<tr><td>Car renewals with one or two insurers</td><td>Motorbikes, travel and medical. They have different rules, and cars are enough to learn from.</td></tr>
+<tr><td>The answer screen, and the same answer on WhatsApp</td><td>A new chatbot. Two places giving different answers is part of the problem.</td></tr>
+<tr><td>A warning before payment if the old policy ends tonight</td><td>Promising a finish time. BJAK's help pages don't give one, and I'd need past orders to set one honestly.</td></tr>
+<tr><td>A person for anyone who has paid and has no cover</td><td>Automatic refunds. The money rules need compliance in the room first.</td></tr></tbody></table></div>
+
+<h2>How I'd know it worked</h2>
+<p>I'd show the screen to half of new orders, picked at random, and compare the two halves.</p>
+<div class="scroll"><table><thead><tr><th>What I'd watch</th><th>Could we claim it?</th></tr></thead><tbody>
+<tr><td>People who paid and write to support within two days</td><td>Yes, if it's lower in the half with the screen. That's what the screen is for.</td></tr>
+<tr><td>Days without cover after paying</td><td>Only the part from people sending photos sooner. If insurers get faster, that's them and the operations team.</td></tr>
+<tr><td>People who drop off before paying</td><td>We'd have to own this too. An honest warning may cost some sales.</td></tr>
+<tr><td>A Yes that should have been a No</td><td>One is enough to switch the screen off.</td></tr></tbody></table></div>
+
+<h2>What I'd do in the first week</h2>
+<ol><li>Pull 200 late orders and mark who was holding each one: the customer, BJAK or the insurer.</li>
+<li>Sit with support for a day and read what people ask after they pay.</li>
+<li>If most late orders are stuck with insurers, I'd drop the screen down the list. A clear answer doesn't make an insurer faster, and I'd work on that with the partnerships team instead.</li></ol>
+
+<h2>What this doesn't cover</h2>
+<ul><li>I've never worked in insurance, and I've never seen BJAK's order data. The facts I used come from its help pages.</li>
+<li>There's no AI in this prototype. The words on the card are fixed, and I built the rules the AI would have to follow.</li>
+<li>“Late” means 48 hours here. I made that up, and the real number should be different for each insurer.</li>
+<li>It's Malaysia only. Driving without insurance there can mean <a href="https://thesun.my/news/p5-lead-dec-6-insurance-ck8628206/">a fine of up to RM1,000 or three months in jail</a>. Other countries need their own rules.</li></ul>
+<footer class="small"><p>Sources: BJAK's pages on <a href="https://bjak.my/en/trust/delays-and-unsuccessful-orders/why-is-my-policy-not-active-yet">why a policy isn't active yet</a>, <a href="https://bjak.my/en/trust/what-happens-after-payment">what happens after payment</a> and <a href="https://bjak.my/en/trust/refunds-and-cancellations">refunds</a>. <a href="https://www.trustpilot.com/review/bjak.my?page=3">Trustpilot reviews</a>, read on 22 December 2026. <a href="https://doit.app/en">Doit's waitlist page</a>.</p>
+<p>I did this on my own and I'm not connected to BJAK or Doit. AI wrote the code and helped with the research. <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/can-i-drive-today">Code and 12 tests</a>. <a href="https://www.linkedin.com/in/adityaamathur">LinkedIn</a>.</p></footer>
+</div>
+<script type="module">
+import { answer, CASES } from './engine.mjs';
+const $ = i => document.getElementById(i);
+const F = [
+  ['paid', 'Payment', [['no', 'Not paid'], ['held', 'On hold'], ['yes', 'Paid'], ['refunded', 'Refunded']]],
+  ['photos', 'Car photos', [['notneeded', 'Not needed'], ['needed', 'Needed'], ['sent', 'Sent']]],
+  ['ncd', 'No-claim discount', [['ok', 'Matches'], ['mismatch', 'Doesn’t match']]],
+  ['insurer', 'Insurer', [['notsent', 'Not sent yet'], ['reviewing', 'Checking'], ['issued', 'Policy issued'], ['declined', 'Said no']]],
+  ['details', 'Details on the policy', [['right', 'Right'], ['wrong', 'Wrong']]],
+  ['newStart', 'New policy starts', [[-1, 'Yesterday'], [0, 'Today'], [3, 'In 3 days'], [6, 'In 6 days']]],
+  ['oldEnd', 'Old policy ends', [[-2, '2 days ago'], [-1, 'Yesterday'], [0, 'Today'], [2, 'In 2 days'], [5, 'In 5 days']]],
+  ['roadtax', 'New road tax', [['notordered', 'Not ordered'], ['waiting', 'Being processed'], ['active', 'Active'], ['blocked', 'Blocked']]],
+  ['roadtaxEnd', 'Old road tax ends', [[-1, 'Yesterday'], [0, 'Today'], [2, 'In 2 days'], [5, 'In 5 days']]],
+  ['hours', 'Time since paying', [[0, 'Just now'], [3, '3 hours'], [20, '20 hours'], [30, '30 hours'], [50, '2 days'], [96, '4 days']]]];
+const num = ['newStart', 'oldEnd', 'roadtaxEnd', 'hours']; let o, touched = false;
+$('facts').innerHTML = F.map(([k, l, v]) => `<label>${l}<select id="f-${k}">${v.map(([a, b]) => `<option value="${a}">${b}</option>`).join('')}</select></label>`).join('');
+$('pick').innerHTML = CASES.map((c, i) => `<button type="button" data-i="${i}">${c.name}</button>`).join('');
+// facts that can't be true together: no policy without payment, no policy details or road tax without a policy
+function tidy(k) { if (o.insurer === 'issued' && o.paid !== 'yes') { if (k === 'paid') o.insurer = 'notsent'; else o.paid = 'yes'; } if (o.insurer !== 'issued') { o.details = 'right'; if (o.roadtax === 'active') o.roadtax = 'waiting'; } }
+function draw() {
+  F.forEach(([k]) => $('f-' + k).value = o[k]); $('f-details').disabled = o.insurer !== 'issued'; $('f-newStart').disabled = o.insurer !== 'issued';
+  const r = answer(o); $('top').className = 'top ' + (r.drive ? 'yes' : 'no'); $('a').textContent = r.drive ? 'Yes' : 'No'; $('why').textContent = r.why;
+  $('rows').innerHTML = (r.warn ? `<div class="warn"><dt>Watch out</dt><dd>${r.warn}</dd></div>` : '') + `<div><dt>What to do</dt><dd>${r.next}</dd></div><div><dt>Who has it now</dt><dd>${r.who}</dd></div>` + (r.person ? `<div><dt>Help</dt><dd>A person is on this. They can see your whole order.</dd></div>` : '') + `<div><dt>Your money</dt><dd>${r.money}</dd></div>`;
+}
+function load(i) { o = { ...CASES[i].order }; [...$('pick').children].forEach((b, j) => b.setAttribute('aria-pressed', j === +i)); $('note').textContent = (CASES[i].from === 'review' ? 'From a review. ' : '') + CASES[i].note; draw(); }
+$('pick').addEventListener('click', e => e.target.dataset.i && load(e.target.dataset.i));
+$('facts').addEventListener('change', e => { const k = e.target.id.slice(2); o[k] = num.includes(k) ? +e.target.value : e.target.value; tidy(k); [...$('pick').children].forEach(b => b.setAttribute('aria-pressed', false)); $('note').textContent = 'Your own version.'; draw(); });
+load(0);
+</script></body></html>

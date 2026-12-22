@@ -1,0 +1,16 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { answer, everyOrder, CASES } from './engine.mjs';
+const all = [...everyOrder()].map(o => [o, answer(o)]), each = f => { for (const [o, a] of all) assert.ok(f(o, a), JSON.stringify([o, a])); };
+const c = id => answer(CASES.find(x => x.id === id).order);
+test('every order gets one full answer', () => { each((o, a) => typeof a.drive === 'boolean' && a.why && a.who && a.next && a.money); console.log('orders checked:', all.length); });
+test('never says Yes without cover in force: old policy running, or new one issued, correct and started', () => each((o, a) => !a.drive || o.oldEnd >= 0 || (o.insurer === 'issued' && o.details === 'right' && o.newStart <= 0)));
+test('never says Yes without road tax', () => each((o, a) => !a.drive || o.roadtax === 'active' || o.roadtaxEnd >= 0));
+test('says Yes whenever both are in place', () => each((o, a) => a.drive || !((o.oldEnd >= 0 || (o.insurer === 'issued' && o.details === 'right' && o.newStart <= 0)) && (o.roadtax === 'active' || o.roadtaxEnd >= 0))));
+test('payment alone never changes the answer', () => each((o, a) => o.paid !== 'yes' || o.insurer === 'issued' || a.drive === answer({ ...o, paid: 'no' }).drive));
+test('never asks again for photos already sent', () => each((o, a) => o.photos !== 'sent' || !/send your car photos/i.test(a.next)));
+test('never tells someone to pay when money is held or taken', () => each((o, a) => o.paid === 'no' || !/^Pay to start|then pay/.test(a.next)));
+test('paid and uninsured, or uninsured from tonight: a person gets it', () => each((o, a) => !(o.paid === 'yes' && o.oldEnd <= 0 && !(o.insurer === 'issued' && o.details === 'right')) || a.person));
+test('paid and late: a person gets it', () => each((o, a) => !(o.paid === 'yes' && o.hours > 48 && !(o.insurer === 'issued' && o.details === 'right')) || a.person));
+test('says it’s done only when nothing is left', () => each((o, a) => a.who !== 'No one' || (o.insurer === 'issued' && o.details === 'right' && a.taxed && !['waiting', 'blocked'].includes(o.roadtax))));
+test('warns about a gap between two policies', () => { const a = answer({ ...CASES[4].order, newStart: 8 }); assert.equal(a.gap, 2); assert.match(a.warn, /2 days/); assert.equal(c('early').gap, 0); });
+test('the six cases', () => { assert.deepEqual(['photos', 'wrong', 'held', 'tax', 'early', 'tonight'].map(i => [c(i).drive, c(i).who, c(i).person]), [[false, 'The insurer', true], [false, 'BJAK', true], [true, 'BJAK', true], [false, 'BJAK', true], [true, 'BJAK', false], [true, 'You', false]]); });
