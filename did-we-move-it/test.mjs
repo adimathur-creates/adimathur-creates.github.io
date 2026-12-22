@@ -1,0 +1,17 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { run, shares, binom, rng, chance, needed, verdict, clear, DEFAULTS } from './model.mjs';
+const R = run(), near = (a, b, d = 0.02) => assert.ok(Math.abs(a - b) <= d, `${a} vs ${b}`);
+test('random draws have the right average', () => { const r = rng(1); let s = 0; for (let i = 0; i < 3000; i++) s += binom(1000, 0.05, r); near(s / 3000, 50, 0.5); });
+test('page: last quarter pays 70% of the time when the agent did nothing', () => near(R.calm.before, 0.70));
+test('page: last quarter pays 1% of the time when it worked during a sale', () => near(R.sale.before, 0.01));
+test('page: leaving orders aside still pays the agent that cancels, 72%', () => near(R.cancels.aside, 0.72));
+test('page: watching deliveries stops that', () => { assert.ok(R.cancels.guard < 0.005); assert.ok(R.cancels.scale < 0.005); });
+test('page: final rule pays 90%, 94%, 5%, 0%', () => { near(R.works.scale, .90); near(R.sale.scale, .94); near(R.calm.scale, .05); });
+test('page: promising exactly what you expect pays in full about half the time', () => { const x = run({ promise: DEFAULTS.cut }); near(x.works.guard, 0.5, 0.03); near(x.works.scale, 0.84); });
+test('the cancelling agent looks like a success on returns per parcel shipped', () => { const g = shares('works', .0491, .377), b = shares('cancels', .0491, .377); near(g.returned / (1 - g.cancelled), b.returned / (1 - b.cancelled), .001); near(1 - b.returned - b.cancelled, .837, .001); });
+test('nothing happens, no gap', () => assert.equal(clear({ n: 1000, returned: 50 }, { n: 1000, returned: 50 }), false));
+test('needed() is where chance() crosses 80%', () => { const d = { base: .0491, change: .3, dir: -1, holdout: .2 }, n = needed(d); assert.ok(chance({ ...d, n }) >= .8 && chance({ ...d, n: n - 5 }) < .8); });
+test('page: 40% fewer repeat or escalated chats needs about 120 chats, 15% more sales about 46,000 visitors', () => { near(needed({ base: .7, change: .4, dir: -1, holdout: .2 }), 118, 5); near(needed({ base: .025, change: .15, dir: 1, holdout: .5 }), 46000, 500); });
+test('chance() agrees with a brute-force count', () => { const r = rng(3), n = 7200, h = .2, b = .0491, p = b * .7; let k = 0; for (let i = 0; i < 4000; i++) { const nh = n * h, nt = n - nh; if (clear({ n: nt, returned: binom(nt, p, r) }, { n: nh, returned: binom(nh, b, r) })) k++; } near(k / 4000, chance({ base: b, change: .3, dir: -1, n, holdout: h }), .03); });
+test('verdicts', () => { const d = { base: .0491, change: .3, dir: -1, holdout: .2, weeks: 8 }; assert.equal(verdict({ ...d, perWeek: 900 }), 'yes'); assert.equal(verdict({ ...d, perWeek: 600 }), 'close'); assert.equal(verdict({ ...d, perWeek: 100 }), 'no'); assert.equal(verdict({ ...d, base: .9, dir: 1, change: .5, perWeek: 100 }), 'bad'); });
+test('page: with a sale that moves returns by a fifth, last quarter pays 6% for nothing and 18% for real work', () => { const x = run({ swing: 0.2 }); near(x.calm.before, .06); near(x.sale.before, .18); near(x.cancels.aside, .73); });

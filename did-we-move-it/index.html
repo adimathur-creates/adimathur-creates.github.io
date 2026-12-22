@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The number moved. Did we move it?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="When an AI project is paid on outcomes, which acceptance rule holds up? I tested four. By Aditya Mathur.">
+<meta property="og:title" content="The number moved. Did we move it?"><meta property="og:description" content="Four ways to decide whether an outcome fee gets paid, tested on a cash-on-delivery voice agent."><meta property="og:url" content="https://adimathur-creates.github.io/did-we-move-it/">
+<link rel="stylesheet" href="../8x/ds/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--lightbox);color:var(--film);font:17px/27px var(--font-sans)}
+.page{max-width:960px;margin:0 auto;padding:40px 32px 96px}h1,h2,p,ul,ol,figure{margin:0}
+h1{font-size:68px;line-height:66px;font-weight:760;letter-spacing:-.02em;font-variation-settings:"wdth" 72;text-wrap:balance;max-width:11em;margin-top:48px}
+h2{font-size:30px;line-height:34px;font-weight:720;letter-spacing:-.01em;font-variation-settings:"wdth" 78;margin:72px 0 12px;text-wrap:balance}
+p,li{max-width:64ch;text-wrap:pretty}p+p{margin-top:14px}.lede{font-size:21px;line-height:32px;margin-top:24px}
+.small{font-size:14px;line-height:21px;color:var(--film-muted)}a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pencil);outline-offset:2px}
+.who{font-size:15px;color:var(--film-muted)}.who b{color:var(--film);font-weight:640}
+.panel{background:var(--sheet);border:1px solid var(--film);margin-top:28px}
+.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 32px;padding:20px 24px;border-top:1px solid var(--film)}
+.dials label{font-size:15px;line-height:21px;display:block}.dials b{font-weight:680}input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--pencil);height:28px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:21px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:640;border-bottom:1px solid var(--film);padding:12px 12px;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:12px;vertical-align:top}
+#grid th:first-child,#grid td:first-child{padding-left:24px;min-width:230px}#grid th:not(:first-child){min-width:120px}#grid tr:last-child td{border-bottom:0}
+#grid td b{display:block;font-size:26px;line-height:30px;font-weight:720;font-variation-settings:"wdth" 78}#grid td.bad{background:var(--pencil);color:var(--on-pencil)}
+#grid .last{background:color-mix(in srgb,var(--wax) 28%,transparent)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;padding:20px 24px 0}button{font:inherit;font-size:15px;line-height:21px;font-weight:600;color:var(--film);background:var(--lightbox);border:1.5px solid var(--film);border-radius:2px;padding:9px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--film);color:var(--lightbox)}
+.own{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:20px 24px;align-items:end}.own label{font-size:14px;line-height:19px;color:var(--film-muted)}
+.own input{display:block;width:100%;margin-top:6px;font:inherit;font-size:19px;color:var(--film);background:var(--lightbox);border:1.5px solid var(--film);border-radius:2px;padding:8px 10px}
+#ans{padding:0 24px 20px;font-size:19px;line-height:29px;max-width:none;min-height:78px}.v{font-weight:700}.v.no{color:var(--pencil)}
+.clause{border-top:1px solid var(--film);padding:20px 24px}.clause p{max-width:70ch}.clause .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px;font-weight:640}
+li{margin-top:10px}ul,ol{padding-left:22px}.plain{margin-top:20px}.plain th:first-child,.plain td:first-child{padding-left:0}.plain td{min-width:180px}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--film)}
+@media(max-width:700px){.page{padding:24px 20px 64px}h1{font-size:46px;line-height:46px;margin-top:32px}.lede{font-size:19px;line-height:29px}h2{font-size:26px;line-height:30px;margin-top:56px}.dials{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}.own{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}.pick{padding:16px 16px 0}#ans{padding:0 16px 16px}.clause{padding:16px}
+#grid thead{display:none}#grid,#grid tbody,#grid tr{display:block}#grid tr{padding:16px;border-bottom:1px solid var(--film)}#grid td,#grid td:first-child{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 10px;border:0;min-width:0}#grid td:first-child{display:block;padding:0 0 8px}#grid td:not(:first-child)::before{content:attr(data-r);max-width:22ch}#grid td b{font-size:22px}}
+</style></head><body><div class="page">
+<p class="who"><b>Aditya Mathur</b>, Bengaluru, December 2026</p>
+<h1>The number moved. Did we move it?</h1>
+<p class="lede">devx labs will tie its fee to a KPI when it's confident about the scope and the result. On its bigger deals, an Outcome Manager <a href="https://www.devxlabs.ai/faq">sets the acceptance criteria</a>. I wanted to know which rule I'd write, so I simulated four of them on one job: a voice agent that rings people to confirm cash-on-delivery orders, so fewer parcels come back.</p>
+<p class="lede">The obvious rule, comparing with last quarter, went wrong in both directions. Say a sale moves returns by a third. If the agent did nothing and the sale had just ended, that rule still paid the fee 70% of the time. If the agent worked but the sale was on, it paid 1% of the time.</p>
+
+<h2>Who gets paid, and should they?</h2>
+<p>Each row is something that can happen after go-live. The numbers are how much of the fee gets paid on average. Red means the rule got it badly wrong.</p>
+<div class="panel"><div class="scroll"><table id="grid"><thead id="gh"></thead><tbody id="gb"></tbody></table></div>
+<div class="dials">
+<label>We promise returns fall by <b id="pv"></b><input type="range" id="p" min="10" max="45" value="30"></label>
+<label>Orders in the test: <b id="nv"></b><input type="range" id="n" min="1000" max="20000" step="500" value="6000"></label>
+<label>Orders the agent never touches: <b id="hv"></b><input type="range" id="h" min="5" max="50" step="5" value="20"></label>
+</div></div>
+<p class="small" style="margin-top:14px">Returns start at 4.9% and really fall by 38% when the agent works. Each box is 4,000 made-up quarters.</p>
+
+<h2>The agent that cancels too much</h2>
+<p>The last row bothered me most. If people don't pick up, the agent cancels their order. Fewer parcels go out, so fewer come back, and returns look as good as when the agent really works. But deliveries drop from 95 in every 100 orders to 84. The client has lost a lot of good customers and owes us a fee for it.</p>
+<p>Keeping some orders away from the agent doesn't catch this. You have to count against every order placed, and check deliveries too.</p>
+
+<h2>Promise less than you expect</h2>
+<p>Say we honestly expect a 38% drop and write 38% into the contract. We'd be right, and we'd still get the full fee only about half the time, because results land a bit above or below. At 30%, with the fee paid in proportion, we'd get about 90% of it.</p>
+
+<h2>Check a deal before you price it</h2>
+<p>Some promises can't be proved with the traffic a client has. I'd want to find that out in the first week, before anyone signs.</p>
+<div class="panel"><div class="pick" id="pick" role="group" aria-label="Pick a deal"></div><div class="own">
+<label><span id="lb"></span><input id="b" type="number" inputmode="decimal" min="0.1" max="99" step="any"></label>
+<label><span id="lc"></span><input id="c" type="number" inputmode="decimal" min="1" max="95" step="any"></label>
+<label><span id="lw"></span><input id="w" type="number" inputmode="numeric" min="1" step="any"></label>
+<label>Weeks<input id="k" type="number" inputmode="numeric" min="1" max="104" step="1"></label>
+<label><span>% kept away from the agent</span><input id="o" type="number" inputmode="numeric" min="1" max="50" step="1"></label></div>
+<p id="ans" role="status"></p>
+<div class="clause"><div class="hd"><span>What I'd put in the contract</span><button id="copy" type="button">Copy</button></div><p id="cl"></p></div></div>
+<p class="small" style="margin-top:12px">Starting numbers are my guesses except where I say otherwise. A lawyer should read the wording.</p>
+
+<h2>The same trap in two other KPIs</h2>
+<p>These two are the examples in the Outcome Manager job post.</p>
+<div class="scroll plain"><table><thead><tr><th>As it's usually written</th><th>How it moves with nobody better off</th><th>What I'd write</th></tr></thead><tbody>
+<tr><td>Reduce L1 tickets by 40%</td><td>The bot makes it harder to reach a person, so people give up.</td><td>40% fewer chats that end with a person or come back within 7 days, and the satisfaction score doesn't drop.</td></tr>
+<tr><td>Increase conversion by 15%</td><td>The agent hands out discounts. Or a sale starts.</td><td>15% more visitors who buy, split by visitor, and margin per visitor doesn't drop.</td></tr></tbody></table></div>
+<p style="margin-top:20px">They're very different to prove. The first needs about 120 chats. The second needs about 46,000 visitors, and a small brand might not have that in a quarter.</p>
+
+<h2>When the client says no</h2>
+<p>Plenty of clients won't want to leave orders alone. I'd tell them what it costs: on 6,000 orders with 20% kept away, about 22 extra returns. If it's still a no, go live city by city and use the cities still waiting as the comparison. If even that isn't possible, charge a fixed fee. I wouldn't put money on a number we can't check.</p>
+
+<h2>What this doesn't cover</h2>
+<ul><li>It's a simulation. I haven't run an outcome deal with a real client, and someone who has will know problems I've missed.</li>
+<li>How much a sale moves returns (a third) and how many people don't pick up are my guesses, and the first one matters. If a sale only moves returns by a fifth, comparing with last quarter pays for nothing 6% of the time, not 70%. It still misses most of the good work done during a sale. The agent that cancels too much gets through either way.</li>
+<li>Most agents improve after launch. A fee settled on the first eight weeks could undersell the work.</li></ul>
+<footer class="small"><p>The 4.91% starting point and the drop to 3.06% are from a <a href="https://www.devxlabs.ai/case-studies/tsc-voice-agent">devx labs case study</a> for a voice agent that confirms cash orders. I used them only to get a realistic size. I don't know how that result was measured, and this isn't a review of it.</p>
+<p>I did this on my own and I'm not connected to devx labs. AI wrote the code and helped with the research. <a href="https://github.com/adimathur-creates/adimathur-creates.github.io/tree/main/did-we-move-it">Code and 14 tests</a>. <a href="https://www.linkedin.com/in/adityaamathur">LinkedIn</a>.</p></footer>
+</div>
+<script type="module">
+import { WORLDS, RULES, run, chance, needed, verdict } from './model.mjs';
+const $ = i => document.getElementById(i), num = x => Math.round(x).toLocaleString('en-IN'), pc = x => Math.round(x * 100) + '%';
+$('gh').innerHTML = '<tr><th>What happened</th>' + RULES.map((r, i) => `<th${i === 3 ? ' class="last"' : ''}>${r.name}</th>`).join('') + '</tr>';
+let t; function grid() {
+  const o = { promise: +$('p').value / 100, orders: +$('n').value, holdout: +$('h').value / 100 };
+  $('pv').textContent = $('p').value + '%'; $('nv').textContent = num(o.orders); $('hv').textContent = $('h').value + '%';
+  clearTimeout(t); t = setTimeout(() => { const R = run(o);
+    $('gb').innerHTML = WORLDS.map(w => `<tr><td>${w.name}<br><span class="small">Should be paid: ${w.fair ? 'yes' : 'no'}</span></td>` + RULES.map((r, i) => { const v = R[w.id][r.id], bad = Math.abs(v - w.fair) > 0.5; return `<td data-r="${r.name}" class="${bad ? 'bad' : i === 3 ? 'last' : ''}"><b>${pc(v)}</b></td>`; }).join('') + '</tr>').join(''); }, $('gb').innerHTML ? 120 : 0);
+}
+['p', 'n', 'h'].forEach(i => $(i).addEventListener('input', grid)); grid();
+
+const DEALS = [
+  { name: 'Fewer cash orders returned', dir: -1, b: 4.9, c: 30, w: 900, k: 8, o: 20, unit: 'orders', lb: 'Returned now, %', lc: 'Promised drop, %', lw: 'Orders a week',
+    count: 'Returns are counted against every order placed, including the ones that get cancelled.', full: x => `returns are ${x}% lower`, part: 'they fall by less', guard: 'deliveries per 100 orders are more than 1 point lower' },
+  { name: 'Fewer support tickets', dir: -1, b: 70, c: 40, w: 500, k: 4, o: 20, unit: 'chats', lb: 'Chats that reach a person or come back, %', lc: 'Promised drop, %', lw: 'Chats a week',
+    count: 'A chat counts as unsolved if it reaches a person, or if the same customer comes back within 7 days.', full: x => `unsolved chats are ${x}% lower`, part: 'they fall by less', guard: 'the satisfaction score is clearly lower than in the group we left alone' },
+  { name: 'More visitors who buy', dir: 1, b: 2.5, c: 15, w: 5000, k: 6, o: 50, unit: 'visitors', lb: 'Visitors who buy now, %', lc: 'Promised rise, %', lw: 'Visitors a week',
+    count: 'Each visitor stays in the same group for the whole test and is counted once.', full: x => `the share who buy is ${x}% higher`, part: 'it rises by less', guard: 'margin per visitor is clearly lower than in the group we left alone' }];
+let D = DEALS[0];
+$('pick').innerHTML = DEALS.map((d, i) => `<button type="button" data-i="${i}">${d.name}</button>`).join('');
+function load(i) { D = DEALS[i]; for (const f of ['b', 'c', 'w', 'k', 'o']) $(f).value = D[f]; for (const f of ['lb', 'lc', 'lw']) $(f).textContent = D[f]; [...$('pick').children].forEach((e, j) => e.setAttribute('aria-pressed', j === +i)); deal(); }
+$('pick').addEventListener('click', e => e.target.dataset.i && load(e.target.dataset.i));
+function deal() {
+  const [b, c, w, k, o] = ['b', 'c', 'w', 'k', 'o'].map(i => +$(i).value), d = { base: b / 100, change: c / 100, dir: D.dir, holdout: o / 100, perWeek: w, weeks: k };
+  const ok = [b, c, w, k, o].every(x => x > 0) && b < 100 && o <= 50 && c < 100, v = ok ? verdict(d) : 'bad';
+  if (v === 'bad') { $('ans').textContent = 'Those numbers don’t work together. Check the percentages.'; $('cl').textContent = ''; return; }
+  const need = needed(d), wk = Math.ceil(need / w), ch0 = pc(Math.min(.99, chance({ ...d, n: w * k }))), ch = (/^(8|11%|18%)/.test(ch0) ? 'an ' : 'a ') + ch0, much = `${num(need)} ${D.unit}, or ${num(wk)} week${wk > 1 ? 's' : ''}`;
+  $('ans').innerHTML = v === 'yes' ? `<span class="v">Price it on the outcome.</span> If the promise comes true, there’s ${ch} chance ${k} weeks will show it. You need about ${much}.`
+    : v === 'close' ? `<span class="v">Run it longer first.</span> Even if the promise comes true, there’s only ${ch} chance ${k} weeks will show it. You need about ${much}.`
+    : `<span class="v no">Charge a fixed fee.</span> Even if the promise comes true, there’s only ${ch} chance ${k} weeks will show it. You need about ${much}. Or pick a KPI that moves more.`;
+  $('cl').textContent = v === 'no' ? 'Nothing yet. I wouldn’t tie the fee to this number.' : `For ${v === 'yes' ? k : wk} weeks after go-live, ${o}% of ${D.unit}, picked at random, are kept away from the agent. ${D.count} The outcome fee is paid in full if ${D.full(c)} than in that group, and in proportion if ${D.part}. Nothing is paid if the gap could be luck (one-sided test, 95%), or if ${D.guard}. The split, the counting and where the data comes from are agreed before go-live and don’t change after.`;
+}
+['b', 'c', 'w', 'k', 'o'].forEach(i => $(i).addEventListener('input', deal)); load(0);
+$('copy').addEventListener('click', async e => { try { await navigator.clipboard.writeText($('cl').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy'; } setTimeout(() => e.target.textContent = 'Copy', 1500); });
+</script></body></html>
